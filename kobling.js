@@ -50,10 +50,245 @@ function kunMobil() {
   document.head.appendChild(st);
   kunMobil(); setInterval(kunMobil, 2000);
 })();
+// ---------- Enkelt Indkøb til mobilen (version 6) ----------
+function ikNavn(x) { var m = x.maengde != null ? String(x.maengde).replace('.', ',') + (x.enhed ? ' ' + x.enhed : '') : ''; var n = x.navn.charAt(0).toUpperCase() + x.navn.slice(1); return '<span class="ikn">' + esc(n) + '</span>' + (m ? '<span class="ikm">' + esc(m) + '</span>' : '') }
+function enkeltIndkob() {
+  var mangler = D.indkob.filter(function (x) { return !x.kobt }), kobte = D.indkob.filter(function (x) { return x.kobt });
+  var li = function (x) { return `<li class="ikr ${x.kobt ? 'ikk' : ''}"><button class="ikt" role="checkbox" aria-checked="${!!x.kobt}" aria-label="${esc(x.navn)}" onclick="ikFlueben('${x.id}')"><span class="ikb">${x.kobt ? '✓' : ''}</span>${ikNavn(x)}</button><button class="iks" aria-label="Slet ${esc(x.navn)}" onclick="sletVare('${x.id}')">🗑️</button></li>` };
+  var i_alt = D.indkob.length, pct = i_alt ? kobte.length / i_alt * 100 : 0;
+  return `<div class="ebw">${hero('indkob', i_alt ? (mangler.length ? mangler.length + (mangler.length === 1 ? ' vare mangler' : ' varer mangler') : 'Alt er købt 🎉') : 'Indkøbsliste', i_alt ? kobte.length + ' af ' + i_alt + ' er købt' : 'Skriv det første, du mangler', (i_alt ? `<div class="h4b"><i style="width:${pct}%"></i></div>` : '') + `<form class="ikf" onsubmit="ikTilfoj();return false"><input id="iknavn" aria-label="Vare" autocomplete="off" enterkeyhint="done" placeholder="Fx 1 l mælk" oninput="ikForslag()"><button class="b" type="submit">Tilføj</button></form>`)}<div id="ikfors"></div>
+  ${styringMaaIk('madplan') ? '<button class="l ikmp" onclick="ikFraMadplan()">📅 Hent varer fra madplanen</button>' : ''}
+  <div class="card"><div class="ebt"><b>🛒 Mangler</b><b>${mangler.length}</b></div>${mangler.length ? `<ul class="ikl">${mangler.map(li).join('')}</ul>` : '<p class="muted" style="margin:10px 0 4px">Listen er tom. Skriv en vare ovenfor.</p>'}</div>
+  ${kobte.length ? `<div class="card"><div class="ebt"><b>✅ Købt</b><b>${kobte.length}</b></div><ul class="ikl">${kobte.map(li).join('')}</ul>
+  ${styringMaaIk('budget') ? '<div class="ebf" style="margin-top:14px"><input type="text" inputmode="decimal" id="ikpris" aria-label="Hvad kostede det i alt?" placeholder="Hvad kostede det i alt? (kr)" style="flex:1"></div>' : ''}<button class="b ikfa" onclick="ikFaerdig()">Færdig med at handle</button>${styringMaaIk('budget') ? '<p class="muted ebp">Beløbet kommer i Budget. Du kan lade det være tomt.</p>' : ''}</div>` : ''}
+  ${D.indkob.length ? '<div class="ik2"><button class="l" onclick="ikGemListe()">💾 Gem listen</button><button class="l" onclick="ikSletAlt()">🗑️ Slet hele listen</button></div>' : ''}
+  ${ikGemte()}
+  ${koblingKort(koblingTilbage())}</div>`;
+}
+function styringMaaIk(d) { return typeof styringMaa !== 'function' || styringMaa(d) }
+function ikFlueben(vid) { var x = D.indkob.find(function (y) { return y.id === vid }); if (!x) return; x.kobt = !x.kobt; save(); vis() }
+function ikTilfoj() {
+  var e = document.getElementById('iknavn'), t = e.value.trim(); if (!t) { e.focus(); return }
+  var p = parseIng(t), f = D.indkob.find(function (x) { return !x.kobt && sammeNavn(x.navn, p.navn) && (x.enhed || '') === (p.enhed || '') });
+  if (f) { if (p.maengde != null) f.maengde = (f.maengde != null ? f.maengde : 0) + p.maengde; else if (f.maengde == null) toast(f.navn + ' står allerede på listen') }
+  else D.indkob.unshift({ id: id(), navn: p.navn, maengde: p.maengde, enhed: p.enhed, pris: null, kobt: false });
+  save(); vis(); document.getElementById('iknavn').focus();
+}
+// Varer fra madplanen. Kan trykkes flere gange uden at varerne bliver dobbelt.
+function ikPlan(dage) {
+  var sum = {};
+  dage.forEach(function (k) {
+    var v = D.madplan[k], o = v && v.opskrift && D.opskrifter.find(function (x) { return x.id === v.opskrift }); if (!o) return;
+    o.ing.forEach(function (i) { if (harAltid(i.navn)) return; var n = norm(i.navn) + '|' + (i.enhed || ''); if (!sum[n]) sum[n] = { navn: i.navn, enhed: i.enhed || '', maengde: null }; if (i.maengde != null) sum[n].maengde = Math.round(((sum[n].maengde || 0) + i.maengde) * 100) / 100 });
+  });
+  var retter = dage.filter(function (k) { return D.madplan[k] && D.madplan[k].opskrift }).length;
+  if (!retter) { toast('Der er ingen retter på madplanen endnu'); return }
+  var s = snap(), nye = 0;
+  Object.keys(sum).forEach(function (n) {
+    var i = sum[n];
+    if (D.indkob.some(function (x) { return x.kobt && x.fraPlan != null && norm(x.navn) === norm(i.navn) && (x.enhed || '') === i.enhed })) return;
+    var f = D.indkob.find(function (x) { return !x.kobt && norm(x.navn) === norm(i.navn) && (x.enhed || '') === i.enhed });
+    if (f) { if (i.maengde != null) f.maengde = Math.round(((f.maengde || 0) - (f.fraPlan || 0) + i.maengde) * 100) / 100; f.fraPlan = i.maengde || 0 }
+    else { D.indkob.push({ id: id(), navn: i.navn, maengde: i.maengde, enhed: i.enhed, pris: null, kobt: false, fraPlan: i.maengde || 0 }); nye++ }
+  });
+  save(); vis(); toast(nye ? nye + (nye === 1 ? ' vare er lagt på indkøbslisten' : ' varer er lagt på indkøbslisten') : 'Varerne står allerede på listen', nye ? fortrydTil(s) : null);
+}
+function ikDage(start) { var l = []; for (var i = 0; i < 7; i++) { var d = new Date(start); d.setDate(d.getDate() + i); l.push(iso(d)) } return l }
+function ikFraMadplan() { ikPlan(ikDage(new Date())) }
+ugeTilIndkob = function () { ikPlan(ikDage(ugeStart)) };
+function ikFaerdig() {
+  var k = D.indkob.filter(function (x) { return x.kobt }), e = document.getElementById('ikpris'), b = 0;
+  if (!k.length) return;
+  if (e && e.value.trim()) { b = tal('ikpris'); if (!(b > 0)) { alert('Skriv beløbet som et tal, fx 249,95'); return } }
+  var s = snap();
+  if (b) D.budget.udgifter.push({ id: id(), dato: iso(new Date()), tekst: 'Indkøb (' + k.length + (k.length === 1 ? ' vare)' : ' varer)'), belob: b });
+  D.indkob = D.indkob.filter(function (x) { return !x.kobt }); save(); vis(); toast('Færdig ✔' + (b ? ' ' + kr(b) + ' er lagt i Budget' : ''), fortrydTil(s));
+}
+function ikSletAlt() { if (!confirm('Vil du slette hele indkøbslisten?')) return; var s = snap(); D.indkob = []; save(); vis(); toast('Listen er slettet', fortrydTil(s)) }
 (function () {
-  var m = SIDER.madplan, k = SIDER.indkob;
-  SIDER.madplan = function () { return m.apply(SIDER, arguments) + koblingMadplan() };
+  var st = document.createElement('style');
+  st.textContent = '.ikf{display:flex;gap:8px;margin-bottom:10px}.ikf input{flex:1;min-width:0;min-height:52px;font-size:17px}.ikf .b{min-height:52px;font-size:17px;padding:0 18px}.ikmp{width:100%;min-height:50px;font-size:17px;margin-bottom:12px}.ikl{list-style:none;margin:8px 0 0;padding:0}.ikr{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}.ikr:last-child{border-bottom:0}.ikt{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:54px;border:0;background:none;font:inherit;font-size:18px;color:inherit;text-align:left;padding:6px 0;cursor:pointer}.ikb{flex:none;width:30px;height:30px;border:2px solid var(--acc);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}.ikk .ikb{background:var(--acc)}.ikn{flex:1;min-width:0;overflow-wrap:anywhere}.ikm{flex:none;color:var(--muted);font-size:16px}.ikk .ikn{text-decoration:line-through;color:var(--muted)}.iks{flex:none;width:50px;border:0;background:none;font-size:20px;cursor:pointer}.ikfa{width:100%;min-height:52px;font-size:18px}';
+  document.head.appendChild(st);
+})();
+// ---------- Enkle Opskrifter til mobilen (version 6) ----------
+var opVis = { q: '', kat: '', n: 30 };
+function opListe() {
+  var q = opVis.q.trim().toLowerCase(), k = opVis.kat;
+  return D.opskrifter.filter(function (o) {
+    if (k === '#fav' && ((D.indstil && D.indstil.fav) || []).indexOf(o.id) < 0) return false;
+    if (k === '#dansk' && (o.tags || []).indexOf('dansk') < 0) return false;
+    if (k === '#hurtig' && !(o.tid && o.tid <= 30)) return false;
+    if (k === '#mine' && erStd(o.id)) return false;
+    if (k && k[0] !== '#' && o.kat !== k) return false;
+    return !q || (o.navn + ' ' + o.ing.map(function (i) { return i.navn }).join(' ')).toLowerCase().indexOf(q) >= 0;
+  });
+}
+function opKort() {
+  var l = opListe();
+  return '<p class="muted" style="margin:0 0 10px">' + l.length + (l.length === 1 ? ' opskrift' : ' opskrifter') + '</p>' + (l.length ? '<div class="opg">' + l.slice(0, opVis.n).map(function (o) {
+    return `<div class="opkw"><button class="opk" onclick="visOpskrift('${o.id}')"><span class="opf ${o.foto ? '' : 'tom'}" ${o.foto ? `style="background-image:url('${esc(o.foto)}')"` : ''}>${o.foto ? '' : '🍽️'}</span><span class="opn">${esc(o.navn)}</span><span class="opt">${o.tid ? '⏱️ ' + o.tid + ' min' : ''}</span></button><button class="opfav" aria-label="Gem ${esc(o.navn)}" onclick="opFav('${o.id}')">${((D.indstil && D.indstil.fav) || []).indexOf(o.id) >= 0 ? '❤️' : '🤍'}</button></div>`;
+  }).join('') + '</div>' + (l.length > opVis.n ? '<button class="b ikmp" style="margin-top:14px" onclick="opVis.n+=30;opTegn()">Vis flere</button>' : '') : '<div class="card empty">Ingen opskrifter passer. Prøv et andet ord.</div>');
+}
+function opTegn() { var e = document.getElementById('opres'); if (e) e.innerHTML = opKort() }
+function opValg(k) { opVis.kat = opVis.kat === k ? '' : k; opVis.n = 30; vis() }
+function enkelteOpskrifter() {
+  if (window._q) { opVis.q = window._q; window._q = '' }
+  var kats = []; D.opskrifter.forEach(function (o) { if (o.kat && kats.indexOf(o.kat) < 0) kats.push(o.kat) });
+  var top = ['Danske klassikere', 'Wok', 'Få ting', 'Billigt & sundt']; kats.sort(function (a, b) { var x = top.indexOf(a), y = top.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) });
+  var chip = function (k, t) { return '<button class="chip ' + (opVis.kat === k ? 'on' : '') + '" onclick="opValg(\'' + esc(k).replace(/'/g, '') + '\')">' + esc(t) + '</button>' };
+  opFavSaet();
+  return `${hero('opskrifter', 'Hvad skal vi spise?', D.opskrifter.length + ' opskrifter', '')}<div class="ikf"><input id="opsoeg" type="search" aria-label="Søg" placeholder="🔎 Søg ret eller vare" value="${esc(opVis.q)}" oninput="opVis.q=this.value;opVis.n=30;opTegn()"></div>
+  <div class="chips opc">${chip('#fav', '❤️ Gemte')}${chip('#dansk', '🇩🇰 Dansk')}${chip('#hurtig', '⏱️ Hurtig')}${chip('#mine', '⭐ Mine')}${kats.map(function (k) { return `<button class="chip ${opVis.kat === k ? 'on' : ''}" data-kat="${esc(k)}" onclick="opValg(this.dataset.kat)">${esc(k)}</button>` }).join('')}</div>
+  <div id="opres">${opKort()}</div><button class="l ikmp" style="margin-top:14px" onclick="redigerOpskrift()">+ Skriv min egen opskrift</button>`;
+}
+var opNu = null;
+visOpskrift = function (oid, port) {
+  var o = D.opskrifter.find(function (x) { return x.id === oid }); if (!o) return;
+  if (!opNu || opNu.id !== oid) opNu = { id: oid, fra: {}, plan: false };
+  var p = Math.max(1, Math.min(50, port || (opNu.p || o.portioner || 4))); opNu.p = p; visPort = p;
+  var dage = []; for (var i = 0; i < 7; i++) { var d = new Date(); d.setDate(d.getDate() + i); dage.push(d) }
+  var ing = opIng(o), antal = ing.filter(function (x, i) { return !opNu.fra[i] }).length, kilde = typeof FOTO_KILDE === 'object' && FOTO_KILDE[o.foto];
+  dlgin.innerHTML = `${o.foto ? `<div class="dfoto" style="background-image:url('${esc(o.foto)}')"></div>` : ''}<h2>${esc(o.navn)}</h2>
+  <p class="muted" style="margin:0 0 12px">${o.tid ? '⏱️ ' + o.tid + ' min' : ''}</p>
+  <div class="opp"><button class="l" aria-label="Færre personer" onclick="visOpskrift('${oid}',${Math.max(1, p - 1)})">−</button><b>${p} ${p === 1 ? 'person' : 'personer'}</b><button class="l" aria-label="Flere personer" onclick="visOpskrift('${oid}',${p + 1})">+</button></div>
+  <h3>Du skal bruge</h3>${styringMaaIk('indkob') ? '<p class="muted" style="margin:0 0 4px">Fjern fluebenet ved det, du har.</p>' : ''}
+  <ul class="ikl">${ing.map(function (x, i) { return `<li class="ikr ${opNu.fra[i] ? '' : 'ikk opi'}"><button class="ikt" role="checkbox" aria-checked="${!opNu.fra[i]}" onclick="opHar(${i})"><span class="ikb">${opNu.fra[i] ? '' : '✓'}</span>${ikNavn(x)}</button></li>` }).join('')}</ul>
+  <h3>Sådan gør du</h3>${o.trin && o.trin.length ? '<ol class="trin">' + o.trin.map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ol>' : '<div style="white-space:pre-wrap">' + esc(o.frem || '') + '</div>'}
+  ${kilde ? `<p class="muted" style="font-size:13px">Foto: <a href="${esc(kilde[2])}" target="_blank" rel="noopener">${esc(kilde[0])}</a> · ${esc(kilde[1])} (gjort mindre)</p>` : ''}
+  <div class="row" style="margin-top:10px"><button class="l" onclick="opFav('${oid}')">${((D.indstil && D.indstil.fav) || []).indexOf(oid) >= 0 ? '❤️ Gemt' : '🤍 Gem'}</button><button class="l" onclick="redigerOpskrift('${oid}')">✏️ Ret</button><button class="l" onclick="del('opskrift:${oid}')">📤 Del</button><button class="l" onclick="opSlet('${oid}')">🗑️ Slet</button></div>
+  ${styringMaaIk('madplan') ? `<div id="opdage" ${opNu.plan ? '' : 'hidden'} class="opd"><b>Hvilken dag?</b><div class="chips">${dage.map(function (d) { return `<button class="chip" onclick="opPlan('${oid}','${iso(d)}')">${d.toLocaleDateString('da-DK', { weekday: 'short', day: 'numeric' })}</button>` }).join('')}</div></div>` : ''}
+  <div class="opbar">${styringMaaIk('indkob') ? `<button class="b" id="oplaeg" onclick="opLaeg('${oid}')" ${antal ? '' : 'disabled'}>🛒 Læg ${antal} ${antal === 1 ? 'vare' : 'varer'} på indkøbslisten</button>` : ''}${styringMaaIk('madplan') ? `<button class="l" onclick="opDage()">📅 Madplan</button>` : ''}<button class="l" onclick="dlg.close()">Luk</button></div>`;
+  if (!dlg.open) dlg.showModal();
+};
+function opIng(o) { var p = opNu ? opNu.p : o.portioner; return o.ing.map(function (i) { return skal(i, o, p) }) }
+function opHar(i) { var y = dlg.scrollTop, yi = dlgin.scrollTop; opNu.fra[i] = !opNu.fra[i]; visOpskrift(opNu.id, opNu.p); dlg.scrollTop = y; dlgin.scrollTop = yi }
+function opDage() { opNu.plan = true; var e = document.getElementById('opdage'); e.hidden = false; e.scrollIntoView({ block: 'center' }) }
+function opPlan(oid, k) { var s = snap(); setPlan(k, 'opskrift', oid); opNu.plan = false; dlg.close(); vis(); toast('Retten er sat på ' + new Date(k).toLocaleDateString('da-DK', { weekday: 'long' }) + ' 📅', fortrydTil(s)) }
+// Opskriften sendes til indkøbslisten: kun de varer, der er flueben ved
+function opLaeg(oid) {
+  var o = D.opskrifter.find(function (x) { return x.id === oid }); if (!o) return;
+  var s = snap(), n = 0;
+  opIng(o).forEach(function (i, nr) {
+    if (opNu.fra[nr]) return; n++;
+    var f = D.indkob.find(function (x) { return !x.kobt && norm(x.navn) === norm(i.navn) && (x.enhed || '') === (i.enhed || '') });
+    if (f) { if (i.maengde != null) f.maengde = Math.round(((f.maengde || 0) + i.maengde) * 100) / 100 }
+    else D.indkob.push({ id: id(), navn: i.navn, maengde: i.maengde, enhed: i.enhed || '', pris: null, kobt: false });
+  });
+  if (!n) return;
+  save(); dlg.close(); opNu = null; gaaTil('indkob'); toast('🛒 ' + n + (n === 1 ? ' vare' : ' varer') + ' fra ' + o.navn + ' er på listen', fortrydTil(s));
+}
+opskriftTilIndkob = function (oid) { if (!opNu || opNu.id !== oid) { var o = D.opskrifter.find(function (x) { return x.id === oid }); opNu = { id: oid, fra: {}, p: o && o.portioner || 4 } } opLaeg(oid) };
+function opSlet(oid) { var o = D.opskrifter.find(function (x) { return x.id === oid }); if (!o || !confirm('Vil du slette »' + o.navn + '«?')) return; sletOpskrift(oid) }
+// ---------- Flot og enkelt Budget (version 6) ----------
+var BG_IK = [[/løn|su\b|dagpenge|pension/i, '💼'], [/husleje|bolig|leje|lån/i, '🏠'], [/\bel\b|strøm|varme|vand/i, '💡'], [/mobil|telefon|internet|bredbånd/i, '📱'], [/tv|netflix|streaming|spotify/i, '📺'], [/bil|benzin|diesel/i, '🚗'], [/bus|tog|transport/i, '🚌'], [/forsikring/i, '🛡️'], [/netto|rema|lidl|føtex|bilka|coop|kvickly|meny|spar|indkøb|mad/i, '🛒'], [/børn|institution|skole/i, '🧸'], [/gave|jul/i, '🎁']];
+function bgIkon(t, std) { var f = BG_IK.find(function (x) { return x[0].test(t) }); return f ? f[1] : std }
+var bgAaben = null;
+function bgVis(k) { bgAaben = bgAaben === k ? null : k; vis(); var e = document.getElementById('bg-' + k); if (bgAaben && e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }) }
+enkeltBudget = function () {
+  var md = budgetMd, navn = new Date(md + '-01').toLocaleDateString('da-DK', { month: 'long', year: 'numeric' });
+  var iMd = function (x) { return x.dato.slice(0, 7) === md }, sum = function (l) { return l.reduce(function (s, x) { return s + x.belob }, 0) };
+  var ind = D.budget.ind.filter(iMd), faste = D.budget.faste, kob = D.budget.udgifter.filter(iMd).sort(function (a, b) { return b.dato.localeCompare(a.dato) });
+  var si = sum(ind), sf = sum(faste), sk = sum(kob), rest = si - sf - sk, mb = D.budget.maaned || 0, idag = new Date(), erNu = md === iso(idag).slice(0, 7), igen = new Date(idag.getFullYear(), idag.getMonth() + 1, 0).getDate() - idag.getDate() + 1;
+  var R = 70, O = 2 * Math.PI * R, tot = Math.max(si, sf + sk), bue = function (v, fra, f) { return tot > 0 && v > 0 ? `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${f}" stroke-width="20" stroke-dasharray="${v / tot * O} ${O}" stroke-dashoffset="${-fra / tot * O}" transform="rotate(-90 90 90)"/>` : '' };
+  var dag = function (x) { return new Date(x.dato).toLocaleDateString('da-DK', { day: 'numeric', month: 'short' }) };
+  var li = function (x, type, slet, ik, u) { return `<li class="bgl"><span class="bgi">${bgIkon(x.tekst, ik)}</span><span class="bgt">${esc(x.tekst)}${u ? `<small>${u(x)}</small>` : ''}</span><b>${kr(x.belob)}</b><button class="x" aria-label="Ret" title="Ret" onclick="retPost('${type}','${x.id}')">✏️</button><button class="x" aria-label="Slet" title="Slet" onclick="${slet}('${x.id}')">🗑️</button></li>` };
+  var sek = function (k, f, ik, titel, tal, felter, knap, liste, top) { var aa = bgAaben === k || (!bgAaben && !liste && k === 'ind'); return `<div class="card bgs" id="bg-${k}" style="--f:${f}"><div class="bgh"><span class="bgi">${ik}</span><b class="bgt">${titel}</b><b>${tal}</b><button class="bgp" aria-expanded="${aa}" aria-label="Tilføj til ${titel}" onclick="bgVis('${k}')">${aa ? '−' : '+'}</button></div>${top || ''}${aa ? `<div class="ebf">${felter}</div><button class="b bgk" onclick="${knap}">Gem</button>` : ''}${liste ? `<ul class="bgul">${liste}</ul>` : ''}</div>` };
+  var be = function (i) { return `<input type="text" inputmode="decimal" id="${i}" aria-label="Beløb" placeholder="kr">` };
+  var pct = mb ? Math.min(100, sk / mb * 100) : 0;
+  return `<div class="ebw"><div class="bghero"><div class="bgm"><button aria-label="Forrige måned" onclick="skiftMd(-1)">‹</button><b>${navn.charAt(0).toUpperCase() + navn.slice(1)}</b><button aria-label="Næste måned" onclick="skiftMd(1)">›</button></div>
+  <div class="bgring"><svg viewBox="0 0 180 180" role="img" aria-label="Fordeling af pengene"><circle cx="90" cy="90" r="${R}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="20"/>${bue(sf, 0, '#6ea8ff')}${bue(sk, sf, '#ffd166')}${rest > 0 ? bue(rest, sf + sk, '#5ee6a8') : ''}</svg><div class="bgmid"><span>${rest < 0 ? 'Du mangler' : 'Tilbage'}</span><b>${kr(Math.abs(Math.round(rest)))}</b></div></div>
+  <div class="bgleg"><span><i style="background:#6ea8ff"></i>Faste</span><span><i style="background:#ffd166"></i>Mad og køb</span><span><i style="background:#5ee6a8"></i>Tilbage</span></div>
+  ${erNu && rest > 0 && igen > 1 ? `<div class="bgtip">Ca. ${kr(Math.floor(rest / igen))} om dagen resten af måneden</div>` : rest < 0 ? '<div class="bgtip">Der går mere ud, end der kommer ind</div>' : ''}</div>
+  ${sek('ind', '#12a150', '💵', 'Penge ind', kr(si), '<input id="itekst" aria-label="Tekst" placeholder="Fx løn">' + be('ibelob'), 'tilfojInd()', ind.map(function (x) { return li(x, 'ind', 'sletInd', '💵') }).join(''))}
+  ${sek('faste', '#2f6fed', '🏠', 'Faste udgifter', kr(sf), '<input id="ftekst" aria-label="Tekst" placeholder="Fx husleje">' + be('fbelob') + '<input type="hidden" id="fdag" value="">', 'tilfojFast()', faste.map(function (x) { return li(x, 'fast', 'sletFast', '📌') }).join(''))}
+  ${sek('kob', '#e08a00', '🛒', 'Mad og køb', kr(sk), `<input type="hidden" id="udato" value="${datoIMd()}"><input id="utekst" aria-label="Tekst" placeholder="Fx Netto">` + be('ubelob'), 'tilfojUdgift()', kob.map(function (x) { return li(x, 'kob', 'sletUdgift', '🛍️', dag) }).join(''), (mb ? `<div class="bgbar"><i style="width:${pct}%;background:${sk > mb ? 'var(--warn)' : 'var(--f)'}"></i></div><p class="muted ebp">${sk > mb ? kr(sk - mb) + ' over dit madbudget' : kr(mb - sk) + ' tilbage af ' + kr(mb) + ' til mad'}</p>` : ''))}
+  <div class="card bgs" style="--f:#c2410c"><div class="bgh"><span class="bgi">🍽️</span><b class="bgt">Budget til mad</b></div><p class="muted ebp">Hvor meget vil du højst bruge på mad om måneden?</p><div class="ebf"><input type="text" inputmode="decimal" id="mbudget" aria-label="Budget til mad" value="${mb ? String(mb).replace('.', ',') : ''}" placeholder="kr pr. måned"><button class="b" style="flex:none" onclick="setBudget()">Gem</button></div></div></div>`;
+};
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '.opg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.opk{border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--card);font:inherit;color:inherit;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.08);display:flex;flex-direction:column;cursor:pointer}.opf{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;background:var(--felt) center/cover;font-size:40px}.opn{font-weight:800;font-size:17px;line-height:1.2;padding:10px 12px 2px;overflow-wrap:anywhere}.opt{padding:0 12px 12px;color:var(--muted);font-size:15px}.opc{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-bottom:12px;padding-bottom:4px}.opc .chip{flex:none;min-height:44px}.opp{display:flex;align-items:center;justify-content:center;gap:16px;font-size:19px;background:var(--felt);border-radius:16px;padding:8px}.opp .l{width:54px;min-height:48px;font-size:24px;font-weight:800}.ikr.opi .ikn{text-decoration:none;color:inherit}.ikr:not(.opi) .ikt .ikn{}.opbar{position:sticky;bottom:0;background:var(--card);display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 max(8px,env(safe-area-inset-bottom));margin-top:14px;border-top:1px solid var(--line);z-index:3}.opbar .b{flex:1 0 100%;min-height:54px;font-size:18px}.opbar .l{flex:1;min-height:48px;font-size:16px}.opbar .b:disabled{opacity:.45}.opd{background:var(--acc2);border-radius:16px;padding:12px;margin-top:12px}.opd .chips{flex-wrap:wrap;overflow:visible;margin:8px 0 0}.opd .chip{min-height:46px}' +
+    '.bghero{border-radius:26px;padding:16px;margin-bottom:14px;color:#fff;background:linear-gradient(150deg,#143a5a,#0f766e 60%,#15803d);box-shadow:0 12px 30px rgba(10,50,50,.28)}.bgm{display:flex;align-items:center;justify-content:space-between;font-size:20px}.bgm button{width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:26px;cursor:pointer}.bgring{position:relative;width:230px;max-width:76%;margin:4px auto 0}.bgring svg{display:block;width:100%}.bgmid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.bgmid span{font-size:15px;opacity:.9}.bgmid b{font-size:27px;font-weight:900;line-height:1.1}.bgleg{display:flex;justify-content:center;gap:16px;margin-top:8px;font-size:15px}.bgleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}.bgtip{text-align:center;margin-top:10px;background:rgba(255,255,255,.16);border-radius:14px;padding:9px;font-size:16px;font-weight:700}.bgs{border-left:6px solid var(--f)}.bgh{display:flex;align-items:center;gap:10px;font-size:19px}.bgt{flex:1;min-width:0;overflow-wrap:anywhere}.bgt small{display:block;color:var(--muted);font-size:14px}.bgi{flex:none;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--felt)}.bgp{width:46px;height:46px;border:0;border-radius:50%;background:var(--f);color:#fff;font-size:26px;font-weight:700;line-height:1;cursor:pointer}.bgk{width:100%;min-height:50px;font-size:17px}.bgul{list-style:none;margin:8px 0 0;padding:0}.bgl{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:17px}.bgl .x{min-width:40px;min-height:44px}.bgbar{height:14px;border-radius:8px;background:var(--felt);overflow:hidden;margin-top:12px}.bgbar i{display:block;height:100%;border-radius:8px}.ebp{margin-top:6px}';
+  document.head.appendChild(st);
+})();
+// ---------- Faner mellem de 4 dele + flotte toppe (version 6) ----------
+var DELE4 = [['budget', '💰', 'Budget', '#0f766e'], ['opskrifter', '📖', 'Opskrifter', '#c2410c'], ['madplan', '📅', 'Madplan', '#6d28d9'], ['indkob', '🛒', 'Indkøb', '#15803d']];
+banner = function (p) {
+  if (!DELE4.some(function (d) { return d[0] === p })) return '';
+  return '<div class="faner" role="tablist">' + DELE4.filter(function (d) { return styringMaaIk(d[0]) }).map(function (d) { return `<button role="tab" aria-selected="${d[0] === p}" class="${d[0] === p ? 'on' : ''}" style="--f:${d[3]}" onclick="gaaTil('${d[0]}')"><span>${d[1]}</span>${d[2]}</button>` }).join('') + '</div>';
+};
+function hero(p, titel, under, ekstra) { var f = DELE4.find(function (d) { return d[0] === p }); return `<div class="hero4" style="background-image:linear-gradient(150deg,${f[3]}f2,${f[3]}99),url('${esc(knapFoto(p))}')"><div class="h4t">${f[1]} ${titel}</div>${under ? `<div class="h4u">${under}</div>` : ''}${ekstra || ''}</div>` }
+// ---------- Flot og enkel Madplan (version 6) ----------
+function mpPris() { var s = 0, n = 0; ikDage(ugeStart).forEach(function (k) { var v = D.madplan[k], o = v && v.opskrift && D.opskrifter.find(function (x) { return x.id === v.opskrift }), p = o && caPris(o, 2); if (p) { s += p; n++ } }); return n ? 'Ca. ' + kr(s) + ' for 2 personer (' + n + (n === 1 ? ' ret har pris)' : ' retter har pris)') : '' }
+function enkelMadplan() {
+  var dage = ikDage(ugeStart), idag = iso(new Date()), valgt = dage.filter(function (k) { return D.madplan[k] }).length, pris = mpPris();
+  var d0 = new Date(dage[0]), d6 = new Date(dage[6]), f = function (d) { return d.toLocaleDateString('da-DK', { day: 'numeric', month: 'short' }) };
+  return `<div class="ebw">${hero('madplan', 'Uge ' + ugenr(ugeStart), f(d0) + ' – ' + f(d6) + '<br>' + valgt + ' af 7 dage er planlagt' + (pris ? '<br>' + pris : ''), `<div class="h4n"><button aria-label="Forrige uge" onclick="skiftUge(-1)">‹</button><button onclick="ugeStart=mandag(new Date());vis()">Denne uge</button><button aria-label="Næste uge" onclick="skiftUge(1)">›</button></div>`)}
+  ${dage.map(function (k) {
+    var v = D.madplan[k] || {}, o = v.opskrift && D.opskrifter.find(function (x) { return x.id === v.opskrift }), navn = o ? o.navn : v.tekst, d = new Date(k);
+    return `<div class="mpd ${k === idag ? 'idag' : ''}"><button class="mpf ${o && o.foto ? '' : 'tom'}" ${o && o.foto ? `style="background-image:url('${esc(o.foto)}')"` : ''} aria-label="${navn ? esc(navn) : 'Vælg ret'}" onclick="${o ? `visOpskrift('${o.id}')` : `mpVaelg('${k}')`}">${o && o.foto ? '' : navn ? '🍽️' : '+'}</button>
+    <button class="mpt" onclick="${o ? `visOpskrift('${o.id}')` : `mpVaelg('${k}')`}"><small>${k === idag ? 'I dag, ' : ''}${d.toLocaleDateString('da-DK', { weekday: 'long', day: 'numeric' })}</small><b>${navn ? esc(navn) : 'Vælg en ret'}</b></button>
+    ${navn ? `<button class="mpx" aria-label="Skift ret" onclick="mpVaelg('${k}')">🔄</button><button class="mpx" aria-label="Slet ret" onclick="mpSlet('${k}')">🗑️</button>` : ''}</div>`;
+  }).join('')}
+  ${styringMaaIk('indkob') ? '<button class="b ikmp" style="margin-top:6px" onclick="mpTilIndkob()">🛒 Læg ugens varer på indkøbslisten</button>' : ''}
+  <button class="l ikmp" onclick="foreslaaUge()">✨ Foreslå mad til de tomme dage</button>
+  ${valgt ? '<button class="l ikmp" onclick="mpSletUge()">🗑️ Slet hele ugen</button>' : ''}${koblingKort(koblingTilbage())}</div>`;
+}
+foreslaaUge = function () {
+  var s = snap(), n = 0, nej = /smoothie|bagning|kage|sovs|dessert/i, dage = ikDage(ugeStart), brugt = dage.map(function (k) { return (D.madplan[k] || {}).opskrift });
+  var l = D.opskrifter.filter(function (o) { return !nej.test(o.kat || '') && !/smoothie|grød|øllebrød|overnight|hummus|salat/i.test(o.navn) && brugt.indexOf(o.id) < 0 }).map(function (o) { return [((o.tags || []).indexOf('dansk') >= 0 || o.kat === 'Wok' ? .35 : 0) + Math.random(), o] }).sort(function (a, b) { return b[0] - a[0] });
+  dage.forEach(function (k) { if (D.madplan[k] || !l[n]) return; D.madplan[k] = { opskrift: l[n][1].id }; n++ });
+  save(); vis(); toast(n ? '✨ ' + n + (n === 1 ? ' dag' : ' dage') + ' er fyldt med mad' : 'Ugen er allerede fyldt', n ? fortrydTil(s) : null);
+};
+function mpTilIndkob() { var n = D.indkob.length; ikPlan(ikDage(ugeStart)); if (D.indkob.length > n || ikDage(ugeStart).some(function (k) { return D.madplan[k] && D.madplan[k].opskrift })) gaaTil('indkob') }
+function mpSlet(k) { var s = snap(); delete D.madplan[k]; save(); vis(); toast('Retten er slettet', fortrydTil(s)) }
+function mpSletUge() { if (!confirm('Vil du slette alle retter i denne uge?')) return; var s = snap(); ikDage(ugeStart).forEach(function (k) { delete D.madplan[k] }); save(); vis(); toast('Ugen er slettet', fortrydTil(s)) }
+var mpNu = null;
+function mpVaelg(k) {
+  mpNu = k; var v = D.madplan[k] || {};
+  dlgin.innerHTML = `<h2>${new Date(k).toLocaleDateString('da-DK', { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
+  <input id="mpsoeg" type="search" aria-label="Søg ret" placeholder="🔎 Søg en ret" style="width:100%;min-height:52px;font-size:17px" oninput="mpTegn()"><div id="mpres"></div>
+  <h3>Eller skriv selv</h3><div class="ebf"><input id="mptekst" aria-label="Skriv selv" placeholder="Fx rester" value="${esc(v.tekst || '')}"><button class="b" style="flex:none" onclick="mpGemTekst()">Gem</button></div>
+  <div class="opbar"><button class="l" onclick="dlg.close()">Luk</button></div>`;
+  mpTegn(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+}
+function mpTegn() {
+  var q = document.getElementById('mpsoeg').value.trim().toLowerCase();
+  var l = D.opskrifter.filter(function (o) { return !q || (o.navn + ' ' + (o.kat || '') + ' ' + o.ing.map(function (i) { return i.navn }).join(' ')).toLowerCase().indexOf(q) >= 0 });
+  if (!q) l = l.filter(function (o) { return o.fav }).concat(l.filter(function (o) { return !o.fav }));
+  document.getElementById('mpres').innerHTML = l.length ? '<ul class="ikl">' + l.slice(0, 25).map(function (o) { return `<li class="ikr"><button class="ikt" onclick="mpGem('${o.id}')"><span class="mpm" style="background-image:url('${esc(o.foto || '')}')"></span><span class="ikn">${esc(o.navn)}</span><span class="ikm">${o.tid ? o.tid + ' min' : ''}</span></button></li>` }).join('') + '</ul>' + (l.length > 25 ? '<p class="muted">Skriv i søg for at finde flere.</p>' : '') : '<p class="muted">Ingen retter passer.</p>';
+}
+function mpGem(oid) { var s = snap(); D.madplan[mpNu] = { opskrift: oid }; save(); dlg.close(); vis(); toast('Gemt på madplanen 📅', fortrydTil(s)) }
+function mpGemTekst() { var t = document.getElementById('mptekst').value.trim(); if (!t) { toast('Skriv en ret først'); return } var s = snap(); D.madplan[mpNu] = { tekst: t }; save(); dlg.close(); vis(); toast('Gemt på madplanen 📅', fortrydTil(s)) }
+// ---------- Indkøb: forslag mens man skriver + gem lister ----------
+function ikForslag() {
+  var e = document.getElementById('iknavn'), r = document.getElementById('ikfors'); if (!e || !r) return;
+  var p = parseIng(e.value), q = norm(p.navn || ''); if (q.length < 2) { r.innerHTML = ''; return }
+  var set = {}; D.opskrifter.forEach(function (o) { o.ing.forEach(function (i) { var n = norm(i.navn); if (n.indexOf(q) === 0 && n !== q) set[i.navn.toLowerCase()] = (set[i.navn.toLowerCase()] || 0) + 1 }) });
+  var l = Object.keys(set).sort(function (a, b) { return set[b] - set[a] }).slice(0, 4);
+  r.innerHTML = l.map(function (n) { return `<button type="button" class="chip" data-n="${esc(n)}" onclick="ikBrug(this.dataset.n)">${esc(n)}</button>` }).join('');
+}
+function ikBrug(n) { var e = document.getElementById('iknavn'), p = parseIng(e.value); e.value = (p.maengde != null ? String(p.maengde).replace('.', ',') + (p.enhed ? ' ' + p.enhed : '') + ' ' : '') + n; ikTilfoj() }
+function ikGemListe() {
+  var l = D.indkob.filter(function (x) { return !x.kobt }); if (!l.length) { toast('Listen er tom'); return }
+  dlgin.innerHTML = `<h2>💾 Gem listen</h2><label>Hvad skal listen hedde?</label><input id="iklnavn" style="width:100%;min-height:50px" placeholder="Fx Ugens faste" maxlength="40"><div class="opbar"><button class="b" onclick="ikGemNu()">Gem</button><button class="l" onclick="dlg.close()">Luk</button></div>`;
+  if (!dlg.open) dlg.showModal();
+}
+function ikGemNu() { var n = document.getElementById('iklnavn').value.trim() || 'Liste ' + new Date().toLocaleDateString('da-DK', { day: 'numeric', month: 'short' }), s = snap(); D.gemteLister.unshift({ id: id(), navn: n, dato: iso(new Date()), varer: D.indkob.filter(function (x) { return !x.kobt }).map(function (x) { return { navn: x.navn, maengde: x.maengde, enhed: x.enhed } }) }); save(); dlg.close(); vis(); toast('Listen »' + n + '« er gemt 💾', fortrydTil(s)) }
+function ikGemte() { return (D.gemteLister || []).length ? `<div class="card"><div class="ebt"><b>📋 Gemte lister</b></div><ul class="ikl">${D.gemteLister.map(function (g) { return `<li class="ikr"><span class="ikt"><span class="ikn">${esc(g.navn)}<small class="muted" style="display:block;font-size:14px">${g.varer.length} ${g.varer.length === 1 ? 'vare' : 'varer'}</small></span></span><button class="l" style="align-self:center;min-height:44px" onclick="ikBrugListe('${g.id}')">Brug</button><button class="iks" aria-label="Slet listen ${esc(g.navn)}" onclick="sletListe('${g.id}')">🗑️</button></li>` }).join('')}</ul></div>` : '' }
+function ikBrugListe(gid) { var g = D.gemteLister.find(function (x) { return x.id === gid }); if (!g) return; var s = snap(), n = 0; g.varer.forEach(function (v) { if (D.indkob.some(function (x) { return !x.kobt && norm(x.navn) === norm(v.navn) })) return; D.indkob.push({ id: id(), navn: v.navn, maengde: v.maengde, enhed: v.enhed || '', pris: null, kobt: false }); n++ }); save(); vis(); toast(n ? n + ' varer er lagt på listen' : 'Varerne står allerede på listen', n ? fortrydTil(s) : null) }
+// ---------- Gem opskrift som favorit ----------
+function opFav(oid) { var o = D.opskrifter.find(function (x) { return x.id === oid }); if (!o) return; D.indstil.fav = D.indstil.fav || []; var i = D.indstil.fav.indexOf(oid); if (i >= 0) D.indstil.fav.splice(i, 1); else D.indstil.fav.push(oid); save(); opFavSaet(); if (dlg.open && opNu) { var y = dlg.scrollTop; visOpskrift(oid, opNu.p); dlg.scrollTop = y } if (side === 'opskrifter') opTegn(); toast(i >= 0 ? 'Fjernet fra gemte' : 'Gemt ❤️') }
+function opFavSaet() { var f = (D.indstil && D.indstil.fav) || []; D.opskrifter.forEach(function (o) { if (f.indexOf(o.id) >= 0) Object.defineProperty(o, 'fav', { value: true, configurable: true, enumerable: false }); else if (o.fav) delete o.fav }) }
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '#toast{min-width:min(340px,88vw)}.faner{display:flex;gap:6px;margin:0 auto 12px;max-width:640px}.faner button{flex:1;min-width:0;border:0;border-radius:16px;background:var(--card);color:var(--txt);font:inherit;font-size:13px;font-weight:800;padding:8px 2px;min-height:58px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.07)}.faner button span{display:block;font-size:22px;line-height:1.2}.faner .on{background:var(--f);color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.22)}.hero4{border-radius:26px;padding:20px 18px;margin:0 auto 14px;color:#fff;background-size:cover;background-position:center;box-shadow:0 12px 28px rgba(0,0,0,.2)}.h4t{font-size:28px;font-weight:900;line-height:1.1}.h4u{font-size:16px;margin-top:6px;font-weight:600}.h4n{display:flex;gap:8px;margin-top:14px}.h4n button{flex:none;min-width:50px;min-height:48px;border:0;border-radius:16px;background:rgba(255,255,255,.24);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}.h4n button:nth-child(2){flex:1}.h4b{height:14px;border-radius:8px;background:rgba(255,255,255,.3);overflow:hidden;margin-top:12px}.h4b i{display:block;height:100%;background:#fff;border-radius:8px}.hero4 .ikf{margin:14px 0 0}.mpd{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:20px;padding:8px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.07)}.mpd.idag{outline:3px solid #6d28d9}.mpf{flex:none;width:78px;height:78px;border:0;border-radius:15px;background:var(--felt) center/cover;font-size:30px;color:#6d28d9;font-weight:800;cursor:pointer}.mpt{flex:1;min-width:0;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:6px 0;cursor:pointer;min-height:60px}.mpt small{display:block;color:var(--muted);font-size:14px}.mpt small::first-letter{text-transform:uppercase}.mpt b{font-size:17px;line-height:1.2;overflow-wrap:anywhere}.mpx{flex:none;width:44px;min-height:48px;border:0;background:none;font-size:20px;cursor:pointer}.mpm{flex:none;width:50px;height:50px;border-radius:12px;background:var(--felt) center/cover}#ikfors{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#ikfors:empty{display:none}#ikfors .chip{min-height:44px}.ik2{display:flex;gap:8px;margin-bottom:12px}.ik2 .l{flex:1;min-height:50px;font-size:16px;margin:0}.opfav{position:absolute;right:8px;top:8px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.92);font-size:22px;cursor:pointer}.opkw{position:relative;display:flex}.opkw .opk{flex:1;min-width:0}';
+  document.head.appendChild(st);
+})();
+(function () {
+  
+  SIDER.madplan = enkelMadplan;
   SIDER.budget = enkeltBudget; SIDER.budget._fold = true;
-  SIDER.indkob = function () { return k.apply(SIDER, arguments) + koblingKort(koblingTilbage()) };
+  SIDER.indkob = enkeltIndkob;
+  SIDER.opskrifter = enkelteOpskrifter;
   if (side !== 'forside') vis();
 })();
