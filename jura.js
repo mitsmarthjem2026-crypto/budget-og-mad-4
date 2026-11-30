@@ -24,29 +24,27 @@ function juraVilkaar() {
 <p>Tal, priser, budget og råd i appen er en hjælp, ikke rådgivning fra en bank, læge eller ekspert. Tal fra fotos af bon kan være forkerte. Tjek altid selv, før du bruger penge eller tager en beslutning.</p>
 <h3>4. Mad og allergi</h3>
 <p>Læs selv varedeklarationen, hvis du har allergi. Tjek holdbarhed, og steg kød og kylling godt igennem. Opskrifterne er forslag.</p>
-<h3>5. Motion, vægt og sundhed</h3>
-<p>Øvelser og råd om motion og vægt er almindelige gode råd – ikke lægehjælp. Stop, hvis noget gør ondt, eller du får det dårligt. Tal med en læge først, hvis du er syg, gravid, tager medicin eller har haft problemer med mad eller vægt. Er du under 18 og vil tabe dig, så tal med en voksen, din læge eller sundhedsplejersken. Har du det svært med mad, kan du få gratis hjælp hos LMS (lms.dk). Ved fare: ring 112.</p>
-<h3>6. Andre mennesker i appen</h3>
+<h3>5. Andre mennesker i appen</h3>
 <p>Kontakter, fødselsdage og billeder af andre må du gemme til dit eget private brug. Vil du dele billeder eller oplysninger om andre, så spørg dem først. Det er dit ansvar, hvad du deler.</p>
-<h3>7. Din kode</h3>
+<h3>6. Din kode</h3>
 <p>Din kode er personlig. Giv den ikke videre. Søren kan slukke en kode, fx hvis den bliver misbrugt eller delt. En kode kan have en slutdato og kan give adgang til kun nogle dele af appen. Søren kan sende beskeder til alle, der bruger appen. Prøv ikke at bryde ind i appen eller serveren.</p>
-<h3>8. Appen kan ændre sig</h3>
+<h3>7. Appen kan ændre sig</h3>
 <p>Appen er gratis og kommer, som den er. Den kan få fejl, blive ændret eller holde op med at virke. Der er ingen garanti for, at den altid virker.</p>
-<h3>9. Ansvar</h3>
+<h3>8. Ansvar</h3>
 <p>Appen er en hjemmeside, der kører i telefonens browser – også når du har lagt den på hjemmeskærmen. Den kan ikke ændre telefonens system eller dine andre apps.</p>
-<p>Så langt som dansk lov tillader det, er Søren ikke ansvarlig for tab eller skader, der kommer af at bruge appen – fx mistede data, forkerte tal eller priser, penge, beslutninger, skader ved madlavning eller motion, problemer med telefon eller computer, eller fejl hos andre tjenester og links.</p>
+<p>Så langt som dansk lov tillader det, er Søren ikke ansvarlig for tab eller skader, der kommer af at bruge appen – fx mistede data, forkerte tal eller priser, penge, beslutninger, skader ved madlavning, problemer med telefon eller computer, eller fejl hos andre tjenester og links.</p>
 <p>Det gælder ikke, hvis Søren har gjort skade med vilje eller har været groft uforsigtig, eller hvor loven siger, at ansvar ikke kan fraskrives (fx ved visse personskader).</p>
-<h3>10. Andre tjenester</h3>
+<h3>9. Andre tjenester</h3>
 <p>Nogle knapper åbner andre sider, fx eTilbudsavis, Google Maps og LMS, eller deler via din telefons SMS, mail osv. Der gælder deres egne regler.</p>
-<h3>11. Nye regler</h3>
+<h3>10. Nye regler</h3>
 <p>Kommer der nye regler, viser appen dem, og du bliver spurgt igen.</p>
 <p>Appen er gratis nu. Kommer den senere til at koste penge, får du besked først, og der kommer nye regler. Du betaler aldrig noget uden selv at have sagt ja til det.</p>
-<h3>12. Alder</h3>
+<h3>11. Alder</h3>
 <p>Er du under 18, så vis gerne reglerne til en forælder.</p>
-<h3>13. Appen tilhører Søren</h3>
+<h3>12. Appen tilhører Søren</h3>
 <p>Appen, teksterne, opskrifterne og appens udseende må ikke kopieres, efterlignes, sælges eller lægges ud et andet sted uden Sørens lov. Du må heller ikke tage skærmbilleder, fotos eller film af appen og sende dem til andre. Undtagelser: Du må sende skærmbilleder til Søren, når du skal have hjælp, og du må bruge appens egne »Del«-knapper. Fotos er fra Unsplash og bruges efter deres regler. Dine egne ting i appen er dine.</p>
 <p><b>Hvis reglerne bliver brudt:</b> Giver du din kode videre, sender billeder af appen til andre, kopierer eller sælger appen eller prøver at bryde ind, kan Søren slukke din kode med det samme og uden varsel. Søren kan også kræve at få dækket et tab, han kan vise, og ved kopiering af appen kræve betaling og erstatning efter ophavsretsloven.</p>
-<h3>14. Lov</h3>
+<h3>13. Lov</h3>
 <p>Dansk lov gælder. Har du et problem, så skriv til Søren først – så finder vi som regel en løsning.</p>`;
 }
 
@@ -60,13 +58,13 @@ function juraPrivat() {
 <h3>Hvem står for appen?</h3>
 <p>${juraHvem()}</p>
 <h3>Det, der bliver på din telefon</h3>
-<p>Budget, opskrifter, madplan, indkøb, lager, kalender, kontakter, billeder, motion, vægt, indstillinger og fejl-log bliver gemt i browserens lager på din telefon. Søren har ikke adgang. Det bliver kun sendt videre, hvis du selv trykker »Del«, »Gem kopi«, »Skriv til Søren« eller »Send fejlrapport« – og du ser altid først, hvad der sendes.</p>
+<p>Budget, opskrifter, madplan, indkøb, billeder, indstillinger og fejl-log bliver gemt i browserens lager på din telefon. Søren har ikke adgang. Det bliver kun sendt videre, hvis du selv trykker »Del«, »Gem kopi«, »Skriv til Søren« eller »Send fejlrapport« – og du ser altid først, hvad der sendes.</p>
 <p>Appen bruger ikke cookies til sporing eller reklamer. Den gemmer kun det på telefonen, som skal til for, at appen virker.</p>
 <h3>Det, der bliver sendt ud</h3>
 <ul>
 <li><b>Din kode (Supabase):</b> Når du logger ind, sendes koden til Supabase (server i EU, Irland), som svarer ja eller nej. På serveren står kun koderne, det navn Søren har givet koden, og om den er tændt. Formålet er, at kun folk med en kode kan bruge appen. Koden gemmes, til Søren sletter den. Som alle servere ser Supabase din IP-adresse, og deres netværk (Cloudflare) sætter en kort teknisk cookie for at stoppe angreb.</li>
 <li><b>Selve appen (GitHub Pages):</b> Appen hentes fra GitHub. GitHub ser din IP-adresse, som alle hjemmesider gør.</li>
-<li><b>Stregkode, bon og køleskab:</b> Når du bruger dem første gang, henter appen gratis hjælpeprogrammer fra nettet (bl.a. jsDelivr). Selve billederne bliver behandlet på din telefon og bliver ikke sendt ud.</li>
+<li><b>Foto af bon og opskrift:</b> Når du bruger det første gang, henter appen gratis hjælpeprogrammer fra nettet (bl.a. jsDelivr). Selve billederne bliver behandlet på din telefon og bliver ikke sendt ud.</li>
 <li><b>Links:</b> Trykker du på »Kort«, tilbud eller lignende, åbnes en anden side (fx Google Maps eller eTilbudsavis), og den får det, du søger på.</li>
 </ul>
 <h3>Brugsstatistik – kun hvis du siger ja</h3>

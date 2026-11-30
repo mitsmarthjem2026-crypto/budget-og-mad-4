@@ -342,7 +342,7 @@ body{padding-top:env(safe-area-inset-top)}
 <dialog id="dlg"><div class="in" id="dlgin"></div></dialog>
 
 <script>
-const KEY='madapp4-v1';const ENHED=(()=>{let e=localStorage.getItem('madapp4-v1-enhed');if(!e){e=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('madapp4-v1-enhed',e)}return e})();const APP_VERSION=1, EJER='Søren';
+const KEY='madapp4-v1';const ENHED=(()=>{let e=localStorage.getItem('madapp4-v1-enhed');if(!e){e=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('madapp4-v1-enhed',e)}return e})();const APP_VERSION=2, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','lager','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -357,7 +357,7 @@ const BASIS=['salt','peber','vand'];
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-zæøå ]/g,' ').replace(/\s+/g,' ').trim();
 const STOP=['hakket','hakkede','kogte','kogt','frisk','friske','frosne','stk','og','af','til','rester','gerne','skiver','glas','revet','revne','grøn','rød'];
 const tok=s=>norm(s).split(' ').filter(w=>w.length>1&&!STOP.includes(w));
-function udenLager(){return typeof styringSkjult==='function'&&styringSkjult('lager')}/* version 100: Lager er skjult for andre – så regnes der ikke med det (varerne slettes ikke) */
+function udenLager(){return true}/* version 100: Lager er skjult for andre – så regnes der ikke med det (varerne slettes ikke) */
 function iLager(navn){const n=norm(navn);if(BASIS.includes(n))return{basis:true};if(udenLager())return null;const w=tok(navn);if(!w.length)return null;return D.lager.find(l=>{const a=tok(l.navn);return a.length&&(a.every(x=>w.includes(x))||w.every(x=>a.includes(x)))})}
 const ENH={g:['m',1],kg:['m',1000],ml:['v',1],cl:['v',10],dl:['v',100],l:['v',1000]};
 function base(i){const e=ENH[i.enhed];return e?{k:e[0],v:i.maengde*e[1]}:{k:i.enhed,v:i.maengde}}
@@ -367,7 +367,7 @@ function match(o){const ing=o.ing.filter(i=>!BASIS.includes(norm(i.navn)));const
 D.budget.ind=D.budget.ind||[];D.budget.faste=D.budget.faste||[];D.budget.maal=D.budget.maal||[];D.priser=D.priser||{};D.stdSlettet=D.stdSlettet||[];
 flet();
 let budgetMd=new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0');
-let side='forside';if(['#forside','#opskrifter','#madplan','#indkob','#lager','#budget','#kalender'].includes(location.hash))side=location.hash.slice(1);
+let side='forside';if(['#forside','#opskrifter','#madplan','#indkob','#budget'].includes(location.hash))side=location.hash.slice(1);
 let ugeStart=mandag(new Date());
 var STD_IDS=null;function erStd(x){if(!STD_IDS)STD_IDS=new Set(STD_OPSKRIFTER.map(s=>s.id));return STD_IDS.has(x)}
 const tilGem=()=>JSON.stringify({...D,opskrifter:D.opskrifter.filter(o=>!erStd(o.id)||o.rettet)});
@@ -799,6 +799,7 @@ function importer(inp){const f=inp.files[0];if(!f)return;f.text().then(tx=>{let 
 
 
 // Forside med fotoknapper (version 8)
+const KUN_DELE=['budget','opskrifter','madplan','indkob'];
 const FOTO={budget:['fotos/budget.jpg','💰','Budget'],opskrifter:['fotos/opskrifter.jpg','📖','Opskrifter'],madplan:['fotos/madplan.jpg','📅','Madplan'],indkob:['fotos/indkob.jpg','🛒','Indkøb'],lager:['fotos/lager.jpg','🥫','Lager']};
 function gaaTil(p){if(typeof styringMaa==='function'&&!styringMaa(p)){styringIkke(p);return}side=p;localStorage.setItem(KEY+'-side',p);vis();scrollTo(0,0)}
 function banner(p){const f=FOTO[p];return f?`<div class="banner" style="background-image:url(${knapFoto(p)})"><span>${f[1]} ${f[2]}</span><button class="tskift bskift" title="Skift billede" onclick="vaelgKnapFoto('${p}')">🖼️ Skift</button></div>`:''}
@@ -811,7 +812,7 @@ SIDER.forside=function(){
   info.kalender=kalInfo();if(typeof motionInfo==='function')info.motion=motionInfo();if(typeof spilInfo==='function')info.spil=spilInfo();const h=nu.getHours(),hilsen=h<10?'Godmorgen':h<17?'Hej':'Godaften';
   return `<div class="fhero" style="background-image:url('${valgtFoto()}')"><div><div class="fh1">${hilsen} 👋</div><div class="fh2">Hvad skal vi i dag?</div></div></div>
   ${typeof styringForside==='function'?styringForside():''}
-  <div class="tiles">${Object.entries(FOTO).filter(([k])=>typeof styringMaa!=='function'||styringMaa(k)).map(([k,f])=>`<button class="tile t-${k}" onclick="gaaTil('${k}')" style="background-image:url(${knapFoto(k)})"><span class="te">${f[1]}</span><span class="tskift" role="button" title="Skift billede" onclick="event.stopPropagation();vaelgKnapFoto('${k}')">🖼️</span><span class="tn">${f[2]}</span><span class="ti">${esc(info[k])}</span></button>`).join('')}</div>
+  <div class="tiles">${Object.entries(FOTO).filter(([k])=>KUN_DELE.includes(k)&&(typeof styringMaa!=='function'||styringMaa(k))).map(([k,f])=>`<button class="tile t-${k}" onclick="gaaTil('${k}')" style="background-image:url(${knapFoto(k)})"><span class="te">${f[1]}</span><span class="tskift" role="button" title="Skift billede" onclick="event.stopPropagation();vaelgKnapFoto('${k}')">🖼️</span><span class="tn">${f[2]}</span><span class="ti">${esc(info[k])}</span></button>`).join('')}</div>
   ${erEjer()?'<button class="b" style="width:100%;font-size:19px;padding:16px;margin:14px 0 4px" onclick="visAndreBrugere()">👥 Til andre app-brugere</button>':''}
   ${forsideTips()}
   ${hjaelpKort()}`;
@@ -1375,7 +1376,7 @@ function fejlrapport(){
    'Skærm: '+screen.width+'x'+screen.height+', vindue '+innerWidth+'x'+innerHeight,
    'Installeret som app: '+((navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)?'ja':'nej'),
    'Online: '+(navigator.onLine?'ja':'nej'),'Side: '+side,
-   'Antal i appen: '+D.opskrifter.length+' opskrifter, '+D.indkob.length+' på indkøbsliste, '+D.lager.length+' på lager (kun antal)',
+   'Antal i appen: '+D.opskrifter.length+' opskrifter, '+D.indkob.length+' på indkøbsliste (kun antal)',
    '',log.length?'Seneste fejl ('+log.length+'):':'Ingen fejl er registreret.'];
   log.slice(-10).reverse().forEach(l=>linjer.push('• '+new Date(l.tid).toLocaleString('da-DK')+' – '+l.fejl+(l.linje?' ('+l.fil+' linje '+l.linje+':'+l.kol+')':'')));
   return linjer.join('\n');
