@@ -364,3 +364,119 @@ fotos/retter/v3/p-linsebolognese.jpg: »Eggplant, spinach, and lentil bolognese�
 fotos/retter/v3/p-valnoeddesovs.jpg: »Walnut, Parsley and Parmesan Linguine« af simpleprovisions, CC BY 2.0 – https://www.flickr.com/photos/80665970@N03/9455455592
 fotos/retter/v3/p-ansjos-rasp.jpg: »Spaghetti with Cauliflower and Anchovy Breadcrumbs« af Girl Interrupted Eating, CC BY 2.0 – https://www.flickr.com/photos/35468144810@N01/6240477142
 fotos/retter/v3/p-orzo-kylling.jpg: »Орзо со пилешко.jpg« af Deodora333, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:%D0%9E%D1%80%D0%B7%D0%BE_%D1%81%D0%BE_%D0%BF%D0%B8%D0%BB%D0%B5%D1%88%D0%BA%D0%BE.jpg
+
+Version 4 (den lille app) – billeder til 116 nye retter. Fotoet viser en ret af samme slags. Billederne er gjort mindre.
+fotos/retter/v4/w-sursoed.jpg: »菠萝咕噜肉.jpg« af Walter Grassroot, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:%E8%8F%A0%E8%90%9D%E5%92%95%E5%99%9C%E8%82%89.jpg
+fotos/retter/v4/w-kungpao.jpg: »Kung-pao-shanghai.jpg« af Steven G. Johnson, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Kung-pao-shanghai.jpg
+fotos/retter/v4/w-cashew.jpg: »Cashew Chicken (6078860960).jpg« af Jaysin Trevino from Evanston, IL, US, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Cashew_Chicken_(6078860960).jpg
+fotos/retter/v4/w-broccolibeef.jpg: »Beef and broccoli stir fry.jpg« af Joy, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Beef_and_broccoli_stir_fry.jpg
+fotos/retter/v4/w-tofu.jpg: »豆腐炒菜 Tofu and Vegetable Stir-fry - Sung's Kitchen« af avlxyz, CC BY-SA 2.0 – https://www.flickr.com/photos/10559879@N00/3042619435
+fotos/retter/v4/w-nasigoreng.jpg: »Nasi Goreng Kampung.jpg« af Supardisahabu, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Nasi_Goreng_Kampung.jpg
+fotos/retter/v4/w-krapao.jpg: »Siam Garden Phat kaphrao ac.jpg« af Asturio Cantabrio, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Siam_Garden_Phat_kaphrao_ac.jpg
+fotos/retter/v4/w-mapo.jpg: »Mapo Tofu (8840681150).jpg« af pelican from Tokyo, Japan, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Mapo_Tofu_(8840681150).jpg
+fotos/retter/v4/w-kaal.jpg: »A steaming plate of stir-fried pork and cabbage with vegetables on a black tray« af Kouji Tsuru, Unsplash-licens – https://unsplash.com/photos/stir-fried-pork-and-cabbage-dinner-XwaGtLn3cx4
+fotos/retter/v4/w-ingefaer.jpg: »chicken with ginger and scallion« af stu_spivack, CC BY-SA 2.0 – https://www.flickr.com/photos/35034346243@N01/14701393404
+fotos/retter/v4/w-rejer.jpg: »HK SWH 西灣河 Sai Wan Ho SKW 筲箕灣道 33 Shau Kei Wan Road shop 麗灣大廈 Lai Wan Building 海寶漁港 Ocean Treasure Seafood Restaurant diner food 西蘭花大蝦仁 Stir-fry broccoli with peeled shrimp March 2026 N13P 03.jpg« af TOMW maowu LOU ShaSha, CC0 – https://commons.wikimedia.org/wiki/File:HK_SWH_%E8%A5%BF%E7%81%A3%E6%B2%B3_Sai_Wan_Ho_SKW_%E7%AD%B2%E7%AE%95%E7%81%A3%E9%81%93_33_Shau_Kei_Wan_Road_shop_%E9%BA%97%E7%81%A3%E5%A4%A7%E5%BB%88_Lai_Wan_Building_%E6%B5%B7%E5%AF%B6%E6%BC%81%E6%B8%AF_Ocean_Treasure_Seafood_Restaurant_diner_food_%E8%A5%BF%E8%98%AD%E8%8A%B1%E5%A4%A7%E8%9D%A6%E4%BB%81_Stir-fry_broccoli_with_peeled_shrimp_March_2026_N13P_03.jpg
+fotos/retter/v4/w-aegnudler.jpg: »Noodles topped with fried egg and green vegetables« af Bimo Agmi, Unsplash-licens – https://unsplash.com/photos/noodles-topped-with-fried-egg-and-green-vegetables-1Sn8ONatKFw
+fotos/retter/v4/w-teriyaki.jpg: »Teriyaki Chicken Rice Bowl from Botejyu (2024-12-21).jpg« af Wide Awake!, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Teriyaki_Chicken_Rice_Bowl_from_Botejyu_(2024-12-21).jpg
+fotos/retter/v4/s-minestrone.jpg: »Minestrone soup.jpg« af Katrin Morenz from Aachen, Deutschland, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Minestrone_soup.jpg
+fotos/retter/v4/s-gulerodssuppe.jpg: »Carrot ginger soup.jpg« af Tiia Monto, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Carrot_ginger_soup.jpg
+fotos/retter/v4/s-blomkaalssuppe.jpg: »Cauliflower Soup.jpg« af TMagen, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Cauliflower_Soup.jpg
+fotos/retter/v4/s-chana.jpg: »Simple chana masala.jpg« af Billjones94, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Simple_chana_masala.jpg
+fotos/retter/v4/s-tabbouleh.jpg: »Flickr - cyclonebill - Tabbouleh.jpg« af cyclonebill, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Tabbouleh.jpg
+fotos/retter/v4/s-hummus.jpg: »Vegetables and Hummus (7271118362).jpg« af Jennifer from Vancouver, Canada, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Vegetables_and_Hummus_(7271118362).jpg
+fotos/retter/v4/s-ratatouille.jpg: »Ratatouille 001.jpg« af Arnaud 25, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Ratatouille_001.jpg
+fotos/retter/v4/s-overnight.jpg: »Protein overnight oats.jpg« af Nervy8924, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Protein_overnight_oats.jpg
+fotos/retter/v4/s-torsk.jpg: »Cuisine of Spain-Bacalo al horno 001.JPG« af Valdavia, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Cuisine_of_Spain-Bacalo_al_horno_001.JPG
+fotos/retter/v4/s-linsesalat.jpg: »Salade de lentilles, potimarron rôti et Feta.jpg« af Benoît Prieur, CC0 – https://commons.wikimedia.org/wiki/File:Salade_de_lentilles,_potimarron_r%C3%B4ti_et_Feta.jpg
+fotos/retter/v4/s-byggotto.jpg: »Barley Risotto (2829981132).jpg« af daryl_mitchell from Saskatoon, Saskatchewan, Canada, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Barley_Risotto_(2829981132).jpg
+fotos/retter/v4/s-hvidkaalssalat.jpg: »Bowl'o'Coleslaw modified.jpg« (fotograf: se kildesiden), CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Bowl%27o%27Coleslaw_modified.jpg
+fotos/retter/v4/sm-jordbaer.jpg: »Strawberry and banana milkshake, May 2005.jpg« af Dicemanic, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Strawberry_and_banana_milkshake,_May_2005.jpg
+fotos/retter/v4/sm-blaabaer.jpg: »Lunch - Banana and Blueberry Smoothie Blend: 1 banana, 2 handfuls blueberries, 1 1/2 cups of milk, 4 tablespoons vanilla yoghurt, pinch of cinnamon, 2 teaspoons flax seeds and maple syrup to taste.« af gogatsby, CC BY-SA 2.0 – https://www.flickr.com/photos/57298209@N07/5462714217
+fotos/retter/v4/sm-groen.jpg: »Green Smoothie.jpg« af Annapowell, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Green_Smoothie.jpg
+fotos/retter/v4/sm-mangolassi.jpg: »Tasty Mango lassi picture.JPG« af Nithyasrm, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Tasty_Mango_lassi_picture.JPG
+fotos/retter/v4/sm-hindbaer.jpg: »Mint leaf garnish for glass of raspberry smoothie (9351971660).jpg« af Lori L. Stalteri from North of Boston, US, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Mint_leaf_garnish_for_glass_of_raspberry_smoothie_(9351971660).jpg
+fotos/retter/v4/sm-peanut.jpg: »peanut butter banana smoothie« af Pseph, CC BY 2.0 – https://www.flickr.com/photos/15429340@N00/14527954222
+fotos/retter/v4/sm-kakao.jpg: »Chocolate banana milkshake ingredients« af Alexandra E Rust, CC BY 2.0 – https://www.flickr.com/photos/69670601@N05/9771001476
+fotos/retter/v4/sm-tropisk.jpg: »a glass filled with a smoothie next to a mango« af Julia Zyablova, Unsplash-licens – https://unsplash.com/photos/a-glass-filled-with-a-smoothie-next-to-a-mango-KlVIYmGVRQ8
+fotos/retter/v4/sm-kiwi.jpg: »Kiwi Smoothie.jpg« af rawpixel.com, CC0 – https://commons.wikimedia.org/wiki/File:Kiwi_Smoothie.jpg
+fotos/retter/v4/sm-skovbaer.jpg: »Berry Smoothies« af A Rosie Sweet Home, CC BY 2.0 – https://www.flickr.com/photos/75628061@N03/7501077316
+fotos/retter/v4/sm-gulerod.jpg: »Apple carrot smoothie« af Explorer Bob, CC BY-SA 2.0 – https://www.flickr.com/photos/151606496@N05/33354452782
+fotos/retter/v4/b-amerikanske.jpg: »Foodiesfeed.com pouring-honey-on-pancakes-with-walnuts.jpg« af Mae Mu, CC0 – https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg
+fotos/retter/v4/b-banan.jpg: »Homegrown Banana Pancakes« af Key West Wedding Photography, CC BY 2.0 – https://www.flickr.com/photos/58003213@N00/16149817938
+fotos/retter/v4/b-vafler.jpg: »Waffles with Strawberries.jpg« af Parkerman &amp; Christie from San Diego, USA, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Waffles_with_Strawberries.jpg
+fotos/retter/v4/b-boller.jpg: »Mmm... fresh hot dinner rolls« af jeffreyw, CC BY 2.0 – https://www.flickr.com/photos/7927684@N03/8214213532
+fotos/retter/v4/b-bananbroed.jpg: »Banana bread slices.jpg« af Shisma, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Banana_bread_slices.jpg
+fotos/retter/v4/b-kanelsnegle.jpg: »Cinnamon roll« af Helen.Yang, CC BY 2.0 – https://www.flickr.com/photos/61310814@N05/9695647001
+fotos/retter/v4/b-muffins.jpg: »Blueberry muffins, whole and partial.jpg« af SKopp, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Blueberry_muffins,_whole_and_partial.jpg
+fotos/retter/v4/b-brownies.jpg: »Dolly Pardon's Fabulously Fudgy Brownies - October 2023 - Sarah Stierch.jpg« af Missvain, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Dolly_Pardon%27s_Fabulously_Fudgy_Brownies_-_October_2023_-_Sarah_Stierch.jpg
+fotos/retter/v4/b-havregrynskugler.jpg: »Chokladbollar.jpg« af No machine-readable author provided. Stefan w~commonswiki assumed (based on copy, CC BY 2.5 – https://commons.wikimedia.org/wiki/File:Chokladbollar.jpg
+fotos/retter/v4/b-gulerodskage.jpg: »Carrot Cake (Barcelona)« af scalleja, CC BY-SA 2.0 – https://www.flickr.com/photos/24899877@N00/837112288
+fotos/retter/v4/b-pizzasnegle.jpg: »brown bread on white ceramic plate« af Mihaela Moscovciuc, Unsplash-licens – https://unsplash.com/photos/brown-bread-on-white-ceramic-plate-hipm7nFgu2o
+fotos/retter/v4/b-scones.jpg: »Lemon Scones (6849625315).jpg« af Benson Kua from Toronto, Canada, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Lemon_Scones_(6849625315).jpg
+fotos/retter/v4/b-cookies.jpg: »Chocolate chip cookies on cutting board.jpg« af Mshuang2, CC0 – https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_on_cutting_board.jpg
+fotos/retter/v4/b-klatkager.jpg: »Kladdkaka-med-vispgradde.jpg« af Andreas Ivarsson, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Kladdkaka-med-vispgradde.jpg
+fotos/retter/v4/u-butterchicken.jpg: »Chicken makhani.jpg« af stu_spivack, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Chicken_makhani.jpg
+fotos/retter/v4/u-smash.jpg: »Smash burger - Cambridge, MA.jpg« af Daderot, CC0 – https://commons.wikimedia.org/wiki/File:Smash_burger_-_Cambridge,_MA.jpg
+fotos/retter/v4/u-nuggets.jpg: »Papas fritas caseras y nuggets de pollo en platos con papel madera.jpg« af Horacio Cambeiro, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Papas_fritas_caseras_y_nuggets_de_pollo_en_platos_con_papel_madera.jpg
+fotos/retter/v4/u-nachos.jpg: »Nachos at Maya Restaurant - 2021-10-03 - Sarah Stierch.jpg« af Missvain, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Nachos_at_Maya_Restaurant_-_2021-10-03_-_Sarah_Stierch.jpg
+fotos/retter/v4/u-burrito.jpg: »Burrito Bowl - La Casa Restaurant - Sarah Stierch - 2021-09-29.jpg« af Missvain, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Burrito_Bowl_-_La_Casa_Restaurant_-_Sarah_Stierch_-_2021-09-29.jpg
+fotos/retter/v4/u-poke.jpg: »Salmon & Tuna Poke Bowl (M) with Spicy Mayo sauce - Kitokito 2025-04-25.jpg« af Andy Li, CC0 – https://commons.wikimedia.org/wiki/File:Salmon_%26_Tuna_Poke_Bowl_(M)_with_Spicy_Mayo_sauce_-_Kitokito_2025-04-25.jpg
+fotos/retter/v4/u-hotdog.jpg: »Hot Dog with Onions« af Kate C Hopkins, CC BY 2.0 – https://www.flickr.com/photos/54151899@N00/5425579784
+fotos/retter/v4/u-kebab.jpg: »a plate of food« af Leanna Myers, Unsplash-licens – https://unsplash.com/photos/a-plate-of-food-t97ZUtiJ6hc
+fotos/retter/v4/u-pariser.jpg: »Croque monsieur.jpg« af Michael Brewer, CC BY-SA 2.5 – https://commons.wikimedia.org/wiki/File:Croque_monsieur.jpg
+fotos/retter/v4/u-fajitas.jpg: »Chicken fajitas - La Hacienda - Sarah Stierch.jpg« af Missvain, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Chicken_fajitas_-_La_Hacienda_-_Sarah_Stierch.jpg
+fotos/retter/v4/u-sodkartofler.jpg: »Baked Sweet Potato Fries With Rosemary and Parmesan - 8420845814.jpg« af Thriving Vegetarian, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Baked_Sweet_Potato_Fries_With_Rosemary_and_Parmesan_-_8420845814.jpg
+fotos/retter/v4/f-roraeg.jpg: »Scrambled Eggs - The Commoner« af avlxyz, CC BY-SA 2.0 – https://www.flickr.com/photos/10559879@N00/2409085893
+fotos/retter/v4/f-bananpandekager.jpg: »3 ingredient #paleo banana pancakes via http://www.fromaway.com/cooking/two-ingredient-banana-pancakes-gluten-dairy-free« af chris.wojtewicz, CC BY-SA 2.0 – https://www.flickr.com/photos/67661066@N03/11154400674
+fotos/retter/v4/f-smoerpasta.jpg: »pasta on plate with fork« af Bruna Branco, Unsplash-licens – https://unsplash.com/photos/pasta-on-plate-with-fork-t8hTmte4O_g
+fotos/retter/v4/f-tomatpasta.jpg: »Pasta al Pomodoro« af Rooey202, CC BY 2.0 – https://www.flickr.com/photos/50284194@N00/5955308629
+fotos/retter/v4/f-kartoffelmos.jpg: »Mashed Potatoes« af wlayton, CC BY-SA 2.0 – https://www.flickr.com/photos/34917178@N08/4552198422
+fotos/retter/v4/f-ovnkartofler.jpg: »roasted potatoes« af Stacy Spensley, CC BY 2.0 – https://www.flickr.com/photos/21001756@N06/3464841961
+fotos/retter/v4/f-aegris.jpg: »A mound of fried rice with peas and carrots on a white square plate« af Christopher Alvarenga, Unsplash-licens – https://unsplash.com/photos/fried-rice-with-peas-and-carrots-rQX9eVpSFz8
+fotos/retter/v4/f-ostetoast.jpg: »Grilled cheese sandwich with sweet potato puree on a wood table next to a personalized lunch bag« af PersonalCreations.com, CC BY 2.0 – https://www.flickr.com/photos/127294011@N07/16038437228
+fotos/retter/v4/f-osteomelet.jpg: »Spinach and goat cheese omelette« af Kent Wang, CC BY-SA 2.0 – https://www.flickr.com/photos/27454212@N00/3227896436
+fotos/retter/v4/f-tomatsuppe.jpg: »Mmm... grilled cheese sammich with roasted tomato soup« af jeffreyw, CC BY 2.0 – https://www.flickr.com/photos/7927684@N03/5857257367
+fotos/retter/v4/f-bagtaeble.jpg: »Baked apples with golden caramelized skins in a black air fryer basket« af Murat Ts., Unsplash-licens – https://unsplash.com/photos/baked-apples-in-air-fryer-uO418iKeIe8
+fotos/retter/v4/f-aegrugbroed.jpg: »Æggemadder (4907661843).jpg« af cyclonebill from Copenhagen, Denmark, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:%C3%86ggemadder_(4907661843).jpg
+fotos/retter/v4/so-brun.jpg: »Gravy.JPG« af (fotograf: se kildesiden), Public domain – https://commons.wikimedia.org/wiki/File:Gravy.JPG
+fotos/retter/v4/so-hvid.jpg: »2021 Sos beszamelowy.jpg« af Jacek Halicki, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:2021_Sos_beszamelowy.jpg
+fotos/retter/v4/so-persille.jpg: »-2021-06-24 Parsley sauce, Trimingham, Norfolk.JPG« af Kolforn, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:-2021-06-24_Parsley_sauce,_Trimingham,_Norfolk.JPG
+fotos/retter/v4/so-bearnaise.jpg: »Sauce Bearnaise 2.jpg« af Sacha47, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Sauce_Bearnaise_2.jpg
+fotos/retter/v4/so-champignon.jpg: »Filet mignon with mushroom-cream sauce.jpg« af Naotake Murayama from San Francisco, CA, USA, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Filet_mignon_with_mushroom-cream_sauce.jpg
+fotos/retter/v4/so-peber.jpg: »Steak au poivre.jpg« af Tim Pierce from Berlin, MA, USA, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Steak_au_poivre.jpg
+fotos/retter/v4/so-karry.jpg: »Battered Sausages & Chips (regular size) with Curry Sauce - No Catch 2024-08-21.jpg« af Andy Li, CC0 – https://commons.wikimedia.org/wiki/File:Battered_Sausages_%26_Chips_(regular_size)_with_Curry_Sauce_-_No_Catch_2024-08-21.jpg
+fotos/retter/v4/so-tomat.jpg: »Cooking Tomato Sauce in a pot.jpg« af Uthman salma, CC0 – https://commons.wikimedia.org/wiki/File:Cooking_Tomato_Sauce_in_a_pot.jpg
+fotos/retter/v4/d-farsbroed.jpg: »MeatloafWithSauce.jpg« af Renee Comet (photographer), Public domain – https://commons.wikimedia.org/wiki/File:MeatloafWithSauce.jpg
+fotos/retter/v4/d-medister.jpg: »Medisterpølse med tilbehør.jpg« af Nillerdk, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Medisterp%C3%B8lse_med_tilbeh%C3%B8r.jpg
+fotos/retter/v4/d-labskovs.jpg: »Lobscouse, Lobby, Scouse.jpg« af Valereee, CC0 – https://commons.wikimedia.org/wiki/File:Lobscouse,_Lobby,_Scouse.jpg
+fotos/retter/v4/d-aebleflaesk.jpg: »Æbleflæsk 2.jpg« af Nillerdk (talk), CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:%C3%86blefl%C3%A6sk_2.jpg
+fotos/retter/v4/d-groenlangkaal.jpg: »Traditionelles Grünkohl Essen am Sonntag.jpg« af DYVER, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Traditionelles_Gr%C3%BCnkohl_Essen_am_Sonntag.jpg
+fotos/retter/v4/d-hvidkaal.jpg: »Frikadeller og stuvet hvidkål.jpg« af Nillerdk, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Frikadeller_og_stuvet_hvidk%C3%A5l.jpg
+fotos/retter/v4/d-frikasse.jpg: »Chicken fricassee-01-3.jpg« af Chicken_fricassee-01.jpg: Like_the_Grand_Canyon derivative w, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Chicken_fricassee-01-3.jpg
+fotos/retter/v4/d-fiskefilet.jpg: »Flickr - cyclonebill - Fiskefilet med pommes frites og remoulade.jpg« af cyclonebill, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Fiskefilet_med_pommes_frites_og_remoulade.jpg
+fotos/retter/v4/d-stjerneskud.jpg: »Smørrebrød 4.jpg« af Nillerdk, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Sm%C3%B8rrebr%C3%B8d_4.jpg
+fotos/retter/v4/d-koldskaal.jpg: »Koldskål 2.jpg« af Nillerdk, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Koldsk%C3%A5l_2.jpg
+fotos/retter/v4/d-roedgroed.jpg: »Rote Grütze mit Sahne-3.jpg« af Rote_Grütze_mit_Sahne.jpg: Like_the_Grand_Canyon from Bochum, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Rote_Gr%C3%BCtze_mit_Sahne-3.jpg
+fotos/retter/v4/d-aeblekage.jpg: »Apple cake.JPG« af Quasipodo, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Apple_cake.JPG
+fotos/retter/v4/d-gullasch.jpg: »Hungarian goulash soup.jpg« af Hu Totya, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Hungarian_goulash_soup.jpg
+fotos/retter/v4/d-kartoffelsuppe.jpg: »Bramboračka 022.jpg« af Matěj Baťha, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Brambora%C4%8Dka_022.jpg
+fotos/retter/v4/d-hoensesalat.jpg: »Flickr - cyclonebill - Smørrebrød med hønsesalat.jpg« af cyclonebill, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Sm%C3%B8rrebr%C3%B8d_med_h%C3%B8nsesalat.jpg
+fotos/retter/v4/d-aeggesalat.jpg: »Egg salad 01.jpg« af Mushki Brichta, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Egg_salad_01.jpg
+fotos/retter/v4/d-makrelmad.jpg: »Flickr - cyclonebill - Rugbrød med makrel i tomat.jpg« af cyclonebill, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Rugbr%C3%B8d_med_makrel_i_tomat.jpg
+fotos/retter/v4/d-kartoffelmad.jpg: »Flickr - cyclonebill - Kartoffelmad.jpg« af cyclonebill, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Kartoffelmad.jpg
+fotos/retter/v4/d-fyldtpeber.jpg: »2025.09.02 Stuffed Peppers Paprika in Belarus by Dina Panayotis.jpg« af Tess Mattew, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:2025.09.02_Stuffed_Peppers_Paprika_in_Belarus_by_Dina_Panayotis.jpg
+fotos/retter/v4/d-koteletmos.jpg: »A plate including a roasted pork chop, smashed potatoes and acorn squash from J. Alexander's in Boca Raton, Florida.jpg« af Gatorfan252525, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:A_plate_including_a_roasted_pork_chop,_smashed_potatoes_and_acorn_squash_from_J._Alexander%27s_in_Boca_Raton,_Florida.jpg
+fotos/retter/v4/d-toastaeg.jpg: »Uitsmijter ham kaas.jpg« af Weetjesman, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Uitsmijter_ham_kaas.jpg
+fotos/retter/v4/w-ingefaersvin.jpg: »Stir-fried ginger pork (8486598866).jpg« af Ruth Hartnup from Vancouver, Canada, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Stir-fried_ginger_pork_(8486598866).jpg
+fotos/retter/v4/w-groentris.jpg: »Vegetable Fried Rice.jpg« af Gaurav Dhwaj Khadka, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Vegetable_Fried_Rice.jpg
+fotos/retter/v4/w-peanutkylling.jpg: »Stir-Fried Diced Chicken with Peanut.jpg« af Zheng Zhou, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Stir-Fried_Diced_Chicken_with_Peanut.jpg
+fotos/retter/v4/w-rejeris.jpg: »Shrimp Fried Rice (Taiwan).jpg« af Ralff Nestor Nacor, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Shrimp_Fried_Rice_(Taiwan).jpg
+fotos/retter/v4/w-mongolsk.jpg: »Mongolian beef.jpg« af Memoryboylove, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Mongolian_beef.jpg
+fotos/retter/v4/w-sesam.jpg: »Sesame chicken wth broccoli.jpg« af Paul Keller, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Sesame_chicken_wth_broccoli.jpg
+fotos/retter/v4/w-loegokse.jpg: »Ginger and Onion Beef 薑蔥牛肉 (Golden Dynasty Chinese Restaurant).jpg« af NeoBatfreak, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Ginger_and_Onion_Beef_%E8%96%91%E8%94%A5%E7%89%9B%E8%82%89_(Golden_Dynasty_Chinese_Restaurant).jpg
+fotos/retter/v4/w-padseew.jpg: »Pad See Ew - Bangkok.jpg« af Vee Satayamas, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Pad_See_Ew_-_Bangkok.jpg
+fotos/retter/v4/w-yakisoba.jpg: »Yakisoba Houhi.jpg« af Kykk wiki, CC0 – https://commons.wikimedia.org/wiki/File:Yakisoba_Houhi.jpg
+fotos/retter/v4/w-orange.jpg: »Orange chicken with fried rice (6248047264).jpg« af jeffreyw, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Orange_chicken_with_fried_rice_(6248047264).jpg
+fotos/retter/v4/w-boenner.jpg: »Sichuan-style-dried fried Green Beans with Minced Pork - Aberdeen Seafood, Brighton 2026-07-19.jpg« af Andy Li, CC0 – https://commons.wikimedia.org/wiki/File:Sichuan-style-dried_fried_Green_Beans_with_Minced_Pork_-_Aberdeen_Seafood,_Brighton_2026-07-19.jpg
+fotos/retter/v4/w-ananas.jpg: »Christina's Thai-style Pineapple Fried Rice (816520906).jpg« af Alpha from Melbourne, Australia, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Christina%27s_Thai-style_Pineapple_Fried_Rice_(816520906).jpg

@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://cmlxlzzsfvbwgjwwzugx.supabase.co https://cdn.jsdelivr.net https://esm.sh https://tessdata.projectnaptha.com https://storage.googleapis.com https://tfhub.dev https://www.kaggle.com https://*.openstreetmap.org https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://*.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Budget og Mad">
+<meta name="apple-mobile-web-app-title" content="Mad 4">
 <meta name="theme-color" content="#2f7d4f">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,7 +27,7 @@
 <link rel="apple-touch-startup-image" href="ikoner/start-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="ikoner/start-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="ikoner/start-1260x2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<title>Budget og Mad</title>
+<title>Budget og Mad 4</title>
 <script src="opskrifter.js"></script>
 <script src="motion.js"></script>
 <script src="spil.js"></script>
@@ -342,7 +342,7 @@ body{padding-top:env(safe-area-inset-top)}
 <dialog id="dlg"><div class="in" id="dlgin"></div></dialog>
 
 <script>
-const KEY='madapp4-v1';const ENHED=(()=>{let e=localStorage.getItem('madapp4-v1-enhed');if(!e){e=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('madapp4-v1-enhed',e)}return e})();const APP_VERSION=3, EJER='Søren';
+const KEY='madapp4-v1';const ENHED=(()=>{let e=localStorage.getItem('madapp4-v1-enhed');if(!e){e=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('madapp4-v1-enhed',e)}return e})();const APP_VERSION=4, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
