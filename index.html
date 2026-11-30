@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Version 97: sikkerhed – appen må kun hente fra kendte, gratis steder og kan ikke sende data til fremmede servere -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://cmlxlzzsfvbwgjwwzugx.supabase.co https://world.openfoodfacts.org https://cdn.jsdelivr.net https://esm.sh https://tessdata.projectnaptha.com https://storage.googleapis.com https://tfhub.dev https://www.kaggle.com https://*.openstreetmap.org https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://*.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://cmlxlzzsfvbwgjwwzugx.supabase.co https://cdn.jsdelivr.net https://esm.sh https://tessdata.projectnaptha.com https://storage.googleapis.com https://tfhub.dev https://www.kaggle.com https://*.openstreetmap.org https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://*.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Budget og Mad">
@@ -448,7 +448,7 @@ indkob(){
   const ikke=D.indkob.filter(x=>!x.kobt),kobt=D.indkob.filter(x=>x.kobt);
   const li=x=>`<li class="${x.kobt?'done':''}"><input type="checkbox" ${x.kobt?'checked':''} onchange="kobt('${x.id}',this.checked)" style="width:22px;height:22px"><span class="n">${esc(ingTekst(x))}${x.hvem&&!x.kobt?` <span class="tag">👤 ${esc(x.hvem)}</span>`:''}${x.kobt?'':` <a class="tilbud" href="https://etilbudsavis.dk/soeg/${encodeURIComponent(x.navn)}" target="_blank" rel="noopener">🔎 tilbud</a>`}</span><input type="number" min="0" step="0.01" placeholder="pris kr" value="${x.pris??''}" style="width:100px" onchange="setPris('${x.id}',this.value)"><button class="x" title="Slet" onclick="sletVare('${x.id}')">🗑️</button></li>`;
   return `<h2>Indkøb</h2>
-  <div class="indkobknapper"><button class="b" onclick="scanStregkode('indkob')">📷 Scan vare</button><label class="b">🧾 Foto af bon<input type="file" accept="image/*" capture="environment" hidden onchange="bonFoto(this)"></label><button class="b" onclick="faerdigHandlet()">✅ Færdig med at handle</button></div><div id="bonstatus" class="muted" style="margin:-4px 0 10px"></div>
+  <div class="indkobknapper" style="grid-template-columns:1fr 1fr"><label class="b">🧾 Foto af bon<input type="file" accept="image/*" capture="environment" hidden onchange="bonFoto(this)"></label><button class="b" onclick="faerdigHandlet()">✅ Færdig med at handle</button></div><div id="bonstatus" class="muted" style="margin:-4px 0 10px"></div>
   <div class="indkobknapper"><button class="b" onclick="fraOpskrifter()">📖 Fra opskrifter</button><button class="b" onclick="billigst()">💰 Hvor er det billigst?</button><button class="b" onclick="delFlere()">👥 Del mellem flere</button></div>
   <div class="card"><div class="row"><input class="grow" id="nyvare" placeholder="Fx 1 l mælk"><button class="b" onclick="tilfojVare()">Tilføj</button><button class="l" onclick="del('indkob')">📤 Del listen</button></div>
   <div class="row" style="margin-top:8px"><label style="margin:0">🏪 Jeg handler i:</label><input id="butiknu" list="butikker" value="${esc(D.indstil.butik||'')}" placeholder="Fx Netto" style="flex:1" onchange="D.indstil.butik=this.value.trim();save()"><datalist id="butikker">${butikker().map(b=>`<option value="${esc(b)}">`).join('')}</datalist></div>
@@ -464,8 +464,7 @@ lager(){
   const s=[...D.lager].sort((a,b)=>(a.udlob||'9999').localeCompare(b.udlob||'9999')||a.navn.localeCompare(b.navn,'da'));
   return `<h2>Lager</h2>
   <div class="card"><div class="row"><input class="grow" id="nylager" placeholder="Fx 500 g pasta"><label style="margin:0">Holdbar til</label><input type="date" id="nyudlob"><button class="b" onclick="tilfojLager()">Tilføj</button></div>
-  <div class="row" style="margin-top:10px"><button class="b" style="flex:1" onclick="scanStregkode()">📷 Scan stregkode</button><label class="b" style="flex:1;text-align:center;cursor:pointer;margin:0;color:#fff;padding:10px 16px;border-radius:14px">🧾 Foto af kvittering<input type="file" accept="image/*" capture="environment" hidden onchange="kvitteringTilLager(this)"></label></div>
-  <label class="b" style="display:block;text-align:center;cursor:pointer;margin:10px 0 0;color:#fff;padding:12px 16px;border-radius:14px">🧊 Foto af køleskab eller skab<input type="file" accept="image/*" capture="environment" hidden onchange="koeleskabFoto(this)"></label>
+  <div class="row" style="margin-top:10px"><label class="b" style="flex:1;text-align:center;cursor:pointer;margin:0;color:#fff;padding:10px 16px;border-radius:14px">🧾 Foto af kvittering<input type="file" accept="image/*" capture="environment" hidden onchange="kvitteringTilLager(this)"></label></div>
   <div id="lstatus" class="muted" style="margin-top:6px"></div></div>
   <div class="card"><ul class="list">${s.length?s.map(x=>{const dage=x.udlob?Math.round((new Date(x.udlob)-idag)/864e5):null;const soon=dage!=null&&dage<=3;
     return `<li class="${soon?'soon':''}"><span class="n">${esc(ingTekst(x))}</span>
@@ -1242,7 +1241,7 @@ function vareFraScan(navn,tekst){
   D.indkob.push({id:id(),...parseIng(tekst),pris:D.priser[norm(navn)]??null,kobt:true});save();gaaTil('indkob');toast('🛒 '+navn+' er lagt i kurven',fortrydTil(s));
 }
 function faerdigHandlet(){
-  const k=D.indkob.filter(x=>x.kobt);if(!k.length){toast('Sæt flueben ved det, du har købt – eller scan varerne');return}
+  const k=D.indkob.filter(x=>x.kobt);if(!k.length){toast('Sæt flueben ved det, du har købt');return}
   kobtTilLager();
 }
 async function bonFoto(inp){

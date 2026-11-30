@@ -21,7 +21,7 @@ function juraVilkaar() {
 <h3>2. Dine ting er dine</h3>
 <p>Alt, hvad du skriver i appen, bliver gemt på din egen telefon eller computer. Søren kan ikke se det. Derfor er det også dig, der passer på det: Brug »Gem kopi« en gang imellem. Sletter du appen, browserens data eller mister telefonen, kan dine ting være væk.</p>
 <h3>3. Gode råd – ikke en garanti</h3>
-<p>Tal, priser, budget og råd i appen er en hjælp, ikke rådgivning fra en bank, læge eller ekspert. Tal fra fotos af bon, stregkoder og vareinfo (fra Open Food Facts) kan være forkerte. Tjek altid selv, før du bruger penge eller tager en beslutning.</p>
+<p>Tal, priser, budget og råd i appen er en hjælp, ikke rådgivning fra en bank, læge eller ekspert. Tal fra fotos af bon kan være forkerte. Tjek altid selv, før du bruger penge eller tager en beslutning.</p>
 <h3>4. Mad og allergi</h3>
 <p>Læs selv varedeklarationen, hvis du har allergi. Tjek holdbarhed, og steg kød og kylling godt igennem. Opskrifterne er forslag.</p>
 <h3>5. Motion, vægt og sundhed</h3>
@@ -67,7 +67,6 @@ function juraPrivat() {
 <li><b>Din kode (Supabase):</b> Når du logger ind, sendes koden til Supabase (server i EU, Irland), som svarer ja eller nej. På serveren står kun koderne, det navn Søren har givet koden, og om den er tændt. Formålet er, at kun folk med en kode kan bruge appen. Koden gemmes, til Søren sletter den. Som alle servere ser Supabase din IP-adresse, og deres netværk (Cloudflare) sætter en kort teknisk cookie for at stoppe angreb.</li>
 <li><b>Selve appen (GitHub Pages):</b> Appen hentes fra GitHub. GitHub ser din IP-adresse, som alle hjemmesider gør.</li>
 <li><b>Stregkode, bon og køleskab:</b> Når du bruger dem første gang, henter appen gratis hjælpeprogrammer fra nettet (bl.a. jsDelivr). Selve billederne bliver behandlet på din telefon og bliver ikke sendt ud.</li>
-<li><b>Vareinfo (Open Food Facts):</b> Scanner du en vare, sendes kun stregkodens nummer for at finde varens navn.</li>
 <li><b>Links:</b> Trykker du på »Kort«, tilbud eller lignende, åbnes en anden side (fx Google Maps eller eTilbudsavis), og den får det, du søger på.</li>
 </ul>
 <h3>Brugsstatistik – kun hvis du siger ja</h3>
