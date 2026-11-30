@@ -25,8 +25,25 @@ function styringGenveje() {
   if (css) css += '@media(min-width:761px){.tiles:has(>.tile:nth-child(4):last-child){grid-template-columns:1fr 1fr}}';
   if (st.textContent !== css) st.textContent = css;
 }
+// Ejeren kan se appen, som en anden person ser den – uden at bruge personens kode. Slutter, når appen lukkes.
+var proevSom = null;
+function proevStart(kode) {
+  var x = (ejerListe || []).find(function (y) { return y.kode === kode }); if (!x || !erEjer()) return;
+  proevSom = { navn: x.navn || x.kode, dele: x.dele && x.dele.length ? x.dele : null };
+  if (dlg.open) dlg.close();
+  side = 'forside'; vis(); styringGenveje(); proevBar(); scrollTo(0, 0);
+}
+function proevStop() { proevSom = null; side = 'forside'; vis(); styringGenveje(); proevBar() }
+function proevBar() {
+  var b = document.getElementById('proevbar');
+  if (proevSom && !b) { b = document.createElement('div'); b.id = 'proevbar'; b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:50;background:#1e3a5f;color:#fff;padding:max(8px,env(safe-area-inset-top)) 12px 8px;display:flex;gap:10px;align-items:center;font-size:16px'; document.body.appendChild(b) }
+  if (b && proevSom) { b.innerHTML = '<span style="flex:1">👁️ Sådan ser <b>' + esc(proevSom.navn) + '</b> appen</span><button onclick="proevStop()" style="font:inherit;font-weight:700;border:0;border-radius:12px;padding:9px 16px;background:#fff;color:#1e3a5f">Stop</button>' }
+  else if (b) b.remove();
+  document.body.style.paddingTop = proevSom ? '56px' : '';
+}
 function styringMaa(del) {
   if (styringSkjult(del)) return false;
+  if (proevSom && erEjer()) return !proevSom.dele || proevSom.dele.indexOf(del) >= 0 || del === 'forside';
   if (!styrLoggetInd() || erEjer()) return true;
   var s = styrStatus();
   if (!s.dele || !STYR_NAVN[del] || del === 'forside') return true;
@@ -156,7 +173,7 @@ function styringKodeHTML(x) {
   if (x.ejer) return '';
   var h = '', u = styrEjer.brug && styrEjer.brug.koder && styrEjer.brug.koder[x.kode];
   if (u) h += '<div style="font-size:14px;margin-top:4px">📊 Sidste 7 dage: brugt ' + (+u.dage7 || 0) + ' af 7 dage · ' + styrMin(u.min7) + (u.top ? ' · mest ' + esc(STYR_NAVN[u.top] || u.top) : '') + '</div>';
-  if (x.dele && x.dele.length) h += '<div style="font-size:14px;margin-top:4px">🔐 Må kun se: ' + x.dele.map(function (d) { return esc(STYR_NAVN[d] || d) }).join(', ') + (x.dele_til ? ' <span class="muted">(prøvetid til ' + styrDato(x.dele_til) + ', så alt)</span>' : '') + '</div>';
+  if (x.dele && x.dele.length) h += '<div style="font-size:14px;margin-top:4px">🔐 Må kun se: ' + (x.dele.filter(function (d) { return ANDRE_DELE.indexOf(d) >= 0 }).map(function (d) { return esc(STYR_NAVN[d] || d) }).join(', ') || 'ingen af de 4') + (x.dele_til ? ' <span class="muted">(prøvetid til ' + styrDato(x.dele_til) + ', så alt)</span>' : '') + '</div>';
   if (x.udloeb) h += '<div style="font-size:14px;margin-top:4px">⏳ Slukker selv efter ' + styrDato(x.udloeb) + '</div>';
   return h;
 }

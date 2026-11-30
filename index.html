@@ -342,7 +342,10 @@ body{padding-top:env(safe-area-inset-top)}
 <dialog id="dlg"><div class="in" id="dlgin"></div></dialog>
 
 <script>
-const KEY='madapp4-v1';const ENHED=(()=>{let e=localStorage.getItem('madapp4-v1-enhed');if(!e){e=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('madapp4-v1-enhed',e)}return e})();const APP_VERSION=4, EJER='Søren';
+const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
+  if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
+  try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
+  return e})();const APP_VERSION=5, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -773,7 +776,7 @@ SIDER.forside=function(){
   return `<div class="fhero" style="background-image:url('${valgtFoto()}')"><div><div class="fh1">${hilsen} 👋</div><div class="fh2">Hvad skal vi i dag?</div></div></div>
   ${typeof styringForside==='function'?styringForside():''}
   <div class="tiles">${Object.entries(FOTO).filter(([k])=>KUN_DELE.includes(k)&&(typeof styringMaa!=='function'||styringMaa(k))).map(([k,f])=>`<button class="tile t-${k}" onclick="gaaTil('${k}')" style="background-image:url(${knapFoto(k)})"><span class="te">${f[1]}</span><span class="tskift" role="button" title="Skift billede" onclick="event.stopPropagation();vaelgKnapFoto('${k}')">🖼️</span><span class="tn">${f[2]}</span><span class="ti">${esc(info[k])}</span></button>`).join('')}</div>
-  ${erEjer()?'<button class="b" style="width:100%;font-size:19px;padding:16px;margin:14px 0 4px" onclick="visAndreBrugere()">👥 Til andre app-brugere</button>':''}
+  ${erEjer()&&!(typeof proevSom!=='undefined'&&proevSom)?'<button class="b" style="width:100%;font-size:19px;padding:16px;margin:14px 0 4px" onclick="visAndreBrugere()">👥 Til andre app-brugere</button>':''}
   ${forsideTips()}
   ${hjaelpKort()}`;
 };
@@ -1479,7 +1482,7 @@ function enhedSlags(){const u=navigator.userAgent,app=(window.matchMedia&&matchM
 // true = ok, false = forkert kode; kaster 'anden telefon', hvis koden er i brug et andet sted
 async function tjekKode(k){const r=await rpc('tjek_kode',{k,enhed:ENHED,slags:enhedSlags()});if(r===null)throw new Error('anden telefon');return r===true}
 function loginFejl(e){const m=String(e&&e.message||'');
-  if(m.includes('anden telefon'))return 'Koden er nu lukket, fordi den blev brugt på en anden telefon eller PC. En kode er kun til én person. Kontakt '+EJER+'.';
+  if(m.includes('anden telefon'))return 'Koden er nu lukket, fordi den blev brugt på en anden telefon eller PC. En kode er kun til én person. Kontakt '+EJER+'. Er du '+EJER+'? Så skriv din egen ejerkode.';
   if(m.includes('for mange'))return 'Du har prøvet for mange forkerte koder. Vent '+(m.includes('1440')?'til i morgen':'15 minutter')+' og prøv igen.';
   return navigator.onLine===false?'Du har ikke internet. Prøv igen, når du har net.':'Kan ikke tjekke koden lige nu. Prøv igen om lidt.'}
 function erEjer(){try{const g=LOGIN_TIL&&loginGemt();return !!(g&&g.ejer===true)}catch(e){return false}}
@@ -1524,7 +1527,7 @@ async function logInd(){
 if(LOGIN_TIL){
   const g=loginGemt();
   if(!g||!g.kode)visLogin();
-  else if(navigator.onLine!==false)tjekKode(g.kode).then(ok=>{if(ok)opdaterEjer();if(!ok){localStorage.removeItem(KEY+'-login');if(dlg.open)dlg.close();visLogin('Din kode er lukket. Kontakt '+EJER+', hvis du skal bruge appen igen.')}}).catch(e=>{if(String(e&&e.message).includes('anden telefon')){localStorage.removeItem(KEY+'-login');if(dlg.open)dlg.close();visLogin(loginFejl(e))}});
+  else if(navigator.onLine!==false)tjekKode(g.kode).then(ok=>{if(ok)opdaterEjer();if(!ok){localStorage.removeItem(KEY+'-login');if(dlg.open)dlg.close();visLogin('Din kode er lukket. Kontakt '+EJER+', hvis du skal bruge appen igen. Er du '+EJER+'? Så skriv din egen ejerkode.')}}).catch(e=>{if(String(e&&e.message).includes('anden telefon')){localStorage.removeItem(KEY+'-login');if(dlg.open)dlg.close();visLogin(loginFejl(e))}});
 }
 
 
@@ -1550,9 +1553,10 @@ function tegnAndreBrugere(){
      <div style="font-size:22px;letter-spacing:3px;font-weight:700;margin:4px 0">${esc(x.kode)}</div>
      <div class="muted" style="font-size:14px">${x.sidst_brugt?'Sidst brugt '+dato(x.sidst_brugt):'Ikke brugt endnu'}${x.ejer?' · virker overalt':''}</div>
      ${!x.ejer&&x.hvilke?`<div style="font-size:14px;margin-top:4px">📱 Låst til: ${esc(x.hvilke)} <span class="muted">(${x.enheder} af 2)</span></div>`:''}
-     ${!x.ejer&&x.afvist?`<div style="font-size:14px;margin-top:4px;color:#c0392b;font-weight:700">⚠️ ${x.aktiv?'Prøvet':'Lukket, fordi koden blev prøvet'} på en anden enhed ${x.afvist} ${x.afvist===1?'gang':'gange'}${x.afvist_slags?' ('+esc(x.afvist_slags)+')':''}${x.afvist_sidst?', sidst '+dato(x.afvist_sidst):''}. Måske er koden givet videre.${x.aktiv?'':' Tryk ✅ Tænd og 🔓 Frigiv for at åbne den igen.'}</div>`:''}
+     ${!x.ejer&&x.afvist?`<div style="font-size:14px;margin-top:4px;color:#c0392b;font-weight:700">⚠️ ${x.aktiv?'Prøvet':'Lukket, fordi koden blev prøvet'} på en anden enhed ${x.afvist} ${x.afvist===1?'gang':'gange'}${x.afvist_slags?' ('+esc(x.afvist_slags)+')':''}${x.afvist_sidst?', sidst '+dato(x.afvist_sidst):''}. Måske er koden givet videre.${x.aktiv?'':' Tryk 🔓 Åbn koden igen.'}</div>`:''}
      ${typeof styringKodeHTML==='function'?styringKodeHTML(x):''}
-     <div class="row" style="margin-top:8px;flex-wrap:wrap">${x.ejer?'':`<button class="b" style="flex:1" onclick="sendKode('${esc(x.kode)}')">📤 Send</button>`}<button class="l" onclick="navnKode('${esc(x.kode)}')">✏️ Navn</button>${!x.ejer&&typeof styringAdgang==='function'?`<button class="l" onclick="styringAdgang('${esc(x.kode)}')">⚙️ Adgang</button>`:''}${!x.ejer&&x.enheder?`<button class="l" onclick="frigivKode('${esc(x.kode)}')">🔓 Frigiv</button>`:''}${x.ejer?'':`<button class="l" onclick="slaaKode('${esc(x.kode)}',${!x.aktiv})">${x.aktiv?'⛔ Sluk':'✅ Tænd'}</button>`}</div></div>`).join('');
+     ${!x.ejer&&(!x.aktiv||x.enheder>=2)?`<button class="b" style="width:100%;margin-top:8px;min-height:48px;font-size:17px" onclick="aabnKodeIgen('${esc(x.kode)}')">🔓 Åbn koden igen</button>`:''}
+     <div class="row" style="margin-top:8px;flex-wrap:wrap">${x.ejer?'':`<button class="b" style="flex:1" onclick="sendKode('${esc(x.kode)}')">📤 Send</button>`}<button class="l" onclick="navnKode('${esc(x.kode)}')">✏️ Navn</button>${!x.ejer&&typeof styringAdgang==='function'?`<button class="l" onclick="styringAdgang('${esc(x.kode)}')">⚙️ Adgang</button>`:''}${x.ejer?'':`<button class="l" onclick="proevStart('${esc(x.kode)}')">👁️ Prøv som personen</button>`}${!x.ejer&&x.enheder?`<button class="l" onclick="frigivKode('${esc(x.kode)}')">🔓 Frigiv</button>`:''}${x.ejer?'':`<button class="l" onclick="slaaKode('${esc(x.kode)}',${!x.aktiv})">${x.aktiv?'⛔ Sluk':'✅ Tænd'}</button>`}</div></div>`).join('');
   dlgin.innerHTML=`<h2>👥 Til andre app-brugere</h2><div style="display:inline-block;background:var(--acc2);border-radius:20px;padding:4px 12px;font-weight:800;margin:-4px 0 8px">Appen er version ${APP_VERSION}</div><p class="muted" style="margin-top:0">Kun du kan se denne side. Her giver du andre en kode til appen. Du kan ikke se deres tal – de bliver på deres egen telefon.</p>
   <div style="background:var(--acc2);border-radius:14px;padding:12px;margin:10px 0"><b>➕ Giv en ny person adgang</b>
    <input id="nynavn" placeholder="Personens navn" maxlength="60" style="width:100%;margin-top:8px">
@@ -1572,7 +1576,7 @@ function tegnAndreBrugere(){
    </ul>
    <p><b>🔗 Appen</b><br>Linket du sender til folk:<br><span style="word-break:break-all">${APP_LINK}</span></p>
    <p><b>👥 Giv en person adgang</b><br>Skriv navnet her ovenfor → tryk <b>Lav kode</b> → tryk <b>Send</b>. Så får de link og kode i en sms.<br>Vil du lukke for en person: tryk <b>⛔ Sluk</b> ved deres kode. Du kan tænde den igen.</p>
-   <p><b>🔒 Sikkerhed</b><br>En kode virker kun for én person. Første gang den bruges, bliver den låst til den telefon eller PC. På en iPhone tæller Safari og appen på hjemmeskærmen som to, derfor står der »af 2«. Ved hver kode kan du se, hvad den er låst til, fx »iPhone (app)« eller »Windows-PC (browser)«.<br>Giver nogen koden videre og prøver den på en tredje telefon eller PC, lukker koden helt for alle. Du ser en rød linje ved koden. Vil du åbne den igen: tryk <b>✅ Tænd</b> og <b>🔓 Frigiv</b>.<br>Får personen ny telefon: tryk <b>🔓 Frigiv</b> ved deres kode.<br>Prøver nogen mange forkerte koder, bliver de stoppet i 15 minutter (eller et døgn).</p>
+   <p><b>🔒 Sikkerhed</b><br>En kode virker kun for én person. Første gang den bruges, bliver den låst til den telefon eller PC. På en iPhone tæller Safari og appen på hjemmeskærmen som to, derfor står der »af 2«. Ved hver kode kan du se, hvad den er låst til, fx »iPhone (app)« eller »Windows-PC (browser)«.<br>Giver nogen koden videre og prøver den på en tredje telefon eller PC, lukker koden helt for alle. Du ser en rød linje ved koden. Vil du åbne den igen: tryk <b>🔓 Åbn koden igen</b>.<br>Får personen ny telefon: tryk <b>🔓 Frigiv</b> ved deres kode.<br>Prøver nogen mange forkerte koder, bliver de stoppet i 15 minutter (eller et døgn).</p>
    <p><b>🔑 Din egen kode</b><br>Hold den for dig selv. Det er den, der viser denne side.</p>
    <p><b>🗄️ Supabase – her ligger koderne</b><br>Gå til supabase.com → <b>Sign in</b> → <b>Continue with GitHub</b> → vælg projektet → <b>Table Editor</b> → <b>koder</b>. Der kan du også se alle koder.<br>Det er gratis. Bruges appen ikke i en uge, kan Supabase sætte den på pause. Så log ind og tryk <b>Restore project</b>.<br>Del aldrig <b>secret key</b> eller adgangskoden med nogen.</p>
    <p><b>🐙 GitHub – her ligger selve appen</b><br>github.com → log ind → <b>budget-og-mad</b>. Du skal ikke gøre noget der. Nye versioner bliver lagt op, når du har sagt ja.</p>
@@ -1599,6 +1603,13 @@ async function frigivKode(kode){
   const x=(ejerListe||[]).find(y=>y.kode===kode);if(!x)return;
   if(!confirm('Frigiv koden for '+(x.navn||kode)+'?\n\nSå kan koden bruges på en ny telefon eller PC. Brug det, hvis personen har fået ny telefon.'))return;
   try{await rpc('ejer_frigiv',{k:ejerKode(),hvilken:kode});x.enheder=0;x.hvilke=null;x.afvist=0;tegnAndreBrugere();toast('Koden er frigivet ✔')}
+  catch(e){alert('Det virkede ikke. Tjek at du har internet, og prøv igen.')}
+}
+async function aabnKodeIgen(kode){
+  const x=(ejerListe||[]).find(y=>y.kode===kode);if(!x||x.ejer)return;
+  if(!confirm('Åbn koden for '+(x.navn||kode)+' igen?\n\nSå kan personen logge ind på sin telefon igen.'))return;
+  try{await rpc('ejer_ret_kode',{k:ejerKode(),hvilken:kode,nyt_navn:x.navn||'',er_aktiv:true});await rpc('ejer_frigiv',{k:ejerKode(),hvilken:kode});
+    x.aktiv=true;x.enheder=0;x.hvilke=null;x.afvist=0;tegnAndreBrugere();toast('Koden er åben igen ✔')}
   catch(e){alert('Det virkede ikke. Tjek at du har internet, og prøv igen.')}
 }
 async function navnKode(kode){
