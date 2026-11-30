@@ -342,14 +342,14 @@ body{padding-top:env(safe-area-inset-top)}
 <dialog id="dlg"><div class="in" id="dlgin"></div></dialog>
 
 <script>
-const KEY='madapp4-v1';const ENHED=(()=>{let e=localStorage.getItem('madapp4-v1-enhed');if(!e){e=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('madapp4-v1-enhed',e)}return e})();const APP_VERSION=2, EJER='Søren';
+const KEY='madapp4-v1';const ENHED=(()=>{let e=localStorage.getItem('madapp4-v1-enhed');if(!e){e=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('madapp4-v1-enhed',e)}return e})();const APP_VERSION=3, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
-['opskrifter','indkob','lager','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
+['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
 ['madplan','priser','indstil'].forEach(k=>{if(!D[k]||typeof D[k]!=='object'||Array.isArray(D[k]))D[k]={}});
 if(!D.budget||typeof D.budget!=='object')D.budget={maaned:0,udgifter:[]};['udgifter','ind','faste','maal'].forEach(k=>{if(!Array.isArray(D.budget[k]))D.budget[k]=[]});
 D.opskrifter=D.opskrifter.filter(o=>o&&o.id&&o.navn).map(o=>({...o,ing:Array.isArray(o.ing)?o.ing.filter(i=>i&&i.navn):[],tags:Array.isArray(o.tags)?o.tags:[]}));
-D.indkob=D.indkob.filter(x=>x&&x.navn);D.lager=D.lager.filter(x=>x&&x.navn);
+D.indkob=D.indkob.filter(x=>x&&x.navn);delete D.lager;
 
 // Faste opskrifter (klassiske, billige retter). Fotos: se kilder.txt
 
@@ -357,12 +357,10 @@ const BASIS=['salt','peber','vand'];
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-zæøå ]/g,' ').replace(/\s+/g,' ').trim();
 const STOP=['hakket','hakkede','kogte','kogt','frisk','friske','frosne','stk','og','af','til','rester','gerne','skiver','glas','revet','revne','grøn','rød'];
 const tok=s=>norm(s).split(' ').filter(w=>w.length>1&&!STOP.includes(w));
-function udenLager(){return true}/* version 100: Lager er skjult for andre – så regnes der ikke med det (varerne slettes ikke) */
-function iLager(navn){const n=norm(navn);if(BASIS.includes(n))return{basis:true};if(udenLager())return null;const w=tok(navn);if(!w.length)return null;return D.lager.find(l=>{const a=tok(l.navn);return a.length&&(a.every(x=>w.includes(x))||w.every(x=>a.includes(x)))})}
+function harAltid(navn){return BASIS.includes(norm(navn))}
 const ENH={g:['m',1],kg:['m',1000],ml:['v',1],cl:['v',10],dl:['v',100],l:['v',1000]};
 function base(i){const e=ENH[i.enhed];return e?{k:e[0],v:i.maengde*e[1]}:{k:i.enhed,v:i.maengde}}
-function nokPaaLager(l,i){if(l.basis||l.maengde==null||i.maengde==null)return true;const a=base(l),b=base(i);return a.k===b.k&&a.v>=b.v}
-function match(o){const ing=o.ing.filter(i=>!BASIS.includes(norm(i.navn)));const har=ing.filter(i=>iLager(i.navn)).length;return{har,af:ing.length,pct:ing.length?har/ing.length:0}}
+function match(o){return{har:0,af:o.ing.filter(i=>!harAltid(i.navn)).length,pct:0}}
 
 D.budget.ind=D.budget.ind||[];D.budget.faste=D.budget.faste||[];D.budget.maal=D.budget.maal||[];D.priser=D.priser||{};D.stdSlettet=D.stdSlettet||[];
 flet();
@@ -402,8 +400,7 @@ const sammeNavn=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
 function tilIndkob(ings){
   let n=0;
   ings.forEach(i=>{
-    const paaLager=iLager(i.navn);
-    if(paaLager&&nokPaaLager(paaLager,i))return;
+    if(harAltid(i.navn))return;
     const fin=D.indkob.find(x=>!x.kobt&&sammeNavn(x.navn,i.navn)&&x.enhed===i.enhed);
     if(fin){if(fin.maengde!=null&&i.maengde!=null)fin.maengde+=i.maengde}
     else D.indkob.push({id:id(),navn:i.navn,maengde:i.maengde,enhed:i.enhed,pris:D.priser[norm(i.navn)]??null,kobt:false});
@@ -416,10 +413,9 @@ const SIDER={
 opskrifter(){
   const q=(window._q||'').toLowerCase(),fl=window._fl||'alle',kt=window._kat||'';
   const KATS=[...new Set(D.opskrifter.map(o=>o.kat).filter(Boolean))];
-  const F={alle:'Alle',dansk:'🇩🇰 Dansk',vegetar:'🥕 Vegetar',hurtig:'⏱️ Hurtig',kan:'🥫 Kan laves nu',mine:'⭐ Mine'};if(udenLager())delete F.kan;
+  const F={alle:'Alle',dansk:'🇩🇰 Dansk',vegetar:'🥕 Vegetar',hurtig:'⏱️ Hurtig',mine:'⭐ Mine'};
   let liste=D.opskrifter.filter(o=>!q||o.navn.toLowerCase().includes(q)||o.ing.some(i=>i.navn.toLowerCase().includes(q)));
-  if(fl==='kan')liste=liste.filter(o=>match(o).pct>=.6).sort((a,b)=>match(b).pct-match(a).pct);
-  else if(fl==='mine')liste=liste.filter(o=>!erStd(o.id));
+  if(fl==='mine')liste=liste.filter(o=>!erStd(o.id));
   else if(fl==='hurtig')liste=liste.filter(o=>(o.tags||[]).includes('hurtig')||(o.tid&&o.tid<=30));
   else if(fl!=='alle')liste=liste.filter(o=>(o.tags||[]).includes(fl));
   if(kt)liste=liste.filter(o=>o.kat===kt);
@@ -430,8 +426,8 @@ opskrifter(){
   <div class="chips">${Object.entries(F).map(([k,v])=>`<button class="chip ${fl===k?'on':''}" onclick="window._fl='${k}';window._visN=40;vis()">${v}</button>`).join('')}</div>
   <div class="chips kats"><button class="chip ${kt?'':'on'}" onclick="window._kat='';window._visN=40;vis()">Alle slags</button>${KATS.map(k=>`<button class="chip ${kt===k?'on':''}" onclick="window._kat='${k}';window._visN=40;vis()">${k}</button>`).join('')}</div>
   <p class="muted" style="margin:0 0 10px">${antal} opskrifter${q||fl!=='alle'||kt?' passer':''}</p>
-  ${liste.length?`<div class="grid">${liste.map(o=>{const mt=match(o);return `<div class="card rc rkort" onclick="visOpskrift('${o.id}')"><div class="rfoto ${o.foto?'':'tom'}" ${o.foto?`style="background-image:url(${o.foto})"`:''}>${o.foto?'':'🍽️'}${D.lager.length&&!udenLager()&&mt.har?`<span class="harbadge">✅ ${mt.har}/${mt.af}</span>`:''}</div><div class="rinfo"><h3>${esc(o.navn)}</h3><div class="muted">${o.tid?'⏱️ '+o.tid+' min · ':''}${o.portioner?o.portioner+' pers. · ':''}${o.ing.length} ingredienser${caPris(o,2)?` · <b>ca. ${caPris(o,2)} kr.</b> for 2`:''}</div><div>${(o.tags||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div></div>`}).join('')}</div>${antal>liste.length?`<button class="b" style="width:100%;margin-top:14px" onclick="window._visN=(window._visN||40)+40;vis()">Vis flere (${antal-liste.length} mere)</button>`:''}`
-  :`<div class="card empty">${fl==='kan'?'Læg det, du har derhjemme, på Lager – så viser jeg, hvad du kan lave.':D.opskrifter.length?'Ingen opskrifter passer.':'Du har ingen opskrifter endnu. Tryk på »+ Ny opskrift«.'}</div>`}`;
+  ${liste.length?`<div class="grid">${liste.map(o=>{const mt=match(o);return `<div class="card rc rkort" onclick="visOpskrift('${o.id}')"><div class="rfoto ${o.foto?'':'tom'}" ${o.foto?`style="background-image:url(${o.foto})"`:''}>${o.foto?'':'🍽️'}</div><div class="rinfo"><h3>${esc(o.navn)}</h3><div class="muted">${o.tid?'⏱️ '+o.tid+' min · ':''}${o.portioner?o.portioner+' pers. · ':''}${o.ing.length} ingredienser${caPris(o,2)?` · <b>ca. ${caPris(o,2)} kr.</b> for 2`:''}</div><div>${(o.tags||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div></div>`}).join('')}</div>${antal>liste.length?`<button class="b" style="width:100%;margin-top:14px" onclick="window._visN=(window._visN||40)+40;vis()">Vis flere (${antal-liste.length} mere)</button>`:''}`
+  :`<div class="card empty">${D.opskrifter.length?'Ingen opskrifter passer.':'Du har ingen opskrifter endnu. Tryk på »+ Ny opskrift«.'}</div>`}`;
 },
 madplan(){
   const dage=[...Array(7)].map((_,i)=>{const d=new Date(ugeStart);d.setDate(d.getDate()+i);return d});
@@ -441,8 +437,7 @@ madplan(){
   <div class="week">${dage.map((d,i)=>{const k=iso(d),v=D.madplan[k]||{};return `<div class="day ${k===idag?'today':''}">${v.opskrift||v.tekst?`<button class="x" style="float:right" title="Ryd dagen" onclick="rydDag('${k}')">🗑️</button>`:''}<b>${DAGE[i]}</b><span class="muted">${d.toLocaleDateString('da-DK',{day:'numeric',month:'short'})}</span>
     <select onchange="setPlan('${k}','opskrift',this.value)"><option value="">– vælg opskrift –</option>${D.opskrifter.map(o=>`<option value="${o.id}" ${v.opskrift===o.id?'selected':''}>${esc(o.navn)}</option>`).join('')}</select>
     <input placeholder="eller skriv selv" value="${esc(v.tekst||'')}" onchange="setPlan('${k}','tekst',this.value)">${(()=>{const o=v.opskrift&&D.opskrifter.find(x=>x.id===v.opskrift);return o&&o.foto?`<div class="dimg" style="background-image:url(${o.foto})" onclick="visOpskrift('${o.id}')"></div>`:''})()}</div>`}).join('')}</div>
-  <div class="row" style="margin-top:14px"><button class="b" onclick="ugeTilIndkob()">🛒 Læg ugens ingredienser på indkøbslisten</button><button class="b" onclick="foreslaaUge()">✨ Foreslå ugen</button><button class="l" onclick="del('madplan')">📤 Del ugen</button></div>
-  ${udenLager()?'':'<p class="muted">Det, du allerede har nok af på lageret, kommer ikke på listen.</p>'}`;
+  <div class="row" style="margin-top:14px"><button class="b" onclick="ugeTilIndkob()">🛒 Læg ugens ingredienser på indkøbslisten</button><button class="b" onclick="foreslaaUge()">✨ Foreslå ugen</button><button class="l" onclick="del('madplan')">📤 Del ugen</button></div>`;
 },
 indkob(){
   const ikke=D.indkob.filter(x=>!x.kobt),kobt=D.indkob.filter(x=>x.kobt);
@@ -455,23 +450,9 @@ indkob(){
   <p class="muted" style="font-size:13px;margin:4px 0 0">Priser, du skriver, bliver husket for den butik. Så kan appen se, hvor det er billigst.</p></div>
   <div class="card"><ul class="list">${ikke.length?ikke.map(li).join(''):'<li class="empty" style="justify-content:center">Indkøbslisten er tom.</li>'}</ul>${ikke.length?`<div class="row" style="margin-top:12px"><button class="l" onclick="sletHeleListen()">🗑️ Slet hele listen</button><button class="l" onclick="document.getElementById('lnavn').focus()">💾 Gem listen</button></div>`:''}<p class="muted" style="margin:10px 0 0;font-size:14px">🔎 »tilbud« viser ugens rigtige tilbud på varen hos eTilbudsavis.</p>${(()=>{const p=ikke.filter(x=>x.pris);return p.length?`<p class="muted" style="margin:10px 0 0">💡 Ca. ${kr(p.reduce((s,x)=>s+x.pris,0))} for ${p.length} af ${ikke.length} varer – ud fra dine egne priser.</p>`:''})()}</div>
   ${kobt.length?`<div class="card"><b>Købt (${kobt.length})</b><ul class="list">${kobt.map(li).join('')}</ul>
-  <div class="row" style="margin-top:10px"><button class="b" onclick="kobtTilLager()">${udenLager()?'✅ Læg købte i budget':'🥫 Flyt købte til lager'}</button></div>
+  <div class="row" style="margin-top:10px"><button class="b" onclick="kobtTilBudget()">✅ Læg købte i budget</button></div>
   <p class="muted">Priser du har skrevet, bliver lagt i budgettet.</p></div>`:''}
   ${gemteListerKort(ikke)}`;
-},
-lager(){
-  const idag=new Date();idag.setHours(0,0,0,0);
-  const s=[...D.lager].sort((a,b)=>(a.udlob||'9999').localeCompare(b.udlob||'9999')||a.navn.localeCompare(b.navn,'da'));
-  return `<h2>Lager</h2>
-  <div class="card"><div class="row"><input class="grow" id="nylager" placeholder="Fx 500 g pasta"><label style="margin:0">Holdbar til</label><input type="date" id="nyudlob"><button class="b" onclick="tilfojLager()">Tilføj</button></div>
-  <div class="row" style="margin-top:10px"><label class="b" style="flex:1;text-align:center;cursor:pointer;margin:0;color:#fff;padding:10px 16px;border-radius:14px">🧾 Foto af kvittering<input type="file" accept="image/*" capture="environment" hidden onchange="kvitteringTilLager(this)"></label></div>
-  <div id="lstatus" class="muted" style="margin-top:6px"></div></div>
-  <div class="card"><ul class="list">${s.length?s.map(x=>{const dage=x.udlob?Math.round((new Date(x.udlob)-idag)/864e5):null;const soon=dage!=null&&dage<=3;
-    return `<li class="${soon?'soon':''}"><span class="n">${esc(ingTekst(x))}</span>
-    <span class="exp muted">${x.udlob?(dage<0?'Udløbet':dage===0?'Udløber i dag':'Holdbar til '+new Date(x.udlob).toLocaleDateString('da-DK',{day:'numeric',month:'short'})):''}</span>
-    <button class="l" onclick="brugLager('${x.id}')">Brugt</button><button class="x" title="Slet" onclick="sletLager('${x.id}')">🗑️</button></li>`}).join(''):'<li class="empty" style="justify-content:center">Lageret er tomt.</li>'}</ul></div>
-  ${kanLave()}
-  <p class="muted">Varer der udløber inden for 3 dage, er farvet.</p>`;
 },
 budget(){
   const md=budgetMd,erNu=md===iso(new Date()).slice(0,7);
@@ -530,7 +511,7 @@ function vis(){
   document.querySelectorAll('#nav button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===side));
   document.getElementById('main').innerHTML=(side!=='forside'?banner(side):'')+SIDER[side]();
   const s=document.getElementById('soeg');if(s){s.oninput=()=>{window._q=s.value;const p=s.selectionStart;vis();const n=document.getElementById('soeg');n.focus();n.setSelectionRange(p,p)}}
-  [['nyvare',tilfojVare],['nylager',tilfojLager],['ubelob',tilfojUdgift],['ibelob',tilfojInd],['hurtig',hurtigTekst],['fbelob',tilfojFast]].forEach(([i,f])=>{const e=document.getElementById(i);if(e)e.onkeydown=ev=>{if(ev.key==='Enter')f()}});
+  [['nyvare',tilfojVare],['ubelob',tilfojUdgift],['ibelob',tilfojInd],['hurtig',hurtigTekst],['fbelob',tilfojFast]].forEach(([i,f])=>{const e=document.getElementById(i);if(e)e.onkeydown=ev=>{if(ev.key==='Enter')f()}});
 }
 document.querySelectorAll('#nav button[data-p]').forEach(b=>b.onclick=()=>{if(b.dataset.p==='indstil'){visIndstillinger();return}side=b.dataset.p;localStorage.setItem(KEY+'-side',side);vis();scrollTo(0,0)});
 
@@ -542,28 +523,23 @@ function visOpskrift(oid,p){
   const o=D.opskrifter.find(x=>x.id===oid);if(!o)return;
   p=p||o.portioner||4;visPort=p;const niv=(window._niv||{})[o.id]||0,vr=variant(o.ing.map(i=>skal(i,o,p)),niv),ing=vr.ing,mt=match(o);
   const dage=[...Array(7)].map((_,k)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+k);return d});
-  dlgin.innerHTML=`${o.foto?`<div class="dfoto" style="background-image:url(${o.foto})"></div>`:''}<h2>${esc(o.navn)}</h2>
-  <div>${o.tid?`<span class="tag">⏱️ ${o.tid} min</span>`:''}${(o.tags||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${D.lager.length&&!udenLager()?`<span class="tag">🥫 Du har ${mt.har}/${mt.af}</span>`:''}</div>
+  dlgin.innerHTML=`${o.foto?`<div class="dfoto" style="background-image:url(${o.foto})"></div>${typeof FOTO_KILDE==='object'&&FOTO_KILDE[o.foto]?`<p class="muted" style="font-size:13px;margin:4px 0 0">Foto: <a href="${esc(FOTO_KILDE[o.foto][2])}" target="_blank" rel="noopener">${esc(FOTO_KILDE[o.foto][0])}</a> · ${esc(FOTO_KILDE[o.foto][1])} (gjort mindre)</p>`:''}`:''}<h2>${esc(o.navn)}</h2>
+  <div>${o.tid?`<span class="tag">⏱️ ${o.tid} min</span>`:''}${(o.tags||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
   ${o.portioner?`<div class="port" style="margin-top:12px"><button class="l" onclick="visOpskrift('${o.id}',${Math.max(1,p-1)})">−</button><input type="number" min="1" max="50" inputmode="numeric" value="${p}" style="width:76px;text-align:center;font-weight:800" onchange="visOpskrift('${o.id}',Math.max(1,Math.min(50,parseInt(this.value)||1)))"><b>personer</b><button class="l" onclick="visOpskrift('${o.id}',${p+1})">+</button></div>`:''}
   ${prisNivKort(o,niv,vr)}
-  ${(()=>{const har=ing.filter(i=>iLager(i.navn)),mangler=ing.filter(i=>!iLager(i.navn)),pr=prisOverslag(mangler.length?mangler:ing,p);
+  ${(()=>{const har=ing.filter(i=>harAltid(i.navn)),mangler=ing.filter(i=>!harAltid(i.navn)),pr=prisOverslag(mangler.length?mangler:ing,p);
    return `<div class="infobar"><span>⏱️ <b>${o.tid?o.tid+' min':'–'}</b><br><small>tid</small></span><span>👥 <b>${p}</b><br><small>personer</small></span><span>💰 <b>${pr.sum?'ca. '+kr(pr.sum):caPris(o,p)?'ca. '+kr(caPris(o,p)):'?'}</b><br><small>${pr.sum?'at købe':caPris(o,p)?'ca. pris':'ingen priser endnu'}</small></span></div>
    ${pr.sum?`<p class="muted" style="font-size:13px;margin:4px 0 0">Det er ca. prisen for ${pr.n} af de ${pr.af} varer, du skal købe – hele pakker, ud fra de priser, du selv har skrevet. Du får rester med hjem til næste gang.</p>`:caPris(o,p)?`<p class="muted" style="font-size:13px;margin:4px 0 0">Ca. pris for ${p} ${p===1?'person':'personer'} ud fra vejledende discountpriser. I butikken kan det koste mere, fordi man køber hele pakker. Skriv dine egne priser på indkøb, så bliver prisen mere præcis.</p>`:`<p class="muted" style="font-size:13px;margin:4px 0 0">Skriv priser på dine indkøb, så regner appen prisen ud her. Jeg gætter aldrig priser.</p>`}
    ${mangler.length?`<h3>🛒 Du mangler (${mangler.length})</h3><ul class="ingl">${mangler.map(i=>`<li>▫️ ${esc(ingTekst(i))} <a class="tilbud" href="https://etilbudsavis.dk/soeg/${encodeURIComponent(i.navn)}" target="_blank" rel="noopener">tilbud ↗</a></li>`).join('')}</ul>`:''}
-   ${har.length?`<h3>✅ ${udenLager()?'Det regner vi med, du har':'Du har på lager'} (${har.length})</h3><ul class="ingl">${har.map(i=>`<li>✅ ${esc(ingTekst(i))}</li>`).join('')}</ul>`:''}`})()}
+   ${har.length?`<h3>✅ Det regner vi med, du har (${har.length})</h3><ul class="ingl">${har.map(i=>`<li>✅ ${esc(ingTekst(i))}</li>`).join('')}</ul>`:''}`})()}
   ${o.trin&&o.trin.length?`<h3>Sådan gør du</h3><ol class="trin">${o.trin.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:o.frem?`<h3>Sådan gør du</h3><div style="white-space:pre-wrap">${esc(o.frem)}</div>`:''}
-  <div class="row" style="margin-top:16px"><button class="b" onclick="opskriftTilIndkob('${o.id}')">🛒 Læg det, jeg mangler, i indkøbslisten</button><button class="b" onclick="document.getElementById('vdag').hidden=false">📅 På madplan</button><button class="b" onclick="lavRet('${o.id}')">👩‍🍳 Jeg har lavet den${udenLager()?'':' (træk fra lager)'}</button></div>
+  <div class="row" style="margin-top:16px"><button class="b" onclick="opskriftTilIndkob('${o.id}')">🛒 Læg det, jeg mangler, i indkøbslisten</button><button class="b" onclick="document.getElementById('vdag').hidden=false">📅 På madplan</button><button class="b" onclick="lavRet('${o.id}')">👩‍🍳 Jeg har lavet den</button></div>
   <div id="vdag" hidden><p class="muted" style="margin:10px 0 6px">Hvilken dag?</p><div class="chips">${dage.map(d=>`<button class="chip" onclick="setPlan('${iso(d)}','opskrift','${o.id}');dlg.close();toast(((D.opskrifter.find(x=>x.id==='${o.id}')||{}).navn||'Retten')+' er sat på ${d.toLocaleDateString('da-DK',{weekday:'long'})}')">${d.toLocaleDateString('da-DK',{weekday:'short',day:'numeric'})}</button>`).join('')}</div></div>
   <div class="row" style="margin-top:10px"><button class="l" id="laesknap" onclick="laesOp('${o.id}')">🔊 Læs op</button><button class="l" onclick="del('opskrift:${o.id}')">📤 Del</button><button class="l" onclick="sletOpskrift('${o.id}')">Slet</button><button class="l" onclick="dlg.close()">Luk</button></div>
-  <p class="muted" style="font-size:13px">${udenLager()?'':'✅ = det har du på lager. '}Salt, peber og vand regner vi med, at du har.</p>`;
+  <p class="muted" style="font-size:13px">Salt, peber og vand regner vi med, at du har.</p>`;
   if(!dlg.open)dlg.showModal();
 }
-function lavRet(oid){
-  const o=D.opskrifter.find(x=>x.id===oid);if(!o)return;const s=snap();let n=0;
-  variant(o.ing.map(i=>skal(i,o,visPort||o.portioner)),(window._niv||{})[o.id]||0).ing.forEach(i=>{const l=iLager(i.navn);if(!l||l.basis)return;n++;
-    if(l.maengde==null){D.lager=D.lager.filter(x=>x!==l);return}if(i.maengde==null)return;const a=base(l),b=base(i);if(a.k!==b.k)return;const rest=(a.v-b.v)/(ENH[l.enhed]?ENH[l.enhed][1]:1);if(rest<=0.0001)D.lager=D.lager.filter(x=>x!==l);else l.maengde=Math.round(rest*100)/100});
-  save();dlg.close();vis();toast(n?'Velbekomme! '+n+' varer er trukket fra lageret 😋':'Velbekomme! 😋',n?fortrydTil(s):null);
-}
+function lavRet(oid){dlg.close();toast('Velbekomme! 😋',null)}
 function redigerOpskrift(oid,forslag){
   const o=D.opskrifter.find(x=>x.id===oid)||forslag||{navn:'',portioner:'',ing:[],frem:''};
   dlgin.innerHTML=`<h2>${oid?'Ret opskrift':'Ny opskrift'}</h2>
@@ -586,7 +562,7 @@ function gemOpskrift(oid){
   save();dlg.close();vis();toast('Opskriften er gemt');
 }
 function sletOpskrift(oid){const s=snap();if(erStd(oid))D.stdSlettet.push(oid);D.opskrifter=D.opskrifter.filter(x=>x.id!==oid);save();dlg.close();vis();toast('Opskriften er slettet',fortrydTil(s))}
-function opskriftTilIndkob(oid){const s=snap();const o=D.opskrifter.find(x=>x.id===oid);const n=tilIndkob(variant(o.ing.map(i=>skal(i,o,visPort||o.portioner)),(window._niv||{})[o.id]||0).ing);save();dlg.close();vis();toast(n?n+' varer lagt på indkøbslisten':(udenLager()?'Der er ikke noget at købe':'Du har det hele på lageret'),n?fortrydTil(s):null)}
+function opskriftTilIndkob(oid){const s=snap();const o=D.opskrifter.find(x=>x.id===oid);const n=tilIndkob(variant(o.ing.map(i=>skal(i,o,visPort||o.portioner)),(window._niv||{})[o.id]||0).ing);save();dlg.close();vis();toast(n?n+' varer lagt på indkøbslisten':'Der er ikke noget at købe',n?fortrydTil(s):null)}
 
 // Madplan
 function skiftUge(n){ugeStart.setDate(ugeStart.getDate()+7*n);vis()}
@@ -595,7 +571,7 @@ function ugeTilIndkob(){
   const s=snap();let ings=[];
   for(let i=0;i<7;i++){const d=new Date(ugeStart);d.setDate(d.getDate()+i);const v=D.madplan[iso(d)];if(v&&v.opskrift){const o=D.opskrifter.find(x=>x.id===v.opskrift);if(o)ings=ings.concat(o.ing.map(x=>({...x})))}}
   if(!ings.length){toast('Vælg opskrifter i ugen først');return}
-  const n=tilIndkob(ings);save();toast(n?n+' varer lagt på indkøbslisten':(udenLager()?'Der er ikke noget at købe':'Du har det hele på lageret'),n?fortrydTil(s):null);
+  const n=tilIndkob(ings);save();toast(n?n+' varer lagt på indkøbslisten':'Der er ikke noget at købe',n?fortrydTil(s):null);
 }
 
 // Indkøb
@@ -603,18 +579,12 @@ function tilfojVare(){const e=document.getElementById('nyvare');if(!e.value.trim
 function kobt(vid,v){D.indkob.find(x=>x.id===vid).kobt=v;save();vis()}
 function setPris(vid,v){const x=D.indkob.find(y=>y.id===vid);x.pris=v===''?null:parseFloat(v);if(x.pris>0){D.priser[norm(x.navn)]=x.pris;const b=(D.indstil.butik||'').trim();if(b)husk(x.navn,b,x.pris)}save()}
 function sletVare(vid){const s=snap();D.indkob=D.indkob.filter(x=>x.id!==vid);save();vis();toast('Varen er slettet',fortrydTil(s))}
-function kobtTilLager(){
+function kobtTilBudget(){
   const s=snap();const k=D.indkob.filter(x=>x.kobt);let sum=0;
-  k.forEach(x=>{if(udenLager()){if(x.pris){sum+=x.pris;D.priser[norm(x.navn)]=x.pris}return}const l=D.lager.find(y=>sammeNavn(y.navn,x.navn)&&y.enhed===x.enhed);
-    if(l&&l.maengde!=null&&x.maengde!=null)l.maengde+=x.maengde;else if(!l)D.lager.push({id:id(),navn:x.navn,maengde:x.maengde,enhed:x.enhed,udlob:''});
-    if(x.pris){sum+=x.pris;D.priser[norm(x.navn)]=x.pris}});
+  k.forEach(x=>{if(x.pris){sum+=x.pris;D.priser[norm(x.navn)]=x.pris}});
   if(sum)D.budget.udgifter.push({id:id(),dato:iso(new Date()),tekst:'Indkøb ('+k.length+' varer)',belob:sum});
-  D.indkob=D.indkob.filter(x=>!x.kobt);save();vis();toast(k.length+(udenLager()?' varer er købt':' varer flyttet til lager')+(sum?' · '+kr(sum)+' i budget':''),fortrydTil(s));
+  D.indkob=D.indkob.filter(x=>!x.kobt);save();vis();toast(k.length+(k.length===1?' vare er købt':' varer er købt')+(sum?' · '+kr(sum)+' i budget':''),fortrydTil(s));
 }
-
-// Lager
-function tilfojLager(){const e=document.getElementById('nylager');if(!e.value.trim())return;D.lager.push({id:id(),...parseIng(e.value),udlob:document.getElementById('nyudlob').value});save();vis();document.getElementById('nylager').focus()}
-function brugLager(lid){const s=snap();D.lager=D.lager.filter(x=>x.id!==lid);save();vis();toast('Fjernet fra lager',fortrydTil(s))}
 
 // ---------- Huskeliste til budgettet (version 54) ----------
 // Kilde: Forbrugerrådet Tænk, »Husk disse budgetposter, når du lægger budget« (6. juni 2025)
@@ -681,18 +651,8 @@ function retMaal(gid){const g=D.budget.maal.find(x=>x.id===gid);if(!g)return;
   <div class="row" style="margin-top:14px"><button class="b" style="flex:1" onclick="gemMaal('${gid}')">✓ Gem</button><button class="l" onclick="dlg.close()">Annullér</button></div>`;dlg.showModal()}
 function gemMaal(gid){const g=D.budget.maal.find(x=>x.id===gid);if(!g)return;const n=document.getElementById('rmnavn').value.trim(),b=tal('rmbelob');if(!n||!b){alert('Skriv navn og beløb');return}const s=snap();g.navn=n;g.maal=b;g.emoji=maalEmoji(n);save();dlg.close();vis();toast('Sparemålet er gemt',fortrydTil(s))}
 function sletMaal(gid){const p=D.budget.maal.find(y=>y.id===gid);if(!sikker(p&&p.navn))return;const s=snap();D.budget.maal=D.budget.maal.filter(x=>x.id!==gid);save();vis();toast('Sparemålet er slettet',fortrydTil(s))}
-// Lager -> opskrifter
-function kanLave(){
-  if(!D.lager.length)return '';
-  const idag=new Date();idag.setHours(0,0,0,0);const snart=D.lager.filter(x=>x.udlob&&(new Date(x.udlob)-idag)/864e5<=3);
-  const l=D.opskrifter.map(o=>({o,m:match(o),s:snart.some(v=>o.ing.some(i=>iLager(i.navn)===v))})).filter(x=>x.m.har>0&&(x.m.pct>=.5||x.s)).sort((a,b)=>(b.s-a.s)||(b.m.pct-a.m.pct)).slice(0,6);
-  if(!l.length)return '';
-  return `<div class="card"><b>👩‍🍳 Det kan du lave med det, du har</b><div class="mini">${l.map(x=>`<button class="minikort" onclick="visOpskrift('${x.o.id}')"><span class="rfoto ${x.o.foto?'':'tom'}" ${x.o.foto?`style="background-image:url(${x.o.foto})"`:''}>${x.o.foto?'':'🍽️'}</span><b>${esc(x.o.navn)}</b><span class="muted">${x.s?'⏰ Brug det, der udløber · ':''}✅ ${x.m.har}/${x.m.af}</span></button>`).join('')}</div></div>`;
-}
 function forsideTips(){
   const idag=new Date();idag.setHours(0,0,0,0);
-  const snart=udenLager()?[]:D.lager.filter(x=>x.udlob&&(new Date(x.udlob)-idag)/864e5<=3);
-  if(snart.length){const o=D.opskrifter.find(o=>snart.some(v=>o.ing.some(i=>iLager(i.navn)===v)));return `<div class="card" style="margin-top:14px"><b>⏰ ${esc(snart[0].navn)} udløber snart</b>${o?`<div class="row" style="margin-top:8px"><span style="flex:1">Lav <b>${esc(o.navn)}</b> – så bliver intet smidt ud.</span><button class="b" onclick="visOpskrift('${o.id}')">Se retten</button></div>`:''}</div>`}
   if(!D.madplan[iso(new Date())])return `<div class="card" style="margin-top:14px"><div class="row"><span style="flex:1">🧺 Har du noget i køleskabet? Skriv hvad, og find en ret.</span><button class="b" onclick="visHarDialog()">Hvad kan jeg lave?</button></div></div><div class="card"><div class="row"><span style="flex:1">🤔 Ved du ikke, hvad du skal spise? Lad appen foreslå ugens mad.</span><button class="b" onclick="gaaTil('madplan');foreslaaUge()">✨ Foreslå</button></div></div>`;
   return '';
 }
@@ -800,15 +760,15 @@ function importer(inp){const f=inp.files[0];if(!f)return;f.text().then(tx=>{let 
 
 // Forside med fotoknapper (version 8)
 const KUN_DELE=['budget','opskrifter','madplan','indkob'];
-const FOTO={budget:['fotos/budget.jpg','💰','Budget'],opskrifter:['fotos/opskrifter.jpg','📖','Opskrifter'],madplan:['fotos/madplan.jpg','📅','Madplan'],indkob:['fotos/indkob.jpg','🛒','Indkøb'],lager:['fotos/lager.jpg','🥫','Lager']};
+const FOTO={budget:['fotos/budget.jpg','💰','Budget'],opskrifter:['fotos/opskrifter.jpg','📖','Opskrifter'],madplan:['fotos/madplan.jpg','📅','Madplan'],indkob:['fotos/indkob.jpg','🛒','Indkøb']};
 function gaaTil(p){if(typeof styringMaa==='function'&&!styringMaa(p)){styringIkke(p);return}side=p;localStorage.setItem(KEY+'-side',p);vis();scrollTo(0,0)}
 function banner(p){const f=FOTO[p];return f?`<div class="banner" style="background-image:url(${knapFoto(p)})"><span>${f[1]} ${f[2]}</span><button class="tskift bskift" title="Skift billede" onclick="vaelgKnapFoto('${p}')">🖼️ Skift</button></div>`:''}
 SIDER.forside=function(){
   const nu=new Date(),md=iso(nu).slice(0,7),idag=new Date(nu);idag.setHours(0,0,0,0);
   const plan=D.madplan[iso(nu)]||{},ret=plan.opskrift?(D.opskrifter.find(o=>o.id===plan.opskrift)||{}).navn:plan.tekst;
-  const snart=D.lager.filter(x=>x.udlob&&(new Date(x.udlob)-idag)/864e5<=3).length,paaListe=D.indkob.filter(x=>!x.kobt).length;
+  const paaListe=D.indkob.filter(x=>!x.kobt).length;
   const b=budgetTal(md);
-  const info={budget:b.ind?'Tilbage: '+kr(b.tilbage):'Skriv din løn ind',opskrifter:D.opskrifter.length?D.opskrifter.length+' opskrifter':'Gem din første ret',madplan:ret?'I dag: '+ret:'Hvad skal du spise i dag?',indkob:paaListe?paaListe+' ting på listen':'Listen er tom',lager:D.lager.length?D.lager.length+' varer'+(snart?' · '+snart+' udløber snart':''):'Hvad har du derhjemme?'};
+  const info={budget:b.ind?'Tilbage: '+kr(b.tilbage):'Skriv din løn ind',opskrifter:D.opskrifter.length?D.opskrifter.length+' opskrifter':'Gem din første ret',madplan:ret?'I dag: '+ret:'Hvad skal du spise i dag?',indkob:paaListe?paaListe+' ting på listen':'Listen er tom'};
   info.kalender=kalInfo();if(typeof motionInfo==='function')info.motion=motionInfo();if(typeof spilInfo==='function')info.spil=spilInfo();const h=nu.getHours(),hilsen=h<10?'Godmorgen':h<17?'Hej':'Godaften';
   return `<div class="fhero" style="background-image:url('${valgtFoto()}')"><div><div class="fh1">${hilsen} 👋</div><div class="fh2">Hvad skal vi i dag?</div></div></div>
   ${typeof styringForside==='function'?styringForside():''}
@@ -824,60 +784,6 @@ SIDER.motion=()=>typeof motionSide==='function'?motionSide():'';
 SIDER.spil=()=>typeof spilSide==='function'?spilSide():'';
 // ---------- Pris ud fra egne priser (version 10) ----------
 function prisOverslag(ing,p){let sum=0,n=0;ing.forEach(i=>{const pr=D.priser[norm(i.navn)];if(pr){sum+=pr;n++}});return{sum:Math.round(sum),n,af:ing.length}}
-// ---------- Scan stregkode -> lager (Open Food Facts, gratis) ----------
-function hentZXing(){return window.ZXingBrowser?Promise.resolve():new Promise((ok,fejl)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js';s.onload=ok;s.onerror=()=>fejl(new Error('net'));document.head.appendChild(s)})}
-let scanStop=null;
-async function scanStregkode(maal){window._scanMaal=maal||'lager';
-  dlgin.innerHTML=`<h2>📷 Scan stregkode</h2><p class="muted" style="margin-top:-6px">Hold stregkoden på varen foran kameraet.</p><video id="scanvid" playsinline muted style="width:100%;border-radius:16px;background:#000;max-height:50vh"></video><div id="scanstat" class="muted" style="margin:8px 0">Starter kameraet…</div>
-  <div class="row"><input id="scankode" class="grow" inputmode="numeric" placeholder="…eller skriv tallene under stregkoden"><button class="b" onclick="slaaOp(document.getElementById('scankode').value)">Søg</button></div>
-  <div class="row" style="margin-top:10px"><button class="l" style="flex:1" onclick="stopScan();dlg.close()">Luk</button></div>`;
-  dlg.showModal();
-  const vid=document.getElementById('scanvid'),st=document.getElementById('scanstat');
-  try{
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('kamera');
-    if('BarcodeDetector' in window){
-      const strom=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});vid.srcObject=strom;await vid.play();st.textContent='Leder efter stregkode…';
-      const bd=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});let kor=true;scanStop=()=>{kor=false;strom.getTracks().forEach(x=>x.stop())};
-      const loop=async()=>{if(!kor)return;try{const r=await bd.detect(vid);if(r.length){stopScan();slaaOp(r[0].rawValue);return}}catch(e){}requestAnimationFrame(loop)};loop();
-    }else{
-      await hentZXing();st.textContent='Leder efter stregkode…';
-      const ctrl=await new ZXingBrowser.BrowserMultiFormatReader().decodeFromConstraints({video:{facingMode:'environment'}},vid,(res)=>{if(res){stopScan();slaaOp(res.getText())}});
-      scanStop=()=>ctrl.stop();
-    }
-  }catch(e){st.textContent=e.message==='net'?'Scanneren kræver internet første gang. Du kan skrive tallene herunder.':'Kameraet kunne ikke starte. Giv lov til kameraet, eller skriv tallene under stregkoden.'}
-}
-function stopScan(){if(scanStop){try{scanStop()}catch(e){}scanStop=null}}
-async function slaaOp(kode){
-  kode=String(kode||'').replace(/\D/g,'');const st=document.getElementById('scanstat');if(kode.length<8){if(st)st.textContent='Skriv hele tallet under stregkoden (8–13 cifre).';return}
-  if(st)st.textContent='Slår varen op…';
-  try{
-    const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+kode+'.json?fields=product_name,product_name_da,brands,quantity').then(r=>r.json());
-    const p=r.product||{},navn=(p.product_name_da||p.product_name||'').trim();
-    if(!navn){if(st)st.textContent='Varen ('+kode+') findes ikke i Open Food Facts endnu. Skriv navnet selv i feltet.';dlg.close();const mal=window._scanMaal==='indkob'?'indkob':'lager';gaaTil(mal);document.getElementById(mal==='indkob'?'nyvare':'nylager').focus();toast('Varen blev ikke fundet – skriv navnet selv');return}
-    const tekst=((p.quantity?p.quantity.replace(/\s+/g,' ').replace(/\s*[e℮]\s*$/,'')+' ':'')+navn+(p.brands?' ('+p.brands.split(',')[0].trim()+')':'')).trim();
-    if(window._scanMaal==='indkob'){vareFraScan(navn,tekst);return}
-    dlg.close();gaaTil('lager');const e=document.getElementById('nylager');e.value=tekst;e.focus();document.getElementById('lstatus').textContent='Fundet: '+tekst+'. Tjek det, og tryk Tilføj.';
-  }catch(e){if(st)st.textContent='Kunne ikke slå varen op. Er du på internettet?'}
-}
-// ---------- Kvittering -> lager ----------
-async function kvitteringTilLager(inp){
-  const fl=inp.files[0];if(!fl)return;const st=document.getElementById('lstatus');st.textContent='Læser kvitteringen… (første gang tager det lidt længere)';
-  try{
-    await hentTesseract();
-    const r=await Tesseract.recognize(fl,'dan',{logger:m=>{if(m.status==='recognizing text')st.textContent='Læser kvitteringen… '+Math.round(m.progress*100)+' %'}});
-    const linjer=r.data.text.split('\n').map(l=>l.trim()).filter(Boolean);
-    const varer=[];for(const l of linjer){if(/(total|i alt|ialt|at betale|moms|kort|byttepenge|rabat|dankort|visa|mastercard|kvittering|cvr|tlf|bon|subtotal)/i.test(l))continue;
-      const m=l.match(/^(.*?[a-zæøå]{2,}.*?)\s+(-?\d{1,4}[,.]\d{2})\s*$/i);if(m){const navn=m[1].replace(/[^a-zæøå0-9 %\-]/gi,' ').replace(/\s+/g,' ').trim();if(navn.length>=2)varer.push({navn:navn.charAt(0).toUpperCase()+navn.slice(1).toLowerCase(),pris:parseFloat(m[2].replace(',','.'))})}}
-    st.textContent='';
-    if(!varer.length){toast('Jeg kunne ikke finde varer på billedet. Prøv et skarpere billede.');return}
-    dlgin.innerHTML=`<h2>🧾 Varer fra kvitteringen</h2><p class="muted" style="margin-top:-6px">Fjern fluebenet ved det, der ikke skal på lager. Du kan rette navnene.</p>
-    <ul class="ingl">${varer.map((v,i)=>`<li class="row" style="flex-wrap:nowrap"><input type="checkbox" checked id="kv${i}" style="width:22px;height:22px"><input id="kn${i}" value="${esc(v.navn)}" style="flex:1"><span class="muted">${kr(v.pris)}</span></li>`).join('')}</ul>
-    <div class="row" style="margin-top:12px"><button class="b" style="flex:1" id="kvok">🥫 Læg på lager</button><button class="l" onclick="dlg.close()">Annullér</button></div>`;
-    dlg.showModal();
-    document.getElementById('kvok').onclick=()=>{const s=snap();let n=0;varer.forEach((v,i)=>{if(!document.getElementById('kv'+i).checked)return;const navn=document.getElementById('kn'+i).value.trim();if(!navn)return;D.lager.push({id:id(),navn,maengde:null,enhed:'',udlob:''});if(v.pris>0)D.priser[norm(navn)]=v.pris;n++});save();dlg.close();vis();toast(n+' varer lagt på lager 🥫',fortrydTil(s))};
-  }catch(e){st.textContent=e.message==='net'?'Kræver internet første gang.':'Billedet kunne ikke læses. Prøv et skarpere billede.'}
-}
-
 // ---------- Gem sikkert på mobilen (version 11) ----------
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()}).catch(()=>{});
 (function autoKopi(){try{const k=KEY+'-auto-'+iso(new Date());if(!localStorage.getItem(k)){localStorage.setItem(k,tilGem());Object.keys(localStorage).filter(x=>x.startsWith(KEY+'-auto-')).sort().reverse().slice(3).forEach(x=>localStorage.removeItem(x))}}catch(e){}})();
@@ -894,7 +800,6 @@ function visAutoKopier(){
   if(!dlg.open)dlg.showModal();
 }
 function gendan(k){if(!confirm('Vil du gå tilbage til kopien? Du kan fortryde bagefter.'))return;const s=snap();D=JSON.parse(localStorage.getItem(k));flet();save();if(window.brugFoto)brugFoto();dlg.close();vis();toast('Kopien er gendannet',fortrydTil(s))}
-function sletLager(lid){const s=snap();D.lager=D.lager.filter(x=>x.id!==lid);save();vis();toast('Slettet fra lager 🗑️',fortrydTil(s))}
 function rydDag(k){const s=snap();delete D.madplan[k];save();vis();toast('Dagen er ryddet 🗑️',fortrydTil(s))}
 // Stryg til venstre for at slette
 (function(){let x0=0,y0=0,li=null;const m=document.getElementById('main');
@@ -966,7 +871,7 @@ function gemRet(type,pid){
 // ---------- Hvad kan jeg få for pengene? (version 18) ----------
 function retPris(o,p){ // ud fra egne priser – hele pakker af det, man mangler
   const gange=Math.max(1,Math.ceil(p/(o.portioner||4)));let sum=0,ukendt=0,mangler=0;
-  o.ing.forEach(i=>{const n=norm(i.navn);if(BASIS.includes(n))return;if(iLager(i.navn))return;mangler++;const pr=D.priser[n];if(pr)sum+=pr*gange;else ukendt++});
+  o.ing.forEach(i=>{const n=norm(i.navn);if(BASIS.includes(n))return;mangler++;const pr=D.priser[n];if(pr)sum+=pr*gange;else ukendt++});
   return{sum:Math.round(sum),ukendt,mangler};
 }
 function visPengeDialog(){
@@ -994,7 +899,7 @@ function lavPengePlan(){
    <h3>Forslag til ${dage} ${dage===1?'dag':'dage'}</h3>
    <ul class="ingl">${valg.map((k,i)=>`<li class="row" style="flex-wrap:nowrap"><span class="muted" style="width:52px">Dag ${i+1}</span><a href="#" style="flex:1;color:inherit;font-weight:700" onclick="event.preventDefault();visOpskrift('${k.o.id}',${pers})">${esc(k.o.navn)}</a><span style="font-size:13px;text-align:right">${k.mangler===0?'✅ du har alt':(k.sum?'ca. '+kr(k.sum):'')+(k.ukendt?`<br><span class="muted">${k.ukendt} uden pris</span>`:'')}</span></li>`).join('')}</ul>
    <p style="font-weight:700;margin:10px 0 4px">Kendte udgifter: ca. ${kr(total)} af ${kr(belob)}</p>
-   <p class="muted" style="font-size:13px;margin:0">${antalPriser?`Prisen er regnet ud fra ${antalPriser} priser, du selv har skrevet (hele pakker). ${ukendte?ukendte+' varer har ingen pris endnu, så de er ikke talt med.':''}`:'Appen kender ingen priser endnu, så den har valgt retter, der bruger '+(udenLager()?'':'det, du har på lager, og ')+'billige basisvarer. Skriv priser i Indkøb, så bliver forslaget mere præcist.'} Jeg gætter aldrig priser.</p>
+   <p class="muted" style="font-size:13px;margin:0">${antalPriser?`Prisen er regnet ud fra ${antalPriser} priser, du selv har skrevet (hele pakker). ${ukendte?ukendte+' varer har ingen pris endnu, så de er ikke talt med.':''}`:'Appen kender ingen priser endnu, så den har valgt retter, der bruger billige basisvarer. Skriv priser i Indkøb, så bliver forslaget mere præcist.'} Jeg gætter aldrig priser.</p>
    <div class="row" style="margin-top:12px"><button class="b" style="flex:1" onclick="pengeTilMadplan(${pers})">📅 Sæt på madplan</button><button class="b" style="flex:1" onclick="pengeTilIndkob(${pers})">🛒 Det, jeg mangler, i indkøb</button></div>`;
 }
 function pengeTilMadplan(pers){const s=snap();(window._pengeValg||[]).forEach((oid,i)=>{const d=new Date();d.setDate(d.getDate()+i);D.madplan[iso(d)]={opskrift:oid}});save();dlg.close();gaaTil('madplan');toast('Retterne er sat på madplanen 📅',fortrydTil(s))}
@@ -1002,7 +907,7 @@ function pengeTilIndkob(pers){const s=snap();let n=0;(window._pengeValg||[]).for
 // ---------- Hjælp under Opskrifter ----------
 function visOpskriftHjaelp(){
   const afsnit=[
-   ['📖 Sådan bruger du opskrifterne',['Tryk på en ret for at se ingredienser og trin.','Skriv antal personer i feltet – så regnes mængderne om.','✅ betyder, at du har varen på Lager. Resten står under »Du mangler«.','»Læg det, jeg mangler, i indkøbslisten« sender kun det, du ikke har.','»Jeg har lavet den« trækker varerne fra dit lager.','Brug filtrene øverst: Dansk, Vegetar, Hurtig, Kan laves nu og kategorierne.','»💰 Hvad kan jeg få for pengene?« foreslår retter til dit budget.']],
+   ['📖 Sådan bruger du opskrifterne',['Tryk på en ret for at se ingredienser og trin.','Skriv antal personer i feltet – så regnes mængderne om.','Det, du skal købe, står under »Du mangler«.','»Læg det, jeg mangler, i indkøbslisten« lægger varerne på listen.','Brug filtrene øverst: Dansk, Vegetar, Hurtig og kategorierne.','»💰 Hvad kan jeg få for pengene?« foreslår retter til dit budget.']],
    ['👩‍🍳 Gode råd i køkkenet',['Læs hele opskriften, før du starter.','Find alle ting frem og skær grøntsagerne ud, før du tænder for komfuret.','Smag til undervejs – salt kan altid komme i, men ikke tages ud.','Kød er gennemstegt, når saften er klar og kødet ikke er rødt i midten. Kylling skal altid være helt gennemstegt.','Pasta: brug rigeligt vand med salt, og gem lidt kogevand til sovsen.','Ris: 1 dl ris giver ca. 1 portion. Lad dem trække med låg på til sidst.','Vask hænder og skærebræt efter rå kylling og kød.']],
    ['💰 Spar penge på mad',['Lav en madplan, før du handler – og hold dig til listen.','Køb ind efter tilbud, og byg ugens mad op omkring dem.','Lav dobbelt portion, og frys resten til en travl dag.','Brug rester: biksemad, stegte ris, æggekage og suppe er gode til det.','Linser, bønner, kikærter og æg er billigt protein.','Sammenlign kiloprisen – store pakker er ikke altid billigst.','Butikkens egne mærker er tit lige så gode og billigere.']],
    ['⚖️ Mål og vægt',['1 spsk (spiseske) = 15 ml','1 tsk (teske) = 5 ml','1 dl = 100 ml','1 dl hvedemel ≈ 60 g','1 dl sukker ≈ 85 g','1 dl ris ≈ 85 g','1 fed hvidløg er et lille stykke af et helt hvidløg']],
@@ -1016,7 +921,7 @@ function visOpskriftHjaelp(){
 // ---------- Indstillinger, oplæsning og foto af opskrift (version 19) ----------
 const STR={lille:.9,normal:1,stor:1.15,kaempe:1.3,ekstra:1.45},FONTE={rund:'',klassisk:'Georgia,"Times New Roman",serif',enkel:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',laese:'Verdana,Tahoma,"Trebuchet MS",sans-serif'};
 const TEMAER={solnedgang:['Solnedgang','#ff8a3d','#e8364f','#e8553e','#ffe7df','#fff6ef'],mynte:['Mynte','#10b981','#06b6d4','#0fa968','#e4f7ee','#f2f7f4'],hav:['Hav','#3b82f6','#06b6d4','#2563eb','#e0edff','#f2f7ff'],lilla:['Lilla','#a855f7','#ec4899','#9333ea','#f3e8ff','#faf5ff'],skov:['Skov','#65a30d','#15803d','#4d7c0f','#ecfccb','#f7fbef'],kaffe:['Kaffe','#a16207','#78350f','#92400e','#fef3c7','#fbf7f0'],nat:['Nat','#475569','#0f172a','#334155','#e2e8f0','#f1f5f9'],slik:['Slik','#f472b6','#fb923c','#db2777','#fce7f3','#fff5fa'],gul:['Gul','#eab308','#d97706','#a16207','#fef9c3','#fffdf0'],moerkegroen:['Mørkegrøn','#166534','#14532d','#15803d','#dcfce7','#f3faf5']};
-const BAGGRUNDE=[['ingen','Ingen'],['fotos/galleri/frugt.jpg','Frugt og bær'],['fotos/galleri/bord.jpg','Fyldt bord'],['fotos/galleri/opskrifter4.jpg','Grøntsager'],['fotos/galleri/opskrifter2.jpg','Skærebræt'],['fotos/galleri/picnic.jpg','Picnic'],['fotos/galleri/indkob2.jpg','Torvehal'],['fotos/galleri/lager3.jpg','Krydderier'],['fotos/galleri/opskrifter-12.jpg','Urter'],['fotos/galleri/opskrifter-14.jpg','Krydderiskåle'],['fotos/galleri/opskrifter-16.jpg','Råvarer'],['fotos/galleri/opskrifter-20.jpg','Køkkenbord'],['fotos/galleri/madplan-12.jpg','Salat'],['fotos/galleri/madplan-20.jpg','Bowls'],['fotos/galleri/indkob-17.jpg','Marked'],['fotos/galleri/indkob-21.jpg','Frugtdisk'],['fotos/galleri/lager-16.jpg','Spisekammer'],['fotos/galleri/lager-22.jpg','Glas'],['fotos/galleri/budget-12.jpg','Mønter'],['fotos/galleri/forside-16.jpg','Middag']];
+const BAGGRUNDE=[['ingen','Ingen'],['fotos/galleri/frugt.jpg','Frugt og bær'],['fotos/galleri/bord.jpg','Fyldt bord'],['fotos/galleri/opskrifter4.jpg','Grøntsager'],['fotos/galleri/opskrifter2.jpg','Skærebræt'],['fotos/galleri/picnic.jpg','Picnic'],['fotos/galleri/indkob2.jpg','Torvehal'],['fotos/galleri/opskrifter-12.jpg','Urter'],['fotos/galleri/opskrifter-14.jpg','Krydderiskåle'],['fotos/galleri/opskrifter-16.jpg','Råvarer'],['fotos/galleri/opskrifter-20.jpg','Køkkenbord'],['fotos/galleri/madplan-12.jpg','Salat'],['fotos/galleri/madplan-20.jpg','Bowls'],['fotos/galleri/indkob-17.jpg','Marked'],['fotos/galleri/indkob-21.jpg','Frugtdisk'],['fotos/galleri/budget-12.jpg','Mønter'],['fotos/galleri/forside-16.jpg','Middag']];
 function brugIndstil(){D.indstil=D.indstil||{};document.body.style.zoom=STR[D.indstil.str||'normal']||1;{const z=STR[D.indstil.str||'normal']||1,nv=document.getElementById('nav');if(nv)nv.style.zoom=Math.min(z,1.1)/z;document.body.dataset.str=D.indstil.str||'normal'}document.body.style.fontFamily=FONTE[D.indstil.font||'rund']||'';
   const tm=TEMAER[D.indstil.tema],r=document.documentElement.style;
   if(tm){r.setProperty('--grad',`linear-gradient(135deg,${tm[1]} 0%,${tm[2]} 100%)`);r.setProperty('--acc',tm[3]);if(!matchMedia('(prefers-color-scheme: dark)').matches){r.setProperty('--acc2',tm[4]);r.setProperty('--bg',tm[5]);r.setProperty('--felt',tm[4])}}
@@ -1144,7 +1049,6 @@ function visHarDialog(){
   const v=window._har||{tekst:'',kun:false};
   dlgin.innerHTML=`<h2>🧺 Hvad kan jeg lave?</h2><p class="muted" style="margin-top:-6px">Skriv de madvarer, du har – adskilt med komma eller én pr. linje.</p>
   <textarea id="hartekst" style="min-height:90px" placeholder="Fx æg, kartofler, løg, bacon">${esc(v.tekst)}</textarea>
-  ${udenLager()?'':`<div class="row" style="margin:8px 0"><button class="l" onclick="document.getElementById('hartekst').value=D.lager.map(x=>x.navn).join(', ')">🥫 Brug det, jeg har på lager</button></div>`}
   <label style="display:flex;align-items:center;gap:10px;color:var(--txt);font-size:16px;margin:6px 0"><input type="checkbox" id="harkun" ${v.kun?'checked':''} style="width:24px;height:24px"> <b>Jeg har kun det</b> <span class="muted" style="font-size:13px">(+ salt, peber, vand, olie, smør, sukker)</span></label>
   <div class="row" style="margin-top:10px"><button class="b" style="flex:1" onclick="findRetter()">🔎 Find retter</button><button class="l" onclick="dlg.close()">Luk</button></div>
   <div id="harres"></div>`;
@@ -1234,16 +1138,10 @@ function vaelgKnapFoto(k){
   if(!dlg.open)dlg.showModal();
 }
 
-// ---------- Indkøb: scan, bon og færdig (version 33) ----------
-function vareFraScan(navn,tekst){
-  dlg.close();const s=snap();
-  const paa=D.indkob.find(x=>!x.kobt&&(sammeNavn(x.navn,navn)||tok(x.navn).some(w=>tok(navn).includes(w))));
-  if(paa){paa.kobt=true;save();gaaTil('indkob');toast('✅ '+paa.navn+' er krydset af',fortrydTil(s));return}
-  D.indkob.push({id:id(),...parseIng(tekst),pris:D.priser[norm(navn)]??null,kobt:true});save();gaaTil('indkob');toast('🛒 '+navn+' er lagt i kurven',fortrydTil(s));
-}
+// ---------- Indkøb: bon og færdig ----------
 function faerdigHandlet(){
   const k=D.indkob.filter(x=>x.kobt);if(!k.length){toast('Sæt flueben ved det, du har købt');return}
-  kobtTilLager();
+  kobtTilBudget();
 }
 async function bonFoto(inp){
   const fl=inp.files[0];if(!fl)return;const st=document.getElementById('bonstatus');st.textContent='Læser bonen… (første gang tager det lidt længere)';
@@ -1260,7 +1158,7 @@ async function bonFoto(inp){
     <div class="row"><label style="margin:0;flex:1">Butik</label><input id="bonbutik" value="${esc(k.tekst||'Indkøb')}" style="flex:2"></div>
     <div class="row" style="margin-top:6px"><label style="margin:0;flex:1">Beløb i alt</label><input id="bontotal" type="text" inputmode="decimal" value="${total!=null?String(total).replace('.',','):''}" placeholder="kr" style="flex:2"></div>
     <div class="row" style="margin-top:6px"><label style="margin:0;flex:1">Dato</label><input id="bondato" type="date" value="${k.dato&&/^\d{4}-\d\d-\d\d$/.test(k.dato)?k.dato:iso(new Date())}" style="flex:2"></div>
-    ${varer.length?`<h3>Varer${udenLager()?'':' (flueben = læg på lager)'}</h3><ul class="ingl">${varer.map((v,i)=>`<li class="row" style="flex-wrap:nowrap"><input type="checkbox" checked id="bv${i}" style="width:22px;height:22px"><input id="bn${i}" value="${esc(v.navn)}" style="flex:1"><span class="muted">${kr(v.pris)}</span></li>`).join('')}</ul>`:'<p class="muted">Jeg kunne ikke læse de enkelte varer. Beløbet kan stadig gemmes.</p>'}
+    ${varer.length?`<h3>Varer</h3><ul class="ingl">${varer.map((v,i)=>`<li class="row" style="flex-wrap:nowrap"><input type="checkbox" checked id="bv${i}" style="width:22px;height:22px"><input id="bn${i}" value="${esc(v.navn)}" style="flex:1"><span class="muted">${kr(v.pris)}</span></li>`).join('')}</ul>`:'<p class="muted">Jeg kunne ikke læse de enkelte varer. Beløbet kan stadig gemmes.</p>'}
     <label style="display:flex;gap:10px;align-items:center;color:var(--txt);margin-top:8px"><input type="checkbox" id="bonbudget" checked style="width:22px;height:22px"> Træk beløbet fra budgettet</label>
     <label style="display:flex;gap:10px;align-items:center;color:var(--txt)"><input type="checkbox" id="bonliste" checked style="width:22px;height:22px"> Kryds varerne af på indkøbslisten</label>
     <div class="row" style="margin-top:12px"><button class="b" style="flex:1" id="bonok">✓ Gem</button><button class="l" onclick="dlg.close()">Annullér</button></div>`;
@@ -1269,47 +1167,11 @@ async function bonFoto(inp){
       const s=snap(),b=tal('bontotal'),dato=document.getElementById('bondato').value||iso(new Date()),butik=document.getElementById('bonbutik').value.trim()||'Indkøb';let nl=0,nk=0;
       varer.forEach((v,i)=>{if(!document.getElementById('bv'+i).checked)return;const navn=document.getElementById('bn'+i).value.trim();if(!navn)return;
         if(document.getElementById('bonliste').checked){const paa=D.indkob.find(x=>!x.kobt&&(sammeNavn(x.navn,navn)||tok(x.navn).some(w=>tok(navn).includes(w))));if(paa){D.indkob=D.indkob.filter(x=>x!==paa);nk++}}
-        if(!udenLager()&&!iLager(navn))D.lager.push({id:id(),navn,maengde:null,enhed:'',udlob:''});if(v.pris>0){D.priser[norm(navn)]=v.pris;husk(navn,butik,v.pris)}nl++});
+        if(v.pris>0){D.priser[norm(navn)]=v.pris;husk(navn,butik,v.pris)}nl++});
       if(b&&document.getElementById('bonbudget').checked)D.budget.udgifter.push({id:id(),dato,tekst:butik,belob:b});
-      save();dlg.close();vis();toast(`🧾 Gemt: ${b?kr(b)+' i budget · ':''}${nl} ${udenLager()?'varer':'på lager'}${nk?' · '+nk+' krydset af':''}`,fortrydTil(s));
+      save();dlg.close();vis();toast(`🧾 Gemt: ${b?kr(b)+' i budget · ':''}${nl} varer${nk?' · '+nk+' krydset af':''}`,fortrydTil(s));
     };
   }catch(e){st.textContent=e.message==='net'?'Kræver internet første gang.':'Billedet kunne ikke læses. Prøv et skarpere billede.'}
-}
-
-// ---------- Foto af køleskab -> lager (version 35) ----------
-// Gratis: TensorFlow COCO-SSD kører i browseren + tekst på pakker (Tesseract). Ingen nøgle, intet sendes væk.
-const COCO_DA={banana:'Bananer',apple:'Æbler',orange:'Appelsiner',broccoli:'Broccoli',carrot:'Gulerødder','hot dog':'Pølser',pizza:'Pizza',donut:'Donuts',cake:'Kage',sandwich:'Sandwich',bottle:'Flaske (fx mælk/juice)',cup:'Kop/bæger (fx yoghurt)',bowl:'Skål med rester'};
-function hentScript(src){return new Promise((ok,fejl)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>fejl(new Error('net'));document.head.appendChild(s)})}
-let cocoModel=null;
-async function hentCoco(){if(cocoModel)return cocoModel;if(!('regeneratorRuntime' in window))window.regeneratorRuntime=undefined;/* version 99: tf.min.js må ikke bruge eval (sikkerhedsreglen), så navnet skal findes i forvejen */await hentScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');await hentScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js');cocoModel=await cocoSsd.load({base:'mobilenet_v2'});return cocoModel}
-function kendteVareord(){const s=new Set();D.opskrifter.forEach(o=>o.ing.forEach(i=>tok(i.navn).forEach(w=>{if(w.length>=4&&!/^(spsk|dåse|dåser|pakke|bundt|frisk|stk)$/.test(w))s.add(w)})));['mælk','skyr','yoghurt','smør','ost','æg','juice','fløde','pålæg','skinke','leverpostej','rugbrød','toast','pasta','ris','havregryn','kyllingebryst','hakket','bacon','pølser','agurk','tomat','tomater','peberfrugt','salat','løg','kartofler','creme','fraiche','remoulade','ketchup','sennep','mayonnaise'].forEach(w=>s.add(w));return s}
-async function koeleskabFoto(inp){
-  const fl=inp.files[0];if(!fl)return;const st=document.getElementById('lstatus');st.textContent='Ser på billedet… (første gang skal appen hente genkendelsen – det kan tage lidt tid)';
-  const img=new Image();img.src=URL.createObjectURL(fl);const ok=await new Promise(r=>{img.onload=()=>r(true);img.onerror=()=>r(false)});inp.value='';
-  if(!ok){st.textContent='';URL.revokeObjectURL(img.src);alert('Billedet kan ikke læses. Prøv at tage billedet igen.');return}
-  // version 99: gør store mobilbilleder mindre, så telefonen ikke går i stå
-  const sk=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),cv=document.createElement('canvas');cv.width=Math.round(img.naturalWidth*sk);cv.height=Math.round(img.naturalHeight*sk);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-  const fund=new Map();let fejl='';
-  try{const mdl=await hentCoco();st.textContent='Ser efter varer på billedet…';const res=await mdl.detect(cv,30,.35);res.forEach(p=>{const da=COCO_DA[p.class];if(da)fund.set(da,(fund.get(da)||0)+1)});/* version 99: kig også på hver fjerdedel af billedet, så små ting på hylderne bliver fundet */for(let i=0;i<2;i++)for(let j=0;j<2;j++){const w=cv.width*.6,h=cv.height*.6,x=i*cv.width*.4,y=j*cv.height*.4,c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);c.getContext('2d').drawImage(cv,x,y,w,h,0,0,c.width,c.height);(await mdl.detect(c,20,.45)).forEach(p=>{const da=COCO_DA[p.class];if(da&&!fund.has(da))fund.set(da,1)})}}catch(e){fejl='billede'}
-  try{st.textContent='Læser tekst på pakkerne…';await hentTesseract();const r=await Tesseract.recognize(cv,'dan');const ord=kendteVareord();
-    const set=new Set();r.data.text.toLowerCase().replace(/[^a-zæøå\s]/g,' ').split(/\s+/).forEach(w=>{if(w.length>=3&&ord.has(w))set.add(w)});
-    set.forEach(w=>{const navn=w.charAt(0).toUpperCase()+w.slice(1);if(![...fund.keys()].some(k=>norm(k).includes(w)))fund.set(navn,1)})}catch(e){if(!fejl)fejl='tekst'}
-  URL.revokeObjectURL(img.src);st.textContent='';
-  const liste=[...fund.entries()];
-  dlgin.innerHTML=`<h2>🧊 Det kunne jeg se</h2><p class="muted" style="margin-top:-6px">${liste.length?'Tjek listen. Fjern fluebenet ved det forkerte, og skriv det, jeg ikke fandt.':'Jeg kunne ikke genkende noget på billedet.'}</p>
-  <ul class="ingl" id="kslist">${liste.map(([n,a],i)=>`<li class="row" style="flex-wrap:nowrap"><input type="checkbox" checked id="ks${i}" style="width:22px;height:22px"><input id="kn${i}" value="${esc(a>1?a+' '+n:n)}" style="flex:1"></li>`).join('')}</ul>
-  <label>Mangler der noget? (komma mellem varerne)</label><textarea id="ksekstra" style="min-height:60px" placeholder="Fx mælk, æg, smør"></textarea>
-  <p class="muted" style="font-size:13px">Appen kan kun genkende nogle få ting på billeder (fx frugt, gulerødder, broccoli, flasker) og læse tekst på pakker. Resten skriver du selv. Billedet sendes ikke nogen steder hen.</p>
-  <div class="row" style="margin-top:10px"><button class="b" style="flex:1" onclick="gemKoeleskab(${liste.length})">🥫 Læg på lager</button><button class="l" onclick="dlg.close()">Annullér</button></div>`;
-  dlg.showModal();
-  if(fejl&&!liste.length)toast(fejl==='billede'?'Billedgenkendelsen kunne ikke hentes – tjek internettet og prøv igen':'Teksten på pakkerne kunne ikke læses – tjek internettet og prøv igen');
-}
-function gemKoeleskab(n){
-  const s=snap();let k=0;const navne=[];
-  for(let i=0;i<n;i++){if(!document.getElementById('ks'+i).checked)continue;const v=document.getElementById('kn'+i).value.trim();if(v)navne.push(v)}
-  document.getElementById('ksekstra').value.split(/[,\n]+/).map(x=>x.trim()).filter(Boolean).forEach(v=>navne.push(v));
-  navne.forEach(v=>{const p=parseIng(v);if(iLager(p.navn))return;D.lager.push({id:id(),...p,udlob:''});k++});
-  save();dlg.close();vis();toast(k?k+' varer lagt på lager 🥫':'Det hele var allerede på lager',k?fortrydTil(s):null);
 }
 
 // ---------- Smartere indkøb (version 41) ----------
@@ -1318,7 +1180,7 @@ function butikker(){const s=new Set();Object.values(D.butikPriser||{}).forEach(o
 function prisI(vare,butik){const p=(D.butikPriser||{})[norm(vare)];return p?p[butik]:undefined}
 function fraOpskrifter(){
   const idag=new Date();idag.setHours(0,0,0,0);const plan=[];for(let i=0;i<7;i++){const d=new Date(idag);d.setDate(d.getDate()+i);const v=D.madplan[iso(d)];const o=v&&v.opskrift&&D.opskrifter.find(x=>x.id===v.opskrift);if(o)plan.push({o,d})}
-  dlgin.innerHTML=`<h2>📖 Fra opskrifter</h2><p class="muted" style="margin-top:-6px">Vælg retter. Det, du mangler, kommer på listen.${udenLager()?'':' Det, du har på lager, kommer ikke med.'}</p>
+  dlgin.innerHTML=`<h2>📖 Fra opskrifter</h2><p class="muted" style="margin-top:-6px">Vælg retter. Det, du mangler, kommer på listen.</p>
   ${plan.length?`<h3>📅 Fra din madplan</h3><ul class="ingl">${plan.map(({o,d},i)=>`<li class="row" style="flex-wrap:nowrap"><input type="checkbox" checked class="foval" value="${o.id}" style="width:22px;height:22px"><span style="flex:1">${esc(o.navn)}</span><span class="muted">${d.toLocaleDateString('da-DK',{weekday:'short',day:'numeric'})}</span></li>`).join('')}</ul>`:'<p class="muted">Der er ingen retter på madplanen de næste 7 dage.</p>'}
   <h3>🔎 Eller find en ret</h3><input id="fosoeg" style="width:100%" placeholder="Søg i opskrifter…" oninput="foSoeg(this.value)"><ul class="ingl" id="foliste"></ul>
   <div class="row" style="margin-top:8px"><label style="margin:0">Personer</label><input id="fopers" type="number" min="1" max="20" value="2" style="width:80px"></div>
@@ -1326,7 +1188,7 @@ function fraOpskrifter(){
   dlg.showModal();
 }
 function foSoeg(q){q=norm(q);document.getElementById('foliste').innerHTML=q?D.opskrifter.filter(o=>norm(o.navn).includes(q)).slice(0,10).map(o=>`<li class="row" style="flex-wrap:nowrap"><input type="checkbox" class="foval" value="${o.id}" style="width:22px;height:22px"><span style="flex:1">${esc(o.navn)}</span></li>`).join('')||'<li class="muted">Ingen fundet</li>':''}
-function foTilfoj(){const ids=[...new Set([...document.querySelectorAll('.foval:checked')].map(x=>x.value))];if(!ids.length){alert('Vælg mindst én ret');return}const p=Math.max(1,parseInt(document.getElementById('fopers').value)||2);const s=snap();let n=0;ids.forEach(oid=>{const o=D.opskrifter.find(x=>x.id===oid);if(o)n+=tilIndkob(o.ing.map(i=>skal(i,o,p)))});save();dlg.close();vis();toast(n?n+' varer lagt på listen 🛒':(udenLager()?'Der er ikke noget at købe':'Du har det hele på lager'),n?fortrydTil(s):null)}
+function foTilfoj(){const ids=[...new Set([...document.querySelectorAll('.foval:checked')].map(x=>x.value))];if(!ids.length){alert('Vælg mindst én ret');return}const p=Math.max(1,parseInt(document.getElementById('fopers').value)||2);const s=snap();let n=0;ids.forEach(oid=>{const o=D.opskrifter.find(x=>x.id===oid);if(o)n+=tilIndkob(o.ing.map(i=>skal(i,o,p)))});save();dlg.close();vis();toast(n?n+' varer lagt på listen 🛒':'Der er ikke noget at købe',n?fortrydTil(s):null)}
 function billigst(){
   const ikke=D.indkob.filter(x=>!x.kobt);if(!ikke.length){toast('Listen er tom');return}
   const bs=[...new Set(ikke.flatMap(x=>Object.keys((D.butikPriser||{})[norm(x.navn)]||{})))];
@@ -1421,8 +1283,7 @@ const GALLERI=[['madlavning','Madlavning derhjemme'],['koekken','Venner i køkke
 const KNAPFOTOS={budget:[['fotos/budget.jpg','Med mobilen'],['fotos/galleri/budget1.jpg','Sparegris'],['fotos/galleri/budget2.jpg','Lyserød sparegris'],['fotos/galleri/budget3.jpg','Sparebøsse'],['fotos/galleri/budget4.jpg','Pung og kort'],['fotos/galleri/budget-10.jpg','Foto 6'],['fotos/galleri/budget-11.jpg','Foto 7'],['fotos/galleri/budget-12.jpg','Foto 8'],['fotos/galleri/budget-13.jpg','Foto 9'],['fotos/galleri/budget-14.jpg','Foto 10'],['fotos/galleri/budget-15.jpg','Foto 11'],['fotos/galleri/budget-16.jpg','Foto 12'],['fotos/galleri/budget-17.jpg','Foto 13'],['fotos/galleri/budget-18.jpg','Foto 14'],['fotos/galleri/budget-19.jpg','Foto 15'],['fotos/galleri/budget-20.jpg','Foto 16'],['fotos/galleri/budget-21.jpg','Foto 17'],['fotos/galleri/budget-22.jpg','Foto 18'],['fotos/galleri/budget-23.jpg','Foto 19'],['fotos/galleri/budget-24.jpg','Foto 20']],
  opskrifter:[['fotos/opskrifter.jpg','Pasta og tomater'],['fotos/galleri/opskrifter1.jpg','Kogebog'],['fotos/galleri/opskrifter2.jpg','Skærebræt'],['fotos/galleri/opskrifter3.jpg','Friske råvarer'],['fotos/galleri/opskrifter4.jpg','Grøntsager'],['fotos/galleri/opskrifter-10.jpg','Foto 6'],['fotos/galleri/opskrifter-11.jpg','Foto 7'],['fotos/galleri/opskrifter-12.jpg','Foto 8'],['fotos/galleri/opskrifter-13.jpg','Foto 9'],['fotos/galleri/opskrifter-14.jpg','Foto 10'],['fotos/galleri/opskrifter-15.jpg','Foto 11'],['fotos/galleri/opskrifter-16.jpg','Foto 12'],['fotos/galleri/opskrifter-17.jpg','Foto 13'],['fotos/galleri/opskrifter-18.jpg','Foto 14'],['fotos/galleri/opskrifter-19.jpg','Foto 15'],['fotos/galleri/opskrifter-20.jpg','Foto 16'],['fotos/galleri/opskrifter-21.jpg','Foto 17'],['fotos/galleri/opskrifter-22.jpg','Foto 18'],['fotos/galleri/opskrifter-23.jpg','Foto 19'],['fotos/galleri/opskrifter-24.jpg','Foto 20']],
  madplan:[['fotos/madplan.jpg','Madbokse'],['fotos/galleri/madplan2.jpg','Skål med grønt'],['fotos/galleri/madplan3.jpg','Madpakker'],['fotos/galleri/madplan-10.jpg','Foto 4'],['fotos/galleri/madplan-11.jpg','Foto 5'],['fotos/galleri/madplan-12.jpg','Foto 6'],['fotos/galleri/madplan-13.jpg','Foto 7'],['fotos/galleri/madplan-14.jpg','Foto 8'],['fotos/galleri/madplan-15.jpg','Foto 9'],['fotos/galleri/madplan-16.jpg','Foto 10'],['fotos/galleri/madplan-17.jpg','Foto 11'],['fotos/galleri/madplan-18.jpg','Foto 12'],['fotos/galleri/madplan-19.jpg','Foto 13'],['fotos/galleri/madplan-20.jpg','Foto 14'],['fotos/galleri/madplan-21.jpg','Foto 15'],['fotos/galleri/madplan-22.jpg','Foto 16'],['fotos/galleri/madplan-23.jpg','Foto 17'],['fotos/galleri/madplan-24.jpg','Foto 18'],['fotos/galleri/madplan-25.jpg','Foto 19'],['fotos/galleri/madplan-26.jpg','Foto 20']],
- indkob:[['fotos/indkob.jpg','Grøntafdeling'],['fotos/galleri/indkob1.jpg','Indkøbsvogn'],['fotos/galleri/indkob2.jpg','Torvehal'],['fotos/galleri/indkob3.jpg','Indkøbspose'],['fotos/galleri/indkob4.jpg','I butikken'],['fotos/galleri/indkob-10.jpg','Foto 6'],['fotos/galleri/indkob-11.jpg','Foto 7'],['fotos/galleri/indkob-12.jpg','Foto 8'],['fotos/galleri/indkob-13.jpg','Foto 9'],['fotos/galleri/indkob-14.jpg','Foto 10'],['fotos/galleri/indkob-15.jpg','Foto 11'],['fotos/galleri/indkob-16.jpg','Foto 12'],['fotos/galleri/indkob-17.jpg','Foto 13'],['fotos/galleri/indkob-18.jpg','Foto 14'],['fotos/galleri/indkob-19.jpg','Foto 15'],['fotos/galleri/indkob-20.jpg','Foto 16'],['fotos/galleri/indkob-21.jpg','Foto 17'],['fotos/galleri/indkob-22.jpg','Foto 18'],['fotos/galleri/indkob-23.jpg','Foto 19'],['fotos/galleri/indkob-24.jpg','Foto 20']],
- lager:[['fotos/lager.jpg','Glas på hylde'],['fotos/galleri/lager1.jpg','Køleskab'],['fotos/galleri/lager2.jpg','Skab med glas'],['fotos/galleri/lager3.jpg','Krydderier'],['fotos/galleri/lager-10.jpg','Foto 5'],['fotos/galleri/lager-11.jpg','Foto 6'],['fotos/galleri/lager-12.jpg','Foto 7'],['fotos/galleri/lager-13.jpg','Foto 8'],['fotos/galleri/lager-14.jpg','Foto 9'],['fotos/galleri/lager-15.jpg','Foto 10'],['fotos/galleri/lager-16.jpg','Foto 11'],['fotos/galleri/lager-17.jpg','Foto 12'],['fotos/galleri/lager-18.jpg','Foto 13'],['fotos/galleri/lager-19.jpg','Foto 14'],['fotos/galleri/lager-20.jpg','Foto 15'],['fotos/galleri/lager-21.jpg','Foto 16'],['fotos/galleri/lager-22.jpg','Foto 17'],['fotos/galleri/lager-23.jpg','Foto 18'],['fotos/galleri/lager-24.jpg','Foto 19'],['fotos/galleri/lager-25.jpg','Foto 20']]};
+ indkob:[['fotos/indkob.jpg','Grøntafdeling'],['fotos/galleri/indkob1.jpg','Indkøbsvogn'],['fotos/galleri/indkob2.jpg','Torvehal'],['fotos/galleri/indkob3.jpg','Indkøbspose'],['fotos/galleri/indkob4.jpg','I butikken'],['fotos/galleri/indkob-10.jpg','Foto 6'],['fotos/galleri/indkob-11.jpg','Foto 7'],['fotos/galleri/indkob-12.jpg','Foto 8'],['fotos/galleri/indkob-13.jpg','Foto 9'],['fotos/galleri/indkob-14.jpg','Foto 10'],['fotos/galleri/indkob-15.jpg','Foto 11'],['fotos/galleri/indkob-16.jpg','Foto 12'],['fotos/galleri/indkob-17.jpg','Foto 13'],['fotos/galleri/indkob-18.jpg','Foto 14'],['fotos/galleri/indkob-19.jpg','Foto 15'],['fotos/galleri/indkob-20.jpg','Foto 16'],['fotos/galleri/indkob-21.jpg','Foto 17'],['fotos/galleri/indkob-22.jpg','Foto 18'],['fotos/galleri/indkob-23.jpg','Foto 19'],['fotos/galleri/indkob-24.jpg','Foto 20']]};
 function knapFoto(k){const v=(D.indstil&&D.indstil.knapfoto||{})[k];if(v==='eget'&&(D.indstil.knapeget||{})[k])return D.indstil.knapeget[k];return v&&(KNAPFOTOS[k]||[]).some(x=>x[0]===v)?v:FOTO[k][0]}
 function knapEget(k,inp){const fl=inp.files[0];if(!fl)return;const img=new Image();img.onload=()=>{const mx=700,sk=Math.min(1,mx/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sk);c.height=Math.round(img.height*sk);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const s=snap();D.indstil.knapeget=D.indstil.knapeget||{};D.indstil.knapeget[k]=c.toDataURL('image/jpeg',.75);D.indstil.knapfoto=D.indstil.knapfoto||{};D.indstil.knapfoto[k]='eget';try{save()}catch(e){D=JSON.parse(s);flet();alert('Billedet er for stort. Prøv et andet.');return}if(window._enKat)vaelgKnapFoto(k);else vaelgFoto('knap');vis();toast('Dit eget foto er sat på '+FOTO[k][2]+' 🎉',fortrydTil(s))};img.src=URL.createObjectURL(fl)}
 function setKnapFoto(k,p){if(p!=='eget'&&!(KNAPFOTOS[k]||[]).some(x=>x[0]===p))return;const s=snap();D.indstil.knapfoto=D.indstil.knapfoto||{};D.indstil.knapfoto[k]=p;save();if(window._enKat)vaelgKnapFoto(k);else vaelgFoto('knap');vis();toast('Nyt billede på '+FOTO[k][2]+' 🎉',fortrydTil(s))}

@@ -17,8 +17,10 @@ function styringSkjult(del) {
 function styringGenveje() {
   var st = document.getElementById('styrskjul');
   if (!st) { st = document.createElement('style'); st.id = 'styrskjul'; document.head.appendChild(st) }
-  var css = typeof FOTO === 'undefined' ? '' : Object.keys(FOTO).filter(styringSkjult).map(function (d) {
-    return '#main .card:has([onclick*="gaaTil(\'' + d + '\')"]),[onclick*="gaaTil(\'' + d + '\')"]{display:none!important}';
+  // Genveje, der hører til en del, personen ikke har fået
+  var GENVEJ = { madplan: ['vdag', 'pengeTilMadplan'], indkob: ['opskriftTilIndkob', 'ugeTilIndkob', 'pengeTilIndkob'], opskrifter: ['visHarDialog', 'fraOpskrifter'], budget: ['visPengeDialog'] };
+  var css = typeof FOTO === 'undefined' ? '' : Object.keys(FOTO).filter(function (d) { return !styringMaa(d) }).map(function (d) {
+    return (GENVEJ[d] || []).map(function (g) { return '[onclick*="' + g + '"]{display:none!important}' }).join('') + '#main .card:has([onclick*="gaaTil(\'' + d + '\')"]),[onclick*="gaaTil(\'' + d + '\')"]{display:none!important}';
   }).join('');
   if (css) css += '@media(min-width:761px){.tiles:has(>.tile:nth-child(4):last-child){grid-template-columns:1fr 1fr}}';
   if (st.textContent !== css) st.textContent = css;
@@ -160,9 +162,11 @@ function styringKodeHTML(x) {
 }
 function styringAdgang(kode) {
   var x = (ejerListe || []).find(function (y) { return y.kode === kode }); if (!x) return;
+  // Den lille app viser kun de 4 dele. Valg for de andre dele (den store app) bliver bevaret.
   var valgt = x.dele && x.dele.length ? x.dele : STYR_DELE.map(function (d) { return d[0] });
+  var viste = STYR_DELE.filter(function (d) { return ANDRE_DELE.indexOf(d[0]) >= 0 });
   dlgin.innerHTML = '<h2>⚙️ Adgang for ' + esc(x.navn || x.kode) + '</h2><p class="muted" style="margin-top:-6px">Kode ' + esc(x.kode) + '</p>' +
-    '<p style="margin:10px 0 4px"><b>Hvad må personen se?</b></p>' + STYR_DELE.map(function (d) { return '<label style="display:flex;gap:10px;align-items:center;padding:8px 0;font-size:17px"><input type="checkbox" class="styrdel" value="' + d[0] + '" ' + (valgt.indexOf(d[0]) >= 0 ? 'checked' : '') + ' style="width:22px;height:22px">' + d[1] + '</label>' }).join('') +
+    '<p style="margin:10px 0 4px"><b>Hvad må personen se?</b></p><p class="muted" style="font-size:13px;margin:0">Gælder samme kode i begge apps.</p>' + viste.map(function (d) { return '<label style="display:flex;gap:10px;align-items:center;padding:8px 0;font-size:17px"><input type="checkbox" class="styrdel" value="' + d[0] + '" ' + (valgt.indexOf(d[0]) >= 0 ? 'checked' : '') + ' style="width:22px;height:22px">' + d[1] + '</label>' }).join('') +
     '<p style="margin:12px 0 4px"><b>🎁 Prøvetid</b> <span class="muted" style="font-size:13px">– valget ovenfor gælder til denne dag, derefter får personen alt. Tom = altid.</span></p><input type="date" id="styrtil" value="' + (x.dele_til || '') + '" style="width:100%">' +
     '<p style="margin:12px 0 4px"><b>⏳ Koden slukker selv efter</b> <span class="muted" style="font-size:13px">– tom = aldrig</span></p><input type="date" id="styrudl" value="' + (x.udloeb || '') + '" style="width:100%">' +
     '<div class="row" style="margin-top:14px"><button class="b" style="flex:1" onclick="styringGemAdgang(\'' + esc(x.kode) + '\')">Gem</button><button class="l" onclick="tegnAndreBrugere()">Tilbage</button></div>';
@@ -170,6 +174,8 @@ function styringAdgang(kode) {
 async function styringGemAdgang(kode) {
   var dele = [].slice.call(document.querySelectorAll('.styrdel')).filter(function (c) { return c.checked }).map(function (c) { return c.value });
   if (!dele.length) { alert('Vælg mindst én del'); return }
+  var foer = (ejerListe.find(function (y) { return y.kode === kode }) || {}).dele;
+  STYR_DELE.forEach(function (d) { if (ANDRE_DELE.indexOf(d[0]) < 0 && (!foer || !foer.length || foer.indexOf(d[0]) >= 0)) dele.push(d[0]) });
   if (dele.length === STYR_DELE.length) dele = [];
   var til = document.getElementById('styrtil').value || null, udl = document.getElementById('styrudl').value || null;
   try {
@@ -207,7 +213,9 @@ styringBeskyt();
 setInterval(styringBeskyt, 10000);
 styringGenveje();
 setInterval(styringGenveje, 3000);
-if (styringSkjult(side)) { side = 'forside'; localStorage.setItem(KEY + '-side', side); if (!dlg.open) vis() }
+// Forsiden er tegnet, før denne fil er læst: tegn den igen med de dele, koden må se
+if (!styringMaa(side)) { side = 'forside'; localStorage.setItem(KEY + '-side', side) }
+vis();
 
 async function styringSendVejledning() {
   var tekst = 'Sådan lægger du Budget og Mad på din telefon 📲 Følg billederne 1 til 6. (6 er til Android.)';

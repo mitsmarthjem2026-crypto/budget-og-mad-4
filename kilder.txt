@@ -333,3 +333,34 @@ Lunar – https://support.lunar.app/da/articles/6466281
 Arbejdernes Landsbank, Spar Nord, Lån & Spar: ingen vejledning til private fundet på bankens egen side – appen viser kun et generelt råd.
 
 Forslag til et budget (version 74): 50/30/20-reglen (Elizabeth Warren, »All Your Worth«, 2005) – se Britannica »What is the 50/30/20 rule?« https://www.britannica.com/money/what-is-the-50-30-20-rule . Rådighedsbeløb: Forbrugerrådet Tænk (se version 57).
+
+Version 3 (den lille app) – billeder til 29 retter. Fotoet viser en ret af samme slags. Billederne er gjort mindre.
+fotos/retter/v3/std-aeggekage.jpg: »Omelette 1.jpg« af Gaurav Dhwaj Khadka, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Omelette_1.jpg
+fotos/retter/v3/std-hakkeboef.jpg: »Hakkebøffer bløde løg sovs kartorfler.jpg« af User:Nillerdk, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Hakkeb%C3%B8ffer_bl%C3%B8de_l%C3%B8g_sovs_kartorfler.jpg
+fotos/retter/v3/std-oellebroed.jpg: »Øllebrød.jpg« af RhinoMind, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:%C3%98llebr%C3%B8d.jpg
+fotos/retter/v3/std-fiskefrikadeller.jpg: »Flickr - cyclonebill - Fiskefrikadeller med kartofler og remoulade.jpg« af cyclonebill, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Fiskefrikadeller_med_kartofler_og_remoulade.jpg
+fotos/retter/v3/std-stegt-flaesk.jpg: »Stegt flæsk med persillesovs.jpg« af Nillerdk, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Stegt_fl%C3%A6sk_med_persillesovs.jpg
+fotos/retter/v3/std-kyllingesuppe.jpg: »Chicken Noodle Soup US.jpg« af Nichijyou123, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Chicken_Noodle_Soup_US.jpg
+fotos/retter/v3/std-tortillapizza.jpg: »Tortilla pizza.jpg« af jeffreyw, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Tortilla_pizza.jpg
+fotos/retter/v3/p-lakselasagne.jpg: »Flickr - cyclonebill - Lasagne med laks og spinat (1).jpg« af cyclonebill, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Lasagne_med_laks_og_spinat_(1).jpg
+fotos/retter/v3/p-onepot-chorizo.jpg: »Chorizo Pasta Bake (25966929).jpeg« af Sunsetbeach, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Chorizo_Pasta_Bake_(25966929).jpeg
+fotos/retter/v3/p-tagliatelle-laks.jpg: »Tonight's 15 minute recipe: Spinach and salmon tagliatelle. So goooooodddd.« af Cristiano Betta, CC BY 2.0 – https://www.flickr.com/photos/45488928@N00/49765612018
+fotos/retter/v3/p-cannelloni.jpg: »Ración de canelones.jpg« af Juan Emilio Prades Bel, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Raci%C3%B3n_de_canelones.jpg
+fotos/retter/v3/p-udon-teriyaki.jpg: »Teriyaki Chicken with Udon Noodles - Ishikai AUD8.90« af avlxyz, CC BY-SA 2.0 – https://www.flickr.com/photos/10559879@N00/2370676642
+fotos/retter/v3/p-puttanesca.jpg: »Pasta Puttanesca.jpg« af Popo le Chien, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Pasta_Puttanesca.jpg
+fotos/retter/v3/p-avocadocreme.jpg: »This is going to be a new go-to in my house: creamy avocado pasta, recipe courtesy of ohsheglows.com.« af motherAWESOME, CC BY-SA 2.0 – https://www.flickr.com/photos/43585200@N07/7252723666
+fotos/retter/v3/p-pastasalat-karry.jpg: »Chicken pasta with curry« af Audreys6, CC BY 2.0 – https://www.flickr.com/photos/89836183@N02/8234600529
+fotos/retter/v3/p-pasta-blaeksprutte.jpg: »Pasta with Calamari, Mussels & Prawns in a spicy tomato sauce. (43496515810).jpg« af CharmaineZoe's Marvelous Melange from England, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Pasta_with_Calamari,_Mussels_%26_Prawns_in_a_spicy_tomato_sauce._(43496515810).jpg
+fotos/retter/v3/p-lasagnette-kylling.jpg: »Roasted Chicken Penne Asiago« af Geoff Peters 604, CC BY 2.0 – https://www.flickr.com/photos/54359128@N00/3374729757
+fotos/retter/v3/p-blomkaal-bacon.jpg: »Pasta with cauliflower, rosemary, anchovy, parsley, and chili flakes, with parmesan.« af adactio, CC BY 2.0 – https://www.flickr.com/photos/74105777@N00/16224558125
+fotos/retter/v3/p-groenkaal-valnoed.jpg: »cooked pasta with greens« af Emiliano Vittoriosi, Unsplash-licens – https://unsplash.com/photos/cooked-pasta-with-greens-h0tTG5eosAQ
+fotos/retter/v3/p-spaetzle.jpg: »Käsespätzle mit Zwiebeln und Beilagensalat.JPG« af 4028mdk09, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:K%C3%A4sesp%C3%A4tzle_mit_Zwiebeln_und_Beilagensalat.JPG
+fotos/retter/v3/p-lomein-okse.jpg: »Beef Lo Mein.jpg« af GbergT, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Beef_Lo_Mein.jpg
+fotos/retter/v3/p-singapore.jpg: »Singapore-style noodles from Queen House.jpg« af Suiren2022, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Singapore-style_noodles_from_Queen_House.jpg
+fotos/retter/v3/p-artiskok-citron.jpg: »Farfalle ai carciofi« af lsbardel, CC BY 2.0 – https://www.flickr.com/photos/10372764@N03/8648615428
+fotos/retter/v3/p-asparges-parma.jpg: »Asparagus with pasta, canned ham and cream« af nvarchar, CC BY-SA 2.0 – https://www.flickr.com/photos/104166365@N06/13673260223
+fotos/retter/v3/p-alla-norma.jpg: »Pasta alla Norma (2563876877).jpg« af Paoletta S., CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Pasta_alla_Norma_(2563876877).jpg
+fotos/retter/v3/p-linsebolognese.jpg: »Eggplant, spinach, and lentil bolognese« af veritatem, CC BY 2.0 – https://www.flickr.com/photos/66722164@N00/31867005057
+fotos/retter/v3/p-valnoeddesovs.jpg: »Walnut, Parsley and Parmesan Linguine« af simpleprovisions, CC BY 2.0 – https://www.flickr.com/photos/80665970@N03/9455455592
+fotos/retter/v3/p-ansjos-rasp.jpg: »Spaghetti with Cauliflower and Anchovy Breadcrumbs« af Girl Interrupted Eating, CC BY 2.0 – https://www.flickr.com/photos/35468144810@N01/6240477142
+fotos/retter/v3/p-orzo-kylling.jpg: »Орзо со пилешко.jpg« af Deodora333, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:%D0%9E%D1%80%D0%B7%D0%BE_%D1%81%D0%BE_%D0%BF%D0%B8%D0%BB%D0%B5%D1%88%D0%BA%D0%BE.jpg
