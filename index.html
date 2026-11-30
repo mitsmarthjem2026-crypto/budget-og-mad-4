@@ -1649,11 +1649,22 @@ async function soegOpdatering(knap){
     if(reg.waiting){vis(reg.waiting);return}
     await reg.update();
     if(reg.waiting){vis(reg.waiting);return}
-    const w=reg.installing;
-    if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')vis(w);else if(w.state==='redundant')sig('Det lykkedes ikke at hente opdateringen. Tjek dit net, og prøv igen.')});
-    else sig('Version '+v.version+' er klar. Luk appen helt, og åbn den igen.');
+    // version 10: iPhone melder først om den nye version lidt efter. Vent op til 60 sekunder, i stedet for at sige »klar« for tidligt
+    let fejl=false;const foelg=w=>{if(w&&!w._foelg){w._foelg=1;w.addEventListener('statechange',()=>{if(w.state==='redundant')fejl=true})}};
+    for(let i=0;i<120&&!reg.waiting&&!fejl;i++){foelg(reg.installing);if(i%20===19)reg.update().catch(()=>{});await new Promise(r=>setTimeout(r,500))}
+    if(reg.waiting){vis(reg.waiting);return}
+    sig('Det lykkedes ikke endnu. Prøv knappen her. Dine tal bliver på telefonen.');
+    if(st&&!document.getElementById('opdtving'))st.insertAdjacentHTML('afterend','<button class="b" id="opdtving" style="width:100%;margin-top:8px;min-height:48px" onclick="tvingOpdatering()">🔄 Hent den nye version nu</button>');
   }catch(e){sig('Det lykkedes ikke at søge. Prøv igen om lidt.')}
   finally{if(knap)knap.disabled=false}
+}
+// Henter appen på ny. Rører ikke localStorage, så alle tal, lister og koder bliver liggende.
+async function tvingOpdatering(){
+  if(navigator.onLine===false){toast('Du har ikke internet');return}
+  try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});const t=await r.text();if(!r.ok||!t.includes('BOM-APP-OK'))throw 0}catch(e){toast('Kan ikke hente appen lige nu. Prøv igen om lidt.');return}
+  try{for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope===new URL('./',location.href).href)await r.unregister();
+    for(const n of await caches.keys())if(/^bom4-(v\d+|meta)$/.test(n))await caches.delete(n)}catch(e){}
+  location.replace(location.pathname+'?ny='+Date.now());
 }
 function visOpdatering(w){
   if(document.getElementById('opd'))return;
