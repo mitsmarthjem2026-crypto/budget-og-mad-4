@@ -1,0 +1,20 @@
+# Kun selve appen kommer på nettet
+/*
+!/.gitignore
+!/index.html
+!/manifest.json
+!/sw.js
+!/ikoner/
+!/kilder.txt
+!/fotos/
+!/version.json
+!/opskrifter.js
+!/tjek-foer-udsendelse.ps1
+!/motion.js
+!/spil.js
+!/budget2.js
+!/jura.js
+!/styring.js
+!/vejledning/
+!/kalender-sjov.js
+!/kobling.js
