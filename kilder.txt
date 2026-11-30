@@ -546,3 +546,94 @@ fotos/retter/v7/k-roedkaal.jpg: »Modro kapusta.jpg« af Ewkaa, CC BY-SA 4.0 –
 fotos/retter/v7/k-surkaal-med-poelser-sauerkraut.jpg: »Choucroute-garni.JPG« af Sten Porse, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Choucroute-garni.JPG
 fotos/retter/v7/k-joedekager.jpg: »Jødekage.jpg« af Sindum, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:J%C3%B8dekage.jpg
 fotos/retter/v7/k-chili-con-carne-klassisk.jpg: »Bowl of chili.jpg« af Carstor, CC BY-SA 2.5 – https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg
+
+Version 9 (den lille app): billeder (en ret af samme slags, gjort mindre).
+fotos/retter/v9/std-biksemad.jpg: »Pyttipanna.JPG« af Skivsamlare, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Pyttipanna.JPG
+fotos/retter/v9/std-wok.jpg: »Chicken yakisoba from up by Merelymel13.jpg« af Merelymel13, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Chicken_yakisoba_from_up_by_Merelymel13.jpg
+fotos/retter/v9/std-falafel-pita.jpg: »Falafel in a pita.jpg« af Israel_photo_gallery, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Falafel_in_a_pita.jpg
+fotos/retter/v9/w-ingefaer.jpg: »Salted Chicken rice with sand ginger sauce from Tsui King Lau Kowloon.jpg« af Peachyeung316, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Salted_Chicken_rice_with_sand_ginger_sauce_from_Tsui_King_Lau_Kowloon.jpg
+fotos/retter/v9/s-byggotto.jpg: »Orzo and mushroom risotto with Gras Foie 2.jpg« af ＫｏＺ, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Orzo_and_mushroom_risotto_with_Gras_Foie_2.jpg
+fotos/retter/v9/sm-skovbaer.jpg: »Kid friendly green smoothie in a personalized glass with spinach, Greek yogurt, frozen blueberries, blackberries and strawberries and berries, banana in a glass bowl on a wood table (16225943125).jpg« af Personal Creations, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Kid_friendly_green_smoothie_in_a_personalized_glass_with_spinach,_Greek_yogurt,_frozen_blueberries,_blackberries_and_strawberries_and_berries,_banana_in_a_glass_bowl_on_a_wood_table_(16225943125).jpg
+fotos/retter/v9/b-banan.jpg: »Banana on pancake.jpg« af Brandon Martin-Anderson, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Banana_on_pancake.jpg
+fotos/retter/v9/b-kanelsnegle.jpg: »Homemade Cinnamon rolls 06.jpg« af Pannet, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Homemade_Cinnamon_rolls_06.jpg
+fotos/retter/v9/u-smash.jpg: »Smashburger« af sarahstierch, CC0 – https://www.flickr.com/photos/7633518@N08/53959091672
+fotos/retter/v9/u-nuggets.jpg: »Some chicken nuggets.jpg« af K1234567890y, CC0 – https://commons.wikimedia.org/wiki/File:Some_chicken_nuggets.jpg
+fotos/retter/v9/f-bananpandekager.jpg: »Banana egg pancakes (17024234376).jpg« af sunny mama, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Banana_egg_pancakes_(17024234376).jpg
+fotos/retter/v9/f-kartoffelmos.jpg: »2019-11-28 14 29 27 A bowl of mashed potatoes laid out for Thanksgiving Dinner in the Parkway Village section of Ewing Township, Mercer County, New Jersey.jpg« af Famartin, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:2019-11-28_14_29_27_A_bowl_of_mashed_potatoes_laid_out_for_Thanksgiving_Dinner_in_the_Parkway_Village_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg
+fotos/retter/v9/so-tomat.jpg: »Fresh Tomato Sauce (Unsplash).jpg« af Dennis Klein klein2, CC0 – https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg
+fotos/retter/v9/d-hvidkaal.jpg: »020230716 Frikadelle mit Gemüse und Kartoffeln.jpg« af Silar, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:020230716_Frikadelle_mit_Gem%C3%BCse_und_Kartoffeln.jpg
+fotos/retter/v9/w-groentris.jpg: »Fried Rice 1 (Eggs & Vegetables).jpg« af Gary Dee, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Fried_Rice_1_(Eggs_%26_Vegetables).jpg
+fotos/retter/v9/w-boenner.jpg: »Green Beans with Minced Pork.jpg« af Ceeseven, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Green_Beans_with_Minced_Pork.jpg
+fotos/retter/v9/k-rosmarinkartofler.jpg: »Roasted Potato Wedges with Shallots and Rosemary (5706897999).jpg« af Rooey202, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Roasted_Potato_Wedges_with_Shallots_and_Rosemary_(5706897999).jpg
+fotos/retter/v9/k-speltbroed.jpg: »Dinkelbrot (4212924064).jpg« af Katrin Gilger, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Dinkelbrot_(4212924064).jpg
+fotos/retter/v9/k-brunede-kartofler.jpg: »Brunede kartofler, 2011.jpg« af Comrade King (Jens Rost), CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Brunede_kartofler,_2011.jpg
+fotos/retter/v9/p-tagliatelle-laks.jpg: »Tagliatelle mit Lachs, 2005.jpg« af Björn Láczay, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Tagliatelle_mit_Lachs,_2005.jpg
+fotos/retter/v9/s55-kaalfars.jpg: »Cabbage casserole or kaalilaatikko.jpg« af Kotivalo, CC0 – https://commons.wikimedia.org/wiki/File:Cabbage_casserole_or_kaalilaatikko.jpg
+fotos/retter/v9/std-stegt-flaesk.jpg: »Stegt flæsk med persillesovs 2.jpg« af Nillerdk, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Stegt_fl%C3%A6sk_med_persillesovs_2.jpg
+fotos/retter/v9/d-koteletmos.jpg: »Свинска кременадла.jpg« af Deodora333, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D0%B8%D0%BD%D1%81%D0%BA%D0%B0_%D0%BA%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B0%D0%B4%D0%BB%D0%B0.jpg
+fotos/retter/v9/std-frikadeller.jpg: »2023 Kotlety mielone.jpg« af Jacek Halicki, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:2023_Kotlety_mielone.jpg
+fotos/retter/v9/d-krebinet.jpg: »Karbonader af soy4you med kartoffelsalat.jpg« af Interstates, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Karbonader_af_soy4you_med_kartoffelsalat.jpg
+fotos/retter/v9/d-boeflindstroem.jpg: »020260826 Beef à la Lindström with steak fries and beetroot.jpg« af Auctor quaerendae, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:020260826_Beef_%C3%A0_la_Lindstr%C3%B6m_with_steak_fries_and_beetroot.jpg
+fotos/retter/v9/d-wienerschnitzel.jpg: »Authentic wiener schnitzel with potatoes and peas.jpg« af Lauren Stephan, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Authentic_wiener_schnitzel_with_potatoes_and_peas.jpg
+fotos/retter/v9/d-roedspaette.jpg: »Scholle Salzkartoffeln Kellerhaus Weißenstadt.JPG« af Benreis, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Scholle_Salzkartoffeln_Kellerhaus_Wei%C3%9Fenstadt.JPG
+fotos/retter/v9/d-hoensekoedsuppe.jpg: »Hønsekødssuppe (8457217421).jpg« af cyclonebill from Copenhagen, Denmark, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:H%C3%B8nsek%C3%B8dssuppe_(8457217421).jpg
+fotos/retter/v9/d-flaeskesteg.jpg: »Roast pork, potatoes, red cabbage, 2011 (01).jpg« af Jens Rost (Comrade King), CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Roast_pork,_potatoes,_red_cabbage,_2011_(01).jpg
+fotos/retter/v9/d-kartoffelsalat.jpg: »Frikadeller og kartoffelsalat.jpg« af cyclonebill, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Frikadeller_og_kartoffelsalat.jpg
+fotos/retter/v9/d-risalamande.jpg: »Risalamande, a Danish Christmas dessert.jpg« af Lorie Shaull, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Risalamande,_a_Danish_Christmas_dessert.jpg
+fotos/retter/v9/d-aebleskiver.jpg: »Aebelskivers in New Orleans.jpg« af edenpictures, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Aebelskivers_in_New_Orleans.jpg
+fotos/retter/v9/d-leverpostej.jpg: »Liver pate on bread.jpg« af User KennethJ on en.wikipedia, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Liver_pate_on_bread.jpg
+fotos/retter/v9/d-rejemad.jpg: »Rejemad (8082046783).jpg« af cyclonebill from Copenhagen, Denmark, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Rejemad_(8082046783).jpg
+fotos/retter/v9/d-gullaschmos.jpg: »Gulasz wieprzowy z ziemniakami i kiszonymi ogórkami - 29.03.2026.jpg« af Aw58, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Gulasz_wieprzowy_z_ziemniakami_i_kiszonymi_og%C3%B3rkami_-_29.03.2026.jpg
+fotos/retter/v9/d-oksesteg.jpg: »Roast beef with gravy, mashed potato, and vegetables - Massachusetts.jpg« af Daderot, CC0 – https://commons.wikimedia.org/wiki/File:Roast_beef_with_gravy,_mashed_potato,_and_vegetables_-_Massachusetts.jpg
+fotos/retter/v9/d-kylling.jpg: »02023 0153 Roasted Chicken, Cucumber Salad and Potatoes.jpg« af Silar, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:02023_0153_Roasted_Chicken,_Cucumber_Salad_and_Potatoes.jpg
+fotos/retter/v9/d-torsksennep.jpg: »Kuhler Pannfisch.jpg« af Benreis, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Kuhler_Pannfisch.jpg
+fotos/retter/v9/d-stegtesild.jpg: »Fried herring with mashed potatoes on a plate in a restaurant in Torekov, Scania, Sweden - July 2016.jpg« af Rickard Törnblad, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Fried_herring_with_mashed_potatoes_on_a_plate_in_a_restaurant_in_Torekov,_Scania,_Sweden_-_July_2016.jpg
+fotos/retter/v9/d-hamburgerryg.jpg: »02023 1239 Kassler.jpg« af Silar, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:02023_1239_Kassler.jpg
+fotos/retter/v9/d-hvidkaalssuppe.jpg: »Simple vegetable soup 2009.jpg« af Scott Teresi, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Simple_vegetable_soup_2009.jpg
+fotos/retter/v9/d-hindbaersnitter.jpg: »Hindbærsnitte.jpg« af Nillerdk, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Hindb%C3%A6rsnitte.jpg
+fotos/retter/v9/d-klejner.jpg: »Klejner yaz.jpg« af Yez Raphn from Bornholm, Denmark, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Klejner_yaz.jpg
+fotos/retter/v9/d-pebernoedder.jpg: »Weihnachtsplätzchen 2012 Pfeffernüsse (Alter Fritz) 15.JPG« af Alter Fritz, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Weihnachtspl%C3%A4tzchen_2012_Pfeffern%C3%BCsse_(Alter_Fritz)_15.JPG
+fotos/retter/v9/d-romkugler.jpg: »Rumkugeln.jpg« af Sebastian Zurkuhl, CC BY-SA 2.0 de – https://commons.wikimedia.org/wiki/File:Rumkugeln.jpg
+fotos/retter/v9/d-bofsandwich.jpg: »Danish Beef Sandwich.JPG« af Görlitz, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Danish_Beef_Sandwich.JPG
+fotos/retter/v9/d-poelserkartoffelsalat.jpg: »Pølser med kartoffelsalat.jpg« af cyclonebill, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:P%C3%B8lser_med_kartoffelsalat.jpg
+fotos/retter/v9/d-fastelavnsboller.jpg: »Fastelavnsboller 4 (ubt).jpeg« af Tomasz Sienicki [user: tsca, mail: tomasz.sienicki at gmail., CC BY 2.5 – https://commons.wikimedia.org/wiki/File:Fastelavnsboller_4_(ubt).jpeg
+fotos/retter/v9/d-snobroed.jpg: »Knüppelbrot 4.jpg« af Dr. Bernd Gross, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Kn%C3%BCppelbrot_4.jpg
+fotos/retter/v9/d-floedekartofler.jpg: »Gratin dauphinois.jpg« af Ludovic Péron, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Gratin_dauphinois.jpg
+fotos/retter/v9/d-kalvefrikasse.jpg: »Blanquette de Veau (3).JPG« af Dr. Bernd Gross, CC BY-SA 3.0 de – https://commons.wikimedia.org/wiki/File:Blanquette_de_Veau_(3).JPG
+fotos/retter/v9/d-sammenkogt.jpg: »Beef stew with potatoes and carrots - Massachusetts.jpg« af Daderot, CC0 – https://commons.wikimedia.org/wiki/File:Beef_stew_with_potatoes_and_carrots_-_Massachusetts.jpg
+fotos/retter/v9/d-paneretsvin.jpg: »Cotoletta 012.jpg« af Kagor, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Cotoletta_012.jpg
+fotos/retter/v9/d-kartoffelpostej.jpg: »Hassel Back Spuds-3.jpg« af jules, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Hassel_Back_Spuds-3.jpg
+fotos/retter/v9/d-kalvelever.jpg: »Fried liver, Erfurt (P1032731).jpg« af Matti Blume, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Fried_liver,_Erfurt_(P1032731).jpg
+fotos/retter/v9/d-fiskesuppe.jpg: »Fish soup in Pori.jpg« af JIP, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Fish_soup_in_Pori.jpg
+fotos/retter/v9/d-aeblegroed.jpg: »Apple-sauce-544676.jpg« af Taken, CC0 – https://commons.wikimedia.org/wiki/File:Apple-sauce-544676.jpg
+fotos/retter/v9/d-rabarbergroed.jpg: »Rabarberkompot.jpg« af XYZA-2400, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Rabarberkompot.jpg
+fotos/retter/v9/bg-franskbroed.jpg: »Honey milk bread.jpg« af Fæ, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Honey_milk_bread.jpg
+fotos/retter/v9/bg-rundstykker.jpg: »Flower-shaped pull-apart bread rolls in a bakery in Bosnia and Herzegovina (2026)-bs.jpg« af Minja Klarić, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Flower-shaped_pull-apart_bread_rolls_in_a_bakery_in_Bosnia_and_Herzegovina_(2026)-bs.jpg
+fotos/retter/v9/bg-boller.jpg: »Milchbrötchen 2.jpg« af Shisma, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Milchbr%C3%B6tchen_2.jpg
+fotos/retter/v9/bg-teboller.jpg: »Raisin Bun« af chooyutshing, CC BY 2.0 – https://www.flickr.com/photos/25802865@N08/52690011480
+fotos/retter/v9/bg-foccacia.jpg: »Focaccia with Crumb.jpg« af Fred Benenson, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Focaccia_with_Crumb.jpg
+fotos/retter/v9/bg-pita.jpg: »Homemade pitas (5029847867).jpg« af jeffreyw, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Homemade_pitas_(5029847867).jpg
+fotos/retter/v9/bg-poelsehorn.jpg: »Freshly baked rolls served with a glass of milk on a wooden surface in a cozy kitchen setting.jpg« af Shixart1985, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Freshly_baked_rolls_served_with_a_glass_of_milk_on_a_wooden_surface_in_a_cozy_kitchen_setting.jpg
+fotos/retter/v9/bg-chokoladekage.jpg: »Chocolate Cake Slice image« af se kildesiden, CC0 – https://www.rawpixel.com/image/5926110/photo-image-public-domain-food-chocolate
+fotos/retter/v9/bg-sandkage.jpg: »Our 10yo made a pound cake to celebrate our 8888th dieversary.« af Kim Siever, Public domain – https://www.flickr.com/photos/57873306@N00/48680688442
+fotos/retter/v9/bg-marmorkage.jpg: »Marble cake« af sarahstierch, CC0 – https://www.flickr.com/photos/7633518@N08/54895896355
+fotos/retter/v9/bg-citronkage.jpg: »Lemon drizzle and coconut and lime cake Copped Hall rackets court Epping Essex England.jpg« af Acabashi, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Lemon_drizzle_and_coconut_and_lime_cake_Copped_Hall_rackets_court_Epping_Essex_England.jpg
+fotos/retter/v9/bg-chokomuffins.jpg: »Chocolate muffin baking tray« af se kildesiden, CC0 – https://www.rawpixel.com/image/6034655/photo-image-public-domain-hand-childrens
+fotos/retter/v9/bg-aebletaerte.jpg: »Apple Tart« af Scottish Rural Network, CC BY 2.0 – https://www.flickr.com/photos/23940549@N03/51618938784
+fotos/retter/v9/bg-rabarberkage.jpg: »Rhubarb cake (26914385863).jpg« af Robbie Sproule from Montreal, Canada, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Rhubarb_cake_(26914385863).jpg
+fotos/retter/v9/bg-cheesecake.jpg: »Cheesecake Slice« af se kildesiden, CC0 – https://www.rawpixel.com/image/5969685/cheesecake-slice
+fotos/retter/v9/bg-blondie.jpg: »Brown Sugar Blondies.jpg« af jules, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Brown_Sugar_Blondies.jpg
+fotos/retter/v9/bg-havrekager.jpg: »Bread Fairy: Oatmeal Cookies Reference #4« af claralieu, CC BY 2.0 – https://www.flickr.com/photos/189561381@N07/51333497113
+fotos/retter/v9/bg-finskbroed.jpg: »Finska pinnar.jpg« af Moonhouse, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Finska_pinnar.jpg
+fotos/retter/v9/bg-marengs.jpg: »Vegan meringue kisses (cropped) 1.jpg« af Hagar Or Ringel Maman (הגר אור רינגל ממן), CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Vegan_meringue_kisses_(cropped)_1.jpg
+fotos/retter/v9/bg-kokosmakroner.jpg: »Coconutmacaroons.jpg« af Jessica from Hove, United Kingdom, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Coconutmacaroons.jpg
+fotos/retter/v9/bg-muslibarer.jpg: »Free homemade granola bars« af se kildesiden, CC0 – https://www.rawpixel.com/image/5918643/image-public-domain-plant-fruit
+fotos/retter/v9/bg-knaekbroed.jpg: »Knäckebrot 7.jpg« af Shisma, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Kn%C3%A4ckebrot_7.jpg
+fotos/retter/v9/bg-hotdogbroed.jpg: »Homemade whole wheat hot dog buns.jpg« af Stacy Spensley, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Homemade_whole_wheat_hot_dog_buns.jpg
+fotos/retter/v9/bg-vandbakkelser.jpg: »Cream puffs.jpg« af Fumikas Sagisavas, CC0 – https://commons.wikimedia.org/wiki/File:Cream_puffs.jpg
+fotos/retter/v9/bg-fragilite.jpg: »Strawberry Pie.jpg« af User:Bangin, CC BY 2.5 – https://commons.wikimedia.org/wiki/File:Strawberry_Pie.jpg
+fotos/retter/v9/bg-noeddekage.jpg: »Walnut Cake« af chooyutshing, Public domain – https://www.flickr.com/photos/25802865@N08/54672901384
+fotos/retter/v9/d-lagkage.jpg: »Bløtkake.jpg« af thefuturistics, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Bl%C3%B8tkake.jpg
+fotos/retter/v9/bg-banankage.jpg: »Banana Cake« af chooyutshing, Public domain – https://www.flickr.com/photos/25802865@N08/55348370647
+fotos/retter/v9/bg-kanelstang.jpg: »food_pastry_Estonian_Kringle_003« af Juhele_CZ, CC0 – https://www.flickr.com/photos/96541566@N06/51926891393
+fotos/retter/v9/bg-grovboller.jpg: »IKEA wholemeal rolls.jpg« af Fumikas Sagisavas, CC0 – https://commons.wikimedia.org/wiki/File:IKEA_wholemeal_rolls.jpg
