@@ -480,3 +480,69 @@ fotos/retter/v4/w-yakisoba.jpg: »Yakisoba Houhi.jpg« af Kykk wiki, CC0 – htt
 fotos/retter/v4/w-orange.jpg: »Orange chicken with fried rice (6248047264).jpg« af jeffreyw, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Orange_chicken_with_fried_rice_(6248047264).jpg
 fotos/retter/v4/w-boenner.jpg: »Sichuan-style-dried fried Green Beans with Minced Pork - Aberdeen Seafood, Brighton 2026-07-19.jpg« af Andy Li, CC0 – https://commons.wikimedia.org/wiki/File:Sichuan-style-dried_fried_Green_Beans_with_Minced_Pork_-_Aberdeen_Seafood,_Brighton_2026-07-19.jpg
 fotos/retter/v4/w-ananas.jpg: »Christina's Thai-style Pineapple Fried Rice (816520906).jpg« af Alpha from Melbourne, Australia, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Christina%27s_Thai-style_Pineapple_Fried_Rice_(816520906).jpg
+
+Version 7 (den lille app): 63 opskrifter fra WikiKogebogen (da.wikibooks.org), CC BY-SA 4.0, forkortet og sat op til appen. Link står i hver opskrift.
+Billeder (en ret af samme slags, gjort mindre):
+fotos/retter/v7/k-and-i-roed-karry.jpg: »Red Curry Duck Rice.jpg« af Ceeseven, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Red_Curry_Duck_Rice.jpg
+fotos/retter/v7/k-asiatisk-salat-med-foraarsloeg.jpg: »Ginger dressing on salad.jpg« af stu_spivack, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Ginger_dressing_on_salad.jpg
+fotos/retter/v7/k-ayam-percik.jpg: »AyamPercikKelantan.jpg« af Syafls, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:AyamPercikKelantan.jpg
+fotos/retter/v7/k-baconrisotto.jpg: »Risotto with gorgonzola, beer and bacon (14365353834).jpg« af Luca Nebuloni from Milan, Italy, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Risotto_with_gorgonzola,_beer_and_bacon_(14365353834).jpg
+fotos/retter/v7/k-cevapcici.jpg: »Ćevapčići Neugilching.jpg« af Takeaway, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:%C4%86evap%C4%8Di%C4%87i_Neugilching.jpg
+fotos/retter/v7/k-citronfromage.jpg: »Citronfromage med marengs og parfait af hvid chokolade (5526706604).jpg« af cyclonebill from Copenhagen, Denmark, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Citronfromage_med_marengs_og_parfait_af_hvid_chokolade_(5526706604).jpg
+fotos/retter/v7/k-droemmekage.jpg: »Vegan drømmekage.jpg« af Spiderwinebottle, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Vegan_dr%C3%B8mmekage.jpg
+fotos/retter/v7/k-enchiladas-pulled-pork.jpg: »Enchiladas at Ay Chihuahha Mexican Food on Commercial Drive, Vancouver, BC.jpg« af StoppedTime, CC0 – https://commons.wikimedia.org/wiki/File:Enchiladas_at_Ay_Chihuahha_Mexican_Food_on_Commercial_Drive,_Vancouver,_BC.jpg
+fotos/retter/v7/k-general-tso-s-kylling.jpg: »Flickr preppybyday 4665999863--General Tso's Chicken.jpg« af Evan Joshua Swigart (TheCulinaryGeek) from Chicago, Illinois, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Flickr_preppybyday_4665999863--General_Tso%27s_Chicken.jpg
+fotos/retter/v7/k-grillet-kyllingebryst.jpg: »Grilled Chicken Breasts (28905381261).jpg« af Sharon Chen from Austin, United States, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Grilled_Chicken_Breasts_(28905381261).jpg
+fotos/retter/v7/k-gulashsuppe.jpg: »02021 1020 (2) Goulash soup of Poland.jpg« af Silar, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:02021_1020_(2)_Goulash_soup_of_Poland.jpg
+fotos/retter/v7/k-kikaertepandekage.jpg: »La Farinata di ceci.jpg« af Samuele Silva, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:La_Farinata_di_ceci.jpg
+fotos/retter/v7/k-kokosris.jpg: »Coconut Rice - Easythaiger 2026-04-21.jpg« af Andy Li, CC0 – https://commons.wikimedia.org/wiki/File:Coconut_Rice_-_Easythaiger_2026-04-21.jpg
+fotos/retter/v7/k-kylling-med-pesto-og-parmaskinke.jpg: »Chicken wrapped in prosciutto. (335163752).jpg« af Sebastian Mary from Singapore (:, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Chicken_wrapped_in_prosciutto._(335163752).jpg
+fotos/retter/v7/k-kylling-i-karry-med-kokosmaelk.jpg: »Asian Chicken Curry (4652719000).jpg« af Katrin Gilger, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Asian_Chicken_Curry_(4652719000).jpg
+fotos/retter/v7/k-lammegryde.jpg: »Lamb stew - Massachusetts.jpg« af Daderot, CC0 – https://commons.wikimedia.org/wiki/File:Lamb_stew_-_Massachusetts.jpg
+fotos/retter/v7/k-lasagne-fra-bunden.jpg: »Lasagne - stonesoup.jpg« af jules / stonesoup, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg
+fotos/retter/v7/k-lynstegt-oksekoed-med-hvidloeg-og-peberf.jpg: »Beef and Pea Pod Stir Fry (4423896316).jpg« af jeffreyw, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Beef_and_Pea_Pod_Stir_Fry_(4423896316).jpg
+fotos/retter/v7/k-mexicansk-bolognese.jpg: »Spaghetti with Meat Sauce in Plastic Container.jpg« af Kyu3, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Spaghetti_with_Meat_Sauce_in_Plastic_Container.jpg
+fotos/retter/v7/k-mongolian-beef-med-foraarsloeg.jpg: »Mongolian beef from Hunan Cafe, Burke, Virginia.jpg« af Ser Amantio di Nicolao, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Mongolian_beef_from_Hunan_Cafe,_Burke,_Virginia.jpg
+fotos/retter/v7/k-mormors-sild.jpg: »Sild.jpg« af Flickr user: cyclone bill http://cyclonebill.blogspot.com/, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Sild.jpg
+fotos/retter/v7/k-oksekoed-i-strimler-med-roed-karry-og-ko.jpg: »Red Curry Beef Brisket in Hong Kong Cha Chaan Teng.JPG« af Ceeseven, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Red_Curry_Beef_Brisket_in_Hong_Kong_Cha_Chaan_Teng.JPG
+fotos/retter/v7/k-oksekoed-i-oesterssauce-med-champignon-o.jpg: »China Wall with beef.jpg« af JIP, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:China_Wall_with_beef.jpg
+fotos/retter/v7/k-oksekoed-med-sesamfroe.jpg: »Sesame beef with peppers and asparagus (4980024479).jpg« af jeffreyw, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Sesame_beef_with_peppers_and_asparagus_(4980024479).jpg
+fotos/retter/v7/k-ovnbagt-pastaret-med-hakket-oksekoed.jpg: »Baked Ziti (cropped).jpg« af Lili from NY, United States, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Baked_Ziti_(cropped).jpg
+fotos/retter/v7/k-pasta-med-gorgonzola-og-bacon.jpg: »Gorgonzola penne from Zachary's (3086747780).jpg« af Geoff Peters from Vancouver, BC, Canada, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Gorgonzola_penne_from_Zachary%27s_(3086747780).jpg
+fotos/retter/v7/k-pasta-med-oksekoed-i-strimler-i-floedeso.jpg: »Beef Stroganoff on Pasta.jpg« af jgodsey, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Beef_Stroganoff_on_Pasta.jpg
+fotos/retter/v7/k-pasta-med-chorizo.jpg: »Pennoni with aubergine and chorizo.jpg« af dailyfood, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Pennoni_with_aubergine_and_chorizo.jpg
+fotos/retter/v7/k-pasta-med-salsiccia.jpg: »Salsiccia pasta16.jpg« af se kildesiden, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Salsiccia_pasta16.jpg
+fotos/retter/v7/k-pizza-napoli.jpg: »Punch Neapolitan Pizza Margherita.jpg« af Punch Pizza, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Punch_Neapolitan_Pizza_Margherita.jpg
+fotos/retter/v7/k-risotto-med-svampe-og-parmesan.jpg: »Mushroom and Leek Risotto (49535206656).jpg« af spurekar, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Mushroom_and_Leek_Risotto_(49535206656).jpg
+fotos/retter/v7/k-roastbeef.jpg: »Roast topside of beef.jpg« af Acabashi, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Roast_topside_of_beef.jpg
+fotos/retter/v7/k-rosmarinkartofler.jpg: »Rosemary Potatoes and glass of wine - 27 Oct 2026.jpg« af Infrogmation, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Rosemary_Potatoes_and_glass_of_wine_-_27_Oct_2026.jpg
+fotos/retter/v7/k-salat-med-rejer-og-avocado.jpg: »Shrimp and Avocado Salad.jpg« af Paul Lowry, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Shrimp_and_Avocado_Salad.jpg
+fotos/retter/v7/k-shepherd-s-pie.jpg: »Shepherds pie - The Kew Greenhouse Cafe 2025-05-14.jpg« af Andy Li, CC0 – https://commons.wikimedia.org/wiki/File:Shepherds_pie_-_The_Kew_Greenhouse_Cafe_2025-05-14.jpg
+fotos/retter/v7/k-kyllinge-og-majssuppe.jpg: »Men Can Cook- Chicken Corn Chowder - 11879586156.jpg« af artistmac, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Men_Can_Cook-_Chicken_Corn_Chowder_-_11879586156.jpg
+fotos/retter/v7/k-speltbroed.jpg: »Brown bread made with dinkel wheat and millet 02.jpg« af Kritzolina, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Brown_bread_made_with_dinkel_wheat_and_millet_02.jpg
+fotos/retter/v7/k-spicy-rejer-i-hot-tomatsovs.jpg: »Shrimp pasta.jpg« af FranHogan, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Shrimp_pasta.jpg
+fotos/retter/v7/k-teriyakikylling-i-wok.jpg: »Donburi Rice bowl of Chicken Teriyaki with Tomato.jpg« af TechnoKittyCat, CC0 – https://commons.wikimedia.org/wiki/File:Donburi_Rice_bowl_of_Chicken_Teriyaki_with_Tomato.jpg
+fotos/retter/v7/k-tomatsalsa.jpg: »Salsa mexicana en molcajete.jpg« af German matus, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Salsa_mexicana_en_molcajete.jpg
+fotos/retter/v7/k-vandmelonsalat-med-feta-og-oliven.jpg: »Watermelon & Feta Salad.jpg« af Shoshanah, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Watermelon_%26_Feta_Salad.jpg
+fotos/retter/v7/k-wraps-med-spicy-kylling.jpg: »Spicy Chicken Shawarma Roll.jpg« af Sannidhishetty, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Spicy_Chicken_Shawarma_Roll.jpg
+fotos/retter/v7/k-aeblemuffins-med-abrikoser.jpg: »Apple Zucchini Muffins (12367641814).jpg« af Korona Lacasse, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Apple_Zucchini_Muffins_(12367641814).jpg
+fotos/retter/v7/k-andesteg.jpg: »Duck-roasted.jpg« af No machine-readable author provided. Phr~commonswiki assumed, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Duck-roasted.jpg
+fotos/retter/v7/k-barbecuesovs.jpg: »Barbecue sauce.JPG« af Number55, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Barbecue_sauce.JPG
+fotos/retter/v7/k-bechamelsauce.jpg: »Béchamel in saucepan.jpg« af Saintfevrier, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:B%C3%A9chamel_in_saucepan.jpg
+fotos/retter/v7/k-brunede-kartofler.jpg: »Caramelized potatoes 2.JPG« af Jóhann Heiðar Árnason, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Caramelized_potatoes_2.JPG
+fotos/retter/v7/k-coq-au-vin.jpg: »Coq au vin rouge.jpg« af stevendepolo, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Coq_au_vin_rouge.jpg
+fotos/retter/v7/k-creme-brulee.jpg: »Crème brûlée.jpg« af Californiacondor, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Cr%C3%A8me_br%C3%BBl%C3%A9e.jpg
+fotos/retter/v7/k-culotte.jpg: »Flickr - cyclonebill - Culottesteg med kartofler.jpg« af cyclonebill, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Culottesteg_med_kartofler.jpg
+fotos/retter/v7/k-fredsfisk-vegetarisk.jpg: »Fredsfisk1.jpg« af Interstates, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Fredsfisk1.jpg
+fotos/retter/v7/k-spansk-kartoffeltortilla.jpg: »Tortilla-Asturiana.JPG« af Tamorlan, CC BY-SA 2.5 – https://commons.wikimedia.org/wiki/File:Tortilla-Asturiana.JPG
+fotos/retter/v7/k-kibinai.jpg: »Kibinai.jpg« af Zorro2212, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Kibinai.jpg
+fotos/retter/v7/k-kylling-teriyaki.jpg: »Chicken teriyaki.jpg« af Flickr.com user "Blue Lotus", CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Chicken_teriyaki.jpg
+fotos/retter/v7/k-mac-and-cheese-med-bacon.jpg: »Dave & Buster's Marietta mac and cheese.JPG« af Michael Rivera, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Dave_%26_Buster%27s_Marietta_mac_and_cheese.JPG
+fotos/retter/v7/k-pulled-pork.jpg: »Pulled pork while pulling.JPG« af Thogru, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Pulled_pork_while_pulling.JPG
+fotos/retter/v7/k-risotto-klassisk.jpg: »Flickr - cyclonebill - Risotto med citron og grønne bønner.jpg« af cyclonebill, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Risotto_med_citron_og_gr%C3%B8nne_b%C3%B8nner.jpg
+fotos/retter/v7/k-rugbroed.jpg: »Rugbrød.JPG« af No machine-readable author provided. Sten assumed (based on, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Rugbr%C3%B8d.JPG
+fotos/retter/v7/k-roedbedeboeffer.jpg: »Griddle pan.jpg« af CookipediaChef, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Griddle_pan.jpg
+fotos/retter/v7/k-roedkaal.jpg: »Modro kapusta.jpg« af Ewkaa, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Modro_kapusta.jpg
+fotos/retter/v7/k-surkaal-med-poelser-sauerkraut.jpg: »Choucroute-garni.JPG« af Sten Porse, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Choucroute-garni.JPG
+fotos/retter/v7/k-joedekager.jpg: »Jødekage.jpg« af Sindum, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:J%C3%B8dekage.jpg
+fotos/retter/v7/k-chili-con-carne-klassisk.jpg: »Bowl of chili.jpg« af Carstor, CC BY-SA 2.5 – https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg
