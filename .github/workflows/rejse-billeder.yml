@@ -1,0 +1,32 @@
+name: Rejse-app billeder
+on:
+  push:
+    branches: [rejse-app-v1]
+    paths: ['rejse/**', '.github/workflows/rejse-billeder.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  billeder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i playwright@1.47.2 && npx playwright install --with-deps chromium webkit
+      - name: Tag billeder
+        run: |
+          (cd rejse && python3 -m http.server 8080 &) ; sleep 2
+          node rejse/test/billeder.js
+      - name: Gem billeder i grenen rejse-billeder
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/ud && cp -r billeder/. /tmp/ud/ || true
+          cd /tmp/ud
+          git init -q && git checkout -q -b rejse-billeder
+          git config user.name "rejse-bot"; git config user.email "rejse-bot@users.noreply.github.com"
+          git add -A && git commit -q -m "Billeder $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" rejse-billeder

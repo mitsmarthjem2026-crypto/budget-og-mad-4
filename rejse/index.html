@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src https://nominatim.openstreetmap.org https://router.project-osrm.org https://overpass-api.de https://overpass.kumi.systems; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0f6b7a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rejser">
+<title>Rejser</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ikoner/ikon-180.png">
+<link rel="icon" href="ikoner/ikon-192.png">
+<style>
+:root{--hav:#0f6b7a;--hav2:#e3f2f4;--sol:#f2a33a;--tekst:#1d2a30;--graa:#5d6b72;--kant:#d6e0e3;--bg:#f5f8f9;--kort:#fff;--rod:#c0392b;--groen:#2e8b57}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tekst);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0f6b7a,#17899b);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header .top{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{margin:0;font-size:1.45rem}
+header small{opacity:.85}
+nav{max-width:1100px;margin:12px auto 0;display:flex;gap:8px}
+nav button{flex:1;max-width:220px;border:0;border-radius:999px;padding:10px 14px;font-size:1rem;font-weight:600;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
+nav button.aktiv{background:#fff;color:var(--hav)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.boks{background:var(--kort);border:1px solid var(--kant);border-radius:14px;padding:16px;margin-bottom:16px}
+.boks h2{margin:0 0 12px;font-size:1.15rem}
+.felter{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (min-width:900px){.felter{grid-template-columns:1fr 1fr 180px 140px}}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--kant);border-radius:10px;background:#fff;color:var(--tekst)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--hav);border-color:var(--hav)}
+.info{color:var(--graa);font-size:.9rem;margin-top:6px}
+.knapper{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.knap{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--hav);color:#fff}
+.knap.lys{background:var(--hav2);color:var(--hav)}
+.knap.rod{background:#fdecea;color:var(--rod)}
+.knap.sol{background:var(--sol);color:#2b1a00}
+.knap:disabled{opacity:.5;cursor:default}
+.besked{padding:10px 12px;border-radius:10px;margin-top:12px;background:#fff7e6;border:1px solid #f5d9a6}
+.besked.fejl{background:#fdecea;border-color:#f3b9b2}
+.tal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tal div{background:var(--hav2);border-radius:12px;padding:10px 12px}
+.tal b{display:block;font-size:1.35rem;color:var(--hav)}
+.tal span{font-size:.88rem;color:var(--graa)}
+#kort{height:320px;border-radius:12px;margin-top:12px;border:1px solid var(--kant)}
+.to{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:900px){.to{grid-template-columns:1fr 1fr}}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--kant)}
+.liste li:first-child{border-top:0}
+.liste .ikon{font-size:1.4rem;line-height:1.2}
+.liste .navn{font-weight:700}
+.liste .lille{font-size:.86rem;color:var(--graa)}
+.liste a{color:var(--hav);font-weight:600;font-size:.88rem;margin-right:10px}
+.vaelg{margin-left:auto;flex:none;border:1px solid var(--kant);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--hav)}
+.vaelg.valgt{background:var(--groen);border-color:var(--groen);color:#fff}
+.mere{margin-top:8px}
+.rejse{border:1px solid var(--kant);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.rejse h3{margin:0 0 4px;font-size:1.08rem}
+.rejse .knapper{margin-top:10px}
+.tom{color:var(--graa);text-align:center;padding:24px 8px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d2a30;color:#fff;padding:12px 16px;border-radius:12px;display:flex;gap:14px;align-items:center;z-index:2000;max-width:calc(100% - 32px)}
+.toast button{background:none;border:0;color:var(--sol);font:inherit;font-weight:700;cursor:pointer}
+.kilde{font-size:.8rem;color:var(--graa);text-align:center;margin:20px 0 30px}
+.skjult{display:none!important}
+.spinner{display:inline-block;width:16px;height:16px;border:3px solid #cfe6ea;border-top-color:var(--hav);border-radius:50%;animation:d 1s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes d{to{transform:rotate(360deg)}}
+.linkgitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.linkgitter a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--hav2);color:var(--tekst);border-radius:12px;padding:12px;border:1px solid transparent;transition:transform .15s,border-color .15s}
+.linkgitter a:hover{transform:translateY(-2px);border-color:var(--hav)}
+.linkgitter a b{color:var(--hav);font-size:1rem}
+.linkgitter a span{font-size:.8rem;color:var(--graa)}
+.linkgitter h4{grid-column:1/-1;margin:8px 0 0;font-size:.95rem;color:var(--graa)}
+.dage{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dag{border:1px solid var(--kant);border-radius:12px;padding:12px;background:linear-gradient(#fff,#fbfdfd)}
+.dag h3{margin:0 0 8px;font-size:1rem;color:var(--hav)}
+.dag ul{list-style:none;margin:0 0 8px;padding:0}
+.dag li{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--kant)}
+.dag li span{flex:1}
+.dag li button{border:0;background:none;color:var(--rod);font-size:1.1rem;cursor:pointer}
+.dag .tilfoej{display:flex;gap:6px}
+.dag .tilfoej input{padding:8px 10px}
+.dag .tilfoej button{flex:none;padding:8px 12px}
+.dag select{margin-top:6px;padding:7px 10px;font-size:.9rem}
+.faner{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.lille-fane{border:1px solid var(--kant);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;color:var(--hav)}
+.lille-fane.aktiv{background:var(--hav);color:#fff;border-color:var(--hav)}
+.badge{display:inline-block;background:var(--hav2);color:var(--hav);border-radius:6px;padding:1px 7px;font-size:.78rem;font-weight:700;margin-right:4px}
+.faergebesked{background:#e8f4fd;border:1px solid #b9dcf3;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+header{background:linear-gradient(135deg,#0b5563 0%,#0f6b7a 45%,#1aa0a8 100%);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(242,163,58,.55),rgba(242,163,58,0) 70%)}
+header .top,nav{position:relative;z-index:1}
+.boks{box-shadow:0 2px 10px rgba(15,107,122,.06)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>✈️ Rejser</h1><small id="version">Version 1</small></div>
+  <nav>
+    <button id="faneNy" class="aktiv" type="button">🧭 Ny rejse</button>
+    <button id="faneMine" type="button">💾 Mine rejser</button>
+  </nav>
+</header>
+<main>
+  <section id="sideNy">
+    <div class="boks">
+      <h2>Hvor skal du hen?</h2>
+      <div class="felter">
+        <div><label for="fra">Fra</label><input id="fra" placeholder="Fx Aarhus" autocomplete="off"></div>
+        <div><label for="til">Til</label><input id="til" placeholder="Fx Skagen" autocomplete="off"></div>
+        <div><label for="dato">Dato (af sted)</label><input id="dato" type="date"></div>
+        <div><label for="dage">Antal dage</label><input id="dage" type="number" min="1" max="90" value="3" inputmode="numeric"></div>
+      </div>
+      <div class="info" id="hjemInfo"></div>
+      <div class="knapper">
+        <button class="knap" id="find" type="button">🔎 Find rejse</button>
+        <button class="knap lys" id="byt" type="button">⇄ Byt fra og til</button>
+        <button class="knap lys" id="ryd" type="button">Ryd</button>
+      </div>
+      <div id="status"></div>
+    </div>
+
+    <div id="resultat" class="skjult">
+      <div class="boks">
+        <h2 id="rute"></h2>
+        <div id="steder"></div>
+        <div class="tal" id="tal"></div>
+        <div id="kort"></div>
+      </div>
+      <div class="boks">
+        <h2>🎫 Billetter, tog, bus, fly og færger</h2>
+        <div id="faerge"></div>
+        <div class="linkgitter" id="billetter"></div>
+        <div class="info">Knapperne åbner de rigtige sider, hvor du selv ser priser og køber billet. Appen tager aldrig imod penge.</div>
+      </div>
+      <div class="to">
+        <div class="boks"><h2>🏨 Hoteller og overnatning</h2><div id="hoteller"></div></div>
+        <div class="boks"><h2>🎡 Ting at opleve</h2><div id="oplevelser"></div></div>
+      </div>
+      <div class="boks">
+        <h2>📅 Plan for hver dag</h2>
+        <div class="info" style="margin:-6px 0 10px">Skriv hvad du vil lave, eller vælg en af dine valgte oplevelser.</div>
+        <div id="dagsplan" class="dage"></div>
+      </div>
+      <div class="boks">
+        <h2>⚡ Ladestationer til elbil</h2>
+        <div class="faner" id="ladeFaner">
+          <button type="button" class="lille-fane aktiv" data-ladested="til">Ved målet</button>
+          <button type="button" class="lille-fane" data-ladested="rute">Langs ruten</button>
+        </div>
+        <div id="ladeFilter"></div>
+        <div id="lade"></div>
+      </div>
+      <div class="boks">
+        <h2>💾 Gem rejsen</h2>
+        <div class="felter" style="grid-template-columns:1fr">
+          <div><label for="navn">Navn på rejsen</label><input id="navn" maxlength="80"></div>
+          <div><label for="note">Note (kun på din enhed)</label><textarea id="note" rows="2" maxlength="1000" placeholder="Fx husk pas, book bord"></textarea></div>
+        </div>
+        <div class="info" id="valgtInfo"></div>
+        <div class="knapper"><button class="knap sol" id="gem" type="button">💾 Gem rejse</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sideMine" class="skjult">
+    <div class="boks">
+      <h2>Mine rejser</h2>
+      <div id="mineListe"></div>
+    </div>
+  </section>
+
+  <p class="kilde">Steder, hoteller og oplevelser: © OpenStreetMap-bidragydere. Rute: OSRM. Dine rejser gemmes kun på denne enhed.</p>
+</main>
+<div id="toast" class="toast skjult"><span id="toastTekst"></span><button id="toastFortryd" type="button">Fortryd</button></div>
+<script src="leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
