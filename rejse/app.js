@@ -6,7 +6,6 @@
   const VERSION = 1;
   const NOEGLE = 'rejser-v1';
   const $ = id => document.getElementById(id);
-  const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 
   // ---------- hjælpere ----------
   function esc(s) {
@@ -57,17 +56,56 @@
   let nu = null;            // den viste rejse
   let valgte = { hoteller: {}, oplevelser: {} };
   let kort = null, lag = null;
-  let sidsteNominatim = 0;
 
-  // ---------- søgning ----------
+  // ---------- søgning (OpenStreetMap / Nominatim) ----------
+  // Nominatim tillader højst 1 kald pr. sekund, så alle kald står i kø.
+  let koe = Promise.resolve(), sidste = 0;
+  function nominatim(sti) {
+    const job = koe.then(async () => {
+      const v = 1100 - (Date.now() - sidste);
+      if (v > 0) await vent(v);
+      sidste = Date.now();
+      return hentJson('https://nominatim.openstreetmap.org/' + sti, null, 20);
+    });
+    koe = job.catch(() => {});
+    return job;
+  }
   async function findSted(tekst) {
-    // Nominatim tillader højst 1 kald pr. sekund
-    const vente = 1100 - (Date.now() - sidsteNominatim);
-    if (vente > 0) await vent(vente);
-    sidsteNominatim = Date.now();
-    const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=da&q=' + encodeURIComponent(tekst);
-    const svar = await hentJson(url);
+    const svar = await nominatim('search?format=jsonv2&limit=5&accept-language=da&q=' + encodeURIComponent(tekst));
     return (svar || []).map(s => ({ navn: s.name || s.display_name.split(',')[0], fuld: s.display_name, lat: +s.lat, lon: +s.lon }));
+  }
+  // Finder steder af én slags (fx "hotel") inden for en firkant omkring et punkt.
+  // Svaret laves om til samme form som OpenStreetMap-data: { type, id, lat, lon, tags }.
+  async function stederAfSlags(frase, midte, halvKm) {
+    const dLat = halvKm / 111, dLon = halvKm / (111 * Math.max(0.2, Math.cos(midte.lat * Math.PI / 180)));
+    const boks = [midte.lon - dLon, midte.lat + dLat, midte.lon + dLon, midte.lat - dLat].map(x => x.toFixed(5)).join(',');
+    const svar = await nominatim(`search?format=jsonv2&limit=40&accept-language=da&addressdetails=1&extratags=1&bounded=1&viewbox=${boks}&q=${encodeURIComponent(frase)}`);
+    return (svar || []).map(r => {
+      const a = r.address || {};
+      const tags = Object.assign({}, r.extratags || {});
+      if (r.name) tags.name = r.name;
+      tags[r.category] = r.type;
+      if (a.road) tags['addr:street'] = a.road;
+      if (a.house_number) tags['addr:housenumber'] = a.house_number;
+      const by = a.town || a.city || a.village || a.suburb || '';
+      if (by) tags['addr:city'] = by;
+      return { type: r.osm_type, id: r.osm_id, lat: +r.lat, lon: +r.lon, tags };
+    });
+  }
+  async function hentSteder(fraser, ok, midte, halvKm, hverGang) {
+    const alle = [], set = new Set();
+    let fejl = 0;
+    for (const f of fraser) {
+      try {
+        (await stederAfSlags(f, midte, halvKm)).forEach(e => {
+          const k = e.type + '/' + e.id;
+          if (!set.has(k) && ok(e.tags)) { set.add(k); alle.push(e); }
+        });
+      } catch (e) { fejl++; }
+      if (hverGang) hverGang(alle);
+    }
+    if (fejl === fraser.length) throw new Error('ingen forbindelse');
+    return alle;
   }
 
   async function findRute(a, b) {
@@ -80,28 +118,6 @@
     return { km: r.distance / 1000, sek: r.duration, linje: r.geometry.coordinates.map(c => [c[1], c[0]]), faerger };
   }
 
-  // Kun ét kort-opslag ad gangen (de gratis servere tillader ikke mange på én gang).
-  let koe = Promise.resolve();
-  let godServer = 0;
-  function overpass(q) {
-    const job = koe.then(() => overpassNu(q));
-    koe = job.catch(() => {});
-    return job;
-  }
-  async function overpassNu(q) {
-    let fejl;
-    for (let n = 0; n < OVERPASS.length; n++) {
-      const i = (godServer + n) % OVERPASS.length;
-      try {
-        const s = await hentJson(OVERPASS[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, 30);
-        // En server, der løb tør for tid, svarer med en "remark" og ingen data. Det er en fejl, ikke "ingen fundet".
-        if (s && s.remark && /error|timed out|runtime/i.test(s.remark) && !(s.elements && s.elements.length)) throw new Error(s.remark);
-        godServer = i;
-        return s;
-      } catch (e) { fejl = e; }
-    }
-    throw fejl;
-  }
   async function wikiOmkring(midte) {
     const ud = [];
     for (const sprog of ['da', 'en']) {
@@ -141,24 +157,23 @@
     };
   }
 
-  async function findOmkring(midte, slags) {
-    const radier = slags === 'hotel' ? [3000, 10000, 25000] : [5000, 15000, 30000];
-    let liste = [];
-    for (const r of radier) {
-      const om = `(around:${r},${midte.lat},${midte.lon})`;
-      const q = slags === 'hotel'
-        ? `[out:json][timeout:30];nwr["tourism"~"^(hotel|hostel|guest_house|motel|apartment|chalet|camp_site)$"]["name"]${om};out center 150;`
-        : `[out:json][timeout:30];(nwr["tourism"~"^(attraction|museum|viewpoint|zoo|theme_park|gallery|aquarium)$"]["name"]${om};nwr["historic"~"^(castle|manor)$"]["name"]${om};nwr["natural"="beach"]["name"]${om};);out center 200;`;
-      const s = await overpass(q);
-      const typer = slags === 'hotel' ? HOTEL_TYPER : OPLEV_TYPER;
-      const nogle = slags === 'hotel' ? (t => t.tourism) : (t => t.historic ? 'castle' : (t.natural === 'beach' ? 'beach' : t.tourism));
+  const HOTEL_FRASER = ['hotel', 'hostel', 'guest house', 'motel', 'camp site'];
+  const OPLEV_FRASER = ['attraction', 'museum', 'viewpoint', 'castle', 'zoo', 'theme park', 'aquarium', 'beach'];
+  async function findOmkring(midte, slags, hverGang) {
+    const hotel = slags === 'hotel';
+    const typer = hotel ? HOTEL_TYPER : OPLEV_TYPER;
+    const nogle = hotel ? (t => t.tourism) : (t => t.historic ? 'castle' : (t.natural === 'beach' ? 'beach' : t.tourism));
+    const ok = t => !!t.name && !!typer[nogle(t)];
+    const lav = elementer => {
       const set = new Set();
-      liste = (s.elements || []).map(e => tilPunkt(e, midte, typer, nogle)).filter(p => p && !set.has(p.navn.toLowerCase()) && set.add(p.navn.toLowerCase()));
-      if (liste.length >= 8) break;
-    }
-    if (slags === 'hotel') liste.sort((a, b) => (b.stjerner > 0) - (a.stjerner > 0) || a.afstand - b.afstand);
-    else liste.sort((a, b) => (b.wiki ? 1 : 0) - (a.wiki ? 1 : 0) || a.afstand - b.afstand);
-    return liste.slice(0, 40);
+      const l = elementer.map(e => tilPunkt(e, midte, typer, nogle)).filter(p => p && !set.has(p.navn.toLowerCase()) && set.add(p.navn.toLowerCase()));
+      if (hotel) l.sort((a, b) => (b.stjerner > 0) - (a.stjerner > 0) || a.afstand - b.afstand);
+      else l.sort((a, b) => (b.wiki ? 1 : 0) - (a.wiki ? 1 : 0) || a.afstand - b.afstand);
+      return l.slice(0, 60);
+    };
+    let el = await hentSteder(hotel ? HOTEL_FRASER : OPLEV_FRASER, ok, midte, hotel ? 6 : 12, hverGang && (a => hverGang(lav(a))));
+    if (el.length < 4) el = await hentSteder(hotel ? HOTEL_FRASER : OPLEV_FRASER, ok, midte, hotel ? 20 : 30, hverGang && (a => hverGang(lav(a))));
+    return lav(el);
   }
 
   // ---------- visning ----------
@@ -228,7 +243,7 @@
       `<button class="vaelg${valgt ? ' valgt' : ''}" type="button" data-slags="${slags}" data-id="${esc(p.id)}">${valgt ? '✓ Valgt' : '+ Vælg'}</button></li>`;
   }
 
-  function visListe(slags) {
+  function visListe(slags, mere) {
     const el = $(slags);
     const liste = nu[slags];
     if (liste === 'henter') { el.innerHTML = vent_html('Henter …'); return; }
@@ -251,7 +266,9 @@
       denne[slags] = 'henter'; visListe(slags);
     }
     for (const slags of ['hoteller', 'oplevelser']) {
-      try { denne[slags] = await findOmkring(mitte, slags === 'hoteller' ? 'hotel' : 'oplev'); }
+      try {
+        denne[slags] = await findOmkring(mitte, slags === 'hoteller' ? 'hotel' : 'oplev', l => { if (l.length && nu === denne) { denne[slags] = l; visListe(slags, true); } });
+      }
       catch (e) {
         denne[slags] = 'fejl';
         if (slags === 'oplevelser') { try { const w = await wikiOmkring(mitte); if (w.length) denne[slags] = w; } catch (e2) { /* begge kilder nede */ } }
@@ -381,21 +398,25 @@
   let ladeSted = 'til', ladeFilter = '';
   function ladeOperatoer(t) { return (t.operator || t.network || t.brand || '').trim() || 'Ukendt firma'; }
   async function hentLade(hvor) {
-    let q;
+    const ok = t => t.amenity === 'charging_station';
     if (hvor === 'til') {
-      for (const r of [5000, 15000, 30000]) {
-        q = `[out:json][timeout:30];nwr["amenity"="charging_station"](around:${r},${nu.til.lat},${nu.til.lon});out center 200;`;
-        const s = await overpass(q);
-        const l = lavLade(s, nu.til);
-        if (l.length >= 5 || r === 30000) return l;
-      }
+      let el = await hentSteder(['charging station'], ok, nu.til, 6);
+      if (el.length < 5) el = await hentSteder(['charging station'], ok, nu.til, 20);
+      return lavLade({ elements: el }, nu.til);
     }
     const linje = nu.linje;
     if (!linje || linje.length < 2) return [];
-    const trin = Math.max(1, Math.ceil(linje.length / 70));
-    const pkt = linje.filter((_, i) => i % trin === 0).concat([linje[linje.length - 1]]);
-    q = `[out:json][timeout:60];nwr["amenity"="charging_station"](around:1500,${pkt.map(p => p[0].toFixed(5) + ',' + p[1].toFixed(5)).join(',')});out center 300;`;
-    return lavLade(await overpass(q), nu.fra);
+    // Stikprøver langs ruten: 8 steder med lige stor afstand
+    const n = 8, pkt = [];
+    for (let i = 1; i <= n; i++) pkt.push(linje[Math.min(linje.length - 1, Math.round(i * (linje.length - 1) / (n + 1)))]);
+    const alle = [], set = new Set();
+    let fejl = 0;
+    for (const p of pkt) {
+      try { (await hentSteder(['charging station'], ok, { lat: p[0], lon: p[1] }, 4)).forEach(e => { const k = e.type + e.id; if (!set.has(k)) { set.add(k); alle.push(e); } }); }
+      catch (e) { fejl++; }
+    }
+    if (fejl === pkt.length) throw new Error('ingen forbindelse');
+    return lavLade({ elements: alle }, nu.fra);
   }
   function lavLade(s, fraPunkt) {
     return (s.elements || []).map(e => {
@@ -453,20 +474,22 @@
 
 
   // ---------- find på stedet (kategorier) ----------
+  const ER = (noegle, re) => t => !!t[noegle] && re.test(t[noegle]);
+  const ELLER = (...f) => t => f.some(x => x(t));
   const KATEGORIER = [
-    { id: 'p', navn: 'P-pladser', ikon: '🅿️', f: ['["amenity"="parking"]["access"!~"^(private|no|customers)$"]'], r: [1500, 4000] },
-    { id: 'mad', navn: 'Spisesteder', ikon: '🍽️', f: ['["amenity"~"^(restaurant|fast_food|food_court|pub)$"]["name"]'], r: [1500, 5000] },
-    { id: 'cafe', navn: 'Caféer og bagere', ikon: '☕', f: ['["amenity"~"^(cafe|ice_cream)$"]["name"]', '["shop"~"^(bakery|pastry)$"]["name"]'], r: [1500, 5000] },
-    { id: 'museum', navn: 'Museer', ikon: '🏛️', f: ['["tourism"~"^(museum|gallery)$"]["name"]'], r: [5000, 20000] },
-    { id: 'sev', navn: 'Seværdigheder', ikon: '⭐', f: ['["tourism"~"^(attraction|viewpoint)$"]["name"]', '["historic"~"^(castle|manor|monument|ruins|memorial|archaeological_site)$"]["name"]'], r: [5000, 15000] },
-    { id: 'billet', navn: 'Billetter og forlystelser', ikon: '🎟️', f: ['["tourism"~"^(zoo|theme_park|aquarium)$"]["name"]', '["leisure"~"^(water_park|amusement_arcade|miniature_golf)$"]["name"]', '["amenity"~"^(cinema|theatre|planetarium)$"]["name"]'], r: [5000, 25000] },
-    { id: 'gratis', navn: 'Gratis', ikon: '🆓', f: ['["fee"="no"]["name"]["tourism"]', '["fee"="no"]["name"]["leisure"]', '["fee"="no"]["name"]["historic"]'], r: [5000, 15000], note: 'Kun steder, som på kortet er markeret som gratis.' },
-    { id: 'natur', navn: 'Natur og strand', ikon: '🌳', f: ['["leisure"~"^(nature_reserve|park)$"]["name"]', '["natural"~"^(beach|wood|peak|cliff|dune|heath)$"]["name"]'], r: [5000, 15000] },
-    { id: 'boern', navn: 'Børn og familie', ikon: '🧸', f: ['["leisure"~"^(playground|water_park)$"]["name"]', '["tourism"~"^(zoo|theme_park|aquarium)$"]["name"]'], r: [3000, 15000] },
-    { id: 'shop', navn: 'Supermarkeder', ikon: '🛒', f: ['["shop"~"^(supermarket|convenience)$"]["name"]'], r: [2000, 6000] },
-    { id: 'tank', navn: 'Tankstationer', ikon: '⛽', f: ['["amenity"="fuel"]'], r: [3000, 10000] },
-    { id: 'wc', navn: 'Toiletter', ikon: '🚻', f: ['["amenity"="toilets"]["access"!~"^(private|no|customers)$"]'], r: [1500, 5000] },
-    { id: 'sund', navn: 'Apotek og læge', ikon: '💊', f: ['["amenity"~"^(pharmacy|doctors|hospital|clinic)$"]["name"]'], r: [3000, 10000] }
+    { id: 'p', navn: 'P-pladser', ikon: '🅿️', fraser: ['parking'], ok: t => t.amenity === 'parking' && !/^(private|no|customers)$/.test(t.access || ''), km: [1.5, 4] },
+    { id: 'mad', navn: 'Spisesteder', ikon: '🍽️', fraser: ['restaurant', 'fast food', 'pub'], ok: t => !!t.name && ER('amenity', /^(restaurant|fast_food|food_court|pub)$/)(t), km: [1.5, 5] },
+    { id: 'cafe', navn: 'Caféer og bagere', ikon: '☕', fraser: ['cafe', 'bakery', 'ice cream'], ok: t => !!t.name && ELLER(ER('amenity', /^(cafe|ice_cream)$/), ER('shop', /^(bakery|pastry)$/))(t), km: [1.5, 5] },
+    { id: 'museum', navn: 'Museer', ikon: '🏛️', fraser: ['museum', 'gallery'], ok: t => !!t.name && ER('tourism', /^(museum|gallery)$/)(t), km: [6, 20] },
+    { id: 'sev', navn: 'Seværdigheder', ikon: '⭐', fraser: ['attraction', 'viewpoint', 'castle', 'monument', 'ruins'], ok: t => !!t.name && ELLER(ER('tourism', /^(attraction|viewpoint)$/), ER('historic', /^(castle|manor|monument|ruins|memorial|archaeological_site)$/))(t), km: [6, 15] },
+    { id: 'billet', navn: 'Billetter og forlystelser', ikon: '🎟️', fraser: ['zoo', 'theme park', 'aquarium', 'water park', 'cinema', 'theatre', 'miniature golf'], ok: t => !!t.name && ELLER(ER('tourism', /^(zoo|theme_park|aquarium)$/), ER('leisure', /^(water_park|amusement_arcade|miniature_golf)$/), ER('amenity', /^(cinema|theatre|planetarium)$/))(t), km: [8, 25] },
+    { id: 'gratis', navn: 'Gratis', ikon: '🆓', fraser: ['museum', 'attraction', 'viewpoint', 'park', 'playground', 'nature reserve', 'beach'], ok: t => !!t.name && t.fee === 'no', km: [8, 20], note: 'Kun steder, som på kortet er markeret som gratis.' },
+    { id: 'natur', navn: 'Natur og strand', ikon: '🌳', fraser: ['nature reserve', 'park', 'beach', 'wood', 'peak'], ok: t => !!t.name && ELLER(ER('leisure', /^(nature_reserve|park)$/), ER('natural', /^(beach|wood|peak|cliff|dune|heath)$/))(t), km: [6, 15] },
+    { id: 'boern', navn: 'Børn og familie', ikon: '🧸', fraser: ['playground', 'water park', 'zoo', 'theme park'], ok: t => !!t.name && ELLER(ER('leisure', /^(playground|water_park)$/), ER('tourism', /^(zoo|theme_park|aquarium)$/))(t), km: [4, 15] },
+    { id: 'shop', navn: 'Supermarkeder', ikon: '🛒', fraser: ['supermarket', 'convenience store'], ok: t => !!t.name && ER('shop', /^(supermarket|convenience)$/)(t), km: [2, 6] },
+    { id: 'tank', navn: 'Tankstationer', ikon: '⛽', fraser: ['fuel'], ok: t => t.amenity === 'fuel', km: [3, 10] },
+    { id: 'wc', navn: 'Toiletter', ikon: '🚻', fraser: ['toilets'], ok: t => t.amenity === 'toilets' && !/^(private|no|customers)$/.test(t.access || ''), km: [1.5, 5] },
+    { id: 'sund', navn: 'Apotek og læge', ikon: '💊', fraser: ['pharmacy', 'doctors', 'hospital'], ok: t => !!t.name && ER('amenity', /^(pharmacy|doctors|hospital|clinic)$/)(t), km: [3, 10] }
   ];
   const AABEN_KAT = {};
   const TYPE_NAVNE = { parking: 'P-plads', restaurant: 'Restaurant', fast_food: 'Fastfood', food_court: 'Madmarked', pub: 'Pub', cafe: 'Café', ice_cream: 'Is', bakery: 'Bager', pastry: 'Konditori', museum: 'Museum', gallery: 'Galleri', attraction: 'Seværdighed', viewpoint: 'Udsigt', castle: 'Slot / borg', manor: 'Herregård', monument: 'Monument', ruins: 'Ruin', memorial: 'Mindesmærke', archaeological_site: 'Oldtidsminde', zoo: 'Zoo', theme_park: 'Forlystelsespark', aquarium: 'Akvarium', water_park: 'Badeland', amusement_arcade: 'Spillehal', miniature_golf: 'Minigolf', cinema: 'Biograf', theatre: 'Teater', planetarium: 'Planetarium', nature_reserve: 'Naturområde', park: 'Park', beach: 'Strand', wood: 'Skov', peak: 'Bakke / top', cliff: 'Klint', dune: 'Klit', heath: 'Hede', playground: 'Legeplads', supermarket: 'Supermarked', convenience: 'Kiosk / nærbutik', fuel: 'Tankstation', toilets: 'Toilet', pharmacy: 'Apotek', doctors: 'Læge', hospital: 'Hospital', clinic: 'Klinik' };
@@ -504,16 +527,10 @@
     };
   }
   async function hentKategori(kat) {
-    const m = nu.til; let liste = [];
-    for (const r of kat.r) {
-      const om = `(around:${r},${m.lat},${m.lon})`;
-      const q = `[out:json][timeout:25];(${kat.f.map(f => `nwr${f}${om};`).join('')});out center 120;`;
-      const s = await overpass(q);
-      const set = new Set();
-      liste = (s.elements || []).map(e => katPunkt(e, kat, m)).filter(p => p && !set.has(p.id) && set.add(p.id));
-      if (liste.length >= 6) break;
-    }
-    return liste.sort((a, b) => a.afstand - b.afstand).slice(0, 60);
+    const m = nu.til;
+    let el = await hentSteder(kat.fraser, kat.ok, m, kat.km[0]);
+    if (el.length < 5 && kat.km[1]) el = await hentSteder(kat.fraser, kat.ok, m, kat.km[1]);
+    return el.map(e => katPunkt(e, kat, m)).filter(Boolean).sort((a, b) => a.afstand - b.afstand).slice(0, 60);
   }
   function dagVaelger(navnMedIkon) {
     if (!nu || !nu.plan) return '';

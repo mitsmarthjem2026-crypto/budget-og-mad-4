@@ -15,14 +15,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm i playwright@1.65.2 && npx playwright install --with-deps chromium webkit
-      - name: Tjek kortservere
-        run: |
-          Q='[out:json][timeout:20];nwr["tourism"="hotel"](around:3000,57.72,10.58);out center 20;'
-          for u in https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter https://overpass.kumi.systems/api/interpreter; do
-            echo "== $u"; curl -s -m 40 -w "\nHTTP %{http_code} tid %{time_total}\n" --data-urlencode "data=$Q" "$u" | tail -c 300; echo
-          done
-          echo "== nominatim"; curl -s -m 20 -A "Mozilla/5.0 rejse-app-test" "https://nominatim.openstreetmap.org/search?q=hotel&viewbox=10.45,57.78,10.70,57.65&bounded=1&format=jsonv2&limit=40&extratags=1" | head -c 1500; echo
-          echo "== photon"; curl -s -m 20 "https://photon.komoot.io/api/?q=hotel&lat=57.72&lon=10.58&limit=10&osm_tag=tourism:hotel" | head -c 800; echo
       - name: Tag billeder
         run: |
           (cd rejse && python3 -m http.server 8080 &) ; sleep 2
