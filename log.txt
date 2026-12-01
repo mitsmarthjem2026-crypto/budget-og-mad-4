@@ -1,0 +1,6 @@
+[pc] data hentet på 17 s
+[pc] rejser efter fortryd: 1
+[iphone13] data hentet på 17 s
+[iphone13] rejser efter fortryd: 1
+[pc-faerge] data hentet på 17 s
+[pc-faerge] rejser efter fortryd: 1
