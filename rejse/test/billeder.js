@@ -33,6 +33,18 @@ async function koer(navn, browserType, ctxValg, fra, til, dage, fuld) {
   if (dage > 1) { await p.fill('#plan_1', 'Gåtur på stranden'); await p.click('[data-plantil="1"]'); }
   await p.evaluate(() => window.scrollTo(0, 0));
   await p.screenshot({ path: `billeder/${navn}-1-top.png` });
+  for (const k of ['p', 'mad', 'museum']) {
+    await p.click(`[data-kat="${k}"]`);
+    await p.waitForSelector(`#kat_${k} li, #kat_${k} .tom, #kat_${k} .fejl`, { timeout: 120000 });
+  }
+  const dv = await p.$('#kat_mad .dagvaelg'); if (dv) await dv.selectOption('1');
+  const tekstKat = await p.$eval('#katIndhold', el => el.innerText.slice(0, 3000));
+  fs.writeFileSync(`billeder/${navn}-kategorier.txt`, tekstKat);
+  await p.$eval('#katKnapper', el => el.closest('.boks').scrollIntoView({ block: 'start' }));
+  await p.waitForTimeout(300);
+  await p.screenshot({ path: `billeder/${navn}-2b-kategorier.png` });
+  await p.$eval('#kat_p', el => el.scrollIntoView({ block: 'start' }));
+  await p.screenshot({ path: `billeder/${navn}-2c-parkering.png` });
   for (const [s2, n] of [['#billetter', '2-billetter'], ['#hoteller', '3-hoteller'], ['#dagsplan', '4-dagsplan'], ['#lade', '5-lade']]) {
     await p.$eval(s2, el => el.closest('.boks').scrollIntoView({ block: 'start' }));
     await p.waitForTimeout(300);

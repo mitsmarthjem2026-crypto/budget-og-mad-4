@@ -6,7 +6,7 @@
   const VERSION = 1;
   const NOEGLE = 'rejser-v1';
   const $ = id => document.getElementById(id);
-  const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 
   // ---------- hjælpere ----------
   function esc(s) {
@@ -80,14 +80,41 @@
     return { km: r.distance / 1000, sek: r.duration, linje: r.geometry.coordinates.map(c => [c[1], c[0]]), faerger };
   }
 
-  async function overpass(q) {
+  // Kun ét kort-opslag ad gangen (de gratis servere tillader ikke mange på én gang).
+  let koe = Promise.resolve();
+  let godServer = 0;
+  function overpass(q) {
+    const job = koe.then(() => overpassNu(q));
+    koe = job.catch(() => {});
+    return job;
+  }
+  async function overpassNu(q) {
     let fejl;
-    for (const url of OVERPASS) {
+    for (let n = 0; n < OVERPASS.length; n++) {
+      const i = (godServer + n) % OVERPASS.length;
       try {
-        return await hentJson(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, 40);
+        const s = await hentJson(OVERPASS[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, 30);
+        // En server, der løb tør for tid, svarer med en "remark" og ingen data. Det er en fejl, ikke "ingen fundet".
+        if (s && s.remark && /error|timed out|runtime/i.test(s.remark) && !(s.elements && s.elements.length)) throw new Error(s.remark);
+        godServer = i;
+        return s;
       } catch (e) { fejl = e; }
     }
     throw fejl;
+  }
+  async function wikiOmkring(midte) {
+    const ud = [];
+    for (const sprog of ['da', 'en']) {
+      const url = `https://${sprog}.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord=${midte.lat}|${midte.lon}&gsradius=10000&gslimit=40&format=json&origin=*`;
+      const s = await hentJson(url, null, 15);
+      ((s.query && s.query.geosearch) || []).forEach(g => {
+        if (ud.some(x => x.navn === g.title)) return;
+        ud.push({ id: 'wiki/' + sprog + '/' + g.pageid, navn: g.title, lat: g.lat, lon: g.lon, ikon: '📖', typeNavn: 'Sted med Wikipedia-artikel', stjerner: 0, adresse: '', web: '', tlf: '',
+          wiki: `https://${sprog}.wikipedia.org/wiki/${encodeURIComponent(g.title.replace(/ /g, '_'))}`, afstand: g.dist / 1000 });
+      });
+      if (ud.length >= 10) break;
+    }
+    return ud;
   }
 
   const HOTEL_TYPER = { hotel: ['🏨', 'Hotel'], hostel: ['🛏️', 'Vandrerhjem'], guest_house: ['🏡', 'Gæstehus / B&B'], motel: ['🚗', 'Motel'], apartment: ['🏢', 'Ferielejlighed'], chalet: ['🛖', 'Hytte'], camp_site: ['⛺', 'Camping'] };
@@ -197,7 +224,7 @@
     if (p.wiki) links += `<a href="${esc(p.wiki)}" target="_blank" rel="noopener noreferrer">Læs mere</a>`;
     if (slags === 'hoteller') links += `<a href="${esc(soeg)}" target="_blank" rel="noopener noreferrer">Søg pris</a>`;
     if (p.tlf) links += `<a href="tel:${esc(p.tlf.replace(/[^\d+]/g, ''))}">Ring</a>`;
-    return `<li><span class="ikon">${p.ikon}</span><div><div class="navn">${esc(p.navn)}</div><div class="lille">${lille}</div><div>${links}</div></div>` +
+    return `<li><span class="ikon">${p.ikon}</span><div style="flex:1;min-width:0"><div class="navn">${esc(p.navn)}</div><div class="lille">${lille}</div><div>${links}</div>${dagVaelger(p.ikon + ' ' + p.navn)}</div>` +
       `<button class="vaelg${valgt ? ' valgt' : ''}" type="button" data-slags="${slags}" data-id="${esc(p.id)}">${valgt ? '✓ Valgt' : '+ Vælg'}</button></li>`;
   }
 
@@ -225,7 +252,10 @@
     }
     for (const slags of ['hoteller', 'oplevelser']) {
       try { denne[slags] = await findOmkring(mitte, slags === 'hoteller' ? 'hotel' : 'oplev'); }
-      catch (e) { denne[slags] = 'fejl'; }
+      catch (e) {
+        denne[slags] = 'fejl';
+        if (slags === 'oplevelser') { try { const w = await wikiOmkring(mitte); if (w.length) denne[slags] = w; } catch (e2) { /* begge kilder nede */ } }
+      }
       if (nu === denne) visListe(slags);
     }
   }
@@ -244,7 +274,7 @@
     Object.assign(s, { navn: m.navn, fuld: m.fuld, lat: m.lat, lon: m.lon, valgt: i });
     visRuteTitel();
     await opdaterRute(); visTal(); visKort(); visBilletter(); visLade();
-    if (hvem === 'til') { valgte = { hoteller: {}, oplevelser: {} }; visValgtInfo(); $('navn').value = standardNavn(); await hentLister(); }
+    if (hvem === 'til') { nu.kat = {}; visKategorier(); valgte = { hoteller: {}, oplevelser: {} }; visValgtInfo(); $('navn').value = standardNavn(); await hentLister(); }
   }
 
   function standardNavn() { return `${nu.fra.navn} → ${nu.til.navn}`; }
@@ -274,7 +304,7 @@
       await opdaterRute();
       status('');
       $('resultat').classList.remove('skjult');
-      visRuteTitel(); visSteder(); visTal(); visKort(); visValgtInfo(); visBilletter(); visDagsplan(); visLade();
+      visRuteTitel(); visSteder(); visTal(); visKort(); visValgtInfo(); visBilletter(); visDagsplan(); visLade(); nu.kat = {}; visKategorier();
       $('navn').value = standardNavn(); $('note').value = '';
       await hentLister();
     } catch (e) {
@@ -421,6 +451,117 @@
     const k = $('ladeAlle'); if (k) k.onclick = () => { el.dataset.alle = hvor + ladeFilter; visLade(); };
   }
 
+
+  // ---------- find på stedet (kategorier) ----------
+  const KATEGORIER = [
+    { id: 'p', navn: 'P-pladser', ikon: '🅿️', f: ['["amenity"="parking"]["access"!~"^(private|no|customers)$"]'], r: [1500, 4000] },
+    { id: 'mad', navn: 'Spisesteder', ikon: '🍽️', f: ['["amenity"~"^(restaurant|fast_food|food_court|pub)$"]["name"]'], r: [1500, 5000] },
+    { id: 'cafe', navn: 'Caféer og bagere', ikon: '☕', f: ['["amenity"~"^(cafe|ice_cream)$"]["name"]', '["shop"~"^(bakery|pastry)$"]["name"]'], r: [1500, 5000] },
+    { id: 'museum', navn: 'Museer', ikon: '🏛️', f: ['["tourism"~"^(museum|gallery)$"]["name"]'], r: [5000, 20000] },
+    { id: 'sev', navn: 'Seværdigheder', ikon: '⭐', f: ['["tourism"~"^(attraction|viewpoint)$"]["name"]', '["historic"~"^(castle|manor|monument|ruins|memorial|archaeological_site)$"]["name"]'], r: [5000, 15000] },
+    { id: 'billet', navn: 'Billetter og forlystelser', ikon: '🎟️', f: ['["tourism"~"^(zoo|theme_park|aquarium)$"]["name"]', '["leisure"~"^(water_park|amusement_arcade|miniature_golf)$"]["name"]', '["amenity"~"^(cinema|theatre|planetarium)$"]["name"]'], r: [5000, 25000] },
+    { id: 'gratis', navn: 'Gratis', ikon: '🆓', f: ['["fee"="no"]["name"]["tourism"]', '["fee"="no"]["name"]["leisure"]', '["fee"="no"]["name"]["historic"]'], r: [5000, 15000], note: 'Kun steder, som på kortet er markeret som gratis.' },
+    { id: 'natur', navn: 'Natur og strand', ikon: '🌳', f: ['["leisure"~"^(nature_reserve|park)$"]["name"]', '["natural"~"^(beach|wood|peak|cliff|dune|heath)$"]["name"]'], r: [5000, 15000] },
+    { id: 'boern', navn: 'Børn og familie', ikon: '🧸', f: ['["leisure"~"^(playground|water_park)$"]["name"]', '["tourism"~"^(zoo|theme_park|aquarium)$"]["name"]'], r: [3000, 15000] },
+    { id: 'shop', navn: 'Supermarkeder', ikon: '🛒', f: ['["shop"~"^(supermarket|convenience)$"]["name"]'], r: [2000, 6000] },
+    { id: 'tank', navn: 'Tankstationer', ikon: '⛽', f: ['["amenity"="fuel"]'], r: [3000, 10000] },
+    { id: 'wc', navn: 'Toiletter', ikon: '🚻', f: ['["amenity"="toilets"]["access"!~"^(private|no|customers)$"]'], r: [1500, 5000] },
+    { id: 'sund', navn: 'Apotek og læge', ikon: '💊', f: ['["amenity"~"^(pharmacy|doctors|hospital|clinic)$"]["name"]'], r: [3000, 10000] }
+  ];
+  const AABEN_KAT = {};
+  const TYPE_NAVNE = { parking: 'P-plads', restaurant: 'Restaurant', fast_food: 'Fastfood', food_court: 'Madmarked', pub: 'Pub', cafe: 'Café', ice_cream: 'Is', bakery: 'Bager', pastry: 'Konditori', museum: 'Museum', gallery: 'Galleri', attraction: 'Seværdighed', viewpoint: 'Udsigt', castle: 'Slot / borg', manor: 'Herregård', monument: 'Monument', ruins: 'Ruin', memorial: 'Mindesmærke', archaeological_site: 'Oldtidsminde', zoo: 'Zoo', theme_park: 'Forlystelsespark', aquarium: 'Akvarium', water_park: 'Badeland', amusement_arcade: 'Spillehal', miniature_golf: 'Minigolf', cinema: 'Biograf', theatre: 'Teater', planetarium: 'Planetarium', nature_reserve: 'Naturområde', park: 'Park', beach: 'Strand', wood: 'Skov', peak: 'Bakke / top', cliff: 'Klint', dune: 'Klit', heath: 'Hede', playground: 'Legeplads', supermarket: 'Supermarked', convenience: 'Kiosk / nærbutik', fuel: 'Tankstation', toilets: 'Toilet', pharmacy: 'Apotek', doctors: 'Læge', hospital: 'Hospital', clinic: 'Klinik' };
+  function oversaetTider(s) {
+    if (!s) return '';
+    if (s === '24/7') return 'Døgnåben';
+    return s.replace(/\bMo\b/g, 'man').replace(/\bTu\b/g, 'tir').replace(/\bWe\b/g, 'ons').replace(/\bTh\b/g, 'tor').replace(/\bFr\b/g, 'fre').replace(/\bSa\b/g, 'lør').replace(/\bSu\b/g, 'søn').replace(/\bPH\b/g, 'helligdag').replace(/\boff\b/g, 'lukket');
+  }
+  function katPunkt(e, kat, midte) {
+    const t = e.tags || {};
+    const lat = e.lat != null ? e.lat : (e.center && e.center.lat), lon = e.lon != null ? e.lon : (e.center && e.center.lon);
+    if (lat == null) return null;
+    const typeKey = t.tourism || t.historic || t.leisure || t.natural || t.amenity || t.shop || '';
+    const typeNavn = TYPE_NAVNE[typeKey] || kat.navn;
+    const navn = t['name:da'] || t.name || (typeNavn + (t.operator ? ' · ' + t.operator : ''));
+    const info = [];
+    if (t.fee === 'no') info.push('<span class="badge gratis">Gratis</span>');
+    else if (t.fee === 'yes') info.push('<span class="badge">Koster penge</span>');
+    if (kat.id === 'p') {
+      if (t.capacity) info.push(esc(t.capacity) + ' pladser');
+      if (t.parking === 'multi-storey') info.push('P-hus'); else if (t.parking === 'underground') info.push('Kælder');
+      if (t.maxstay) info.push('Maks ' + esc(t.maxstay));
+      if (t['capacity:disabled'] && t['capacity:disabled'] !== 'no') info.push('♿');
+    }
+    if (t.cuisine) info.push(esc(t.cuisine.replace(/_/g, ' ').replace(/;/g, ', ')));
+    if (t.opening_hours) info.push('🕒 ' + esc(oversaetTider(t.opening_hours)));
+    if (t.wheelchair === 'yes') info.push('♿ Adgang');
+    let wiki = '';
+    if (t.wikipedia && /^[a-z-]+:.+/.test(t.wikipedia)) { const i = t.wikipedia.indexOf(':'); wiki = `https://${t.wikipedia.slice(0, i)}.wikipedia.org/wiki/${encodeURIComponent(t.wikipedia.slice(i + 1).replace(/ /g, '_'))}`; }
+    return {
+      id: e.type + '/' + e.id, navn, lat, lon, ikon: kat.ikon, typeNavn, info: info.join(' · '),
+      adresse: [t['addr:street'] && (t['addr:street'] + (t['addr:housenumber'] ? ' ' + t['addr:housenumber'] : '')), t['addr:city']].filter(Boolean).join(', '),
+      web: sikkerUrl(t.website || t['contact:website'] || ''), tlf: t.phone || t['contact:phone'] || '', wiki,
+      afstand: km(midte, { lat, lon })
+    };
+  }
+  async function hentKategori(kat) {
+    const m = nu.til; let liste = [];
+    for (const r of kat.r) {
+      const om = `(around:${r},${m.lat},${m.lon})`;
+      const q = `[out:json][timeout:25];(${kat.f.map(f => `nwr${f}${om};`).join('')});out center 120;`;
+      const s = await overpass(q);
+      const set = new Set();
+      liste = (s.elements || []).map(e => katPunkt(e, kat, m)).filter(p => p && !set.has(p.id) && set.add(p.id));
+      if (liste.length >= 6) break;
+    }
+    return liste.sort((a, b) => a.afstand - b.afstand).slice(0, 60);
+  }
+  function dagVaelger(navnMedIkon) {
+    if (!nu || !nu.plan) return '';
+    const opt = nu.plan.map((_, i) => { const d = datoObj(nu.dato); d.setDate(d.getDate() + i); return `<option value="${i}">Dag ${i + 1} · ${esc(d.toLocaleDateString('da-DK', { weekday: 'short', day: 'numeric', month: 'short' }))}</option>`; }).join('');
+    return `<select class="dagvaelg" data-ting="${esc(navnMedIkon)}" aria-label="Læg på en dag"><option value="">📅 Læg på dag …</option>${opt}</select>`;
+  }
+  function visKategorier() {
+    $('katKnapper').innerHTML = KATEGORIER.map(k => `<button type="button" class="kat${AABEN_KAT[k.id] ? ' aaben' : ''}" data-kat="${k.id}"><span>${k.ikon}</span>${esc(k.navn)}</button>`).join('');
+    $('katSted').textContent = nu.til.navn;
+    $('katIndhold').innerHTML = KATEGORIER.filter(k => AABEN_KAT[k.id]).map(k => `<div class="katpanel" id="kat_${k.id}"></div>`).join('');
+    KATEGORIER.filter(k => AABEN_KAT[k.id]).forEach(visKatPanel);
+  }
+  async function visKatPanel(kat) {
+    const el = $('kat_' + kat.id); if (!el) return;
+    const top = `<div class="kathoved"><h3>${kat.ikon} ${esc(kat.navn)}</h3><button type="button" class="luk" data-kat="${kat.id}" aria-label="Luk">✕</button></div>`;
+    if (!nu.kat) nu.kat = {};
+    const denne = nu;
+    if (!nu.kat[kat.id]) {
+      nu.kat[kat.id] = 'henter';
+      el.innerHTML = top + vent_html('Henter …');
+      try { denne.kat[kat.id] = await hentKategori(kat); } catch (e) { denne.kat[kat.id] = 'fejl'; }
+      if (nu !== denne) return;
+    }
+    const l = nu.kat[kat.id], el2 = $('kat_' + kat.id); if (!el2 || l === 'henter') return;
+    if (l === 'fejl') { el2.innerHTML = top + `<div class="besked fejl">Kortet svarer ikke lige nu. <button class="knap lys" type="button" data-katigen="${kat.id}">Prøv igen</button></div>`; return; }
+    if (!l.length) { el2.innerHTML = top + `<div class="tom">Ingen fundet i nærheden af ${esc(nu.til.navn)}.</div>`; return; }
+    const vis = el2.dataset.alle ? l : l.slice(0, 10);
+    el2.innerHTML = top + (kat.note ? `<div class="info">${esc(kat.note)}</div>` : '') + '<ul class="liste">' + vis.map(p => {
+      const kortLink = `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=18/${p.lat}/${p.lon}`;
+      const vej = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`;
+      let links = `<a href="${esc(kortLink)}" target="_blank" rel="noopener noreferrer">Kort</a><a href="${esc(vej)}" target="_blank" rel="noopener noreferrer">Vej derhen</a>`;
+      if (p.web) links += `<a href="${esc(p.web)}" target="_blank" rel="noopener noreferrer">${kat.id === 'billet' || kat.id === 'museum' ? 'Billetter / hjemmeside' : 'Hjemmeside'}</a>`;
+      if (p.wiki) links += `<a href="${esc(p.wiki)}" target="_blank" rel="noopener noreferrer">Læs mere</a>`;
+      if (p.tlf) links += `<a href="tel:${esc(p.tlf.replace(/[^\d+]/g, ''))}">Ring</a>`;
+      return `<li><span class="ikon">${p.ikon}</span><div style="flex:1;min-width:0"><div class="navn">${esc(p.navn)}</div>` +
+        `<div class="lille">${esc(p.typeNavn)} · ${fmtKm(p.afstand)} km væk${p.adresse ? ' · ' + esc(p.adresse) : ''}</div>` +
+        (p.info ? `<div class="lille">${p.info}</div>` : '') + `<div>${links}</div>${dagVaelger(p.ikon + ' ' + p.navn)}</div></li>`;
+    }).join('') + '</ul>' + (l.length > vis.length ? `<button class="knap lys mere" type="button" data-katalle="${kat.id}">Vis alle ${l.length}</button>` : '');
+  }
+  function laegPaaDag(sel) {
+    const i = parseInt(sel.value, 10);
+    if (!(i >= 0) || !nu.plan[i]) return;
+    nu.plan[i].push(sel.dataset.ting.slice(0, 120));
+    sel.value = '';
+    visDagsplan();
+    toast(`Lagt på dag ${i + 1} ✓`);
+  }
+
   // ---------- gem og slet ----------
   let rettesId = null;
   function gem() {
@@ -487,7 +628,7 @@
     $('resultat').classList.remove('skjult');
     status('Din gemte rejse er åbnet. Tryk "🔎 Find rejse" for at se flere hoteller og oplevelser.');
     visRuteTitel(); $('steder').innerHTML = `<div class="info">Fra: ${esc(r.fra.fuld)}</div><div class="info">Til: ${esc(r.til.fuld)}</div><div style="height:10px"></div>`;
-    visTal(); visKort(); visListe('hoteller'); visListe('oplevelser'); visValgtInfo(); visBilletter(); visDagsplan(); visLade();
+    visTal(); visKort(); visListe('hoteller'); visListe('oplevelser'); visValgtInfo(); visBilletter(); visDagsplan(); visLade(); nu.kat = {}; visKategorier();
     $('navn').value = r.navn; $('note').value = r.note || '';
     // hent vejen igen til kortet (kun tegning)
     findRute(nu.fra, nu.til).then(x => { if (x && nu && nu.fra.lat === r.fra.lat && nu.til.lat === r.til.lat) { nu.linje = x.linje; nu.faerger = x.faerger; visKort(); visBilletter(); } }).catch(() => {});
@@ -549,6 +690,9 @@
       b.textContent = valgte[d.slags][d.id] ? '✓ Valgt' : '+ Vælg';
       visValgtInfo(); visDagsplan();
     }
+    else if (d.kat && nu) { AABEN_KAT[d.kat] = !AABEN_KAT[d.kat]; visKategorier(); if (AABEN_KAT[d.kat]) { const el = $('kat_' + d.kat); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }
+    else if (d.katigen && nu) { delete nu.kat[d.katigen]; visKatPanel(KATEGORIER.find(k => k.id === d.katigen)); }
+    else if (d.katalle) { $('kat_' + d.katalle).dataset.alle = '1'; visKatPanel(KATEGORIER.find(k => k.id === d.katalle)); }
     else if (d.planfjern) { const [dag, i] = d.planfjern.split(':').map(Number); nu.plan[dag].splice(i, 1); visDagsplan(); }
     else if (d.plantil != null && d.plantil !== '') { tilfoejPlan(+d.plantil); }
     else if (d.ladested) { ladeSted = d.ladested; ladeFilter = ''; document.querySelectorAll('[data-ladested]').forEach(x => x.classList.toggle('aktiv', x === b)); visLade(); }
@@ -561,6 +705,7 @@
     else if (d.sletja) slet(d.sletja);
     else if (d.sletnej) visMine();
   });
+  document.addEventListener('change', e => { if (e.target.classList && e.target.classList.contains('dagvaelg')) laegPaaDag(e.target); });
   $('faneNy').onclick = () => visSide('ny');
   $('faneMine').onclick = () => visSide('mine');
   $('find').onclick = () => { rettesId = null; find(); };
