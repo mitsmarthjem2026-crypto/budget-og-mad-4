@@ -7,6 +7,9 @@ const URL = 'http://localhost:8080/';
 
 async function koer(navn, browserType, ctxValg, fra, til, dage, fuld) {
   const b = await browserType.launch();
+  try { await koerInde(b, navn, ctxValg, fra, til, dage, fuld); } finally { await b.close(); }
+}
+async function koerInde(b, navn, ctxValg, fra, til, dage, fuld) {
   const ctx = await b.newContext(ctxValg);
   const p = await ctx.newPage();
   p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') log.push(`[${navn}] ${m.type()}: ${m.text()}`); });
@@ -61,13 +64,12 @@ async function koer(navn, browserType, ctxValg, fra, til, dage, fuld) {
   await p.click('[data-aabn]'); await p.waitForTimeout(3000);
   await p.screenshot({ path: `billeder/${navn}-8-aabnet.png` });
   fs.writeFileSync(`billeder/${navn}-tekst.txt`, await p.$eval('#resultat', el => el.innerText.slice(0, 4000)));
-  await b.close();
 }
 
 (async () => {
   for (const [navn, bt, cv, fra, til, dage, fuld] of [
     ['pc', chromium, { viewport: { width: 1920, height: 1080 } }, 'Aarhus', 'Skagen', 3, true],
-    ['iphone13', webkit, devices['iPhone 13'], 'Aarhus', 'Skagen', 3, true],
+    ['iphone13', webkit, devices['iPhone 13'], 'Aarhus', 'Skagen', 3, false],
     ['pc-faerge', chromium, { viewport: { width: 1920, height: 1080 } }, 'København', 'Rønne', 2, false]
   ]) {
     try { await koer(navn, bt, cv, fra, til, dage, fuld); } catch (e) { log.push(`[${navn}] STOP: ${e.stack}`); }

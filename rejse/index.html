@@ -105,7 +105,8 @@ header .top,nav{position:relative;z-index:1}
 .luk{border:0;background:var(--hav2);color:var(--hav);width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer}
 .badge.gratis{background:#e3f5ea;color:var(--groen)}
 .dagvaelg{width:auto;margin-top:6px;padding:6px 10px;font-size:.88rem;border-radius:999px;background:#fff7e6;border-color:#f5d9a6;color:#7a4b00;font-weight:600}
-@media (max-width:480px){.katgitter{grid-template-columns:repeat(3,1fr)}.kat{font-size:.78rem;padding:10px 4px}.kat span{font-size:1.5rem}}
+@media (max-width:480px){.katgitter{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kat{font-size:.74rem;padding:10px 4px;hyphens:auto;overflow-wrap:anywhere;text-align:center}.kat span{font-size:1.5rem}}
+.katgitter .kat{min-width:0;text-align:center}
 </style>
 </head>
 <body>

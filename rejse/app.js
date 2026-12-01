@@ -323,7 +323,8 @@
       $('resultat').classList.remove('skjult');
       visRuteTitel(); visSteder(); visTal(); visKort(); visValgtInfo(); visBilletter(); visDagsplan(); visLade(); nu.kat = {}; visKategorier();
       $('navn').value = standardNavn(); $('note').value = '';
-      await hentLister();
+      $('find').disabled = false;
+      hentLister();
     } catch (e) {
       status('Der er ingen forbindelse til kortet lige nu. Tjek internettet og prøv igen.', true);
     } finally { $('find').disabled = false; }
@@ -504,7 +505,7 @@
     if (lat == null) return null;
     const typeKey = t.tourism || t.historic || t.leisure || t.natural || t.amenity || t.shop || '';
     const typeNavn = TYPE_NAVNE[typeKey] || kat.navn;
-    const navn = t['name:da'] || t.name || (typeNavn + (t.operator ? ' · ' + t.operator : ''));
+    const navn = t['name:da'] || t.name || (typeNavn + (t['addr:street'] ? ' ved ' + t['addr:street'] : '') + (t.operator ? ' · ' + t.operator : ''));
     const info = [];
     if (t.fee === 'no') info.push('<span class="badge gratis">Gratis</span>');
     else if (t.fee === 'yes') info.push('<span class="badge">Koster penge</span>');
