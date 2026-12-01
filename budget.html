@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Budget – Budget og Mad</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<meta name="robots" content="noindex">
+<style>
+/* VOICE: rolig, klog, venlig — en ven der holder øje med pengene
+   IDEA: et natur-ur for pengene: én ring = måneden, ét tal = hvad du må bruge i dag
+   PICTURE: stor månedsring med dagens råderum i midten, glødende rosa bue
+   COLOUR and TYPE: plum-sort nat, hvid, rosa accent, skumrings-lilla; Inter Tight 200 stor + Inter
+   LAYOUT: én kolonne som en telefon, fast bundmenu, plus-knap til hurtig indtastning */
+:root{color-scheme:dark;--bg:#1a0f1f;--card:#24172b;--card2:#2e1f36;--line:#3a2a43;--ink:#fff;--mute:#b9a9c6;--rose:#ff8fa3;--dusk:#8f7aa8;--good:#4fdb93;--red:#ff5a63;--warn:#ffc48a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:10px}
+.app{max-width:520px;margin:0 auto;padding:18px 18px 120px;min-height:100vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.mon{display:flex;align-items:center;gap:4px}
+.mon b{font-weight:500;min-width:130px;text-align:center;text-transform:capitalize}
+.ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--mute)}
+.ib:hover{background:var(--card)}
+.ib svg{width:22px;height:22px}
+h1{font:300 30px/1.05 'Inter Tight',sans-serif;margin:0}
+h2{font:500 15px/1.2 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--mute);margin:26px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+h2 a{color:var(--rose);font-size:14px;cursor:pointer}
+.hero{position:relative;aspect-ratio:1;max-width:360px;margin:6px auto 0}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.hero .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 40px}
+.hero small{color:var(--mute);font-size:14px}
+.big{font:200 clamp(52px,16vw,78px)/1 'Inter Tight',sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.big span{font-size:.38em;font-weight:300;margin-left:4px;color:var(--mute)}
+.pct{font:500 14px Inter,system-ui,-apple-system,'Segoe UI',sans-serif;margin-top:8px}.arc{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.pill{background:var(--card);border-radius:18px;padding:12px 14px}
+.pill small{display:block;color:var(--mute);font-size:13px}
+.pill b{font:500 18px 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;white-space:nowrap}
+.tip{margin-top:12px;background:linear-gradient(120deg,#3a1f33,#2a1d3a);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.tip svg{flex:none;width:22px;height:22px;color:var(--rose);margin-top:1px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-radius:14px;width:100%;text-align:left}
+button.row:hover{background:var(--card)}
+.ico{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#1a0f1f}
+.ico svg{width:20px;height:20px}
+.grow{flex:1}
+.grow b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow small{color:var(--mute);font-size:13px}
+.amt{font:500 16px 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;white-space:nowrap;text-align:right}
+.amt.in{color:var(--good)}.amt.out{color:var(--red)}.disp.in{color:var(--good)}.disp.out{color:var(--red)}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .6s}
+.card{background:var(--card);border-radius:22px;padding:6px 10px}
+.day{font-size:13px;color:var(--mute);margin:18px 4px 4px;text-transform:capitalize}
+.search{width:100%;height:48px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:16px;margin-top:12px}
+.search::placeholder{color:var(--mute)}
+.empty{color:var(--mute);text-align:center;padding:40px 10px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(26,15,31,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 10px calc(8px + env(safe-area-inset-bottom))}
+.nav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}
+.nav button{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--mute);padding:6px 0;min-height:52px}
+.nav button svg{width:22px;height:22px}
+.nav button.on{color:var(--ink)}
+.nav button.on svg{color:var(--rose)}
+.fab{width:58px;height:58px;border-radius:20px;background:var(--rose);color:#1a0f1f;display:grid;place-items:center;margin:-22px auto 0;box-shadow:0 10px 30px rgba(255,143,163,.35)}
+.fab svg{width:28px;height:28px}
+.sheet{position:fixed;inset:0;background:rgba(10,4,12,.6);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-width:520px;border-radius:28px 28px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grip{width:40px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:14px;padding:4px}
+.seg button{height:40px;border-radius:11px;color:var(--mute);font-weight:500}
+.seg button.on{background:var(--card2);color:var(--ink)}
+.disp{font:200 54px/1.1 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;margin:14px 0 4px;white-space:nowrap}
+.disp span{font-size:22px;color:var(--mute)}
+.field{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 6px;border-radius:20px;background:var(--bg);color:var(--mute);font-size:14px;border:1px solid transparent}
+.chip i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#1a0f1f}
+.chip i svg{width:15px;height:15px}
+.chip.on{border-color:var(--rose);color:var(--ink)}
+.hint{font-size:13px;color:var(--rose);min-height:20px;margin-top:4px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.keys button{height:56px;border-radius:16px;background:var(--card2);font:300 24px 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif}
+.keys button:active{background:var(--line)}
+.save{width:100%;height:56px;border-radius:18px;background:var(--rose);color:#1a0f1f;font-weight:600;margin-top:12px;font-size:17px}
+.save.ghost{background:transparent;color:var(--rose);border:1px solid var(--line);height:48px;margin-top:8px}
+.goal{background:var(--card);border-radius:22px;padding:16px;margin-bottom:10px}
+.goal .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.goal b{font:500 18px 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif}
+.goal .bar{height:10px}
+.goal .m{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:8px;gap:8px;flex-wrap:wrap}
+.btns{display:flex;gap:8px;margin-top:12px}
+.sm{height:40px;padding:0 14px;border-radius:12px;background:var(--card2);font-size:14px}
+.bedit{width:96px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);text-align:right;padding:0 10px;font:500 16px 'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:#fff;color:#1a0f1f;padding:10px 10px 10px 18px;border-radius:16px;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:.25s;z-index:20;font-size:15px;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:#b0304d;font-weight:600;padding:6px 10px}
+.data{background:var(--card);border-radius:22px;padding:16px;margin-top:30px}
+.data h2{margin:0 0 6px;color:var(--ink);font-size:16px}
+.sync{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;margin-bottom:12px}
+.sync i{width:9px;height:9px;border-radius:50%;background:var(--mute);flex:none}
+.sync.ok i{background:var(--good)}.sync.busy i{background:var(--warn)}.sync.bad i{background:var(--red)}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dbtn{min-height:48px;border-radius:14px;background:var(--card2);font-size:14px;font-weight:500;padding:8px 10px;display:flex;align-items:center;gap:8px;text-align:left}
+.dbtn svg{width:20px;height:20px;flex:none;color:var(--rose)}
+.dbtn.wide{grid-column:1/-1;background:var(--rose);color:#1a0f1f}.dbtn.wide svg{color:#1a0f1f}
+.imlist{max-height:46vh;overflow:auto;margin:10px -4px;border-top:1px solid var(--line)}
+.imr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.imr input{width:20px;height:20px;accent-color:var(--rose)}
+.imr .nt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.imr small{color:var(--mute);font-size:13px}
+.imr.dup .nt{opacity:.55}
+.sel{height:34px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:14px;padding:0 6px;grid-column:2/4;justify-self:start}
+.tour{position:fixed;left:50%;top:12px;transform:translateX(-50%);width:min(500px,calc(100% - 20px));z-index:30;background:#fff;color:#1a0f1f;border-radius:22px;padding:14px 16px 12px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:none}
+.tour.on{display:block;animation:up .3s}
+.tour small{color:#8a6f86;font-weight:600;font-size:13px;display:flex;align-items:center;gap:8px}
+.tour p{margin:6px 0 10px;font-size:16px;line-height:1.45}
+.tour .tb{display:flex;gap:8px;justify-content:flex-end}
+.tour button{height:40px;padding:0 16px;border-radius:12px;font-weight:600;font-size:14px;background:#f1e8f0}
+.tour button.go{background:#1a0f1f;color:#fff}
+.wave{display:inline-flex;gap:2px;align-items:flex-end;height:12px}.wave i{width:3px;background:#ff5a7a;border-radius:2px;animation:wv .8s infinite ease-in-out}.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}
+@keyframes wv{0%,100%{height:3px}50%{height:12px}}
+.hl{outline:3px solid var(--rose);outline-offset:4px;border-radius:18px;box-shadow:0 0 0 12px rgba(255,143,163,.15);position:relative;z-index:2}
+.tourbtn{width:100%;margin-top:10px;min-height:52px;border-radius:18px;background:var(--card2);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600}
+.tourbtn svg{width:22px;height:22px;color:var(--rose)}
+.note{color:var(--mute);font-size:13px;text-align:center;margin-top:26px}
+.note button{color:var(--rose);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <h1 id="ttl">Overblik</h1>
+    <div class="mon">
+      <button class="ib" id="prev" aria-label="Forrige måned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <b id="mlab"></b>
+      <button class="ib" id="next" aria-label="Næste måned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <main id="view"></main>
+  <section class="data">
+   <h2>Dine data</h2>
+   <div class="sync" id="sync"><i></i><span>Gemmes på denne enhed</span></div>
+   <div class="dgrid">
+    <button class="dbtn wide" id="bankbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Indlæs poster fra banken (CSV-fil)</button>
+    <button class="dbtn" id="bakbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Hent sikkerheds&shy;kopi</button>
+    <button class="dbtn" id="resbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Indlæs sikkerheds&shy;kopi</button>
+   </div>
+   <input type="file" id="bankf" accept=".csv,.txt,text/csv" hidden>
+   <input type="file" id="bakf" accept=".json,application/json" hidden>
+  </section>
+  <p class="note"><button id="reset">Slet hele budgettet og start forfra</button></p>
+</div>
+
+<nav class="nav"><div>
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>Overblik</button>
+  <button data-v="tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>Poster</button>
+  <button class="fab" id="add" aria-label="Tilføj post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-v="bud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>Budget</button>
+  <button data-v="goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>Mål</button>
+</div></nav>
+
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="tour" id="tour" role="dialog" aria-live="polite"><small><span class="wave" id="wave"><i></i><i></i><i></i></span><span id="tstep"></span></small><p id="ttext"></p><div class="tb"><button id="tstop">Stop</button><button class="go" id="tnext">Næste</button></div></div>
+<div class="toast" id="toast"><span id="tmsg"></span><button id="undo">Fortryd</button></div>
+
+<script>
+{
+const P={
+ cart:'<path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
+ home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+ car:'<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/>',
+ star:'<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/>',
+ loop:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
+ shirt:'<path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ dots:'<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>',
+ coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'
+};
+const ic=(k)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
+const CATS={
+ mad:{n:'Mad',i:'cart',c:'#ff8fa3'},
+ bolig:{n:'Bolig',i:'home',c:'#c9b8e6'},
+ transport:{n:'Transport',i:'car',c:'#ffc2a8'},
+ fritid:{n:'Fritid',i:'star',c:'#f7d38b'},
+ abon:{n:'Abonnementer',i:'loop',c:'#8f7aa8'},
+ toj:{n:'Tøj',i:'shirt',c:'#f5a8c9'},
+ sundhed:{n:'Sundhed',i:'heart',c:'#9fe0c7'},
+ andet:{n:'Andet',i:'dots',c:'#d8cfe0'},
+ lon:{n:'Indtægt',i:'coin',c:'#9fe0c7'}
+};
+const KEYS={mad:['netto','rema','føtex','fotex','lidl','bilka','meny','coop','irma','spar','kvickly','løvbjerg','bager','slagter','dagligvare'],
+ transport:['dsb','rejsekort','benzin','diesel','clever','opladning','parkering','tog','bus','taxa','circle k','q8','ok ','shell','ingo','uno-x','f24','værksted','bro'],
+ abon:['spotify','netflix','viaplay','hbo','disney','tv2','youtube','icloud','mobil','telefon','internet','fitness'],
+ bolig:['husleje','el ','strøm','vand','varme','forsikring','ikea','jysk','bauhaus','silvan','harald nyborg'],
+ fritid:['biograf','restaurant','café','cafe','bar','koncert','tivoli','pizza','sushi','mcdonald','burger','gave','bog'],
+ toj:['h&m','zara','vero moda','jack','sko','tøj','magasin','zalando'],
+ sundhed:['apotek','læge','tandlæge','frisør','matas','normal'],
+ lon:['løn','lon','overførsel','refusion','skat retur','børnepenge','su']};
+const guess=(t)=>{t=' '+t.toLowerCase()+' ';for(const k in KEYS)if(KEYS[k].some(w=>t.includes(w)))return k;return null};
+
+const kr=(v,d=0)=>new Intl.NumberFormat('da-DK',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=(d)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=new Date();today.setHours(12,0,0,0);
+const uid=()=>Math.random().toString(36).slice(2,10);
+
+function demo(){
+ const tx=[],add=(mo,day,amt,cat,note)=>{const d=new Date(today.getFullYear(),today.getMonth()+mo,day,12);if(d<=today)tx.push({id:uid(),amt,cat,note,date:iso(d)})};
+ for(const mo of [-1,0]){
+  const shops=['Netto','Rema 1000','Føtex','Lidl','Bager'];
+  for(let d=2;d<=30;d+=2)add(mo,d,-Math.round(90+((d*37+mo*11)%260)),'mad',shops[d%5]);
+  add(mo,4,-180,'transport','Rejsekort');add(mo,9,-420,'transport','Clever opladning');add(mo,22,-390,'transport','Clever opladning');
+  add(mo,7,-245,'fritid','Café');add(mo,13,-389,'fritid','Pizza fredag');add(mo,20,-540,'fritid','Biograf');
+  add(mo,11,-499,'toj','H&M');add(mo,17,-165,'sundhed','Apotek');add(mo,24,-350,'andet','Gave');
+ }
+ return {tx,bud:{mad:4200,bolig:8600,transport:1200,fritid:1400,abon:600,toj:700,sundhed:400,andet:500},
+  inc:[{id:uid(),who:'Mig',n:'Løn',a:18500,day:1,from:iso(new Date(today.getFullYear(),today.getMonth()-1,1,12))},{id:uid(),who:'Min partner',n:'Løn',a:17200,day:1,from:iso(new Date(today.getFullYear(),today.getMonth()-1,1,12))}],skip:[],
+  fix:[['Husleje',7900,'bolig',1],['Spotify',119,'abon',2],['Netflix',129,'abon',3],['El og vand',640,'bolig',5],['Mobil og internet',299,'abon',15]].map(([n,a,cat,day])=>({id:uid(),n,a,cat,day,from:iso(new Date(today.getFullYear(),today.getMonth()-1,1,12))})),
+  goals:[{id:uid(),n:'Sommerferie',t:40000,s:9500,d:'2027-06-01'},{id:uid(),n:'Buffer til uforudsete ting',t:15000,s:11200,d:''}]};
+}
+// Budget og Mad 4, version 11: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
+const BRO=(()=>{try{return window.parent!==window&&window.parent.RAADERUM?window.parent.RAADERUM:null}catch(e){return null}})();
+if(!BRO){location.replace('./#budget');throw new Error('Budget åbnes inde i appen')}
+const TOM=()=>({tx:[],bud:{mad:0,bolig:0,transport:0,fritid:0,abon:0,toj:0,sundhed:0,andet:0},goals:[],inc:[],skip:[],fix:[]});
+let S;try{S=BRO?BRO.hent():JSON.parse(localStorage.getItem('madapp4-v1-raaderum'))}catch(e){}
+if(!S||!S.tx)S=TOM();S.bud=S.bud||{};
+S.inc=S.inc||[];S.inc.forEach(x=>{if(x.who==null)x.who=''});S.skip=S.skip||[];S.goals=S.goals||[];S.fix=S.fix||[];
+let DB=null,COL=null,busy=false,again=false,qt=null;const last={};
+const saveLocal=()=>{try{if(BRO)BRO.gem(S);else localStorage.setItem('madapp4-v1-raaderum',JSON.stringify(S))}catch(e){}};
+const save=()=>{saveLocal();queueRemote()};
+
+let view='home',cur=new Date(today.getFullYear(),today.getMonth(),1),q='';
+const $=(id)=>document.getElementById(id);
+const mkey=(d)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const inMonth=(d)=>S.tx.filter(t=>t.date.startsWith(mkey(d)));
+const budTotal=()=>Object.values(S.bud).reduce((a,b)=>a+b,0);
+function spentBy(list){const o={};list.forEach(t=>{if(t.amt<0)o[t.cat]=(o[t.cat]||0)-t.amt});return o}
+
+function row(t){const c=CATS[t.cat]||CATS.andet;
+ return `<button class="row" data-id="${t.id}"><span class="ico" style="background:${c.c}">${ic(c.i)}</span><span class="grow"><b>${esc(t.note||c.n)}</b><small>${c.n}</small></span><span class="amt ${t.amt>0?'in':'out'}">${t.amt>0?'+':'−'}${kr(Math.abs(t.amt),Math.abs(t.amt)%1?2:0)} kr</span></button>`}
+
+function home(){
+ const list=inMonth(cur),sp=spentBy(list),spent=Object.values(sp).reduce((a,b)=>a+b,0),B=budTotal();
+ const inc=list.filter(t=>t.amt>0).reduce((a,t)=>a+t.amt,0);
+ const dim=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
+ const isNow=mkey(cur)===mkey(today),past=cur<new Date(today.getFullYear(),today.getMonth(),1);
+ const dayNo=isNow?today.getDate():past?dim:0,left=dim-dayNo+(isNow?1:0);
+ const rest=B-spent,perDay=left>0?rest/left:0;
+ const frac=B?Math.min(spent/B,1):0,tfrac=dayNo/dim;
+ const C=2*Math.PI*44,over=spent>B;
+ const FIX=['bolig','abon'],vB=Object.entries(S.bud).filter(([k])=>!FIX.includes(k)).reduce((a,[,v])=>a+v,0),vS=Object.entries(sp).filter(([k])=>!FIX.includes(k)).reduce((a,[,v])=>a+v,0),varPace=vB?vS/vB:0;
+ const forecast=dayNo>2?spent/dayNo*dim:spent;const noB=!B;
+ // smart tip
+ let tip;
+ const top=Object.entries(sp).filter(([k])=>S.bud[k]).map(([k,v])=>[k,v/S.bud[k]]).sort((a,b)=>b[1]-a[1])[0];
+
+ if(noB)tip='Du har ikke sat et budget endnu. Tryk på »Budget« forneden, og skriv hvor meget du vil bruge på mad, bolig og de andre ting.';
+ else if(!list.length)tip='Ingen poster endnu denne måned. Tryk på plus-knappen for at lægge den første ind – det tager tre sekunder.';
+ else if(past)tip=over?`Måneden sluttede ${kr(spent-B)} kr over budget.`:`Flot – måneden sluttede med ${kr(B-spent)} kr tilovers. Overvej at flytte dem til et af dine mål.`;
+ else if(forecast>B*1.03)tip=`Med det nuværende tempo ender du omkring <b>${kr(forecast-B)} kr over</b>. Hold dig under ${kr(Math.max(perDay,0))} kr om dagen, så når du det.`;
+ else if(top&&top[1]>.9)tip=`${CATS[top[0]].n} har brugt ${Math.round(top[1]*100)} % af sit budget. Resten af måneden kører fint.`;
+ else tip=`Du ligger godt. Fortsætter du sådan, har du cirka <b>${kr(B-forecast)} kr</b> tilovers når måneden slutter.`;
+ const cats=Object.entries(sp).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ const recent=[...list].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ return `
+ <div class="hero">
+  <svg viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9af5c4"/><stop offset="1" stop-color="#2fc28a"/></linearGradient></defs>
+   <circle cx="50" cy="50" r="44" fill="none" stroke="#2e1f36" stroke-width="5"/>
+   <circle class="arc" cx="50" cy="50" r="44" fill="none" stroke="${over?'#ff5a63':'url(#g)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-frac)}"/>
+   ${isNow?`<circle cx="${50+44*Math.cos(tfrac*2*Math.PI)}" cy="${50+44*Math.sin(tfrac*2*Math.PI)}" r="2.2" fill="#fff"/>`:''}
+  </svg>
+  <div class="c">
+   <small>${isNow?'Du kan bruge i dag':past?'Resultat for måneden':'Budget for måneden'}</small>
+   <div class="big">${kr(isNow?Math.max(perDay,0):past?B-spent:B)}<span>kr</span></div>
+   <small>${isNow?`${kr(Math.max(rest,0))} kr tilbage · ${left} dage`:`${kr(spent)} af ${kr(B)} kr brugt`}</small>
+   ${dayNo?`<b class="pct" style="color:${(isNow?varPace>tfrac+.05:spent>B)?'var(--red)':'var(--good)'}">${B?Math.round(spent/B*100):0} % brugt${isNow?` · ${Math.round(tfrac*100)} % af måneden gået`:''}</b>`:''}
+  </div>
+ </div>
+ <div class="pills">
+  <div class="pill"><small>Indtægt</small><b style="color:var(--good)">${kr(inc)} kr</b></div>
+  <div class="pill"><small>Brugt</small><b style="color:var(--red)">${kr(spent)} kr</b></div>
+  <div class="pill"><small>Til overs</small><b style="color:${inc-spent<0?'var(--warn)':'var(--good)'}">${kr(inc-spent)} kr</b></div>
+ </div>
+ <div class="tip">${ic('bulb')}<div>${tip}</div></div>
+ <button class="tourbtn" id="tourbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Hør hvad appen kan – rundvisning med tale</button>
+ <h2>Hvor pengene går hen <a data-go="bud">Se budget</a></h2>
+ <div class="card">${cats.length?cats.map(([k,v])=>{const c=CATS[k],b=S.bud[k]||0,p=b?v/b:0;
+  return `<div class="row"><span class="ico" style="background:${c.c}">${ic(c.i)}</span><span class="grow"><b>${c.n}</b><div class="bar"><i style="width:${Math.min(p,1)*100}%;background:${p>1?'var(--warn)':c.c}"></i></div></span><span class="amt out">${kr(v)} kr<br><small style="color:var(--mute);font:13px Inter,system-ui,sans-serif">af ${kr(b)}</small></span></div>`}).join(''):'<p class="empty">Intet brugt endnu</p>'}</div>
+ <h2>Seneste <a data-go="tx">Alle poster</a></h2>
+ <div class="card">${recent.length?recent.map(row).join(''):'<p class="empty">Ingen poster</p>'}</div>`;
+}
+
+function txv(){
+ let list=inMonth(cur).filter(t=>!q||(t.note+' '+(CATS[t.cat]||{}).n).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date));
+ const g={};list.forEach(t=>(g[t.date]=g[t.date]||[]).push(t));
+ return `<button class="dbtn wide" id="bankbtn2" style="width:100%;margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Indlæs poster fra banken</button><input class="search" id="q" placeholder="Søg fx Netto, mad, café…" value="${esc(q)}" autocomplete="off">
+ ${Object.keys(g).length?Object.entries(g).map(([d,ts])=>{const dd=new Date(d+'T12:00');const lab=d===iso(today)?'I dag':d===iso(new Date(today-864e5))?'I går':dd.toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long'});
+  const sum=ts.reduce((a,t)=>a+t.amt,0);
+  return `<div class="day">${lab} <span style="float:right;color:${sum<0?'var(--red)':'var(--good)'}">${sum<0?'−':'+'}${kr(Math.abs(sum))} kr</span></div><div class="card">${ts.map(row).join('')}</div>`}).join(''):`<p class="empty">${q?'Intet matcher din søgning':'Ingen poster i denne måned'}</p>`}`;
+}
+
+function budv(){
+ const sp=spentBy(inMonth(cur)),B=budTotal(),spent=Object.values(sp).reduce((a,b)=>a+b,0);
+ return `<div class="pills" style="grid-template-columns:1fr 1fr;margin-top:12px"><div class="pill"><small>Samlet budget</small><b>${kr(B)} kr</b></div><div class="pill"><small>Tilbage</small><b style="color:${B-spent<0?'var(--warn)':'var(--good)'}">${kr(B-spent)} kr</b></div></div>
+ <h2>Faste indtægter <a id="nl">+ Tilføj løn</a></h2>
+ <div class="card">${S.inc.length?S.inc.map(x=>`<button class="row" data-inc="${x.id}"><span class="ico" style="background:var(--good)">${ic('coin')}</span><span class="grow"><b>${esc(x.who||x.n)}</b><small>${x.who?esc(x.n)+' · ':''}d. ${x.day}. hver måned · tryk for at rette</small></span><span class="amt in">+${kr(x.a)} kr</span></button>`).join('')+`<div class="row" style="border-top:1px solid var(--line);border-radius:0"><span class="grow"><b>I alt pr. måned</b></span><span class="amt in">+${kr(S.inc.reduce((a,x)=>a+x.a,0))} kr</span></div>`+(()=>{const g={};S.inc.forEach(x=>{const k=x.who||'Uden navn';g[k]=(g[k]||0)+x.a});const e=Object.entries(g);return e.length>1?`<div style="display:flex;flex-wrap:wrap;gap:8px;padding:2px 4px 12px">${e.map(([k,v])=>`<span class="sm" style="display:inline-flex;align-items:center;gap:6px">${esc(k)} <b style="color:var(--good);font-weight:500">${kr(v)} kr</b></span>`).join('')}</div>`:''})():'<p class="empty">Ingen faste indtægter endnu. Tilføj din løn, så kommer den ind af sig selv hver måned.</p>'}</div>
+ <h2>Faste udgifter <a id="nf">+ Tilføj fast udgift</a></h2>
+ <div class="card">${S.fix.length?S.fix.map(x=>{const c=CATS[x.cat]||CATS.andet;return `<button class="row" data-fix="${x.id}"><span class="ico" style="background:${c.c}">${ic(c.i)}</span><span class="grow"><b>${esc(x.n)}</b><small>${c.n} · d. ${x.day}. hver måned</small></span><span class="amt out">−${kr(x.a)} kr</span></button>`}).join('')+`<div class="row" style="border-top:1px solid var(--line);border-radius:0"><span class="grow"><b>I alt pr. måned</b></span><span class="amt out">−${kr(S.fix.reduce((a,x)=>a+x.a,0))} kr</span></div>`:'<p class="empty">Ingen faste udgifter endnu. Tilføj husleje, el og abonnementer, så kommer de ind af sig selv hver måned.</p>'}</div>
+ <h2>Budget pr. kategori – tryk på et beløb for at ændre det</h2>
+ <div class="card">${Object.keys(CATS).filter(k=>k!=='lon').map(k=>{const c=CATS[k],b=S.bud[k]||0,v=sp[k]||0,p=b?v/b:0;
+  return `<div class="row"><span class="ico" style="background:${c.c}">${ic(c.i)}</span><span class="grow"><b>${c.n}</b><small><span style="color:${v?'var(--red)':'inherit'}">${kr(v)} kr brugt</span> · ${b?(p>1?`${kr(v-b)} kr over`:`${kr(b-v)} kr tilbage`):'intet budget'}</small><div class="bar"><i style="width:${Math.min(p,1)*100}%;background:${p>1?'var(--warn)':c.c}"></i></div></span><input class="bedit" inputmode="numeric" data-b="${k}" value="${b}" aria-label="Budget for ${c.n}"></div>`}).join('')}</div>`;
+}
+
+function goalv(){
+ return `<h2>Dine sparemål <a id="ng">+ Nyt mål</a></h2>
+ ${S.goals.length?S.goals.map(g=>{const p=g.s/g.t;let m='';
+  if(g.d){const months=Math.max(1,(new Date(g.d).getFullYear()-today.getFullYear())*12+new Date(g.d).getMonth()-today.getMonth());m=g.s<g.t?`Læg ${kr((g.t-g.s)/months)} kr til side om måneden i ${months} md.`:'Mål nået!'}
+  return `<div class="goal"><div class="t"><b>${esc(g.n)}</b><span class="amt">${kr(g.s)} / ${kr(g.t)} kr</span></div>
+  <div class="bar"><i style="width:${Math.min(p,1)*100}%;background:linear-gradient(90deg,#ff8fa3,#c9a3ff)"></i></div>
+  <div class="m"><span>${Math.round(p*100)} %${g.d?' · '+new Date(g.d).toLocaleDateString('da-DK',{month:'long',year:'numeric'}):''}</span><span>${m}</span></div>
+  <div class="btns"><button class="sm" data-gadd="${g.id}">+ Indsæt</button><button class="sm" data-gedit="${g.id}">Ret</button><button class="sm" data-gdel="${g.id}">Slet</button></div></div>`}).join(''):'<p class="empty">Ingen mål endnu</p>'}`;
+}
+
+const TT={home:'Overblik',tx:'Poster',bud:'Budget',goal:'Mål'};
+function runInc(){
+ let added=false;
+ const all=[...S.inc.map(r=>({...r,amt:r.a,cat:'lon',note:r.who?r.n+' – '+r.who:r.n})),...S.fix.map(r=>({...r,amt:-r.a,note:r.n}))];
+ for(const r of all){
+  const f=new Date(r.from+'T12:00');let m=new Date(f.getFullYear(),f.getMonth(),1,12);
+  while(m<=today){
+   const dim=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),d=new Date(m.getFullYear(),m.getMonth(),Math.min(r.day,dim),12),key=r.id+'|'+mkey(m);
+   if(d<=today&&d>=f&&!S.skip.includes(key)&&!S.tx.some(t=>t.rec===key)){
+    const mk=mkey(m),same=S.tx.find(t=>!t.rec&&t.date.startsWith(mk)&&Math.abs(t.amt-r.amt)<.01);
+    if(same){S.skip.push(key)}else S.tx.push({id:uid(),amt:r.amt,cat:r.cat,note:r.note,date:iso(d),rec:key});added=true}
+   m=new Date(m.getFullYear(),m.getMonth()+1,1,12);
+  }
+ }
+ if(added)save();
+}
+function fraIndkob(){if(!BRO)return;S.ud=S.ud||[];let n=0;
+ (BRO.udgifter()||[]).forEach(u=>{if(!u||!u.id||S.ud.includes(u.id)||!(u.belob>0))return;S.ud.push(u.id);S.tx.push({id:uid(),amt:-u.belob,cat:'mad',note:u.tekst||'Indkøb',date:u.dato||iso(today),fra:'indkob'});n++});
+ if(n)saveLocal()}
+function render(){
+ fraIndkob();runInc();
+ $('ttl').textContent=TT[view];
+ $('mlab').textContent=cur.toLocaleDateString('da-DK',{month:'long',year:'numeric'});
+ $('view').innerHTML={home,tx:txv,bud:budv,goal:goalv}[view]();
+ document.querySelectorAll('.nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ const qi=$('q');if(qi){qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;render();const n=$('q');n.focus();n.setSelectionRange(p,p)}}
+}
+
+/* ---------- add / edit sheet ---------- */
+let F;
+function openAdd(t){
+ F=t?{...t,val:String(Math.abs(t.amt)).replace('.',','),type:t.amt>0?'in':'out',auto:false}:{id:null,val:'',type:'out',cat:'mad',note:'',date:iso(today),auto:true};
+ drawSheet();$('sheet').classList.add('open');
+}
+function drawSheet(){
+ const cats=Object.keys(CATS).filter(k=>F.type==='in'?k==='lon'||k==='andet':k!=='lon');
+ if(!cats.includes(F.cat))F.cat=cats[0];
+ $('panel').innerHTML=`<div class="grip"></div>
+ <div class="seg"><button data-t="out" class="${F.type==='out'?'on':''}">Udgift</button><button data-t="in" class="${F.type==='in'?'on':''}">Indtægt</button></div>
+ <div class="disp ${F.type}" id="disp">${F.val||'0'}<span> kr</span></div>
+ <input class="field" id="note" placeholder="Hvad var det? fx Netto, DSB, løn" value="${esc(F.note)}" autocomplete="off">
+ <div class="hint" id="hint"></div>
+ <div class="chips">${cats.map(k=>`<button class="chip ${F.cat===k?'on':''}" data-c="${k}"><i style="background:${CATS[k].c}">${ic(CATS[k].i)}</i>${CATS[k].n}</button>`).join('')}</div>
+ <input class="field" type="date" id="date" value="${F.date}" style="margin-top:8px">
+ <div class="keys">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>
+ <button class="save" id="ok">${F.id?'Gem ændring':'Tilføj'}</button>
+ ${F.id?'<button class="save ghost" id="del">Slet post</button>':''}`;
+ const n=$('note');
+ n.oninput=()=>{F.note=n.value;if(F.auto){const g=guess(n.value);if(g&&(F.type==='out'?g!=='lon':g==='lon')){if(F.cat!==g){F.cat=g;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.c===g))}$('hint').textContent='Kategori gættet: '+CATS[g].n}}};
+}
+$('panel').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){F.type=b.dataset.t;F.cat=F.type==='in'?'lon':'mad';drawSheet()}
+ else if(b.dataset.c){F.cat=b.dataset.c;F.auto=false;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b))}
+ else if(b.dataset.k){const k=b.dataset.k;
+  if(k==='⌫')F.val=F.val.slice(0,-1);
+  else if(k===','){if(!F.val.includes(','))F.val=(F.val||'0')+','}
+  else if(!(F.val.includes(',')&&F.val.split(',')[1].length>=2)&&F.val.length<9)F.val=(F.val==='0'?'':F.val)+k;
+  $('disp').innerHTML=(F.val||'0')+'<span> kr</span>'}
+ else if(b.id==='ok'){const v=parseFloat((F.val||'0').replace(',','.'));if(!v){$('hint').textContent='Skriv et beløb først';return}
+  const t={rec:F.rec,id:F.id||uid(),amt:F.type==='in'?v:-v,cat:F.cat,note:$('note').value.trim(),date:$('date').value||iso(today)};
+  if(F.id)S.tx=S.tx.map(x=>x.id===F.id?t:x);else S.tx.push(t);
+  save();close();const d=new Date(t.date+'T12:00');cur=new Date(d.getFullYear(),d.getMonth(),1);render();toast(F.id?'Ændring gemt':'Post tilføjet',null)}
+ else if(b.id==='del'){const old=S.tx.find(x=>x.id===F.id);S.tx=S.tx.filter(x=>x.id!==F.id);if(old.rec)S.skip.push(old.rec);save();close();render();toast('Post slettet',()=>{S.tx.push(old);if(old.rec)S.skip=S.skip.filter(k=>k!==old.rec)})}
+});
+const close=()=>$('sheet').classList.remove('open');
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
+document.addEventListener('keydown',e=>{if(!$('sheet').classList.contains('open')||!$('disp')||['INPUT','SELECT'].includes(e.target.tagName))return;
+ if(e.key==='Escape')close();else{const m={Backspace:'⌫','.':',',',':',',Enter:null};const k=e.key in m?m[e.key]:/^\d$/.test(e.key)?e.key:undefined;
+ if(k===null)$('ok').click();else if(k){const b=document.querySelector(`[data-k="${k}"]`);b&&b.click()}}});
+
+/* ---------- toast ---------- */
+let tt,undoFn;
+function toast(msg,fn){$('tmsg').textContent=msg;undoFn=fn;$('undo').style.display=fn?'':'none';$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),4000)}
+$('undo').onclick=()=>{if(undoFn){undoFn();save();render()}$('toast').classList.remove('show')};
+
+/* ---------- small dialog for goals ---------- */
+function ask(title,fields,cb,del){
+ $('panel').innerHTML=`<div class="grip"></div><h1 style="font-size:24px;margin-bottom:14px">${title}</h1>
+ ${fields.map((f,i)=>`<label for="f${i}" style="display:block;font-size:13px;color:var(--mute);margin:0 0 4px 4px">${f.l||f.ph}</label>`+(f.sel?`<select class="field" style="margin-bottom:12px" id="f${i}">${f.sel.map(([k,t])=>`<option value="${k}" ${k===f.v?'selected':''}>${t}</option>`).join('')}</select>`:`<input class="field" style="margin-bottom:12px" id="f${i}" type="${f.type||'text'}" ${f.num?'inputmode="decimal"':''} placeholder="${f.ph}" value="${esc(f.v??'')}">`)).join('')}
+ <div class="hint" id="ferr"></div>
+ <button class="save" id="fok">Gem</button>${del?'<button class="save ghost" id="fdel">Slet</button>':''}`;
+ $('sheet').classList.add('open');$('f0').focus();
+ $('fok').onclick=()=>{const err=cb(fields.map((f,i)=>$('f'+i).value));if(err){$('ferr').textContent=err;return}close();save();render()};
+ if(del)$('fdel').onclick=()=>{close();del();save();render()};
+}
+const num=(v)=>parseFloat(String(v).replace(/\./g,'').replace(',','.'));
+
+/* ---------- global clicks ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b||b.closest('#panel'))return;
+ if(b.dataset.v){view=b.dataset.v;q='';render();scrollTo(0,0)}
+ else if(b.dataset.go){view=b.dataset.go;render();scrollTo(0,0)}
+ else if(b.id==='add')openAdd();
+ else if(b.id==='prev'){cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);render()}
+ else if(b.id==='next'){cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);render()}
+ else if(b.dataset.id){const t=S.tx.find(x=>x.id===b.dataset.id);t&&openAdd(t)}
+ else if(b.id==='ng')ask('Nyt sparemål',[{l:'Navn',ph:'fx Ny cykel'},{l:'Mål i kr',ph:'fx 10000',num:1},{l:'Hvornår (valgfri)',ph:'Måned',type:'month'}],([n,t,d])=>{const v=num(t);if(!n.trim()||!v)return'Skriv både navn og beløb';S.goals.push({id:uid(),n:n.trim(),t:v,s:0,d:d?d+'-01':''});toast('Mål tilføjet',null)});
+ else if(b.dataset.gadd){const g=S.goals.find(x=>x.id===b.dataset.gadd);ask('Indsæt på '+esc(g.n),[{l:'Beløb i kr',ph:'fx 500',num:1}],([v])=>{v=num(v);if(!v)return'Skriv et beløb';g.s+=v;toast(kr(v)+' kr sat ind',()=>{g.s-=v})})}
+ else if(b.dataset.gdel){const i=S.goals.findIndex(x=>x.id===b.dataset.gdel),old=S.goals[i];S.goals.splice(i,1);save();render();toast('Mål slettet',()=>S.goals.splice(i,0,old))}
+ else if(b.id==='nl')ask('Ny fast indtægt',[{l:'Hvem får pengene?',ph:'fx Søren, Helle',v:''},{l:'Hvad er det?',ph:'fx Løn, Feriepenge, Børnepenge',v:'Løn'},{l:'Beløb udbetalt (kr)',ph:'fx 18500',num:1,v:''},{l:'Udbetales den (dag i måneden)',ph:'fx 1',num:1,v:'1'}],([w,n,a,d])=>{a=num(a);if(!w.trim()||!a)return'Skriv både navn og beløb';S.inc.push({id:uid(),who:w.trim(),n:n.trim()||'Løn',a,day:Math.min(Math.max(Math.round(num(d)||1),1),31),from:iso(new Date(today.getFullYear(),today.getMonth(),1,12))});toast('Indtægt tilføjet',null)});
+ else if(b.dataset.inc){const x=S.inc.find(y=>y.id===b.dataset.inc);ask('Ret indtægt',[{l:'Hvem får pengene?',ph:'fx Søren, Helle',v:x.who},{l:'Hvad er det?',ph:'fx Løn, Feriepenge, Børnepenge',v:x.n},{l:'Beløb udbetalt (kr)',ph:'fx 18500',num:1,v:String(x.a)},{l:'Udbetales den (dag i måneden)',ph:'fx 1',num:1,v:String(x.day)}],([w,n,a,d])=>{a=num(a);if(!w.trim()||!a)return'Skriv både navn og beløb';x.who=w.trim();x.n=n.trim()||'Løn';x.a=a;x.day=Math.min(Math.max(Math.round(num(d)||1),1),31);toast('Ændring gemt',null)},()=>{const i=S.inc.indexOf(x);S.inc.splice(i,1);toast('Indtægt slettet',()=>S.inc.splice(i,0,x))})}
+ else if(b.dataset.gedit){const g=S.goals.find(x=>x.id===b.dataset.gedit);ask('Ret mål',[{l:'Navn',ph:'Navn',v:g.n},{l:'Mål i kr',ph:'Beløb',num:1,v:String(g.t)},{l:'Opsparet indtil nu (kr)',ph:'Beløb',num:1,v:String(g.s)},{l:'Hvornår (valgfri)',ph:'Måned',type:'month',v:g.d?g.d.slice(0,7):''}],([n,t,sv,d])=>{t=num(t);if(!n.trim()||!t)return'Skriv både navn og beløb';g.n=n.trim();g.t=t;g.s=num(sv)||0;g.d=d?d+'-01':'';toast('Ændring gemt',null)})}
+ else if(b.id==='nf'||b.dataset.fix){const x=b.dataset.fix?S.fix.find(y=>y.id===b.dataset.fix):null;
+  const cats=Object.keys(CATS).filter(k=>k!=='lon').map(k=>[k,CATS[k].n]);
+  ask(x?'Ret fast udgift':'Ny fast udgift',[{l:'Hvad er det?',ph:'fx Husleje, Netflix, Forsikring',v:x?x.n:''},{l:'Beløb hver måned (kr)',ph:'fx 7900',num:1,v:x?String(x.a):''},{l:'Kategori',sel:cats,v:x?x.cat:'bolig'},{l:'Trækkes den (dag i måneden)',ph:'fx 1',num:1,v:x?String(x.day):'1'}],
+   ([n,a,cat,d])=>{a=num(a);if(!n.trim()||!a)return'Skriv både navn og beløb';d=Math.min(Math.max(Math.round(num(d)||1),1),31);
+    if(x){Object.assign(x,{n:n.trim(),a,cat,day:d});toast('Ændring gemt',null)}else{S.fix.push({id:uid(),n:n.trim(),a,cat,day:d,from:iso(new Date(today.getFullYear(),today.getMonth(),1,12))});toast('Fast udgift tilføjet',null)}},
+   x?()=>{const i=S.fix.indexOf(x);S.fix.splice(i,1);toast('Fast udgift slettet',()=>S.fix.splice(i,0,x))}:null)}
+ else if(b.id==='tourbtn')tour();
+ else if(b.id==='bankbtn'||b.id==='bankbtn2')$('bankf').click();
+ else if(b.id==='bakbtn')backup();
+ else if(b.id==='resbtn')$('bakf').click();
+ else if(b.id==='reset'){confirmSheet('Slet hele budgettet?','Alle poster, faste beløb og mål i Budget bliver slettet. Du kan fortryde lige bagefter.','Ja, slet budgettet',()=>{const old=JSON.stringify(S),gl=S.ud||[];S=TOM();S.ud=gl;S.migr=1;save();render();toast('Budgettet er tømt',()=>{S=JSON.parse(old)})})}
+});
+document.addEventListener('change',e=>{const k=e.target.dataset.b;if(k){S.bud[k]=Math.max(0,parseFloat(e.target.value.replace(',','.'))||0);save();render()}});
+
+/* ---------- cloud sync (PC + iPhone) ---------- */
+function setSync(st,msg){const el=$('sync');el.className='sync '+({saved:'ok',saving:'busy',loading:'busy',error:'bad',offline:'bad'}[st]||'');
+ el.querySelector('span').textContent=msg||{local:'Gemmes kun på denne enhed',loading:'Henter dine data…',saving:'Gemmer…',saved:'Gemt i skyen – samme data på PC og telefon',offline:'Kan ikke nå skyen lige nu – gemmes på enheden',error:'Kunne ikke gemme i skyen – gemmes på enheden'}[st]}
+function split(){const d={main:{bud:S.bud,inc:S.inc,fix:S.fix,goals:S.goals,skip:S.skip}};
+ S.tx.forEach(t=>{const k='tx'+t.date.slice(0,4);(d[k]=d[k]||{tx:[]}).tx.push(t)});
+ Object.keys(last).forEach(k=>{if(k.startsWith('tx')&&!d[k])d[k]={tx:[]}});return d}
+function queueRemote(){return;if(!DB)return;clearTimeout(qt);qt=setTimeout(flush,700)}
+async function flush(){if(!DB)return;if(busy){again=true;return}busy=true;setSync('saving');
+ try{for(const [k,v] of Object.entries(split())){const j=JSON.stringify(v);if(last[k]!==j){await COL.doc(k).set(v);last[k]=j}}setSync('saved')}
+ catch(e){setSync('error',e&&e.code==='quota_exceeded'?'Skyen er fuld – gemmes på enheden':null)}
+ busy=false;if(again){again=false;flush()}}
+function applyRemote(docs){const m=docs.main;let tx=[];Object.keys(docs).filter(k=>k.startsWith('tx')).sort().forEach(k=>tx=tx.concat(docs[k].tx||[]));
+ const seen=new Set();tx=tx.filter(t=>!t.rec||(seen.has(t.rec)?false:(seen.add(t.rec),true)));
+ S={tx,bud:m.bud||{},inc:m.inc||[],fix:m.fix||[],goals:m.goals||[],skip:m.skip||[]};saveLocal();
+ if(!$('sheet').classList.contains('open'))render()}
+setSync('local');
+
+/* ---------- backup ---------- */
+async function backup(){const data=JSON.stringify({app:'raaderum',saved:new Date().toISOString(),...S},null,1);
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='budget-sikkerhedskopi-'+iso(today)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Sikkerhedskopi hentet',null);return}catch(e){}
+ try{await navigator.clipboard.writeText(data);toast('Kopieret – sæt den ind i en note og gem den',null)}catch(e){toast('Kunne ikke hente kopien her',null)}}
+function confirmSheet(title,msg,ok,fn){$('panel').innerHTML=`<div class="grip"></div><h1 style="font-size:24px;margin-bottom:10px">${title}</h1><p style="color:var(--mute);margin:0 0 6px">${msg}</p><button class="save" id="cok">${ok}</button><button class="save ghost" id="cno">Annuller</button>`;
+ $('sheet').classList.add('open');$('cok').onclick=()=>{close();fn()};$('cno').onclick=close}
+$('bakf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ let d;try{d=JSON.parse(await f.text())}catch(x){}
+ if(!d||!Array.isArray(d.tx)){toast('Det er ikke en sikkerhedskopi fra Budget',null);return}
+ confirmSheet('Indlæs sikkerhedskopi',`Kopien er fra ${d.saved?new Date(d.saved).toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric'}):'ukendt dato'} og har ${d.tx.length} poster. Den erstatter alt, der er i appen nu.`,'Indlæs kopien',()=>{
+  const old=JSON.stringify(S);S={tx:d.tx,bud:d.bud||{},inc:d.inc||[],fix:d.fix||[],goals:d.goals||[],skip:d.skip||[],ud:[...new Set([...(d.ud||[]),...(JSON.parse(old).ud||[])])],migr:1};save();render();toast('Sikkerhedskopi indlæst',()=>{S=JSON.parse(old)})})};
+
+/* ---------- bank import (CSV) ---------- */
+function csvRows(text){const lines=text.split(/\r?\n/).filter(l=>l.trim());const sample=lines.slice(0,8).join('\n');
+ const dl=[';','\t',','].map(c=>[c,sample.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
+ return lines.map(l=>{const out=[];let cur='',qq=false;for(let i=0;i<l.length;i++){const ch=l[i];if(ch==='"'){if(qq&&l[i+1]==='"'){cur+='"';i++}else qq=!qq}else if(ch===dl&&!qq){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out.map(x=>x.trim())})}
+function pDate(s){let m=s.match(/^(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{2,4})/);if(m){const y=m[3].length===2?2000+ +m[3]:+m[3];return iso(new Date(y,m[2]-1,+m[1],12))}
+ m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?iso(new Date(+m[1],m[2]-1,+m[3],12)):null}
+function pAmt(s){s=s.replace(/\s|kr\.?|DKK/gi,'').replace('−','-');if(!/^[+-]?[\d.,]+$/.test(s)||!/\d/.test(s))return null;
+ if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(!/\.\d{1,2}$/.test(s))s=s.replace(/\./g,'');const v=parseFloat(s);return isNaN(v)?null:v}
+function parseBank(text){const rows=csvRows(text);if(!rows.length)return[];let di=-1,ti=-1,ai=-1,start=0;
+ for(let i=0;i<Math.min(6,rows.length);i++){const h=rows[i].map(c=>c.toLowerCase());
+  const fd=h.findIndex(c=>/dato|date/.test(c)),fa=h.findIndex(c=>/bel(ø|o)b|amount/.test(c));
+  if(fd>=0&&fa>=0){di=fd;ai=fa;ti=h.findIndex(c=>/tekst|beskriv|modtager|navn|text|description/.test(c));start=i+1;break}}
+ const body=rows.slice(start);const nc=Math.max(...body.map(r=>r.length));
+ if(di<0){const sc=[...Array(nc)].map((_,c)=>({d:body.filter(r=>r[c]&&pDate(r[c])).length,a:body.filter(r=>r[c]&&pAmt(r[c])!==null).length,len:body.reduce((x,r)=>x+((r[c]||'').replace(/[\d.,\-\s]/g,'').length),0)}));
+  di=sc.map((x,i)=>[x.d,i]).sort((a,b)=>b[0]-a[0])[0][1];ai=sc.findIndex((x,i)=>i!==di&&x.a>body.length*.6)}
+ if(ti<0){let best=-1,bl=-1;for(let c=0;c<nc;c++){if(c===di||c===ai)continue;const l=body.reduce((x,r)=>x+((r[c]||'').replace(/[\d.,\-\s]/g,'').length),0);if(l>bl){bl=l;best=c}}ti=best}
+ if(di<0||ai<0)return[];
+ return body.map(r=>{const date=pDate(r[di]||''),amt=pAmt(r[ai]||'');if(!date||amt===null||!amt)return null;
+  const note=(ti>=0?r[ti]:'').replace(/\d{6,}/g,'').replace(/\s{2,}/g,' ').trim()||'Bankpost';
+  let cat=amt>0?'lon':(guess(note)||'andet');if(amt<0&&cat==='lon')cat='andet';
+  const dup=S.tx.some(t=>Math.abs(t.amt-amt)<.01&&Math.abs(new Date(t.date)-new Date(date))<=3*864e5);
+  return {date,amt,note,cat,dup,on:!dup}}).filter(Boolean)}
+$('bankf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ const buf=await f.arrayBuffer();let text=new TextDecoder('utf-8').decode(buf);if(text.includes('\uFFFD'))text=new TextDecoder('windows-1252').decode(buf);
+ const items=parseBank(text);
+ if(!items.length){confirmSheet('Kunne ikke læse filen','Hent kontoudtoget som CSV-fil i netbanken (fx Coop Bank: Konto → Eksportér → CSV) og prøv igen.','OK',()=>{});return}
+ items.sort((a,b)=>b.date.localeCompare(a.date));
+ const catOpts=(v)=>Object.keys(CATS).map(k=>`<option value="${k}" ${k===v?'selected':''}>${CATS[k].n}</option>`).join('');
+ const draw=()=>{const n=items.filter(i=>i.on).length,dups=items.filter(i=>i.dup).length;
+  $('panel').innerHTML=`<div class="grip"></div><h1 style="font-size:24px;margin-bottom:6px">Indlæs fra banken</h1>
+  <p style="color:var(--mute);margin:0;font-size:15px">Fandt ${items.length} poster${dups?` · ${dups} findes allerede og er fravalgt`:''}. Ret kategorien hvis den er forkert. Kontonumre bliver ikke gemt.</p>
+  <div class="imlist">${items.map((it,i)=>`<div class="imr ${it.dup?'dup':''}"><input type="checkbox" data-i="${i}" ${it.on?'checked':''} aria-label="Medtag"><div><div class="nt">${esc(it.note)}</div><small>${new Date(it.date+'T12:00').toLocaleDateString('da-DK',{day:'numeric',month:'short',year:'numeric'})}${it.dup?' · findes allerede':''}</small></div><span class="amt ${it.amt>0?'in':'out'}">${it.amt>0?'+':'−'}${kr(Math.abs(it.amt),Math.abs(it.amt)%1?2:0)} kr</span><select class="sel" data-s="${i}">${catOpts(it.cat)}</select></div>`).join('')}</div>
+  <button class="save" id="imok">Indlæs ${n} poster</button><button class="save ghost" id="imno">Annuller</button>`;
+  $('imno').onclick=close;
+  $('imok').onclick=()=>{const add=items.filter(i=>i.on).map(i=>({id:uid(),amt:i.amt,cat:i.cat,note:i.note,date:i.date,imp:1}));if(!add.length)return close();
+   S.tx.push(...add);const ids=new Set(add.map(t=>t.id));save();close();const d=new Date(add[0].date+'T12:00');cur=new Date(d.getFullYear(),d.getMonth(),1);view='tx';render();
+   toast(add.length+' poster indlæst',()=>{S.tx=S.tx.filter(t=>!ids.has(t.id))})};
+  $('panel').querySelectorAll('[data-i]').forEach(c=>c.onchange=()=>{items[c.dataset.i].on=c.checked;$('imok').textContent='Indlæs '+items.filter(i=>i.on).length+' poster'});
+  $('panel').querySelectorAll('[data-s]').forEach(c=>c.onchange=()=>{items[c.dataset.s].cat=c.value});
+ };
+ draw();$('sheet').classList.add('open')};
+
+/* ---------- spoken tour ---------- */
+const TOUR=[
+ ['home','.hero','Velkommen til Budget. Det store tal i midten viser, hvor mange penge du kan bruge i dag uden at gå over budgettet. Ringen rundt om viser, hvor meget af månedens budget der er brugt.'],
+ ['home','.pct','Under tallet står procenten. Den er grøn, når du følger med måneden, og rød, hvis du bruger pengene for hurtigt.'],
+ ['home','.pills','Her kan du se månedens indtægter i grønt, udgifterne i rødt, og hvad der er til overs.'],
+ ['home','.tip','Appen holder øje for dig. Er du på vej over budgettet, får du et tip om, hvor meget du kan bruge om dagen for at nå det.'],
+ ['home','#add','Tryk på den lyserøde plus-knap for at tilføje en udgift. Skriv hvor du har handlet, så gætter appen selv kategorien. Rema 1000 bliver for eksempel til mad.'],
+ ['tx','#view .card','Under Poster ser du alt, hvad der er gået ind og ud, dag for dag. Du kan søge, og trykke på en post for at rette eller slette den. Kommer du til at slette noget, trykker du bare Fortryd.'],
+ ['tx','#bankbtn2','Du kan også hente et kontoudtog i netbanken som en CSV-fil og indlæse alle posterne på én gang. Appen finder selv dem, der allerede er der, og gemmer ikke kontonumre.'],
+ ['bud','card:0','Under Budget lægger du jeres faste indtægter ind, med navn på hvem der får dem. De kommer selv ind hver måned.'],
+ ['bud','card:1','Det samme gælder de faste udgifter, som husleje, el og abonnementer. Dem skal du heller ikke taste hver måned.'],
+ ['bud','card:2','Og her sætter du budgettet for hver kategori. Tryk på et beløb for at ændre det.'],
+ ['goal','#view','Under Mål laver du så mange opsparinger, du vil. Sæt penge ind, så regner appen ud, hvor meget du skal spare op hver måned for at nå målet.'],
+ ['home','.data','Til sidst: dine tal bliver kun gemt her på din egen enhed. Ingen andre kan se dem. Hent en sikkerhedskopi en gang imellem. God fornøjelse.']];
+let TS=null;
+function stemme(){const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return null;
+ return{speak:(text)=>new Promise((ok,fejl)=>{ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='da-DK';const v=ss.getVoices().find(x=>/^da/i.test(x.lang));if(v)u.voice=v;u.rate=.95;let f=false;u.onend=()=>{if(!f){f=true;ok()}};u.onerror=e=>{if(!f){f=true;fejl({code:(e.error==='interrupted'||e.error==='canceled')?'stopped':'fejl'})}};ss.speak(u)}),
+  stop:()=>{try{ss.cancel()}catch(e){}return Promise.resolve()}}}
+async function tour(){if(TS)return;const t=stemme();
+ TS={i:-1,t,stop:false,skip:null};$('tour').classList.add('on');next()}
+function endTour(){if(!TS)return;const t=TS.t;TS.stop=true;if(TS.skip)TS.skip();TS=null;$('tour').classList.remove('on');document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));t&&t.stop().catch(()=>{});view='home';render();scrollTo(0,0)}
+async function next(){if(!TS)return;const me=TS;me.i++;if(me.i>=TOUR.length)return endTour();
+ const [v,sel,text]=TOUR[me.i];if(view!==v){view=v;render()}
+ document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));
+ const el=sel.startsWith('card:')?document.querySelectorAll('#view .card')[+sel.slice(5)]:document.querySelector(sel);if(el){el.classList.add('hl');el.scrollIntoView({behavior:'smooth',block:sel==='#view'?'start':'center'})}
+ $('tstep').textContent=`Rundvisning ${me.i+1} af ${TOUR.length}`;$('ttext').textContent=text;$('tnext').textContent=me.i===TOUR.length-1?'Afslut':'Næste';
+ const step=me.i;let spoke=false;
+ const wait=new Promise(res=>{me.skip=res;setTimeout(res,me.t?600000:Math.max(4500,text.length*70))});
+ if(me.t){$('wave').style.display='';me.t.speak(text,{language:'da'}).then(()=>{spoke=true;me.skip&&me.skip()}).catch(e=>{if(e&&e.code==='stopped'&&e.reason!=='replaced'){if(TS===me&&me.i===step)endTour()}else if(e&&e.code!=='stopped'){me.t=null;$('wave').style.display='none';setTimeout(()=>{if(TS===me&&me.i===step)me.skip&&me.skip()},Math.max(4500,text.length*70))}})}
+ else $('wave').style.display='none';
+ await wait;if(TS!==me||me.i!==step)return;if(spoke)await new Promise(r=>setTimeout(r,500));if(TS===me&&me.i===step)next()}
+$('tnext').onclick=()=>{if(!TS)return;const me=TS;me.i===TOUR.length-1?endTour():(me.skip=null,next())};
+$('tstop').onclick=endTour;
+
+render();
+}
+</script>
+</body>
+</html>
