@@ -251,7 +251,8 @@
     if (!liste || !liste.length) { el.innerHTML = `<div class="tom">Ingen fundet i nærheden af ${esc(nu.til.navn)}.</div>`; return; }
     const vis = el.dataset.alle === '1' ? liste : liste.slice(0, 10);
     el.innerHTML = `<ul class="liste">${vis.map(p => punktHtml(p, slags)).join('')}</ul>` +
-      (liste.length > vis.length ? `<button class="knap lys mere" type="button" data-alle="${slags}">Vis alle ${liste.length}</button>` : '');
+      (liste.length > vis.length ? `<button class="knap lys mere" type="button" data-alle="${slags}">Vis alle ${liste.length}</button>` : '') +
+      (mere ? `<div class="info">${vent_html('Henter flere …')}</div>` : '');
   }
 
   function visValgtInfo() {
@@ -262,6 +263,7 @@
   async function hentLister() {
     const mitte = { lat: nu.til.lat, lon: nu.til.lon };
     const denne = nu;
+    $('resultat').dataset.klar = '';
     for (const slags of ['hoteller', 'oplevelser']) {
       denne[slags] = 'henter'; visListe(slags);
     }
@@ -275,6 +277,7 @@
       }
       if (nu === denne) visListe(slags);
     }
+    if (nu === denne) $('resultat').dataset.klar = '1';
   }
 
   async function opdaterRute() {

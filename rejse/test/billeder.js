@@ -23,6 +23,7 @@ async function koerInde(b, navn, ctxValg, fra, til, dage, fuld) {
   await p.fill('#dage', String(dage));
   await p.click('#find');
   const t0 = Date.now();
+  await p.waitForSelector('#resultat[data-klar="1"]', { timeout: 120000 });
   await p.waitForSelector('#hoteller li, #hoteller .tom, #hoteller .fejl', { timeout: 120000 });
   await p.waitForSelector('#oplevelser li, #oplevelser .tom, #oplevelser .fejl', { timeout: 120000 });
   await p.waitForSelector('#lade li, #lade .tom, #lade .fejl', { timeout: 120000 });
