@@ -637,3 +637,78 @@ fotos/retter/v9/d-lagkage.jpg: »Bløtkake.jpg« af thefuturistics, CC BY 2.0 �
 fotos/retter/v9/bg-banankage.jpg: »Banana Cake« af chooyutshing, Public domain – https://www.flickr.com/photos/25802865@N08/55348370647
 fotos/retter/v9/bg-kanelstang.jpg: »food_pastry_Estonian_Kringle_003« af Juhele_CZ, CC0 – https://www.flickr.com/photos/96541566@N06/51926891393
 fotos/retter/v9/bg-grovboller.jpg: »IKEA wholemeal rolls.jpg« af Fumikas Sagisavas, CC0 – https://commons.wikimedia.org/wiki/File:IKEA_wholemeal_rolls.jpg
+
+
+Version 30 – topbilleder af natur, ferie og byer (frie fotos i offentligt domæne / CC0, hentet 02-12-2026):
+fotos/top/lavendel.jpg (Lavendelmark): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Île_d'Orléans_009.jpg
+fotos/top/eng-taage.jpg (Eng i morgendis): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Desenka_meadow_2016_G1.jpg
+fotos/top/flod-taage.jpg (Flod i dis): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Desna_river_Vinn_meadow_2016_G2.jpg
+fotos/top/skovsti.jpg (Skovsti): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/bregner.jpg (Bøgeskov med bregner): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Beech_and_ferns_in_Gullmarsskogen.jpg
+fotos/top/vandfald.jpg (Vandfald): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Drymona_water_fall_and_pool_north_Euboea_Greece.jpg
+fotos/top/lupiner.jpg (Lupiner): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Lupinus_polyphyllus_UA_2015_G5.jpg
+fotos/top/svampe.jpg (Svampe i skoven): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Knolparasolzwammen._09-11-2023._(d.j.b).jpg
+fotos/top/bakker.jpg (Bakker og skov): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Przełęcz_Karkonoska_-_panorama.jpg
+fotos/top/landsby.jpg (Landsby på bakken): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Schwarzenfels,_Sinntal.jpg
+fotos/top/klippe.jpg (Klippe og himmel): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Lindenstumpf,_Panorama,_2.jpg
+fotos/top/telt.jpg (Sol i trætoppene): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/blade.jpg (Efterårsblade): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/vindmoeller.jpg (Vindmøller): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Power_County_Wind_Farm_002.jpg
+fotos/top/oerken.jpg (Ørken og bjerge): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Utah_Dunes_Landscape_-_West_Desert_District.jpg
+fotos/top/matterhorn.jpg (Bjerg i solnedgang): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Matterhorn_sunset_2016_(Unsplash).jpg
+fotos/top/bjergtog.jpg (Bjergbane): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:2007_Matterhorn.jpg
+fotos/top/marmolada.jpg (Snebjerge): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Marmolada,_Italy.jpg
+fotos/top/bjergsoe.jpg (Bjergsø): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Lake-sherburne-964855.jpg
+fotos/top/alpeby.jpg (Alpeby i sne): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Going_am_Wilden_Kaiser_Panorama_2011-01-29.jpg
+fotos/top/vintertog.jpg (Tog i sneen): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Berninabahn_zwischen_Lagalb_und_Ospizio_Bernina_im_Winter.jpg
+fotos/top/sneskov.jpg (Sne og fjeld): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Kuznetsk_Alatau_1.jpg
+fotos/top/rimtrae.jpg (Træ med rim): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Windbuchencom.jpg
+fotos/top/snevej.jpg (Vej i sneen): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Snowy_road_Sosonka_2013_G1.jpg
+fotos/top/vinterskov.jpg (Vinterskov): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/borgruin.jpg (Borgruin i bjergene): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Tschanüff_gegen_Piz_Spadla.jpg
+fotos/top/nordlys.jpg (Nordlys): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Polarlicht_2.jpg
+fotos/top/graesk-kyst.jpg (Græsk kyst): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Bourtzi_castle_harbour_Karystos_Euboea_Greece.jpg
+fotos/top/strand-sol.jpg (Sol over stranden): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/solnedgang-hav.jpg (Solnedgang ved havet): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/stenstrand.jpg (Stenstrand): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/sand.jpg (Sand): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/soe.jpg (Sø): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/svaner.jpg (Svaner ved søen): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/svane.jpg (Svane): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/solnedgang-soe.jpg (Solnedgang over søen): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Sunset_over_Trommekilen_from_Norrkila_6.jpg
+fotos/top/fugle-soe.jpg (Fugle på søen): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Parc_du_réservoir_Beaudet.jpg
+fotos/top/grand-canyon.jpg (Grand Canyon): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Grand_Canyon_South_Rim_at_Sunset.jpg
+fotos/top/viborg.jpg (Paraplyer i Viborg): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Les_Parapluies_de_Viborg.jpg
+fotos/top/boersen.jpg (Børsen i København): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Børsen_Copenhagen_Denmark.jpg
+fotos/top/paris-gade.jpg (Aften i Paris): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Restaurants,_Place_du_Tertre,_Paris_30_September_2019.jpg
+fotos/top/paris-bro.jpg (Bro i Paris): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Pont_Royal_and_Musée_d'Orsay,_Paris_10_July_2020.jpg
+fotos/top/paris-nat.jpg (Paris om natten): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Bir-Hakeim_bridge,_Paris_24_June_2021.jpg
+fotos/top/triumfbuen.jpg (Triumfbuen): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_de_l'Étoile_at_night_vertical_fix.jpg
+fotos/top/louvre.jpg (Have i Paris): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Pavillon_de_Flore_from_the_Tuileries_Garden,_Paris_5_November_2019.jpg
+fotos/top/rom.jpg (Rom ved aften): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Sant'Angelo_bridge,_dusk,_Rome,_Italy.jpg
+fotos/top/rio.jpg (Rio de Janeiro): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro,_Brazil_0011_02.jpg
+fotos/top/quebec.jpg (Slot i Québec): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Château_Frontenac_at_night,_Quebec_City,_Canada_2.jpg
+fotos/top/bamberg.jpg (Bamberg): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Bamberg_Altes_Rathaus_BW_1.jpeg
+fotos/top/vandslot.jpg (Vandslot): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Wasserschloss_Mespelbrunn,_6.jpg
+fotos/top/chantilly.jpg (Slot ved vand): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Château_Chantilly_1.jpg
+fotos/top/palae.jpg (Hotel ved søen): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Palácio_Quitandinha,_Petropolis.jpg
+fotos/top/slotshave.jpg (Slotshave): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Grande_perspective_Champs_sur_Marne_coupée.jpg
+fotos/top/gaard.jpg (Gammel gård): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Gut_Marienhof_Haupthaus_DRI_edit.jpg
+fotos/top/lys-by.jpg (Lys i byen): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Light_trails_near_Paris,_27_May_2022.jpg
+fotos/top/by-sky.jpg (Skyer over byen): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/sommerfugl.jpg (Sommerfugl): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Common_Jezebel_Delias_eucharis_by_kadavoor_3.jpg
+fotos/top/sommerfugl2.jpg (Stribet sommerfugl): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Heliconius_charithonia_2021.jpg
+fotos/top/sommerfugl3.jpg (Lille sommerfugl): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Peablue_October_2007_Osaka_Japan.jpg
+fotos/top/sommerfugl4.jpg (Sommerfugl på blomst): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Dark_Small-branded_Swift.jpg
+fotos/top/guldsmed.jpg (Vandnymfe): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Damselfly_October_2007_Osaka_Japan.jpg
+fotos/top/pindsvin.jpg (Pindsvin): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Erinaceus_roumanicus_2020_G2.jpg
+fotos/top/los.jpg (Los): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Lynx_lynx-4.jpeg
+fotos/top/tigre.jpg (Tigre i sne): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Panthera_tigris_altaica_13_-_Buffalo_Zoo.jpg
+fotos/top/gaas.jpg (Grågås): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Graugans_Anser_Anser.jpg
+fotos/top/froe.jpg (Frø): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:The_Green_and_Golden_Bell_Frog.jpg
+fotos/top/kapivar.jpg (Kapivar): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Hydrochoeris_hydrochaeris_in_Brazil_in_Petrópolis,_Rio_de_Janeiro,_Brazil_09.jpg
+fotos/top/klokke.jpg (Blåklokke): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Campanula_with_waterdrops.jpg
+fotos/top/blaa-blomst.jpg (Blå blomst): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/bi.jpg (Bi på mælkebøtte): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/skyer.jpg (Skyer): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+fotos/top/himmel.jpg (Aftenhimmel): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
