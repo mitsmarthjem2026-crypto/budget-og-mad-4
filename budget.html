@@ -58,6 +58,10 @@ button.food{display:block;width:100%;text-align:left;color:var(--ink)}
 .wprog{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;margin-bottom:8px}.wbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:12px}.wbar i{display:block;height:100%;background:var(--rose)}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.yn button{min-height:64px;border-radius:18px;font-size:18px;font-weight:700;background:var(--card2);color:var(--ink)}.yn .yes{background:var(--good);color:#06291a}
 .fq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.fq button{min-height:52px;border-radius:14px;background:var(--bg);border:2px solid transparent;font-weight:600;color:var(--ink)}.fq button.on{border-color:var(--rose);background:var(--card2)}
+.acts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.big3{min-height:104px;border-radius:24px;display:grid;justify-items:center;align-content:center;gap:8px;font-size:18px;font-weight:700;color:#1a0f1f}
+.big3 svg{width:38px;height:38px}.big3.ind{background:var(--good);color:#06291a}.big3.ud{background:var(--red);color:#fff}.big3.cam{background:var(--rose)}
+.qtile{min-height:88px}.oneoff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.oneoff button{min-height:56px;border-radius:16px;background:var(--bg);border:2px solid transparent;font-size:16px;font-weight:700;color:var(--ink)}.oneoff button.on{border-color:var(--rose);background:var(--card2)}
 .back{display:none;align-items:center;gap:2px;height:44px;padding:0 12px 0 6px;border-radius:14px;background:var(--card);font-weight:600;font-size:15px;margin-right:4px}
 .back svg{width:20px;height:20px}.back.show{display:inline-flex}
 .tl{display:flex;align-items:center;gap:6px;flex:1 1 100%}
@@ -238,7 +242,7 @@ button.row:hover{background:var(--card)}
    <input type="file" id="bankf" accept=".csv,.txt,text/csv" hidden>
    <input type="file" id="bakf" accept=".json,application/json" hidden>
   </section>
-  <p class="note" style="margin-bottom:4px">Budget og Mad · version 20</p>
+  <p class="note" style="margin-bottom:4px">Budget og Mad · version 21</p>
   <p class="note"><button id="reset">Slet hele budgettet og start forfra</button></p>
 </div>
 
@@ -275,6 +279,9 @@ const P={
  boat:'<path d="M3 16h18l-2 4H5zM12 3v11M12 4l6 9h-6"/>',
  cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
+ minus:'<path d="M5 12h14"/>',
+ gift:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"/>',
+ baby:'<circle cx="12" cy="8" r="4"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/>',
  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'
 };
 const ic=(k)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`;
@@ -328,7 +335,7 @@ function demo(){
   fix:[['Husleje / boligafgift',7900,'bolig',1,1],['El',450,'bolig',5,1],['Vand og afledning',570,'bolig',1,3],['Mig: Mobil',149,'abon',15,1,'odemo3','Mobil'],['Min partner: Mobil',149,'abon',15,1,'odemo4','Mobil'],['Internet',150,'abon',15,1],['Streaming (Netflix m.fl.)',129,'abon',3,1],['Musik (Spotify m.fl.)',119,'abon',2,1],['Indboforsikring',780,'fors',1,3],['Bil: Bilforsikring',1650,'fors',1,3,'odemo1','Bilforsikring'],['Bil: Grøn ejerafgift',1240,'transport',1,6,'odemo1','Grøn ejerafgift'],['Hund: Foder',350,'dyr',1,1,'odemo2','Foder'],['Hund: Sygeforsikring',219,'fors',1,1,'odemo2','Sygeforsikring']].map(([n,a,cat,day,freq,g,k])=>({id:uid(),n,a,cat,day,freq,...(g?{g,k}:{}),from:iso(new Date(today.getFullYear(),today.getMonth()-1,1,12))})),
   goals:[{id:uid(),n:'Sommerferie',t:40000,s:9500,d:'2027-06-01'},{id:uid(),n:'Buffer til uforudsete ting',t:15000,s:11200,d:''}]};
 }
-// Budget og Mad 4, version 20: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
+// Budget og Mad 4, version 21: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
 const BRO=(()=>{try{return window.parent!==window&&window.parent.RAADERUM?window.parent.RAADERUM:null}catch(e){return null}})();
 if(!BRO){location.replace('./#budget');throw new Error('Budget åbnes inde i appen')}
 const TOM=()=>({tx:[],bud:{mad:0,bolig:0,transport:0,fritid:0,abon:0,toj:0,sundhed:0,fors:0,born:0,laan:0,dyr:0,andet:0},goals:[],inc:[],skip:[],fix:[],own:[],ch:[],trash:[]});
@@ -401,7 +408,7 @@ function home(){
   <div class="bar" style="height:10px"><i style="width:${Math.min(madS/madB,1)*100}%;background:${madLeft<0?'var(--red)':'var(--rose)'}"></i></div>
   <div class="m"><span>${kr(madS)} af ${kr(madB)} kr brugt</span>${isNow&&madLeft>0?`<span>ca. <b style="color:var(--ink)">${kr(madDay)} kr</b> om dagen</span>`:''}</div><div class="frad">Gode råd til madbudgettet ›</div></button>`})():''}
  ${days.length?`<h2>Til overs dag for dag</h2><div class="days">${days.map(x=>{const lo=x.a-x.u;return `<div class="dcell ${x.d===dayNo?'now':''}"><small>${x.d===dayNo?'I dag':(w=>w.charAt(0).toUpperCase()+w.slice(1))(new Date(x.ds+'T12:00').toLocaleDateString('da-DK',{weekday:'short'}))+' '+x.d+'.'}</small><b style="color:${lo<0?'var(--red)':'var(--good)'}">${lo<0?'−':'+'}${kr(Math.abs(lo))}</b><small>brugt ${kr(x.u)}</small></div>`}).join('')}</div>`:''}
- <div class="acts"><button class="act cam" id="bonbtn">${ic('cam')}<span>Tag billede<br>af bon</span></button><button class="act" id="add2">${ic('plus')}<span>Jeg har<br>købt noget</span></button></div>
+ <div class="acts3"><button class="big3 ind" data-qf="ind">${ic('plus')}<span>Penge ind</span></button><button class="big3 ud" data-qf="ud">${ic('minus')}<span>Penge ud</span></button><button class="big3 cam" id="bonbtn">${ic('cam')}<span>Bon</span></button></div>
  <h2>Hvad vil du se?</h2>
  <div class="qgrid">${[['tx','Poster','dots'],['bon','Bonner','cam'],['goal','Opsparing','star'],['year','Hele året','coin'],['bud','Faste udgifter','home'],['mad','Mad','cart'],['trash','Papirkurv','loop'],['help','Hjælp','bulb']].map(([v,t,i])=>`<button class="qt" data-q="${v}">${ic(i)}<span>${t}</span></button>`).join('')}</div>
  <div style="display:none"><button class="bonlink" data-v="bon">${ic('cam')}Mine bonner (${bonList().length})</button><button class="bonlink" data-v="trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>Papirkurv (${(S.trash||[]).length})</button></div>
@@ -596,7 +603,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b||b.closest('#panel'))return;
  if(b.dataset.v){view=b.dataset.v;q='';render();scrollTo(0,0)}
  else if(b.dataset.go){view=b.dataset.go;render();scrollTo(0,0)}
- else if(b.id==='add')openAdd();
+ else if(b.id==='add')quickPick();
+ else if(b.dataset.qf)quickFlow(b.dataset.qf);
  else if(b.id==='prev'){cur=new Date(cur.getFullYear(),cur.getMonth()-(view==='year'?12:1),1);render()}
  else if(b.id==='next'){cur=new Date(cur.getFullYear(),cur.getMonth()+(view==='year'?12:1),1);render()}
  else if(b.dataset.gomonth!=null){cur=new Date(cur.getFullYear(),+b.dataset.gomonth,1);view='tx';q='';render();scrollTo(0,0)}
@@ -1078,7 +1086,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 const HELP=[
  ['home','Hvad betyder det store tal?','Det er det, du har til overs i dag.|Appen tager det, der er tilbage af månedens budget (efter de faste udgifter), og deler det med de dage, der er tilbage. Det, du har købt i dag, trækkes fra.|Er tallet rødt, har du brugt mere end dagens beløb. Bruger du mindre i dag, får du mere i morgen.','.hero','tal råderum bruge i dag ring'],
  ['home','Hvad betyder ansigtet?','Grønt ansigt: Det går fint.|Gult ansigt: Pas lidt på – du bruger lidt hurtigere end måneden går.|Rødt ansigt: Du har brugt for meget. Prøv at holde igen resten af måneden.','.mood','smiley farve grøn gul rød'],
- ['home','Hvordan skriver jeg en udgift ind?','Tryk på "Jeg har købt noget".|Tryk på det billede, der passer – fx Mad.|Tast beløbet.|Tryk Gem. Beløbet bliver trukket fra med det samme.','#add2','udgift købt post tilføj plus indtaste'],
+ ['home','Hvordan skriver jeg en udgift ind?','Tryk på den røde knap "Penge ud".|Tryk på det billede, der passer – fx Mad.|Tast beløbet. Vælg "Kun denne gang" eller "Hver måned".|Tryk Gem.','[data-qf=ud]','udgift købt post tilføj plus indtaste'],
  ['home','Hvordan tager jeg billede af en bon?','Tryk på "Tag billede af bon".|Tag billedet af hele bonen.|Appen gemmer bonen og trækker beløbet fra. Står der "Skriv beløbet fra bonen", så skriv totalen og tryk Gem.','#bonbtn','bon kvittering kamera foto billede scanne'],
  ['bon','Hvor finder jeg mine bonner?','Tryk på "Mine bonner" på forsiden.|Her er alle bonner for måneden. Brug pilene øverst for andre måneder.|Tryk på en bon for at se den, gemme billedet eller slette den.','[data-v=bon]','bonner mappe kvitteringer gemme billede'],
  ['tx','Hvordan retter eller sletter jeg noget?','Tryk på "Poster" i bunden.|Tryk på den post, du vil ændre.|Ret beløbet og tryk "Gem ændring" – eller tryk "Slet".|Kom du til at slette? Tryk "Fortryd", eller hent det i papirkurven.','[data-v=tx]','rette slette ændre fjerne fejl post'],
@@ -1100,7 +1108,7 @@ const HELP=[
  ['home','Hvordan får jeg større tekst eller andre farver?','Tryk på tandhjulet øverst.|Vælg tekststørrelse, farver og skrift.|Tryk "Færdig".','#setbtn','tekst større farve skrift indstillinger'],
  ['home','Bliver mine tal gemt?','Ja – alt gemmes med det samme. Der står "Gemt ✓" øverst.|Vil du være helt sikker, så tryk "Hent sikkerhedskopi" nederst på siden en gang imellem.','#savechip','gemme gemt sikkerhedskopi backup'],
  ['home','Hvordan lægger jeg posterne ind fra banken?','Hent kontoudtoget som CSV-fil i din netbank.|Tryk "Indlæs poster fra banken" nederst på siden.|Vælg filen, tjek listen, og tryk "Indlæs".','#bankbtn','bank netbank csv indlæse'],
- ['home','Hvordan skriver jeg en indtægt ind, som ikke er løn?','Tryk "Jeg har købt noget".|Åbn "Flere valg" nederst, og vælg "Indtægt".|Tast beløbet og tryk Gem.','#add2','indtægt gave penge ind'],
+ ['home','Hvordan skriver jeg penge ind, fx løn eller en gave?','Tryk på den grønne knap "Penge ind".|Tryk fx "Løn" eller "Gave".|Tast beløbet. Vælg "Hver måned" for løn – så kommer den selv hver måned.|Tryk Gem.','[data-qf=ind]','indtægt gave penge ind'],
  ['home','Hvad er spare-coachen?','Åbn "Mere" på forsiden.|Coachen giver tips ud fra dine egne tal og siger til, hvis noget løber løbsk.|Du kan starte udfordringer, fx "3 brugfri dage denne uge".','.more','coach tips spare udfordring'],
  ['home','Hvordan kan jeg spare penge?','Skriv en indkøbsliste, før du handler, og hold dig til den.|Vent 24 timer, før du køber noget, du ikke havde planlagt.|Gå jeres abonnementer igennem, og opsig dem, I ikke bruger.|Sæt opsparingen over, den dag lønnen kommer.|Start en udfordring under "Mere" på forsiden.','.more','spare penge råd tips billigere'],
  ['home','Hvad er "Til overs"?','Det er dine indtægter minus det, du har brugt i måneden.|Er tallet rødt, har du brugt mere, end der er kommet ind.','.pills','til overs indtægt brugt'],
@@ -1189,6 +1197,36 @@ function fixWizard(){let i=0,val='',fq=1,fresh=false;const from=iso(new Date(tod
   $('wfin').onclick=()=>{close();view='bud';render();setTimeout(()=>{const t=$('s-fast');t&&t.scrollIntoView({block:'start'})},50)};$('wadd').onclick=()=>{close();PRE='';$('nf')?$('nf').click():(view='bud',render(),setTimeout(()=>$('nf').click(),50))}};
  const wire=()=>{const bk=$('wback');if(bk)bk.onclick=()=>{if(i>0){i--;ask()}};$('wstop').onclick=()=>{done()}};
  $('sheet').classList.add('open');ask()}
+
+/* ---------- penge ind / penge ud: den nemme vej ---------- */
+const QIN=[['Løn','lon','coin',1],['Børnepenge','lon','baby',3],['Pension','lon','bank',1],['Gave','lon','gift',0],['Andet','lon','dots',0]];
+const QUD=[['Mad','mad','cart'],['Bolig','bolig','home'],['Transport','transport','car'],['Fritid','fritid','star'],['Tøj','toj','shirt'],['Sundhed','sundhed','heart'],['Abonnement','abon','loop'],['Forsikring','fors','shield'],['Andet','andet','dots']];
+function quickPick(){$('panel').innerHTML=`<div class="grip"></div><div class="wq"><h1>Hvad vil du skrive ind?</h1></div>
+ <div class="acts3" style="margin-top:6px"><button class="big3 ind" id="qp1">${ic('plus')}<span>Penge ind</span></button><button class="big3 ud" id="qp2">${ic('minus')}<span>Penge ud</span></button><button class="big3 cam" id="qp3">${ic('cam')}<span>Bon</span></button></div>
+ <button class="save ghost" id="qpx">Luk</button>`;$('sheet').classList.add('open');
+ $('qp1').onclick=()=>quickFlow('ind');$('qp2').onclick=()=>quickFlow('ud');$('qp3').onclick=()=>{close();$('bonf').click()};$('qpx').onclick=close}
+function quickFlow(kind){const L=kind==='ind'?QIN:QUD;let pick=null,val='',rep=0;
+ const tiles=()=>{$('panel').innerHTML=`<div class="grip"></div><div class="wq"><div class="wi" style="background:${kind==='ind'?'var(--good)':'var(--red)'};color:${kind==='ind'?'#06291a':'#fff'}">${ic(kind==='ind'?'plus':'minus')}</div><h1>${kind==='ind'?'Hvad har du fået?':'Hvad har du brugt penge på?'}</h1><p>Tryk på det, der passer bedst.</p></div>
+  <div class="tiles">${L.map((t,i)=>`<button class="tile qtile" data-qt="${i}"><i style="background:${(CATS[t[1]]||CATS.andet).c}">${ic(t[2])}</i>${t[0]}</button>`).join('')}</div><button class="save ghost" id="qx">Luk</button>`;
+  $('sheet').classList.add('open');$('qx').onclick=close;
+  $('panel').querySelectorAll('[data-qt]').forEach(b=>b.onclick=()=>{pick=L[+b.dataset.qt];rep=kind==='ind'?(pick[3]?1:0):(['bolig','abon','fors'].includes(pick[1])?1:0);amount()})};
+ const amount=()=>{$('panel').innerHTML=`<div class="grip"></div><div class="wprog"><button class="sm" id="qb">‹ Tilbage</button><span>${pick[0]}</span><span style="width:70px"></span></div>
+  <div class="disp ${kind==='ind'?'in':'out'}" id="qd">${val||'0'}<span> kr</span></div>
+  <div class="oneoff"><button data-rep="0" class="${rep?'':'on'}">Kun denne gang</button><button data-rep="1" class="${rep?'on':''}">Hver måned</button></div>
+  <div class="keys">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k=>`<button data-qk="${k}">${k}</button>`).join('')}</div>
+  <div class="hint" id="qe" style="text-align:center"></div><button class="save" id="qs">Gem</button>`;
+  $('qb').onclick=tiles;
+  $('panel').querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{rep=+b.dataset.rep;$('panel').querySelectorAll('[data-rep]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('panel').querySelectorAll('[data-qk]').forEach(b=>b.onclick=()=>{const k=b.dataset.qk;$('qe').textContent='';if(k==='⌫')val=val.slice(0,-1);else if(k===','){if(!val.includes(','))val=(val||'0')+','}else if(!(val.includes(',')&&val.split(',')[1].length>=2)&&val.length<8)val=(val==='0'?'':val)+k;$('qd').innerHTML=(val||'0')+'<span> kr</span>'});
+  $('qs').onclick=()=>{const a=num(val);if(!a){$('qe').textContent='Tast beløbet først';return}
+   const from=iso(new Date(today.getFullYear(),today.getMonth(),1,12)),day=today.getDate();
+   if(rep&&kind==='ind'){S.inc.push({id:uid(),who:'',n:pick[0],a,day,from})}
+   else if(rep){S.fix.push({id:uid(),n:pick[0],a,cat:pick[1],day,freq:1,from});const per=S.fix.filter(x=>x.cat===pick[1]).reduce((t,x)=>t+x.a/(x.freq||1),0);if((S.bud[pick[1]]||0)<per)S.bud[pick[1]]=Math.ceil(per/50)*50}
+   else S.tx.push({id:uid(),amt:kind==='ind'?a:-a,cat:pick[1],note:pick[0]==='Andet'?'':pick[0],who:'',date:iso(today)});
+   save();close();cur=new Date(today.getFullYear(),today.getMonth(),1);view='home';render();scrollTo(0,0);
+   const cn=(CATS[pick[1]]||CATS.andet).n,bw=kind==='ud'&&S.bud[pick[1]]?(spentBy(inMonth(cur))[pick[1]]||0)/S.bud[pick[1]]:0;
+   toast(rep?`${pick[0]}: ${kr(a)} kr ${kind==='ind'?'kommer':'trækkes'} nu hver måned`:bw>1?`Gemt – men ${cn} er nu over budget`:`Gemt: ${kind==='ind'?'+':'−'}${kr(a,a%1?2:0)} kr`,null)}};
+ tiles()}
 
 /* ---------- spoken tour ---------- */
 const TOUR=[
