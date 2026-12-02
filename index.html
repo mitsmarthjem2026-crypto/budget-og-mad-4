@@ -345,7 +345,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=28, EJER='Søren';
+  return e})();const APP_VERSION=29, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -951,6 +951,7 @@ function visIndstillinger(){
   <h3>✍️ Skrifttype</h3><div class="chips">${[['rund','Rund'],['klassisk','Klassisk'],['enkel','Enkel'],['laese','Let at læse']].map(([k,n])=>`<button class="chip ${(v.font||'rund')===k?'on':''}" style="font-family:${FONTE[k]||'inherit'}" onclick="setIndstil('font','${k}')">${n}</button>`).join('')}</div>
   <h3>🖼️ Billedet øverst</h3><div class="row" style="flex-wrap:nowrap;align-items:center"><div style="width:110px;height:70px;border-radius:14px;background:url('${valgtFoto()}') center/cover;flex:none"></div><button class="b" style="flex:1" onclick="vaelgFoto()">Skift billedet øverst</button></div>
   <p class="muted" style="font-size:13px">Vælg mellem 20 billeder eller dit eget foto. Billederne på knapperne skifter du under »Skift billedet øverst« → fanen »Knapperne«.</p>
+  ${typeof laasIndstil==='function'?laasIndstil():''}
   <h3>💬 Brug for hjælp til appen?</h3>${hjaelpIndstil()}
   <button class="l" style="width:100%;margin-top:10px" onclick="visFejlrapport()">🛠️ Noget virker ikke – send en fejlrapport</button>
   <h3>🎨 Farver</h3><div class="temaer"><button class="tema ${!D.indstil.tema?'on':''}" style="background:linear-gradient(135deg,#ff8a3d,#e8364f)" onclick="setIndstil('tema','')"><span>Standard</span></button>${Object.entries(TEMAER).filter(([k])=>k!=='solnedgang').map(([k,v])=>`<button class="tema ${D.indstil.tema===k?'on':''}" style="background:linear-gradient(135deg,${v[1]},${v[2]})" onclick="setIndstil('tema','${k}')"><span>${v[0]}</span></button>`).join('')}</div>
@@ -1764,6 +1765,7 @@ localStorage.removeItem(KEY+'-test'); // appen startede fint
 <script src="kalender-sjov.js"></script>
 <script src="kobling.js"></script>
 <script src="budget-ny.js"></script>
+<script src="kodelaas.js"></script>
 <style>main:has(#rdframe){padding-bottom:8px}</style>
 <style>/* Version 94: småtekst lidt større, så den er nem at læse på telefonen */
 [style*="font-size:9.5px"],[style*="font-size:10px"],[style*="font-size:10.5px"],[style*="font-size:11px"],[style*="font-size:12px"]{font-size:14px!important}
