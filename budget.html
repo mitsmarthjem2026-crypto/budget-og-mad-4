@@ -212,6 +212,7 @@ button.row:hover{background:var(--card)}
 .note{color:var(--mute);font-size:13px;text-align:center;margin-top:26px}
 .note button{color:var(--rose);font-size:13px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.qlist{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.qrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:16px;border-radius:16px;border:0;background:var(--card2,rgba(255,255,255,.08));color:inherit;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.qrow span{flex:1}.qrow small{font-size:12px;opacity:.7;font-weight:600}.qrow b{opacity:.5}.qrow.add{background:transparent;border:2px dashed currentColor;opacity:.85}.qwho{margin:12px 0 4px}.qwho b{display:block;margin-bottom:6px}.qwho small{font-weight:500;opacity:.7}.qwho .chips{display:flex;flex-wrap:wrap;gap:6px}.qwho .chip{padding:10px 14px;border-radius:999px;border:0;background:var(--card2,rgba(255,255,255,.1));color:inherit;font:inherit;font-weight:700}.qwho .chip.on{background:var(--good);color:#06291a}
 </style>
 </head>
 <body>
@@ -242,7 +243,7 @@ button.row:hover{background:var(--card)}
    <input type="file" id="bankf" accept=".csv,.txt,text/csv" hidden>
    <input type="file" id="bakf" accept=".json,application/json" hidden>
   </section>
-  <p class="note" style="margin-bottom:4px">Budget og Mad · version 24</p>
+  <p class="note" style="margin-bottom:4px">Budget og Mad · version 25</p>
   <p class="note"><button id="reset">Slet hele budgettet og start forfra</button></p>
 </div>
 
@@ -335,7 +336,7 @@ function demo(){
   fix:[['Husleje / boligafgift',7900,'bolig',1,1],['El',450,'bolig',5,1],['Vand og afledning',570,'bolig',1,3],['Mig: Mobil',149,'abon',15,1,'odemo3','Mobil'],['Min partner: Mobil',149,'abon',15,1,'odemo4','Mobil'],['Internet',150,'abon',15,1],['Streaming (Netflix m.fl.)',129,'abon',3,1],['Musik (Spotify m.fl.)',119,'abon',2,1],['Indboforsikring',780,'fors',1,3],['Bil: Bilforsikring',1650,'fors',1,3,'odemo1','Bilforsikring'],['Bil: Grøn ejerafgift',1240,'transport',1,6,'odemo1','Grøn ejerafgift'],['Hund: Foder',350,'dyr',1,1,'odemo2','Foder'],['Hund: Sygeforsikring',219,'fors',1,1,'odemo2','Sygeforsikring']].map(([n,a,cat,day,freq,g,k])=>({id:uid(),n,a,cat,day,freq,...(g?{g,k}:{}),from:iso(new Date(today.getFullYear(),today.getMonth()-1,1,12))})),
   goals:[{id:uid(),n:'Sommerferie',t:40000,s:9500,d:'2027-06-01'},{id:uid(),n:'Buffer til uforudsete ting',t:15000,s:11200,d:''}]};
 }
-// Budget og Mad 4, version 24: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
+// Budget og Mad 4, version 25: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
 const BRO=(()=>{try{return window.parent!==window&&window.parent.RAADERUM?window.parent.RAADERUM:null}catch(e){return null}})();
 if(!BRO){location.replace('./#budget');throw new Error('Budget åbnes inde i appen')}
 const TOM=()=>({tx:[],bud:{mad:0,bolig:0,transport:0,fritid:0,abon:0,toj:0,sundhed:0,fors:0,born:0,laan:0,dyr:0,andet:0},goals:[],inc:[],skip:[],fix:[],own:[],ch:[],trash:[]});
@@ -455,11 +456,11 @@ function budv(){
 function goalv(){
  return `<h2>Dine opsparinger <a id="ng">+ Ny opsparing</a></h2>
  <div class="chips" style="flex-wrap:wrap;overflow:visible;padding:0 0 14px">${SAVE.filter(n=>!S.goals.some(g=>g.n===n)).slice(0,8).map(n=>`<button class="chip" style="background:var(--card);padding:0 14px;color:var(--ink)" data-qs="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>
- ${S.goals.length?S.goals.map(g=>{const p=g.s/g.t;let m='';
+ ${S.goals.length?S.goals.map(g=>{const p=g.t>0?g.s/g.t:0;let m='';
   if(g.d){const months=Math.max(1,(new Date(g.d).getFullYear()-today.getFullYear())*12+new Date(g.d).getMonth()-today.getMonth());m=g.s<g.t?`Læg ${kr((g.t-g.s)/months)} kr til side om måneden i ${months} md.`:'Mål nået!'}
-  return `<div class="goal"><div class="t"><b>${esc(g.n)}${g.who?` <small style="font:500 13px Inter;color:var(--mute)">· ${esc(g.who)}</small>`:''}</b><span class="amt">${kr(g.s)} / ${kr(g.t)} kr</span></div>
+  return `<div class="goal"><div class="t"><b>${esc(g.n)}${g.who?` <small style="font:500 13px Inter;color:var(--mute)">· ${esc(g.who)}</small>`:''}</b><span class="amt">${g.t>0?`${kr(g.s)} / ${kr(g.t)} kr`:`${kr(g.s)} kr sparet`}</span></div>
   <div class="bar"><i style="width:${Math.min(p,1)*100}%;background:linear-gradient(90deg,#ff8fa3,#c9a3ff)"></i></div>
-  ${g.m?`<div class="m" style="margin-top:4px"><span>Lægges til side automatisk: ${kr(g.m)} kr hver måned</span></div>`:''}<div class="m"><span>${Math.round(p*100)} %${g.d?' · '+new Date(g.d).toLocaleDateString('da-DK',{month:'long',year:'numeric'}):''}</span><span>${m}</span></div>
+  ${g.m?`<div class="m" style="margin-top:4px"><span>Lægges til side automatisk: ${kr(g.m)} kr hver måned</span></div>`:''}<div class="m"><span>${g.t>0?Math.round(p*100)+' %':'Intet mål sat – tryk Ret'}${g.d?' · '+new Date(g.d).toLocaleDateString('da-DK',{month:'long',year:'numeric'}):''}</span><span>${m}</span></div>
   <div class="btns"><button class="sm" data-gadd="${g.id}">+ Indsæt</button><button class="sm" data-gedit="${g.id}">Ret</button><button class="sm" data-gdel="${g.id}">Slet</button></div></div>`}).join(''):'<p class="empty">Ingen mål endnu</p>'}`;
 }
 
@@ -649,7 +650,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset.b;if(k){S.bud[k]
 function chip(cls,txt){const c=$('savechip');if(!c)return;c.className='savechip '+cls;c.querySelector('span').textContent=txt}
 function setSync(st,msg){chip({saved:'',saving:'busy',loading:'busy',error:'bad',offline:'bad',local:''}[st]||'',{saved:MODE==='hus'?'Fælles ✓':'Gemt ✓',saving:'Gemmer…',loading:'Henter…',error:'Ikke gemt i sky',offline:'Offline',local:'Gemt ✓'}[st]);const el=$('sync');el.className='sync '+({saved:'ok',saving:'busy',loading:'busy',error:'bad',offline:'bad'}[st]||'');
  el.querySelector('span').textContent=msg||{local:'Gemmes kun på denne enhed',loading:'Henter dine data…',saving:'Gemmer…',saved:MODE==='hus'?'Gemt i det fælles budget – I ser de samme tal':'Gemt i skyen – samme data på PC og telefon',offline:'Kan ikke nå skyen lige nu – gemmes på enheden',error:'Kunne ikke gemme i skyen – gemmes på enheden'}[st]}
-function split(){const d={main:{bud:S.bud,inc:S.inc,fix:S.fix,goals:S.goals,skip:S.skip,own:S.own||[],ch:S.ch||[],trash:S.trash||[]}};
+function split(){const d={main:{bud:S.bud,inc:S.inc,fix:S.fix,goals:S.goals,skip:S.skip,own:S.own||[],ch:S.ch||[],trash:S.trash||[],qx:S.qx||{}}};
  S.tx.forEach(t=>{const k='tx'+t.date.slice(0,4);(d[k]=d[k]||{tx:[]}).tx.push(t)});
  Object.keys(last).forEach(k=>{if(k.startsWith('tx')&&!d[k])d[k]={tx:[]}});return d}
 function queueRemote(){if(!DB)return;clearTimeout(qt);qt=setTimeout(flush,700)}
@@ -659,7 +660,7 @@ async function flush(){if(!DB)return;if(busy){again=true;return}busy=true;setSyn
  busy=false;if(again){again=false;flush()}}
 function applyRemote(docs){const m=docs.main;let tx=[];Object.keys(docs).filter(k=>k.startsWith('tx')).sort().forEach(k=>tx=tx.concat(docs[k].tx||[]));
  const seen=new Set();tx=tx.filter(t=>!t.rec||(seen.has(t.rec)?false:(seen.add(t.rec),true)));
- S={tx,bud:m.bud||{},inc:m.inc||[],fix:m.fix||[],goals:m.goals||[],skip:m.skip||[],own:m.own||[],ch:m.ch||[],trash:m.trash||[]};snapPrev();saveLocal();
+ S={tx,bud:m.bud||{},inc:m.inc||[],fix:m.fix||[],goals:m.goals||[],skip:m.skip||[],own:m.own||[],ch:m.ch||[],trash:m.trash||[],qx:m.qx||{}};snapPrev();saveLocal();
  if(!$('sheet').classList.contains('open'))render()}
 let DBX=null,UIDX=null,unsub=null,MODE='me',PREF={};
 function startSync(){if(unsub){unsub();unsub=null}Object.keys(last).forEach(k=>delete last[k]);DB=null;
@@ -714,7 +715,7 @@ $('bakf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  let d;try{d=JSON.parse(await f.text())}catch(x){}
  if(!d||!Array.isArray(d.tx)){toast('Det er ikke en sikkerhedskopi fra Råderum',null);return}
  confirmSheet('Indlæs sikkerhedskopi',`Kopien er fra ${d.saved?new Date(d.saved).toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric'}):'ukendt dato'} og har ${d.tx.length} poster. Den erstatter alt, der er i appen nu.`,'Indlæs kopien',()=>{
-  const old=JSON.stringify(S);S={tx:d.tx,bud:d.bud||{},inc:d.inc||[],fix:d.fix||[],goals:d.goals||[],skip:d.skip||[],own:d.own||[],ch:d.ch||[]};save();render();toast('Sikkerhedskopi indlæst',()=>{S=JSON.parse(old)})})};
+  const old=JSON.stringify(S);S={tx:d.tx,bud:d.bud||{},inc:d.inc||[],fix:d.fix||[],goals:d.goals||[],skip:d.skip||[],own:d.own||[],ch:d.ch||[],qx:d.qx||{}};save();render();toast('Sikkerhedskopi indlæst',()=>{S=JSON.parse(old)})})};
 
 /* ---------- bank import (CSV) ---------- */
 function csvRows(text){const lines=text.split(/\r?\n/).filter(l=>l.trim());const sample=lines.slice(0,8).join('\n');
@@ -1199,33 +1200,67 @@ function fixWizard(){let i=0,val='',fq=1,fresh=false;const from=iso(new Date(tod
  $('sheet').classList.add('open');ask()}
 
 /* ---------- penge ind / penge ud: den nemme vej ---------- */
-const QIN=[['Løn','lon','coin',1],['Børnepenge','lon','baby',3],['Pension','lon','bank',1],['Gave','lon','gift',0],['Andet','lon','dots',0]];
-const QUD=[['Mad','mad','cart'],['Bolig','bolig','home'],['Transport','transport','car'],['Fritid','fritid','star'],['Tøj','toj','shirt'],['Sundhed','sundhed','heart'],['Abonnement','abon','loop'],['Forsikring','fors','shield'],['Andet','andet','dots']];
-function quickPick(){$('panel').innerHTML=`<div class="grip"></div><div class="wq"><h1>Hvad vil du skrive ind?</h1></div>
- <div class="acts3" style="margin-top:6px"><button class="big3 ind" id="qp1">${ic('plus')}<span>Penge ind</span></button><button class="big3 ud" id="qp2">${ic('minus')}<span>Penge ud</span></button><button class="big3 cam" id="qp3">${ic('cam')}<span>Bon</span></button></div>
- <button class="save ghost" id="qpx">Luk</button>`;$('sheet').classList.add('open');
- $('qp1').onclick=()=>quickFlow('ind');$('qp2').onclick=()=>quickFlow('ud');$('qp3').onclick=()=>{close();$('bonf').click()};$('qpx').onclick=close}
-function quickFlow(kind){const L=kind==='ind'?QIN:QUD;let pick=null,val='',rep=0;
- const tiles=()=>{$('panel').innerHTML=`<div class="grip"></div><div class="wq"><div class="wi" style="background:${kind==='ind'?'var(--good)':'var(--red)'};color:${kind==='ind'?'#06291a':'#fff'}">${ic(kind==='ind'?'plus':'minus')}</div><h1>${kind==='ind'?'Hvad har du fået?':'Hvad har du brugt penge på?'}</h1><p>Tryk på det, der passer bedst.</p></div>
+const QIN=[['Løn','lon','coin',1],['SU','lon','coin',1],['Børnepenge','lon','baby',3],['Pension / folkepension','lon','bank',1],['Dagpenge','lon','coin',1],['Kontanthjælp','lon','coin',1],['Boligstøtte','lon','home',1],['Feriepenge','lon','star',0],['Penge tilbage i skat','lon','bank',0],['Solgt noget (fx DBA)','lon','tag',0],['Gave','lon','gift',0],['Andet','lon','dots',0]];
+const QUD=[['Mad','mad','cart'],['Bolig','bolig','home'],['Bil og transport','transport','car'],['Forsikring','fors','shield'],['Sundhed og medicin','sundhed','heart'],['Abonnement','abon','loop'],['Fritid','fritid','star'],['Tøj og sko','toj','shirt'],['Børn','born','kid'],['Kæledyr','dyr','paw'],['Lån','laan','bank'],['Opsparing','opsp','star'],['Fagforening og a-kasse','laan2','user'],['Andet','andet','dots']];
+const QSUB=(()=>{const m={},add=(c,n,f,l)=>{(m[c]=m[c]||[]);if(!m[c].some(x=>x[0]===n))m[c].push([n,f??1,l||null])};
+ HOUSE.forEach(g=>g[2].forEach(it=>add(it[2]&&it[2]!=='fors'?it[2]:(it[2]==='fors'?'fors':g[1]),it[0],it[1],it[3])));
+ [['mad','Dagligvarer'],['mad','Takeaway'],['mad','Restaurant og café'],['mad','Kantine og frokost'],['mad','Slik, snacks og sodavand'],['mad','Bager']].forEach(x=>add(x[0],x[1],0));
+ OWN.bil[3].forEach(it=>add(it[2]==='fors'?'fors':'transport',it[0]==='Bilforsikring'?'Bilforsikring':it[0]+(it[0].includes('Bil')||it[0].includes('Opladning')?'':' (bil)'),it[1],it[3]));
+ OWN.mc[3].forEach(it=>add(it[2]==='fors'?'fors':'transport',(it[2]==='fors'?'Motorcykel-forsikring':it[0]+' (motorcykel)'),it[1],it[3]));
+ [['Bus, tog og metro',0],['Taxa',0],['Benzin',0]].forEach(x=>add('transport',x[0],x[1]));
+ OWN.pers[3].forEach(it=>add(it[2]||'andet',it[0],it[1],it[3]));
+ OWN.hund[3].forEach(it=>add(it[2]==='fors'?'fors':'dyr',(it[2]==='fors'?'Hund: ':'Hund: ')+it[0].toLowerCase(),it[1],it[3]));
+ OWN.kat[3].forEach(it=>add(it[2]==='fors'?'fors':'dyr','Kat: '+it[0].toLowerCase(),it[1],it[3]));
+ [['fritid','Ferie og rejser',0],['fritid','Biograf, koncert og teater',0],['fritid','Udflugter',0],['fritid','Bøger og blade',0],['fritid','Spil',0],['toj','Tøj',0],['toj','Sko',0],['toj','Børnetøj',0],['toj','Sportstøj',0],['born','Bleer og baby-ting',1],['born','Legetøj',0],['born','Skoleting',0],['born','Børnefødselsdag',0],['andet','Gave',0],['andet','Reparation',0],['andet','Møbler og ting til hjemmet',0],['andet','Elektronik',0]].forEach(x=>add(x[0],x[1],x[2]));
+ m.laan=[];[['Boliglån (realkredit)',1],['Banklån til bolig',1],['Billån / leasing',1],['Motorcykel-lån',1],['Forbrugslån',1],['Lån i banken',1],['Kreditkort',1],['Kassekredit',1],['Studielån (SU-lån)',1],['Afbetaling (fx mobil, tv, møbler)',1],['Delbetaling (Klarna, ViaBill m.fl.)',1],['Kviklån',1],['Lån hos familie eller venner',1],['Restskat',1],['Gæld til det offentlige',1],['Privat pension',1],['Andet lån',1]].forEach(x=>add('laan',x[0],x[1]));
+ m.laan2=[];add('laan2','Fagforening',3,UNIONS);add('laan2','A-kasse',1,AKASSER);add('laan2','Sygeforsikring "danmark"',3,['Basis','Gruppe 5','Gruppe 1','Gruppe 2']);add('laan2','Lønsikring',1,INS);
+ m.opsp=SAVE.map(n=>[n,1,null]);
+ return m})();
+function qSub(cat){S.qx=S.qx||{};return [...(S.qx[cat]||[]).map(n=>[n,0,null,1]),...(QSUB[cat]||[])]}
+function quickFlow(kind){const L=kind==='ind'?QIN:QUD;let pick=null,item=null,val='',rep=0,who='',sel='',q='';
+ const head=(t,sub)=>`<div class="grip"></div><div class="wq"><div class="wi" style="background:${kind==='ind'?'var(--good)':'var(--red)'};color:${kind==='ind'?'#06291a':'#fff'}">${ic(kind==='ind'?'plus':'minus')}</div><h1>${t}</h1><p>${sub}</p></div>`;
+ const tiles=()=>{$('panel').innerHTML=head(kind==='ind'?'Hvad har du fået?':'Hvad har du brugt penge på?','Tryk på det, der passer bedst.')+`
   <div class="tiles">${L.map((t,i)=>`<button class="tile qtile" data-qt="${i}"><i style="background:${(CATS[t[1]]||CATS.andet).c}">${ic(t[2])}</i>${t[0]}</button>`).join('')}</div><button class="save ghost" id="qx">Luk</button>`;
   $('sheet').classList.add('open');$('qx').onclick=close;
-  $('panel').querySelectorAll('[data-qt]').forEach(b=>b.onclick=()=>{pick=L[+b.dataset.qt];rep=kind==='ind'?(pick[3]?1:0):(['bolig','abon','fors'].includes(pick[1])?1:0);amount()})};
- const amount=()=>{$('panel').innerHTML=`<div class="grip"></div><div class="wprog"><button class="sm" id="qb">‹ Tilbage</button><span>${pick[0]}</span><span style="width:70px"></span></div>
+  $('panel').querySelectorAll('[data-qt]').forEach(b=>b.onclick=()=>{pick=L[+b.dataset.qt];if(kind==='ind'){item=[pick[0],pick[3],null];rep=pick[3]?1:0;amount()}else{q='';items()}})};
+ const items=()=>{const all=qSub(pick[1]),f=q?all.filter(x=>fz(q,x[0])):all;
+  $('panel').innerHTML=`<div class="grip"></div><div class="wprog"><button class="sm" id="qb">‹ Tilbage</button><span>${esc(pick[0])}</span><span style="width:70px"></span></div>
+  <h1 style="font-size:22px;margin:6px 0 4px">Hvad var det?</h1><p class="hint" style="margin:0 0 10px">Tryk på tingen. Står den ikke her, så skriv den selv.</p>
+  <input id="qq" class="inp" placeholder="Søg eller skriv en ny ting" value="${esc(q)}" autocomplete="off" style="width:100%;font-size:18px;padding:14px;border-radius:14px;margin-bottom:10px">
+  ${q&&!all.some(x=>x[0].toLowerCase()===q.trim().toLowerCase())?`<button class="save" id="qnew" style="margin:0 0 10px">+ Tilføj «${esc(q.trim())}» under ${esc(pick[0])}</button>`:''}
+  <div class="qlist">${f.map((x,i)=>`<button class="qrow" data-qi="${all.indexOf(x)}"><span>${esc(x[0])}</span>${x[3]?'<small>din egen</small>':''}<b>›</b></button>`).join('')||'<p class="hint">Ingen ting passer. Tryk på den grønne knap for at tilføje den.</p>'}
+  <button class="qrow add" id="qadd"><span>+ Tilføj en ny ting</span><b>›</b></button></div>`;
+  $('qb').onclick=tiles;const inp=$('qq');inp.oninput=()=>{q=inp.value;items();const n=$('qq');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+  const mk=n=>{n=n.trim();if(!n)return;S.qx=S.qx||{};S.qx[pick[1]]=S.qx[pick[1]]||[];if(!S.qx[pick[1]].includes(n))S.qx[pick[1]].unshift(n);save();item=[n,0,null];rep=0;amount()};
+  if($('qnew'))$('qnew').onclick=()=>mk(q);
+  $('qadd').onclick=()=>{if(q.trim())return mk(q);const n=$('qq');n.placeholder='Skriv navnet på den nye ting her';n.focus();n.scrollIntoView({block:'center'})};
+  $('panel').querySelectorAll('[data-qi]').forEach(b=>b.onclick=()=>{item=all[+b.dataset.qi];rep=item[1]>=1?1:0;sel='';amount()})};
+ const amount=()=>{const nm=NAMES(),lst=item&&item[2];
+  $('panel').innerHTML=`<div class="grip"></div><div class="wprog"><button class="sm" id="qb">‹ Tilbage</button><span>${esc(item[0])}</span><span style="width:70px"></span></div>
   <div class="disp ${kind==='ind'?'in':'out'}" id="qd">${val||'0'}<span> kr</span></div>
   <div class="oneoff"><button data-rep="0" class="${rep?'':'on'}">Kun denne gang</button><button data-rep="1" class="${rep?'on':''}">Hver måned</button></div>
   <div class="keys">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k=>`<button data-qk="${k}">${k}</button>`).join('')}</div>
+  ${lst?`<div class="qwho"><b>Hvilket selskab? <small>(kan springes over)</small></b><div class="chips">${lst.map(x=>`<button class="chip ${sel===x?'on':''}" data-qs="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`:''}
+  <div class="qwho"><b>${kind==='ind'?'Hvem får pengene?':'Hvem er det til?'} <small>(kan springes over)</small></b><div class="chips">${nm.map(x=>`<button class="chip ${who===x?'on':''}" data-qw="${esc(x)}">${esc(x)}</button>`).join('')}<button class="chip" id="qwn">+ Skriv navn</button></div><div id="qwbox" hidden style="display:flex;gap:8px;margin-top:8px"><input id="qwi" class="inp" placeholder="fx Anna" style="flex:1;font-size:18px;padding:12px;border-radius:12px"><button class="chip on" id="qwok">OK</button></div></div>
   <div class="hint" id="qe" style="text-align:center"></div><button class="save" id="qs">Gem</button>`;
-  $('qb').onclick=tiles;
+  $('qb').onclick=kind==='ind'?tiles:items;
   $('panel').querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{rep=+b.dataset.rep;$('panel').querySelectorAll('[data-rep]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('panel').querySelectorAll('[data-qw]').forEach(b=>b.onclick=()=>{who=who===b.dataset.qw?'':b.dataset.qw;$('panel').querySelectorAll('[data-qw]').forEach(x=>x.classList.toggle('on',x.dataset.qw===who))});
+  $('panel').querySelectorAll('[data-qs]').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.qs?'':b.dataset.qs;$('panel').querySelectorAll('[data-qs]').forEach(x=>x.classList.toggle('on',x.dataset.qs===sel))});
+  $('qwn').onclick=()=>{const bx=$('qwbox');bx.hidden=false;bx.style.display='flex';$('qwi').focus()};$('qwok').onclick=()=>{const v=$('qwi').value.trim();if(v){S.own=S.own||[];if(!S.own.some(o=>o.t==='pers'&&o.name===v))S.own.push({id:uid(),t:'pers',name:v});save();who=v}amount()};
   $('panel').querySelectorAll('[data-qk]').forEach(b=>b.onclick=()=>{const k=b.dataset.qk;$('qe').textContent='';if(k==='⌫')val=val.slice(0,-1);else if(k===','){if(!val.includes(','))val=(val||'0')+','}else if(!(val.includes(',')&&val.split(',')[1].length>=2)&&val.length<8)val=(val==='0'?'':val)+k;$('qd').innerHTML=(val||'0')+'<span> kr</span>'});
   $('qs').onclick=()=>{const a=num(val);if(!a){$('qe').textContent='Tast beløbet først';return}
+   const n=item[0]+(sel?' – '+sel:''),cat=kind==='ind'?'lon':pick[1]==='laan2'?'laan':pick[1];
+   if(kind==='ud'&&cat==='opsp'){let g=S.goals.find(x=>x.n.toLowerCase()===item[0].toLowerCase()&&(x.who||'')===who);if(!g){g={id:uid(),n:item[0],t:0,s:0,m:0,d:'',who,from:iso(new Date(today.getFullYear(),today.getMonth(),1,12))};S.goals.push(g)}
+    if(rep){g.m=a;g.from=iso(new Date(today.getFullYear(),today.getMonth(),1,12))}else{g.s+=a;S.tx.push({id:uid(),amt:-a,cat:'opsp',note:'Opsparing: '+g.n,who,date:iso(today)})}
+    save();close();cur=new Date(today.getFullYear(),today.getMonth(),1);view='home';render();scrollTo(0,0);toast(rep?`${g.n}: ${kr(a)} kr spares nu op hver måned`:`${kr(a)} kr sat ind på ${g.n}`,null);return}
    const from=iso(new Date(today.getFullYear(),today.getMonth(),1,12)),day=today.getDate();
-   if(rep&&kind==='ind'){S.inc.push({id:uid(),who:'',n:pick[0],a,day,from})}
-   else if(rep){S.fix.push({id:uid(),n:pick[0],a,cat:pick[1],day,freq:1,from});const per=S.fix.filter(x=>x.cat===pick[1]).reduce((t,x)=>t+x.a/(x.freq||1),0);if((S.bud[pick[1]]||0)<per)S.bud[pick[1]]=Math.ceil(per/50)*50}
-   else S.tx.push({id:uid(),amt:kind==='ind'?a:-a,cat:pick[1],note:pick[0]==='Andet'?'':pick[0],who:'',date:iso(today)});
+   if(rep&&kind==='ind'){S.inc.push({id:uid(),who,n,a,day,from})}
+   else if(rep){S.fix.push({id:uid(),n,a,cat,day,freq:1,from,who});const per=S.fix.filter(x=>x.cat===cat).reduce((t,x)=>t+x.a/(x.freq||1),0);if((S.bud[cat]||0)<per)S.bud[cat]=Math.ceil(per/50)*50}
+   else S.tx.push({id:uid(),amt:kind==='ind'?a:-a,cat,note:item[0]==='Andet'?'':n,who,date:iso(today)});
    save();close();cur=new Date(today.getFullYear(),today.getMonth(),1);view='home';render();scrollTo(0,0);
-   const cn=(CATS[pick[1]]||CATS.andet).n,bw=kind==='ud'&&S.bud[pick[1]]?(spentBy(inMonth(cur))[pick[1]]||0)/S.bud[pick[1]]:0;
-   toast(rep?`${pick[0]}: ${kr(a)} kr ${kind==='ind'?'kommer':'trækkes'} nu hver måned`:bw>1?`Gemt – men ${cn} er nu over budget`:`Gemt: ${kind==='ind'?'+':'−'}${kr(a,a%1?2:0)} kr`,null)}};
+   const cn=(CATS[cat]||CATS.andet).n,bw=kind==='ud'&&S.bud[cat]?(spentBy(inMonth(cur))[cat]||0)/S.bud[cat]:0;
+   toast(rep?`${n}: ${kr(a)} kr ${kind==='ind'?'kommer':'trækkes'} nu hver måned`:bw>1?`Gemt – men ${cn} er nu over budget`:`Gemt: ${kind==='ind'?'+':'−'}${kr(a,a%1?2:0)} kr`,null)}};
  tiles()}
 
 /* ---------- spoken tour ---------- */
