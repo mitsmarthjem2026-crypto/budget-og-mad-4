@@ -62,8 +62,13 @@ button.food{display:block;width:100%;text-align:left;color:var(--ink)}
 .big3{min-height:104px;border-radius:24px;display:grid;justify-items:center;align-content:center;gap:8px;font-size:18px;font-weight:700;color:#1a0f1f}
 .big3 svg{width:38px;height:38px}.big3.ind{background:var(--good);color:#06291a}.big3.ud{background:var(--red);color:#fff}.big3.cam{background:var(--rose)}
 .qtile{min-height:88px}.oneoff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.oneoff button{min-height:56px;border-radius:16px;background:var(--bg);border:2px solid transparent;font-size:16px;font-weight:700;color:var(--ink)}.oneoff button.on{border-color:var(--rose);background:var(--card2)}
-.back{display:none;align-items:center;gap:2px;height:44px;padding:0 12px 0 6px;border-radius:14px;background:var(--card);font-weight:600;font-size:15px;margin-right:4px}
-.back svg{width:20px;height:20px}.back.show{display:inline-flex}
+.back{display:none;align-items:center;gap:6px;min-height:52px;padding:0 20px 0 10px;border-radius:26px;background:var(--ink);color:var(--bg);font-weight:800;font-size:18px;margin-right:6px;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+.back svg{width:28px;height:28px}.back.show{display:inline-flex}
+.sm.wb{height:48px;padding:0 18px 0 12px;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px}
+.ur{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ur button{height:44px;border-radius:14px;background:var(--card2);color:var(--ink);font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.ur button svg{width:22px;height:22px}.ur button:disabled{opacity:.35}
+.dbtn.danger{grid-column:1/-1;background:var(--red);color:#fff;font-weight:700;font-size:16px;justify-content:center}
+.addcat{display:block;width:100%;margin:-2px 0 8px;padding:10px 12px;border-radius:12px;background:var(--card2);color:var(--ink);font-weight:700;font-size:15px;text-align:left}
 .tl{display:flex;align-items:center;gap:6px;flex:1 1 100%}
 .helpbtn{margin-left:auto;height:44px;padding:0 16px 0 10px;border-radius:22px;background:var(--rose);color:#1a0f1f;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:6px}.helpbtn svg{width:22px;height:22px}
 .hq{border-top:1px solid var(--line)}.hq>summary{min-height:52px;display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;list-style:none;padding:6px 0}.hq>summary::-webkit-details-marker{display:none}.hq>summary::after{content:'›';margin-left:auto;font-size:20px;color:var(--mute)}.hq[open]>summary::after{transform:rotate(90deg)}
@@ -218,7 +223,7 @@ button.row:hover{background:var(--card)}
 <body>
 <div class="app">
   <div class="top">
-    <div class="tl"><button class="back" id="back" aria-label="Til forsiden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Forside</button><h1 id="ttl">Overblik</h1><button class="helpbtn" id="helpbtn" aria-label="Hjælp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Hjælp</button></div>
+    <div class="tl"><button class="back" id="back" aria-label="Tilbage til overblikket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Tilbage</button><h1 id="ttl">Overblik</h1><button class="helpbtn" id="helpbtn" aria-label="Hjælp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Hjælp</button></div>
     <div class="mon">
       <button class="ib" id="prev" aria-label="Forrige måned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
       <b id="mlab"></b>
@@ -226,6 +231,7 @@ button.row:hover{background:var(--card)}
       <button class="savechip" id="savechip" aria-live="polite"><i></i><span>Gemt</span></button>
       <button class="ib" id="setbtn" aria-label="Indstillinger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
+    <div class="ur"><button id="undoB" disabled aria-label="Fortryd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Fortryd</button><button id="redoB" disabled aria-label="Gentag">Gentag<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div>
   </div>
   <main id="view"></main>
   <section class="data">
@@ -237,15 +243,15 @@ button.row:hover{background:var(--card)}
     <button class="dbtn" id="setbtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Indstillinger: tekst, farver, skrift</button>
     <button class="dbtn" data-v="trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>Papirkurv</button>
     <button class="dbtn" id="resbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Indlæs sikkerheds&shy;kopi</button>
+    <button class="dbtn danger" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>Nulstil hele budgettet</button>
    </div>
    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><b style="font-size:15px">Samarbejde</b><p id="sharestat" style="color:var(--mute);font-size:14px;margin:4px 0 8px"></p><button class="dbtn" id="sharebtn" data-v="sam" style="width:100%"></button></div>
    <input type="file" id="bonf" accept="image/*" capture="environment" hidden>
    <input type="file" id="bankf" accept=".csv,.txt,text/csv" hidden>
    <input type="file" id="bakf" accept=".json,application/json" hidden>
   </section>
-  <p class="note" style="margin-bottom:4px">Budget og Mad · version 26</p>
-  <p class="note"><button id="reset">Slet hele budgettet og start forfra</button></p>
-</div>
+  <p class="note" style="margin-bottom:4px">Budget og Mad · version 27</p>
+  </div>
 
 <nav class="nav"><div>
   <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/></svg>Overblik</button>
@@ -346,7 +352,16 @@ S.inc=S.inc||[];S.inc.forEach(x=>{if(x.who==null)x.who=''});S.skip=S.skip||[];S.
 let DB=null,COL=null,busy=false,again=false,qt=null;const last={};
 const saveLocal=()=>{try{if(BRO)BRO.gem(S);else localStorage.setItem('madapp4-v1-raaderum',JSON.stringify(S))}catch(e){}};
 let PREV=null;const COLS=['tx','fix','inc','goals'];
-const save=()=>{trackTrash();saveLocal();if(typeof DB!=='undefined'&&DB){chip('busy','Gemmer…')}else{chip('','Gemt ✓')}queueRemote()};
+let HIST=[],FUT=[],SNAP=JSON.stringify(S);
+function urBtns(){const u=$('undoB'),r=$('redoB');if(u)u.disabled=!HIST.length;if(r)r.disabled=!FUT.length}
+function histStep(){const j=JSON.stringify(S);if(j!==SNAP){HIST.push(SNAP);if(HIST.length>50)HIST.shift();FUT=[];SNAP=j}urBtns()}
+function histReset(){HIST=[];FUT=[];SNAP=JSON.stringify(S);urBtns()}
+function histGo(from,to,msg){if(!from.length)return toast(msg[1],null);const cur=JSON.stringify(S);if(cur!==SNAP){HIST.push(SNAP);SNAP=cur;if(from===FUT)FUT=[]}
+ if(!from.length)return toast(msg[1],null);to.push(SNAP);SNAP=from.pop();S=JSON.parse(SNAP);snapPrev();saveLocal();if(typeof DB!=='undefined'&&DB)chip('busy','Gemmer…');else chip('','Gemt ✓');queueRemote();render();urBtns();toast(msg[0],null)}
+const undo=()=>histGo(HIST,FUT,['Fortrudt','Der er ikke mere at fortryde']);
+const redo=()=>histGo(FUT,HIST,['Gentaget','Der er ikke mere at gentage']);
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;const k=e.key.toLowerCase();if(k==='z'&&!e.shiftKey){e.preventDefault();undo()}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();redo()}});
+const save=()=>{trackTrash();histStep();saveLocal();if(typeof DB!=='undefined'&&DB){chip('busy','Gemmer…')}else{chip('','Gemt ✓')}queueRemote()};
 
 let view='home',cur=new Date(today.getFullYear(),today.getMonth(),1),q='';
 const $=(id)=>document.getElementById(id);
@@ -450,7 +465,7 @@ function budv(){
  <div class="card">${S.fix.length?S.fix.map(x=>{const c=CATS[x.cat]||CATS.andet;return `<button class="row" data-fix="${x.id}"><span class="ico" style="background:${c.c}">${ic(c.i)}</span><span class="grow"><b>${esc(x.n)}</b><small>${c.n} · ${FQ[x.freq||1]}${x.who&&!x.med?' · <span style="color:var(--ink)">'+esc(x.who)+'</span>':''}</small></span><span class="amt out">−${kr(x.a)} kr</span></button>`}).join('')+`<div class="row" style="border-top:1px solid var(--line);border-radius:0"><span class="grow"><b>I alt pr. måned</b><small>i gennemsnit</small></span><span class="amt out">−${kr(fixMonthly())} kr</span></div>`:'<p class="empty">Ingen faste udgifter endnu. Tilføj husleje, el og abonnementer, så kommer de ind af sig selv hver måned.</p>'}</div>
  <h2 id="s-kat">Budget pr. kategori – tryk på et beløb for at ændre det</h2>
  <div class="card">${Object.keys(CATS).filter(k=>k!=='lon').map(k=>{const c=CATS[k],b=S.bud[k]||0,v=sp[k]||0,p=b?v/b:0;
-  return `<div class="row"><span class="ico" style="background:${c.c}">${ic(c.i)}</span><span class="grow"><b>${c.n}</b><small><span style="color:${v?'var(--red)':'inherit'}">${kr(v)} kr brugt</span> · ${b?(p>1?`${kr(v-b)} kr over`:`${kr(b-v)} kr tilbage`):'intet budget'}</small><div class="bar"><i style="width:${Math.min(p,1)*100}%;background:${p>1?'var(--warn)':c.c}"></i></div></span><input class="bedit" inputmode="numeric" data-b="${k}" value="${b}" aria-label="Budget for ${c.n}"></div>`}).join('')}</div>`;
+  return `<div class="row"><span class="ico" style="background:${c.c}">${ic(c.i)}</span><span class="grow"><b>${c.n}</b><small><span style="color:${v?'var(--red)':'inherit'}">${kr(v)} kr brugt</span> · ${b?(p>1?`${kr(v-b)} kr over`:`${kr(b-v)} kr tilbage`):'intet budget'}</small><div class="bar"><i style="width:${Math.min(p,1)*100}%;background:${p>1?'var(--warn)':c.c}"></i></div></span><input class="bedit" inputmode="numeric" data-b="${k}" value="${b}" aria-label="Budget for ${c.n}"></div><button class="addcat" data-addcat="${k}">+ Tilføj post under ${c.n}</button>`}).join('')}</div>`;
 }
 
 function goalv(){
@@ -581,7 +596,7 @@ document.addEventListener('keydown',e=>{if(!$('sheet').classList.contains('open'
 /* ---------- toast ---------- */
 let tt,undoFn;
 function toast(msg,fn){$('tmsg').textContent=msg;undoFn=fn;$('undo').style.display=fn?'':'none';$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),4000)}
-$('undo').onclick=()=>{if(undoFn){undoFn();save();render()}$('toast').classList.remove('show')};
+$('undo').onclick=()=>{$('toast').classList.remove('show');if(HIST.length&&JSON.stringify(S)===SNAP)undo();else if(undoFn){undoFn();save();render()}};
 
 /* ---------- small dialog for goals ---------- */
 function ask(title,fields,cb,del){
@@ -633,6 +648,9 @@ document.addEventListener('click',e=>{
  else if(b.id==='add2')openAdd();
  else if(b.id==='sharebtn'){if(DBX)shareSheet()}
  else if(b.id==='savechip'){saveLocal();if(DB)flush();toast(DB?'Alt er gemt – også i skyen':'Alt er gemt på denne enhed',null)}
+ else if(b.id==='undoB')undo();
+ else if(b.id==='redoB')redo();
+ else if(b.dataset.addcat){openAdd();F.cat=b.dataset.addcat;F.auto=false;drawSheet()}
  else if(b.id==='back'){view='home';q='';render();scrollTo({top:0,behavior:'smooth'})}
  else if(b.dataset.jump){const t=$(b.dataset.jump);t&&t.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(b.dataset.go2==='house')houseSheet();
@@ -642,7 +660,7 @@ document.addEventListener('click',e=>{
  else if(b.id==='bankbtn'||b.id==='bankbtn2')$('bankf').click();
  else if(b.id==='bakbtn')backup();
  else if(b.id==='resbtn')$('bakf').click();
- else if(b.id==='reset'){confirmSheet('Slet hele budgettet?','Alle poster, faste beløb og mål i Budget bliver lagt i papirkurven. Du kan sætte dem ind igen derfra.','Ja, slet budgettet',()=>{const gl=S.ud||[],tr=S.trash||[];S=TOM();S.ud=gl;S.trash=tr;S.migr=1;save();render();toast('Budgettet er tømt – alt ligger i papirkurven',null)})}
+ else if(b.id==='reset'){confirmSheet('⚠️ Er du helt sikker?','Du er ved at slette HELE budgettet: alle poster, indtægter, faste udgifter, beløb pr. kategori og mål. Fortrød du? Tryk »Fortryd« øverst, eller hent det i papirkurven.','Ja, slet det hele',()=>{const gl=S.ud||[],tr=S.trash||[];S=TOM();S.ud=gl;S.trash=tr;S.migr=1;save();render();toast('Budgettet er nulstillet',()=>{})})}
 });
 document.addEventListener('change',e=>{const k=e.target.dataset.b;if(k){S.bud[k]=Math.max(0,parseFloat(e.target.value.replace(',','.'))||0);save();render()}});
 
@@ -660,7 +678,7 @@ async function flush(){if(!DB)return;if(busy){again=true;return}busy=true;setSyn
  busy=false;if(again){again=false;flush()}}
 function applyRemote(docs){const m=docs.main;let tx=[];Object.keys(docs).filter(k=>k.startsWith('tx')).sort().forEach(k=>tx=tx.concat(docs[k].tx||[]));
  const seen=new Set();tx=tx.filter(t=>!t.rec||(seen.has(t.rec)?false:(seen.add(t.rec),true)));
- S={tx,bud:m.bud||{},inc:m.inc||[],fix:m.fix||[],goals:m.goals||[],skip:m.skip||[],own:m.own||[],ch:m.ch||[],trash:m.trash||[],qx:m.qx||{}};snapPrev();saveLocal();
+ S={tx,bud:m.bud||{},inc:m.inc||[],fix:m.fix||[],goals:m.goals||[],skip:m.skip||[],own:m.own||[],ch:m.ch||[],trash:m.trash||[],qx:m.qx||{}};snapPrev();saveLocal();histReset();
  if(!$('sheet').classList.contains('open'))render()}
 let DBX=null,UIDX=null,unsub=null,MODE='me',PREF={};
 function startSync(){if(unsub){unsub();unsub=null}Object.keys(last).forEach(k=>delete last[k]);DB=null;
@@ -1175,7 +1193,7 @@ const WZ=[['Betaler I husleje eller boliglån?','Husleje / boligafgift','bolig',
 function fixWizard(){let i=0,val='',fq=1,fresh=false;const from=iso(new Date(today.getFullYear(),today.getMonth(),1,12));
  const find=n=>S.fix.find(x=>!x.g&&!x.med&&x.n===n);
  const put=(w,a,f)=>{const ex=find(w[1]);if(ex)Object.assign(ex,{a,freq:f});else S.fix.push({id:uid(),n:w[1],a,cat:w[2],day:1,freq:f,from});const per=S.fix.filter(x=>x.cat===w[2]).reduce((t,x)=>t+x.a/(x.freq||1),0);if((S.bud[w[2]]||0)<per)S.bud[w[2]]=Math.ceil(per/50)*50;save()};
- const head=()=>`<div class="grip"></div><div class="wprog"><button class="sm" id="wback" ${i===0?'style="visibility:hidden"':''}>‹ Tilbage</button><span>${Math.min(i+1,WZ.length)} af ${WZ.length}</span><button class="sm" id="wstop">Færdig</button></div><div class="wbar"><i style="width:${i/WZ.length*100}%"></i></div>`;
+ const head=()=>`<div class="grip"></div><div class="wprog"><button class="sm wb" id="wback" ${i===0?'style="visibility:hidden"':''}>‹ Tilbage</button><span>${Math.min(i+1,WZ.length)} af ${WZ.length}</span><button class="sm" id="wstop">Færdig</button></div><div class="wbar"><i style="width:${i/WZ.length*100}%"></i></div>`;
  const ask=()=>{if(i>=WZ.length)return done();const w=WZ[i],ex=find(w[1]),C=CATS[w[2]];
   $('panel').innerHTML=head()+`<div class="wq"><div class="wi" style="background:${C.c}">${ic(w[4])}</div><h1>${esc(w[0])}</h1>${ex?`<p>I betaler nu <b style="color:var(--ink)">${kr(ex.a)} kr ${FQ[ex.freq||1].toLowerCase()}</b></p>`:''}</div>
   <div class="yn">${ex?`<button class="yes" id="wkeep">Det passer</button><button id="wedit">Ret beløbet</button><button id="wno" style="grid-column:1/-1;color:var(--red)">Det betaler vi ikke mere</button>`:`<button class="yes" id="wyes">Ja</button><button id="wno">Nej</button>`}</div>`;
@@ -1228,7 +1246,7 @@ function quickFlow(kind){const L=kind==='ind'?QIN:QUD;let pick=null,item=null,va
   $('sheet').classList.add('open');$('qx').onclick=close;
   $('panel').querySelectorAll('[data-qt]').forEach(b=>b.onclick=()=>{pick=L[+b.dataset.qt];if(kind==='ind'){item=[pick[0],pick[3],null];rep=pick[3]?1:0;amount()}else{q='';items()}})};
  const items=()=>{const all=qSub(pick[1]),f=q?all.filter(x=>fz(q,x[0])):all;
-  $('panel').innerHTML=`<div class="grip"></div><div class="wprog"><button class="sm" id="qb">‹ Tilbage</button><span>${esc(pick[0])}</span><span style="width:70px"></span></div>
+  $('panel').innerHTML=`<div class="grip"></div><div class="wprog"><button class="sm wb" id="qb">‹ Tilbage</button><span>${esc(pick[0])}</span><span style="width:70px"></span></div>
   <h1 style="font-size:22px;margin:6px 0 4px">Hvad var det?</h1><p class="hint" style="margin:0 0 10px">Tryk på tingen. Står den ikke her, så skriv den selv.</p>
   <input id="qq" class="inp" placeholder="Søg eller skriv en ny ting" value="${esc(q)}" autocomplete="off" style="width:100%;font-size:18px;padding:14px;border-radius:14px;margin-bottom:10px">
   ${q&&!all.some(x=>x[0].toLowerCase()===q.trim().toLowerCase())?`<button class="save" id="qnew" style="margin:0 0 10px">+ Tilføj «${esc(q.trim())}» under ${esc(pick[0])}</button>`:''}
@@ -1240,7 +1258,7 @@ function quickFlow(kind){const L=kind==='ind'?QIN:QUD;let pick=null,item=null,va
   $('qadd').onclick=()=>{if(q.trim())return mk(q);const n=$('qq');n.placeholder='Skriv navnet på den nye ting her';n.focus();n.scrollIntoView({block:'center'})};
   $('panel').querySelectorAll('[data-qi]').forEach(b=>b.onclick=()=>{item=all[+b.dataset.qi];rep=item[1]>=1?1:0;sel='';amount()})};
  const amount=()=>{const nm=NAMES(),lst=item&&item[2];
-  $('panel').innerHTML=`<div class="grip"></div><div class="wprog"><button class="sm" id="qb">‹ Tilbage</button><span>${esc(item[0])}</span><span style="width:70px"></span></div>
+  $('panel').innerHTML=`<div class="grip"></div><div class="wprog"><button class="sm wb" id="qb">‹ Tilbage</button><span>${esc(item[0])}</span><span style="width:70px"></span></div>
   <div class="disp ${kind==='ind'?'in':'out'}" id="qd">${val||'0'}<span> kr</span></div>
   <div class="oneoff"><button data-rep="0" class="${rep?'':'on'}">Kun denne gang</button><button data-rep="1" class="${rep?'on':''}">Hver måned</button></div>
   <div class="keys">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k=>`<button data-qk="${k}">${k}</button>`).join('')}</div>
