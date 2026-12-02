@@ -639,7 +639,7 @@ fotos/retter/v9/bg-kanelstang.jpg: »food_pastry_Estonian_Kringle_003« af Juhel
 fotos/retter/v9/bg-grovboller.jpg: »IKEA wholemeal rolls.jpg« af Fumikas Sagisavas, CC0 – https://commons.wikimedia.org/wiki/File:IKEA_wholemeal_rolls.jpg
 
 
-Version 29 – topbilleder af natur, ferie og byer (frie fotos i offentligt domæne / CC0, hentet 02-12-2026):
+Version 30 – topbilleder af natur, ferie og byer (frie fotos i offentligt domæne / CC0, hentet 02-12-2026):
 fotos/top/lavendel.jpg (Lavendelmark): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Île_d'Orléans_009.jpg
 fotos/top/eng-taage.jpg (Eng i morgendis): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Desenka_meadow_2016_G1.jpg
 fotos/top/flod-taage.jpg (Flod i dis): Wikimedia Commons, offentligt domæne – https://commons.wikimedia.org/wiki/File:Desna_river_Vinn_meadow_2016_G2.jpg
