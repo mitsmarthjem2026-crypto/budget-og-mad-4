@@ -54,6 +54,10 @@ button.food{display:block;width:100%;text-align:left;color:var(--ink)}
 .fwarn{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--warn) 18%,transparent);border-radius:14px;padding:10px 12px;margin:-2px -4px 10px;font-size:15px}.fwarn.bad{background:color-mix(in srgb,var(--red) 20%,transparent)}.fwarn svg{width:20px;height:20px;flex:none;color:var(--warn);margin-top:2px}.fwarn.bad svg{color:var(--red)}
 .frad{margin-top:8px;color:var(--rose);font-weight:600;font-size:15px}
 .tipl{margin:0;padding-left:20px;font-size:16px;line-height:1.5}.tipl li{margin-bottom:8px}
+.wq{text-align:center;padding:6px 0 4px}.wq .wi{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin:0 auto 10px;color:#1a0f1f}.wq .wi svg{width:32px;height:32px}.wq h1{font:500 26px/1.2 'Inter Tight';margin:0 0 6px}.wq p{color:var(--mute);margin:0 0 6px}
+.wprog{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;margin-bottom:8px}.wbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:12px}.wbar i{display:block;height:100%;background:var(--rose)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.yn button{min-height:64px;border-radius:18px;font-size:18px;font-weight:700;background:var(--card2);color:var(--ink)}.yn .yes{background:var(--good);color:#06291a}
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.fq button{min-height:52px;border-radius:14px;background:var(--bg);border:2px solid transparent;font-weight:600;color:var(--ink)}.fq button.on{border-color:var(--rose);background:var(--card2)}
 .back{display:none;align-items:center;gap:2px;height:44px;padding:0 12px 0 6px;border-radius:14px;background:var(--card);font-weight:600;font-size:15px;margin-right:4px}
 .back svg{width:20px;height:20px}.back.show{display:inline-flex}
 .tl{display:flex;align-items:center;gap:6px;flex:1 1 100%}
@@ -234,7 +238,7 @@ button.row:hover{background:var(--card)}
    <input type="file" id="bankf" accept=".csv,.txt,text/csv" hidden>
    <input type="file" id="bakf" accept=".json,application/json" hidden>
   </section>
-  <p class="note" style="margin-bottom:4px">Budget og Mad · version 18</p>
+  <p class="note" style="margin-bottom:4px">Budget og Mad · version 19</p>
   <p class="note"><button id="reset">Slet hele budgettet og start forfra</button></p>
 </div>
 
@@ -324,7 +328,7 @@ function demo(){
   fix:[['Husleje / boligafgift',7900,'bolig',1,1],['El',450,'bolig',5,1],['Vand og afledning',570,'bolig',1,3],['Mig: Mobil',149,'abon',15,1,'odemo3','Mobil'],['Min partner: Mobil',149,'abon',15,1,'odemo4','Mobil'],['Internet',150,'abon',15,1],['Streaming (Netflix m.fl.)',129,'abon',3,1],['Musik (Spotify m.fl.)',119,'abon',2,1],['Indboforsikring',780,'fors',1,3],['Bil: Bilforsikring',1650,'fors',1,3,'odemo1','Bilforsikring'],['Bil: Grøn ejerafgift',1240,'transport',1,6,'odemo1','Grøn ejerafgift'],['Hund: Foder',350,'dyr',1,1,'odemo2','Foder'],['Hund: Sygeforsikring',219,'fors',1,1,'odemo2','Sygeforsikring']].map(([n,a,cat,day,freq,g,k])=>({id:uid(),n,a,cat,day,freq,...(g?{g,k}:{}),from:iso(new Date(today.getFullYear(),today.getMonth()-1,1,12))})),
   goals:[{id:uid(),n:'Sommerferie',t:40000,s:9500,d:'2027-06-01'},{id:uid(),n:'Buffer til uforudsete ting',t:15000,s:11200,d:''}]};
 }
-// Budget og Mad 4, version 18: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
+// Budget og Mad 4, version 19: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
 const BRO=(()=>{try{return window.parent!==window&&window.parent.RAADERUM?window.parent.RAADERUM:null}catch(e){return null}})();
 if(!BRO){location.replace('./#budget');throw new Error('Budget åbnes inde i appen')}
 const TOM=()=>({tx:[],bud:{mad:0,bolig:0,transport:0,fritid:0,abon:0,toj:0,sundhed:0,fors:0,born:0,laan:0,dyr:0,andet:0},goals:[],inc:[],skip:[],fix:[],own:[],ch:[],trash:[]});
@@ -433,7 +437,8 @@ function budv(){
  <h2 id="s-ind">Faste indtægter <a id="nl">+ Tilføj løn</a></h2>
  <div class="card">${S.inc.length?S.inc.map(x=>`<button class="row" data-inc="${x.id}"><span class="ico" style="background:var(--good)">${ic('coin')}</span><span class="grow"><b>${esc(x.who||x.n)}</b><small>${x.who?esc(x.n)+' · ':''}d. ${x.day}. hver måned · tryk for at rette</small></span><span class="amt in">+${kr(x.a)} kr</span></button>`).join('')+`<div class="row" style="border-top:1px solid var(--line);border-radius:0"><span class="grow"><b>I alt pr. måned</b></span><span class="amt in">+${kr(S.inc.reduce((a,x)=>a+x.a,0))} kr</span></div>`+(()=>{const g={};S.inc.forEach(x=>{const k=x.who||'Uden navn';g[k]=(g[k]||0)+x.a});const e=Object.entries(g);return e.length>1?`<div style="display:flex;flex-wrap:wrap;gap:8px;padding:2px 4px 12px">${e.map(([k,v])=>`<span class="sm" style="display:inline-flex;align-items:center;gap:6px">${esc(k)} <b style="color:var(--good);font-weight:500">${kr(v)} kr</b></span>`).join('')}</div>`:''})():'<p class="empty">Ingen faste indtægter endnu. Tilføj din løn, så kommer den ind af sig selv hver måned.</p>'}</div>
  <h2 id="s-fast">Faste udgifter <a id="nf">+ Tilføj egen</a></h2>
- <button class="dbtn wide" id="house" style="width:100%;margin-bottom:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9 14h6M9 17h4"/></svg>Udfyld listen over husstandens udgifter</button>
+ <button class="act cam" id="wizbtn" style="width:100%;margin-bottom:10px">${ic('plus')}<span>Skriv faste udgifter ind – trin for trin</span></button>
+ <button class="dbtn" id="house" style="width:100%;margin-bottom:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9 14h6M9 17h4"/></svg>Se hele listen (forsikringer, medicin, bil, dyr …)</button>
  <div class="card">${S.fix.length?S.fix.map(x=>{const c=CATS[x.cat]||CATS.andet;return `<button class="row" data-fix="${x.id}"><span class="ico" style="background:${c.c}">${ic(c.i)}</span><span class="grow"><b>${esc(x.n)}</b><small>${c.n} · ${FQ[x.freq||1]}${x.who&&!x.med?' · <span style="color:var(--ink)">'+esc(x.who)+'</span>':''}</small></span><span class="amt out">−${kr(x.a)} kr</span></button>`}).join('')+`<div class="row" style="border-top:1px solid var(--line);border-radius:0"><span class="grow"><b>I alt pr. måned</b><small>i gennemsnit</small></span><span class="amt out">−${kr(fixMonthly())} kr</span></div>`:'<p class="empty">Ingen faste udgifter endnu. Tilføj husleje, el og abonnementer, så kommer de ind af sig selv hver måned.</p>'}</div>
  <h2 id="s-kat">Budget pr. kategori – tryk på et beløb for at ændre det</h2>
  <div class="card">${Object.keys(CATS).filter(k=>k!=='lon').map(k=>{const c=CATS[k],b=S.bud[k]||0,v=sp[k]||0,p=b?v/b:0;
@@ -610,8 +615,9 @@ document.addEventListener('click',e=>{
     if(x){Object.assign(x,{n:n.trim(),a,cat,day:d,freq:fq,who});toast('Ændring gemt',null)}else{S.fix.push({id:uid(),n:n.trim(),a,cat,day:d,freq:fq,who,from:iso(new Date(today.getFullYear(),today.getMonth(),1,12))});if(SAM){samSend('fix',{n:n.trim(),a,cat,day:d,freq:fq,who});toast('Fast udgift tilføjet og sendt til din partner',null)}else toast('Fast udgift tilføjet',null)}},
    x?()=>{const i=S.fix.indexOf(x);S.fix.splice(i,1);toast('Lagt i papirkurven',()=>S.fix.splice(i,0,x))}:null)}
  else if(b.id==='tourbtn')tour();
+ else if(b.id==='wizbtn')fixWizard();
  else if(b.dataset.food!=null)foodSheet();
- else if(b.dataset.q){const v=b.dataset.q;if(v==='help')helpSheet('');else if(v==='mad'){view='tx';q='mad';render();scrollTo(0,0)}else if(v==='bud'){view='bud';render();setTimeout(()=>{const t=$('s-fast');t&&t.scrollIntoView({block:'start'})},50)}else{view=v;q='';render();scrollTo(0,0)}}
+ else if(b.dataset.q){const v=b.dataset.q;if(v==='help')helpSheet('');else if(v==='mad'){view='tx';q='mad';render();scrollTo(0,0)}else if(v==='bud'){fixWizard()}else{view=v;q='';render();scrollTo(0,0)}}
  else if(b.id==='helpbtn')helpSheet('');
  else if(b.id==='bonbtn'||b.id==='bonbtn3')$('bonf').click();
  else if(b.dataset.bon)bonDone(b.dataset.bon,null,false);
@@ -1078,7 +1084,7 @@ const HELP=[
  ['tx','Hvordan retter eller sletter jeg noget?','Tryk på "Poster" i bunden.|Tryk på den post, du vil ændre.|Ret beløbet og tryk "Gem ændring" – eller tryk "Slet".|Kom du til at slette? Tryk "Fortryd", eller hent det i papirkurven.','[data-v=tx]','rette slette ændre fjerne fejl post'],
  ['trash','Hvordan får jeg noget tilbage, jeg har slettet?','Tryk på "Papirkurv" på forsiden.|Find det, du har slettet.|Tryk "Sæt ind igen". Ting ligger i papirkurven i 30 dage.','[data-v=trash]','papirkurv fortryd gendanne tilbage slettet'],
  ['bud','Hvordan skriver jeg min løn ind?','Tryk på "Budget" i bunden.|Tryk "+ Tilføj løn" ved Faste indtægter.|Skriv hvem der får den, beløbet og hvilken dag den kommer.|Tryk Gem. Lønnen kommer selv ind hver måned.','#nl','løn indtægt penge ind'],
- ['bud','Hvordan skriver jeg husleje, forsikring og andre faste udgifter ind?','Tryk på "Budget" i bunden.|Tryk "Udfyld listen over husstandens udgifter".|Skriv beløbet ud for det, I betaler, og vælg hvor tit.|Tryk "Gem listen". Udgifterne kommer selv ind.','#house','faste udgifter husleje forsikring el vand abonnement liste'],
+ ['bud','Hvordan skriver jeg husleje, forsikring og andre faste udgifter ind?','Tryk "Faste udgifter" under "Hvad vil du se?" på forsiden.|Appen spørger om én ting ad gangen, fx "Betaler I husleje?". Tryk Ja eller Nej.|Siger du Ja: tast beløbet, tryk hvor tit, og tryk "Gem og videre".|Til sidst trykker du Færdig. Udgifterne bliver trukket af sig selv.','#wizbtn','faste udgifter husleje forsikring el vand abonnement liste'],
  ['home','Hvad gør jeg, hvis vi bruger for meget på mad?','Tryk på kortet "Mad" på forsiden.|Her står, om I er over madbudgettet, og hvor meget I kan bruge om dagen for at nå det.|Læs "Gode råd til madbudgettet" – fx madplan, indkøbsliste og at handle 1–2 gange om ugen.','.food','over madbudget for meget mad råd spare mad'],
  ['home','Hvor mange penge er der tilbage til mad?','Se kortet "Mad" på forsiden lige under tallene.|Der står, hvor meget der er tilbage til mad i måneden, og ca. hvor meget I kan bruge om dagen.|Tryk "Mad" under "Hvad vil du se?" for at se alle madkøb.','.food','mad tilbage penge madbudget dag'],
  ['home','Hvordan ser jeg, hvad jeg har til overs hver dag?','Se "Til overs dag for dag" på forsiden.|Grønne tal betyder, at du havde penge til overs den dag. Røde tal betyder, at du brugte for meget.','.days','til overs dag hver dag daglig'],
@@ -1149,6 +1155,40 @@ function foodSheet(){const list=inMonth(cur),madTx=list.filter(t=>t.cat==='mad'&
  $('fall').onclick=()=>{close();view='tx';q='mad';render();scrollTo(0,0)};
  $('fset').onclick=()=>{close();view='bud';render();setTimeout(()=>houseSheet(),30)};
  if(parentNav)$('fmp').onclick=()=>{close();try{window.parent.gaaTil('madplan')}catch(e){}}}
+
+/* ---------- faste udgifter trin for trin ---------- */
+const WZ=[['Betaler I husleje eller boliglån?','Husleje / boligafgift','bolig',1,'home'],['Betaler I for el?','El','bolig',1,'bulb'],['Betaler I for varme (fjernvarme eller gas)?','Varme (fjernvarme / gas)','bolig',1,'home'],['Betaler I for vand?','Vand og afledning','bolig',3,'home'],
+ ['Har I internet?','Internet','abon',1,'loop'],['Har I mobilabonnement?','Mobil','abon',1,'loop'],['Har I TV eller streaming (fx Netflix)?','Streaming (Netflix m.fl.)','abon',1,'loop'],
+ ['Har I indboforsikring?','Indboforsikring','fors',3,'shield'],['Har I andre forsikringer (fx ulykke, hus)?','Andre forsikringer','fors',3,'shield'],
+ ['Betaler I af på en bil (lån eller leasing)?','Bil: lån eller leasing','transport',1,'car'],['Har I bilforsikring?','Bilforsikring','fors',3,'car'],['Betaler I for benzin eller opladning?','Brændstof / opladning','transport',1,'car'],['Har I pendlerkort eller Rejsekort?','Pendlerkort / Rejsekort','transport',1,'car'],
+ ['Har I børn i institution eller SFO?','Institution / SFO','born',1,'kid'],['Betaler I til fagforening eller a-kasse?','Fagforening og a-kasse','laan',1,'bank'],['Køber I medicin fast?','Medicin','sundhed',1,'heart'],
+ ['Betaler I til fitness eller sport?','Fitness / sport','fritid',1,'star'],['Har I lån (fx forbrugslån)?','Forbrugslån','laan',1,'bank']];
+function fixWizard(){let i=0,val='',fq=1,fresh=false;const from=iso(new Date(today.getFullYear(),today.getMonth(),1,12));
+ const find=n=>S.fix.find(x=>!x.g&&!x.med&&x.n===n);
+ const put=(w,a,f)=>{const ex=find(w[1]);if(ex)Object.assign(ex,{a,freq:f});else S.fix.push({id:uid(),n:w[1],a,cat:w[2],day:1,freq:f,from});const per=S.fix.filter(x=>x.cat===w[2]).reduce((t,x)=>t+x.a/(x.freq||1),0);if((S.bud[w[2]]||0)<per)S.bud[w[2]]=Math.ceil(per/50)*50;save()};
+ const head=()=>`<div class="grip"></div><div class="wprog"><button class="sm" id="wback" ${i===0?'style="visibility:hidden"':''}>‹ Tilbage</button><span>${Math.min(i+1,WZ.length)} af ${WZ.length}</span><button class="sm" id="wstop">Færdig</button></div><div class="wbar"><i style="width:${i/WZ.length*100}%"></i></div>`;
+ const ask=()=>{if(i>=WZ.length)return done();const w=WZ[i],ex=find(w[1]),C=CATS[w[2]];
+  $('panel').innerHTML=head()+`<div class="wq"><div class="wi" style="background:${C.c}">${ic(w[4])}</div><h1>${esc(w[0])}</h1>${ex?`<p>I betaler nu <b style="color:var(--ink)">${kr(ex.a)} kr ${FQ[ex.freq||1].toLowerCase()}</b></p>`:''}</div>
+  <div class="yn">${ex?`<button class="yes" id="wkeep">Det passer</button><button id="wedit">Ret beløbet</button><button id="wno" style="grid-column:1/-1;color:var(--red)">Det betaler vi ikke mere</button>`:`<button class="yes" id="wyes">Ja</button><button id="wno">Nej</button>`}</div>`;
+  wire();
+  if(ex){$('wkeep').onclick=()=>{i++;ask()};$('wedit').onclick=()=>{val=String(ex.a).replace('.',',');fresh=true;fq=ex.freq||1;amount()};$('wno').onclick=()=>{S.fix=S.fix.filter(x=>x!==ex);save();i++;ask()}}
+  else{$('wyes').onclick=()=>{val='';fq=w[3];amount()};$('wno').onclick=()=>{i++;ask()}}};
+ const amount=()=>{const w=WZ[i];
+  $('panel').innerHTML=head()+`<div class="wq"><h1>Hvor meget?</h1><p>${esc(w[1])}</p></div>
+  <div class="disp out" id="wdisp">${val||'0'}<span> kr</span></div>
+  <div class="fq">${[[1,'Hver måned'],[3,'Hvert kvartal'],[6,'Hvert halve år'],[12,'En gang om året']].map(([f,t])=>`<button data-wf="${f}" class="${fq===f?'on':''}">${t}</button>`).join('')}</div>
+  <div class="keys">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k=>`<button data-wk="${k}">${k}</button>`).join('')}</div>
+  <div class="hint" id="werr" style="text-align:center">${fresh?'Tast det nye beløb':''}</div><button class="save" id="wnext">Gem og videre</button>`;
+  wire();
+  $('panel').querySelectorAll('[data-wf]').forEach(b=>b.onclick=()=>{fq=+b.dataset.wf;$('panel').querySelectorAll('[data-wf]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('panel').querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{const k=b.dataset.wk;$('werr').textContent='';if(fresh){fresh=false;if(k!=='⌫')val=''}if(k==='⌫')val=val.slice(0,-1);else if(k===','){if(!val.includes(','))val=(val||'0')+','}else if(!(val.includes(',')&&val.split(',')[1].length>=2)&&val.length<8)val=(val==='0'?'':val)+k;$('wdisp').innerHTML=(val||'0')+'<span> kr</span>'});
+  $('wnext').onclick=()=>{const a=num(val);if(!a){$('werr').textContent='Tast beløbet først';return}put(WZ[i],a,fq);i++;ask()}};
+ const done=()=>{const n=S.fix.length,m=fixMonthly();render();
+  $('panel').innerHTML=`<div class="grip"></div><div class="wq"><div class="wi" style="background:var(--good)">${ic('star')}</div><h1>Færdig!</h1><p>I har ${n} faste udgifter på ca. <b style="color:var(--ink)">${kr(m)} kr om måneden</b>. De bliver trukket af sig selv.</p></div>
+  <button class="save" id="wadd">＋ Noget andet, vi betaler fast</button><button class="save ghost" id="wfin">Færdig</button>`;
+  $('wfin').onclick=()=>{close();view='bud';render();setTimeout(()=>{const t=$('s-fast');t&&t.scrollIntoView({block:'start'})},50)};$('wadd').onclick=()=>{close();PRE='';$('nf')?$('nf').click():(view='bud',render(),setTimeout(()=>$('nf').click(),50))}};
+ const wire=()=>{const bk=$('wback');if(bk)bk.onclick=()=>{if(i>0){i--;ask()}};$('wstop').onclick=()=>{done()}};
+ $('sheet').classList.add('open');ask()}
 
 /* ---------- spoken tour ---------- */
 const TOUR=[
