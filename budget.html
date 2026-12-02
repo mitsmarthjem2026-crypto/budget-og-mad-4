@@ -38,6 +38,15 @@ html{scroll-snap-type:y proximity;scroll-padding-top:var(--hh,96px);scroll-paddi
 .more .coach{background:var(--card2)}
 .bonimg{width:100%;max-height:220px;object-fit:contain;border-radius:14px;background:#000;margin:6px 0 10px}
 .spin{width:36px;height:36px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--rose);animation:sp 1s linear infinite;margin:18px auto}@keyframes sp{to{transform:rotate(360deg)}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.tile{min-height:78px;border-radius:18px;background:var(--bg);border:2px solid transparent;display:grid;justify-items:center;align-content:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.tile i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#1a0f1f}.tile i svg{width:20px;height:20px}
+.tile.on{border-color:var(--rose);background:var(--card2)}
+.xtra{margin-top:10px;border-top:1px solid var(--line);padding-top:4px}.xtra>summary{min-height:44px;display:flex;align-items:center;color:var(--mute);font-weight:600;cursor:pointer;list-style:none}.xtra>summary::-webkit-details-marker{display:none}.xtra>summary::after{content:'›';margin-left:auto;font-size:20px}.xtra[open]>summary::after{transform:rotate(90deg)}
+.mood{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:600 16px Inter}.mood svg{width:26px;height:26px}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bcell{background:var(--card);border-radius:18px;padding:8px;text-align:left;display:grid;gap:4px}.bcell img,.bnoimg{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#000;display:grid;place-items:center;color:var(--mute);font-size:13px}.bcell b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bcell small{color:var(--mute);font-size:13px}
+.bonlink{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:48px;margin-top:8px;border-radius:16px;background:var(--card);font-weight:600;color:var(--ink)}.bonlink svg{width:20px;height:20px;color:var(--rose)}
 .back{display:none;align-items:center;gap:2px;height:44px;padding:0 12px 0 6px;border-radius:14px;background:var(--card);font-weight:600;font-size:15px;margin-right:4px}
 .back svg{width:20px;height:20px}.back.show{display:inline-flex}
 .tl{display:flex;align-items:center;gap:6px}
@@ -205,6 +214,7 @@ button.row:hover{background:var(--card)}
     <button class="dbtn wide" id="bankbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Indlæs poster fra banken (CSV-fil)</button>
     <button class="dbtn" id="bakbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Hent sikkerheds&shy;kopi</button>
     <button class="dbtn" id="setbtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Indstillinger: tekst, farver, skrift</button>
+    <button class="dbtn" data-v="trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>Papirkurv</button>
     <button class="dbtn" id="resbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Indlæs sikkerheds&shy;kopi</button>
    </div>
    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><b style="font-size:15px">Samarbejde</b><p id="sharestat" style="color:var(--mute);font-size:14px;margin:4px 0 8px"></p><button class="dbtn" id="sharebtn" data-v="sam" style="width:100%"></button></div>
@@ -212,7 +222,7 @@ button.row:hover{background:var(--card)}
    <input type="file" id="bankf" accept=".csv,.txt,text/csv" hidden>
    <input type="file" id="bakf" accept=".json,application/json" hidden>
   </section>
-  <p class="note" style="margin-bottom:4px">Budget og Mad · version 14</p>
+  <p class="note" style="margin-bottom:4px">Budget og Mad · version 15</p>
   <p class="note"><button id="reset">Slet hele budgettet og start forfra</button></p>
 </div>
 
@@ -302,16 +312,17 @@ function demo(){
   fix:[['Husleje / boligafgift',7900,'bolig',1,1],['El',450,'bolig',5,1],['Vand og afledning',570,'bolig',1,3],['Mig: Mobil',149,'abon',15,1,'odemo3','Mobil'],['Min partner: Mobil',149,'abon',15,1,'odemo4','Mobil'],['Internet',150,'abon',15,1],['Streaming (Netflix m.fl.)',129,'abon',3,1],['Musik (Spotify m.fl.)',119,'abon',2,1],['Indboforsikring',780,'fors',1,3],['Bil: Bilforsikring',1650,'fors',1,3,'odemo1','Bilforsikring'],['Bil: Grøn ejerafgift',1240,'transport',1,6,'odemo1','Grøn ejerafgift'],['Hund: Foder',350,'dyr',1,1,'odemo2','Foder'],['Hund: Sygeforsikring',219,'fors',1,1,'odemo2','Sygeforsikring']].map(([n,a,cat,day,freq,g,k])=>({id:uid(),n,a,cat,day,freq,...(g?{g,k}:{}),from:iso(new Date(today.getFullYear(),today.getMonth()-1,1,12))})),
   goals:[{id:uid(),n:'Sommerferie',t:40000,s:9500,d:'2027-06-01'},{id:uid(),n:'Buffer til uforudsete ting',t:15000,s:11200,d:''}]};
 }
-// Budget og Mad 4, version 14: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
+// Budget og Mad 4, version 15: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
 const BRO=(()=>{try{return window.parent!==window&&window.parent.RAADERUM?window.parent.RAADERUM:null}catch(e){return null}})();
 if(!BRO){location.replace('./#budget');throw new Error('Budget åbnes inde i appen')}
-const TOM=()=>({tx:[],bud:{mad:0,bolig:0,transport:0,fritid:0,abon:0,toj:0,sundhed:0,fors:0,born:0,laan:0,dyr:0,andet:0},goals:[],inc:[],skip:[],fix:[],own:[],ch:[]});
+const TOM=()=>({tx:[],bud:{mad:0,bolig:0,transport:0,fritid:0,abon:0,toj:0,sundhed:0,fors:0,born:0,laan:0,dyr:0,andet:0},goals:[],inc:[],skip:[],fix:[],own:[],ch:[],trash:[]});
 let S;try{S=BRO?BRO.hent():JSON.parse(localStorage.getItem('madapp4-v1-raaderum'))}catch(e){}
 if(!S||!S.tx)S=TOM();S.bud=S.bud||{};
-S.inc=S.inc||[];S.inc.forEach(x=>{if(x.who==null)x.who=''});S.skip=S.skip||[];S.goals=S.goals||[];S.fix=S.fix||[];S.own=S.own||[];S.ch=S.ch||[];
+S.inc=S.inc||[];S.inc.forEach(x=>{if(x.who==null)x.who=''});S.skip=S.skip||[];S.goals=S.goals||[];S.fix=S.fix||[];S.own=S.own||[];S.ch=S.ch||[];S.trash=(S.trash||[]).filter(t=>Date.now()-t.ts<30*864e5);
 let DB=null,COL=null,busy=false,again=false,qt=null;const last={};
 const saveLocal=()=>{try{if(BRO)BRO.gem(S);else localStorage.setItem('madapp4-v1-raaderum',JSON.stringify(S))}catch(e){}};
-const save=()=>{saveLocal();if(typeof DB!=='undefined'&&DB){chip('busy','Gemmer…')}else{chip('','Gemt ✓')}queueRemote()};
+let PREV=null;const COLS=['tx','fix','inc','goals'];
+const save=()=>{trackTrash();saveLocal();if(typeof DB!=='undefined'&&DB){chip('busy','Gemmer…')}else{chip('','Gemt ✓')}queueRemote()};
 
 let view='home',cur=new Date(today.getFullYear(),today.getMonth(),1),q='';
 const $=(id)=>document.getElementById(id);
@@ -355,7 +366,8 @@ function home(){
    <small>${isNow?'Du kan bruge i dag':past?'Resultat for måneden':'Budget for måneden'}</small>
    <div class="big">${kr(isNow?Math.max(perDay,0):past?B-spent:B)}<span>kr</span></div>
    <small>${isNow?`${kr(Math.max(rest,0))} kr tilbage · ${left} dage`:`${kr(spent)} af ${kr(B)} kr brugt`}</small>
-   ${dayNo?`<b class="pct" style="color:${(isNow?varPace>tfrac+.05:spent>B)?'var(--red)':'var(--good)'}">${Math.round(spent/B*100)} % brugt${isNow?` · ${Math.round(tfrac*100)} % af måneden gået`:''}</b>`:''}
+   ${dayNo?(()=>{const bad=isNow?(rest<0||varPace>tfrac+.15):spent>B,warn=!bad&&isNow&&varPace>tfrac+.05;const col=bad?'var(--red)':warn?'var(--warn)':'var(--good)';const mouth=bad?'M8.5 16.5q3.5-3 7 0':warn?'M8.5 15.5h7':'M8.5 14.5q3.5 3 7 0';
+    return `<span class="mood" style="color:${col}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/><path d="${mouth}"/></svg>${bad?'Du har brugt for meget':warn?'Pas lidt på':'Det går fint'}</span>`})():''}
   </div>
  </div>
  <div class="pills">
@@ -363,7 +375,8 @@ function home(){
   <div class="pill"><small>Brugt</small><b style="color:var(--red)">${kr(spent)} kr</b></div>
   <div class="pill"><small>Til overs</small><b style="color:${inc-spent<0?'var(--warn)':'var(--good)'}">${kr(inc-spent)} kr</b></div>
  </div>
- <div class="acts"><button class="act cam" id="bonbtn">${ic('cam')}<span>Tag billede<br>af bon</span></button><button class="act" id="add2">${ic('plus')}<span>Skriv en<br>udgift</span></button></div>
+ <div class="acts"><button class="act cam" id="bonbtn">${ic('cam')}<span>Tag billede<br>af bon</span></button><button class="act" id="add2">${ic('plus')}<span>Jeg har<br>købt noget</span></button></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="bonlink" data-v="bon">${ic('cam')}Mine bonner (${bonList().length})</button><button class="bonlink" data-v="trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>Papirkurv (${(S.trash||[]).length})</button></div>
  <h2>Brugt i ${cur.toLocaleDateString('da-DK',{month:'long'})} <a data-go="tx">Se alle</a></h2>
  <div class="card">${cats.length?cats.map(([k,v])=>{const c=CATS[k],b=S.bud[k]||0,p=b?v/b:0;
   return `<div class="row"><span class="ico" style="background:${c.c}">${ic(c.i)}</span><span class="grow"><b>${c.n}</b><div class="bar"><i style="width:${Math.min(p,1)*100}%;background:${p>1?'var(--red)':c.c}"></i></div></span><span class="amt out">${kr(v)} kr${b?`<br><small style="color:var(--mute);font:13px Inter">af ${kr(b)}</small>`:''}</span></div>`}).join(''):'<p class="empty">Intet brugt endnu. Tag et billede af din første bon.</p>'}</div>
@@ -414,7 +427,7 @@ function goalv(){
   <div class="btns"><button class="sm" data-gadd="${g.id}">+ Indsæt</button><button class="sm" data-gedit="${g.id}">Ret</button><button class="sm" data-gdel="${g.id}">Slet</button></div></div>`}).join(''):'<p class="empty">Ingen mål endnu</p>'}`;
 }
 
-const TT={home:'Overblik',tx:'Poster',bud:'Budget',goal:'Mål',year:'Alle måneder',sam:'Samarbejde'};
+const TT={trash:'Papirkurv',bon:'Bon-mappe',home:'Overblik',tx:'Poster',bud:'Budget',goal:'Mål',year:'Alle måneder',sam:'Samarbejde'};
 /* ---------- årsoverblik ---------- */
 function recurOn(m){const out=[];const mk=m.getFullYear()*12+m.getMonth();
  const all=[...S.goals.filter(g=>g.m>0&&g.from).map(g=>({from:g.from,freq:1,amt:-g.m,cat:'opsp',n:'Opsparing: '+g.n})),
@@ -459,7 +472,7 @@ function render(){
  fraIndkob();runInc();
  $('ttl').textContent=TT[view];$('back').classList.toggle('show',view!=='home');
  $('mlab').textContent=view==='year'?'År '+cur.getFullYear():cur.toLocaleDateString('da-DK',{month:'long',year:'numeric'});
- $('view').innerHTML={home,tx:txv,bud:budv,goal:goalv,year:yearv,sam:samv}[view]();
+ $('view').innerHTML={trash:trashv,bon:bonv,home,tx:txv,bud:budv,goal:goalv,year:yearv,sam:samv}[view]();
  document.querySelectorAll('.nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  const qi=$('q');if(qi){qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;render();const n=$('q');n.focus();n.setSelectionRange(p,p)}}
 }
@@ -473,34 +486,40 @@ function openAdd(t){
 function drawSheet(){
  const cats=Object.keys(CATS).filter(k=>F.type==='in'?k==='lon'||k==='andet':k!=='lon');
  if(!cats.includes(F.cat))F.cat=cats[0];
+ const MAIN=F.type==='in'?['lon','andet']:['mad','transport','fritid','toj','sundhed','andet'],rest=cats.filter(k=>!MAIN.includes(k));
+ if(!MAIN.includes(F.cat)&&!rest.includes(F.cat))F.cat=MAIN[0];
  $('panel').innerHTML=`<div class="grip"></div>
- <div class="seg"><button data-t="out" class="${F.type==='out'?'on':''}">Udgift</button><button data-t="in" class="${F.type==='in'?'on':''}">Indtægt</button></div>
+ <h1 style="font-size:24px;margin:0 0 2px;text-align:center">${F.id?'Ret':F.type==='in'?'Hvad har du fået?':'Hvad har du købt?'}</h1>
  <div class="disp ${F.type}" id="disp">${F.val||'0'}<span> kr</span></div>
- <input class="field" id="note" placeholder="Søg eller skriv – fx Netto, tandlæge, løn" value="${esc(F.note)}" autocomplete="off" spellcheck="true" lang="da">
+ <div class="tiles">${MAIN.map(k=>`<button class="tile ${F.cat===k?'on':''}" data-c="${k}"><i style="background:${CATS[k].c}">${ic(CATS[k].i)}</i>${CATS[k].n}</button>`).join('')}</div>
+ ${rest.length?`<details class="xtra"${rest.includes(F.cat)?' open':''}><summary>Andre kategorier</summary><div class="chips" style="flex-wrap:wrap;overflow:visible">${rest.map(k=>`<button class="chip ${F.cat===k?'on':''}" data-c="${k}"><i style="background:${CATS[k].c}">${ic(CATS[k].i)}</i>${CATS[k].n}</button>`).join('')}</div></details>`:''}
+ <div class="hint" id="hint" style="text-align:center"></div>
+ <div class="keys">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>
+ <button class="save" id="ok">${F.id?'Gem ændring':'Gem'}</button>
+ ${F.id?'<button class="save ghost" id="del">Slet</button>':''}
+ <details class="xtra"${F.id||F.type==='in'?' open':''}><summary>Flere valg: navn, dato, hvem</summary>
+ <div class="seg" style="margin-top:6px"><button data-t="out" class="${F.type==='out'?'on':''}">Udgift</button><button data-t="in" class="${F.type==='in'?'on':''}">Indtægt</button></div>
+ <input class="field" id="note" placeholder="Hvad var det? fx Netto, tandlæge" value="${esc(F.note)}" autocomplete="off" spellcheck="true" lang="da" style="margin-top:10px">
  <div class="chips" id="sugg" style="padding-top:8px"></div>
- <div class="hint" id="hint"></div>
- <div class="chips">${cats.map(k=>`<button class="chip ${F.cat===k?'on':''}" data-c="${k}"><i style="background:${CATS[k].c}">${ic(CATS[k].i)}</i>${CATS[k].n}</button>`).join('')}</div>
  <input class="field" type="date" id="date" value="${F.date}" style="margin-top:8px">
- <div style="font-size:13px;color:var(--mute);margin:10px 0 0 4px">Hvem er den til? (valgfri)</div>
+ <div style="font-size:13px;color:var(--mute);margin:10px 0 0 4px">Hvem er den til?</div>
  <div class="chips" style="flex-wrap:wrap;overflow:visible;padding:6px 0">${NAMES().map(n=>`<button class="chip ${F.who===n?'on':''}" data-who="${esc(n)}" style="padding:0 14px">${esc(n)}</button>`).join('')}</div>
  <input class="field" id="who" placeholder="Eller skriv et navn" value="${esc(F.who||'')}" autocomplete="off">
  ${SAM&&!F.id?`<label style="display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15px"><input type="checkbox" id="sendp" ${SAMSEND?'checked':''} style="width:22px;height:22px;accent-color:var(--rose)">Send til min partner til godkendelse</label>`:''}
- <div class="keys">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>
- <button class="save" id="ok">${F.id?'Gem ændring':'Tilføj'}</button>
- ${F.id?'<button class="save ghost" id="del">Slet post</button>':''}`;
+ </details>`;
  const n=$('note');
  const sg=()=>{const q=n.value.trim(),el=$('sugg');if(!q||!el){if(el)el.innerHTML='';return}
   const res=catalog().filter(c=>F.type==='in'?c.cat==='lon':c.cat!=='lon').map(c=>({...c,sc:fz(q,c.n)})).filter(c=>c.sc>0&&nrm(c.n)!==nrm(q)).sort((a,b)=>b.sc-a.sc).slice(0,6);
   el.innerHTML=res.map((c,i)=>`<button class="chip" data-sg="${i}"><i style="background:${(CATS[c.cat]||CATS.andet).c}">${ic((CATS[c.cat]||CATS.andet).i)}</i>${esc(c.n)}</button>`).join('');F.sg=res};
  n.addEventListener('input',sg);sg();
- n.oninput=()=>{F.note=n.value;if(F.auto&&F.type==='out'&&n.value.trim().length>2&&!guess(n.value)&&F.cat!=='andet'){F.cat='andet';document.querySelectorAll('[data-c]').forEach(c=>c.classList.toggle('on',c.dataset.c==='andet'))}if(F.auto){const g=guess(n.value);if(g&&(F.type==='out'?g!=='lon':g==='lon')){if(F.cat!==g){F.cat=g;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.c===g))}$('hint').textContent='Kategori gættet: '+CATS[g].n}}};
+ n.oninput=()=>{F.note=n.value;if(F.auto&&F.type==='out'&&n.value.trim().length>2&&!guess(n.value)&&F.cat!=='andet'){F.cat='andet';document.querySelectorAll('[data-c]').forEach(c=>c.classList.toggle('on',c.dataset.c==='andet'))}if(F.auto){const g=guess(n.value);if(g&&(F.type==='out'?g!=='lon':g==='lon')){if(F.cat!==g){F.cat=g;document.querySelectorAll('[data-c]').forEach(c=>c.classList.toggle('on',c.dataset.c===g))}$('hint').textContent='Kategori gættet: '+CATS[g].n}}};
 }
 $('panel').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.t){F.type=b.dataset.t;F.cat=F.type==='in'?'lon':'mad';drawSheet()}
  else if(b.dataset.who!=null){$('who').value=b.dataset.who;document.querySelectorAll('[data-who]').forEach(x=>x.classList.toggle('on',x===b))}
  else if(b.dataset.sg!=null){const c=F.sg[+b.dataset.sg];F.note=c.n;F.cat=c.cat;F.auto=false;const n=$('note');n.value=c.n;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x.dataset.c===c.cat));$('sugg').innerHTML='';$('hint').textContent='Kategori: '+(CATS[c.cat]||CATS.andet).n}
- else if(b.dataset.c){F.cat=b.dataset.c;F.auto=false;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b))}
+ else if(b.dataset.c){F.cat=b.dataset.c;F.auto=false;document.querySelectorAll('[data-c]').forEach(c=>c.classList.toggle('on',c.dataset.c===F.cat))}
  else if(b.dataset.k){const k=b.dataset.k;
   if(k==='⌫')F.val=F.val.slice(0,-1);
   else if(k===','){if(!F.val.includes(','))F.val=(F.val||'0')+','}
@@ -513,7 +532,7 @@ $('panel').addEventListener('click',e=>{
   save();close();const d=new Date(t.date+'T12:00');cur=new Date(d.getFullYear(),d.getMonth(),1);render();
   const bw=t.amt<0&&S.bud[t.cat]?(spentBy(inMonth(cur))[t.cat]||0)/S.bud[t.cat]:0,cn=(CATS[t.cat]||CATS.andet).n;
   toast(bw>1?`Pas på: ${cn} er nu over budget (${Math.round(bw*100)} %)`:bw>.8?`Du har brugt ${Math.round(bw*100)} % af budgettet til ${cn}`:F.id?'Ændring gemt':'Post tilføjet',null)}
- else if(b.id==='del'){const old=S.tx.find(x=>x.id===F.id);S.tx=S.tx.filter(x=>x.id!==F.id);if(old.rec)S.skip.push(old.rec);const gg=old.rec&&old.rec[0]==='g'?S.goals.find(g=>old.rec.startsWith('g'+g.id+'|')):null;if(gg)gg.s=Math.max(0,gg.s+old.amt);save();close();render();toast('Post slettet',()=>{S.tx.push(old);if(old.rec)S.skip=S.skip.filter(k=>k!==old.rec)})}
+ else if(b.id==='del'){const old=S.tx.find(x=>x.id===F.id);S.tx=S.tx.filter(x=>x.id!==F.id);if(old.rec)S.skip.push(old.rec);const gg=old.rec&&old.rec[0]==='g'?S.goals.find(g=>old.rec.startsWith('g'+g.id+'|')):null;if(gg)gg.s=Math.max(0,gg.s+old.amt);save();close();render();toast('Lagt i papirkurven',()=>{S.tx.push(old);if(old.rec)S.skip=S.skip.filter(k=>k!==old.rec)})}
 });
 const close=()=>{beforeClose=null;$('sheet').classList.remove('open')};
 let beforeClose=null;
@@ -553,21 +572,22 @@ document.addEventListener('click',e=>{
  else if(b.id==='next'){cur=new Date(cur.getFullYear(),cur.getMonth()+(view==='year'?12:1),1);render()}
  else if(b.dataset.gomonth!=null){cur=new Date(cur.getFullYear(),+b.dataset.gomonth,1);view='tx';q='';render();scrollTo(0,0)}
  else if(b.dataset.year!=null){view='year';render();scrollTo(0,0)}
- else if(b.dataset.id){const t=S.tx.find(x=>x.id===b.dataset.id);t&&openAdd(t)}
+ else if(b.dataset.id){const t=S.tx.find(x=>x.id===b.dataset.id);if(t&&t.bon&&t.bon!==1&&!b.closest('#panel'))bonDone(t.bon,null,false);else t&&openAdd(t)}
  else if(b.id==='ng')ask('Ny opsparing',[{l:'Hvad sparer du op til?',ph:'Skriv selv, eller vælg herunder',v:takePre()},{l:'Vælg',chips:SAVE,to:0},{l:'Mål i kr',ph:'fx 10000',num:1},{l:'Læg til side hver måned (valgfrit, kr)',ph:'fx 500',num:1},{l:'Hvornår skal målet nås? (valgfri)',ph:'Måned',type:'month'},{l:'Hvem sparer op? (valgfri)',ph:'fx Anna, Peter, Fælles'},{l:'Vælg navn',chips:NAMES(),to:5}],([n,t,m,d,who])=>{const v=num(t);if(!n.trim()||!v)return'Skriv både navn og beløb';if(SAM)samSend('goal',{who:(who||'').trim(),n:n.trim(),t:v,m:num(m)||0,d:d?d+'-01':''});S.goals.push({id:uid(),who:(who||'').trim(),n:n.trim(),t:v,s:0,m:num(m)||0,d:d?d+'-01':'',from:iso(new Date(today.getFullYear(),today.getMonth(),1,12))});toast('Opsparing oprettet',null)});
  else if(b.dataset.gadd){const g=S.goals.find(x=>x.id===b.dataset.gadd);ask('Indsæt på '+esc(g.n),[{l:'Beløb i kr',ph:'fx 500',num:1}],([v])=>{v=num(v);if(!v)return'Skriv et beløb';g.s+=v;toast(kr(v)+' kr sat ind',()=>{g.s-=v})})}
- else if(b.dataset.gdel){const i=S.goals.findIndex(x=>x.id===b.dataset.gdel),old=S.goals[i];S.goals.splice(i,1);save();render();toast('Mål slettet',()=>S.goals.splice(i,0,old))}
+ else if(b.dataset.gdel){const i=S.goals.findIndex(x=>x.id===b.dataset.gdel),old=S.goals[i];S.goals.splice(i,1);save();render();toast('Lagt i papirkurven',()=>S.goals.splice(i,0,old))}
  else if(b.id==='nl')ask('Ny fast indtægt',[{l:'Hvem får pengene?',ph:'fx Anna, Peter',v:''},{l:'Hvad er det?',ph:'fx Løn, Feriepenge, Børnepenge',v:'Løn'},{l:'Beløb udbetalt (kr)',ph:'fx 18500',num:1,v:''},{l:'Udbetales den (dag i måneden)',ph:'fx 1',num:1,v:'1'}],([w,n,a,d])=>{a=num(a);if(!w.trim()||!a)return'Skriv både navn og beløb';S.inc.push({id:uid(),who:w.trim(),n:n.trim()||'Løn',a,day:Math.min(Math.max(Math.round(num(d)||1),1),31),from:iso(new Date(today.getFullYear(),today.getMonth(),1,12))});toast('Indtægt tilføjet',null)});
- else if(b.dataset.inc){const x=S.inc.find(y=>y.id===b.dataset.inc);ask('Ret indtægt',[{l:'Hvem får pengene?',ph:'fx Anna, Peter',v:x.who},{l:'Hvad er det?',ph:'fx Løn, Feriepenge, Børnepenge',v:x.n},{l:'Beløb udbetalt (kr)',ph:'fx 18500',num:1,v:String(x.a)},{l:'Udbetales den (dag i måneden)',ph:'fx 1',num:1,v:String(x.day)}],([w,n,a,d])=>{a=num(a);if(!w.trim()||!a)return'Skriv både navn og beløb';x.who=w.trim();x.n=n.trim()||'Løn';x.a=a;x.day=Math.min(Math.max(Math.round(num(d)||1),1),31);toast('Ændring gemt',null)},()=>{const i=S.inc.indexOf(x);S.inc.splice(i,1);toast('Indtægt slettet',()=>S.inc.splice(i,0,x))})}
- else if(b.dataset.gedit){const g=S.goals.find(x=>x.id===b.dataset.gedit);ask('Ret opsparing',[{l:'Navn',ph:'Navn',v:g.n},{l:'Mål i kr',ph:'Beløb',num:1,v:String(g.t)},{l:'Opsparet indtil nu (kr)',ph:'Beløb',num:1,v:String(g.s)},{l:'Læg til side hver måned (valgfrit, kr)',ph:'fx 500',num:1,v:g.m?String(g.m):''},{l:'Hvornår (valgfri)',ph:'Måned',type:'month',v:g.d?g.d.slice(0,7):''},{l:'Hvem sparer op? (valgfri)',ph:'fx Anna, Peter, Fælles',v:g.who||''},{l:'Vælg navn',chips:NAMES(),to:5}],([n,t,sv,m,d,who])=>{g.who=(who||'').trim();t=num(t);if(!n.trim()||!t)return'Skriv både navn og beløb';g.n=n.trim();g.t=t;g.s=num(sv)||0;if((num(m)||0)!==(g.m||0)){g.m=num(m)||0;g.from=g.from||iso(new Date(today.getFullYear(),today.getMonth(),1,12))}g.d=d?d+'-01':'';toast('Ændring gemt',null)},()=>{const i=S.goals.indexOf(g);S.goals.splice(i,1);toast('Opsparing slettet',()=>S.goals.splice(i,0,g))})}
+ else if(b.dataset.inc){const x=S.inc.find(y=>y.id===b.dataset.inc);ask('Ret indtægt',[{l:'Hvem får pengene?',ph:'fx Anna, Peter',v:x.who},{l:'Hvad er det?',ph:'fx Løn, Feriepenge, Børnepenge',v:x.n},{l:'Beløb udbetalt (kr)',ph:'fx 18500',num:1,v:String(x.a)},{l:'Udbetales den (dag i måneden)',ph:'fx 1',num:1,v:String(x.day)}],([w,n,a,d])=>{a=num(a);if(!w.trim()||!a)return'Skriv både navn og beløb';x.who=w.trim();x.n=n.trim()||'Løn';x.a=a;x.day=Math.min(Math.max(Math.round(num(d)||1),1),31);toast('Ændring gemt',null)},()=>{const i=S.inc.indexOf(x);S.inc.splice(i,1);toast('Lagt i papirkurven',()=>S.inc.splice(i,0,x))})}
+ else if(b.dataset.gedit){const g=S.goals.find(x=>x.id===b.dataset.gedit);ask('Ret opsparing',[{l:'Navn',ph:'Navn',v:g.n},{l:'Mål i kr',ph:'Beløb',num:1,v:String(g.t)},{l:'Opsparet indtil nu (kr)',ph:'Beløb',num:1,v:String(g.s)},{l:'Læg til side hver måned (valgfrit, kr)',ph:'fx 500',num:1,v:g.m?String(g.m):''},{l:'Hvornår (valgfri)',ph:'Måned',type:'month',v:g.d?g.d.slice(0,7):''},{l:'Hvem sparer op? (valgfri)',ph:'fx Anna, Peter, Fælles',v:g.who||''},{l:'Vælg navn',chips:NAMES(),to:5}],([n,t,sv,m,d,who])=>{g.who=(who||'').trim();t=num(t);if(!n.trim()||!t)return'Skriv både navn og beløb';g.n=n.trim();g.t=t;g.s=num(sv)||0;if((num(m)||0)!==(g.m||0)){g.m=num(m)||0;g.from=g.from||iso(new Date(today.getFullYear(),today.getMonth(),1,12))}g.d=d?d+'-01':'';toast('Ændring gemt',null)},()=>{const i=S.goals.indexOf(g);S.goals.splice(i,1);toast('Lagt i papirkurven',()=>S.goals.splice(i,0,g))})}
  else if(b.id==='nf'||b.dataset.fix){const x=b.dataset.fix?S.fix.find(y=>y.id===b.dataset.fix):null;
   const cats=Object.keys(CATS).filter(k=>k!=='lon').map(k=>[k,CATS[k].n]);
   ask(x?'Ret fast udgift':'Ny fast udgift',[{l:'Hvad er det?',ph:'fx Husleje, Netflix, Forsikring',v:x?x.n:takePre()},{l:'Beløb pr. betaling (kr)',ph:'fx 7900',num:1,v:x?String(x.a):''},{l:'Kategori',sel:cats,v:x?x.cat:'bolig'},{l:'Hvor tit betales den?',sel:Object.entries(FQ),v:x?String(x.freq||1):'1'},{l:'Trækkes den (dag i måneden)',ph:'fx 1',num:1,v:x?String(x.day):'1'},{l:'Hvem er den til? (valgfri)',ph:'fx Anna, Peter, Fælles',v:x?x.who||'':''},{l:'Vælg navn',chips:NAMES(),to:5}],
    ([n,a,cat,fq,d,who])=>{who=(who||'').trim();a=num(a);fq=+fq||1;if(!n.trim()||!a)return'Skriv både navn og beløb';d=Math.min(Math.max(Math.round(num(d)||1),1),31);
     if(x){Object.assign(x,{n:n.trim(),a,cat,day:d,freq:fq,who});toast('Ændring gemt',null)}else{S.fix.push({id:uid(),n:n.trim(),a,cat,day:d,freq:fq,who,from:iso(new Date(today.getFullYear(),today.getMonth(),1,12))});if(SAM){samSend('fix',{n:n.trim(),a,cat,day:d,freq:fq,who});toast('Fast udgift tilføjet og sendt til din partner',null)}else toast('Fast udgift tilføjet',null)}},
-   x?()=>{const i=S.fix.indexOf(x);S.fix.splice(i,1);toast('Fast udgift slettet',()=>S.fix.splice(i,0,x))}:null)}
+   x?()=>{const i=S.fix.indexOf(x);S.fix.splice(i,1);toast('Lagt i papirkurven',()=>S.fix.splice(i,0,x))}:null)}
  else if(b.id==='tourbtn')tour();
- else if(b.id==='bonbtn')$('bonf').click();
+ else if(b.id==='bonbtn'||b.id==='bonbtn3')$('bonf').click();
+ else if(b.dataset.bon)bonDone(b.dataset.bon,null,false);
  else if(b.id==='add2')openAdd();
  else if(b.id==='sharebtn'){if(DBX)shareSheet()}
  else if(b.id==='savechip'){saveLocal();if(DB)flush();toast(DB?'Alt er gemt – også i skyen':'Alt er gemt på denne enhed',null)}
@@ -580,7 +600,7 @@ document.addEventListener('click',e=>{
  else if(b.id==='bankbtn'||b.id==='bankbtn2')$('bankf').click();
  else if(b.id==='bakbtn')backup();
  else if(b.id==='resbtn')$('bakf').click();
- else if(b.id==='reset'){confirmSheet('Slet hele budgettet?','Alle poster, faste beløb og mål i Budget bliver slettet. Du kan fortryde lige bagefter.','Ja, slet budgettet',()=>{const old=JSON.stringify(S),gl=S.ud||[];S=TOM();S.ud=gl;S.migr=1;save();render();toast('Budgettet er tømt',()=>{S=JSON.parse(old)})})}
+ else if(b.id==='reset'){confirmSheet('Slet hele budgettet?','Alle poster, faste beløb og mål i Budget bliver lagt i papirkurven. Du kan sætte dem ind igen derfra.','Ja, slet budgettet',()=>{const gl=S.ud||[],tr=S.trash||[];S=TOM();S.ud=gl;S.trash=tr;S.migr=1;save();render();toast('Budgettet er tømt – alt ligger i papirkurven',null)})}
 });
 document.addEventListener('change',e=>{const k=e.target.dataset.b;if(k){S.bud[k]=Math.max(0,parseFloat(e.target.value.replace(',','.'))||0);save();render()}});
 
@@ -588,7 +608,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset.b;if(k){S.bud[k]
 function chip(cls,txt){const c=$('savechip');if(!c)return;c.className='savechip '+cls;c.querySelector('span').textContent=txt}
 function setSync(st,msg){chip({saved:'',saving:'busy',loading:'busy',error:'bad',offline:'bad',local:''}[st]||'',{saved:MODE==='hus'?'Fælles ✓':'Gemt ✓',saving:'Gemmer…',loading:'Henter…',error:'Ikke gemt i sky',offline:'Offline',local:'Gemt ✓'}[st]);const el=$('sync');el.className='sync '+({saved:'ok',saving:'busy',loading:'busy',error:'bad',offline:'bad'}[st]||'');
  el.querySelector('span').textContent=msg||{local:'Gemmes kun på denne enhed',loading:'Henter dine data…',saving:'Gemmer…',saved:MODE==='hus'?'Gemt i det fælles budget – I ser de samme tal':'Gemt i skyen – samme data på PC og telefon',offline:'Kan ikke nå skyen lige nu – gemmes på enheden',error:'Kunne ikke gemme i skyen – gemmes på enheden'}[st]}
-function split(){const d={main:{bud:S.bud,inc:S.inc,fix:S.fix,goals:S.goals,skip:S.skip,own:S.own||[],ch:S.ch||[]}};
+function split(){const d={main:{bud:S.bud,inc:S.inc,fix:S.fix,goals:S.goals,skip:S.skip,own:S.own||[],ch:S.ch||[],trash:S.trash||[]}};
  S.tx.forEach(t=>{const k='tx'+t.date.slice(0,4);(d[k]=d[k]||{tx:[]}).tx.push(t)});
  Object.keys(last).forEach(k=>{if(k.startsWith('tx')&&!d[k])d[k]={tx:[]}});return d}
 function queueRemote(){if(!DB)return;clearTimeout(qt);qt=setTimeout(flush,700)}
@@ -598,7 +618,7 @@ async function flush(){if(!DB)return;if(busy){again=true;return}busy=true;setSyn
  busy=false;if(again){again=false;flush()}}
 function applyRemote(docs){const m=docs.main;let tx=[];Object.keys(docs).filter(k=>k.startsWith('tx')).sort().forEach(k=>tx=tx.concat(docs[k].tx||[]));
  const seen=new Set();tx=tx.filter(t=>!t.rec||(seen.has(t.rec)?false:(seen.add(t.rec),true)));
- S={tx,bud:m.bud||{},inc:m.inc||[],fix:m.fix||[],goals:m.goals||[],skip:m.skip||[],own:m.own||[],ch:m.ch||[]};saveLocal();
+ S={tx,bud:m.bud||{},inc:m.inc||[],fix:m.fix||[],goals:m.goals||[],skip:m.skip||[],own:m.own||[],ch:m.ch||[],trash:m.trash||[]};snapPrev();saveLocal();
  if(!$('sheet').classList.contains('open'))render()}
 let DBX=null,UIDX=null,unsub=null,MODE='me',PREF={};
 function startSync(){if(unsub){unsub();unsub=null}Object.keys(last).forEach(k=>delete last[k]);DB=null;
@@ -944,6 +964,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(b.dataset.chstop){const i=S.ch.findIndex(c=>c.id===b.dataset.chstop),old=S.ch[i];S.ch.splice(i,1);save();render();toast('Udfordring fjernet',()=>S.ch.splice(i,0,old))}});
 
 /* ---------- bon: tag billede, læs og træk fra ---------- */
+function bonv(){const L=bonList().filter(b=>b.date.startsWith(mkey(cur)));
+ setTimeout(()=>{document.querySelectorAll('[data-bimg]').forEach(async im=>{const v=await BDB.get(im.dataset.bimg);if(v)im.src=URL.createObjectURL(v);else im.replaceWith(Object.assign(document.createElement('span'),{className:'bnoimg',textContent:'Intet billede'}))})},0);
+ return `<button class="act cam" id="bonbtn3" style="width:100%;margin-top:12px">${ic('cam')}<span>Tag billede af en ny bon</span></button>
+ <p style="color:var(--mute);margin:12px 2px">${L.length?`${L.length} ${L.length===1?'bon':'bonner'} i ${cur.toLocaleDateString('da-DK',{month:'long'})} · i alt <b style="color:var(--red)">${kr(L.reduce((a,b)=>a+b.sum,0))} kr</b>. Tryk på en bon for at se den, gemme den eller slette den.`:'Ingen bonner i denne måned. Brug pilene øverst for at se andre måneder.'}</p>
+ <div class="bgrid">${L.map(b=>`<button class="bcell" data-bon="${b.id}"><img data-bimg="${b.id}" alt=""><b>${esc(b.note)}</b><small>${new Date(b.date+'T12:00').toLocaleDateString('da-DK',{day:'numeric',month:'short'})} · ${kr(b.sum)} kr</small></button>`).join('')}</div>`}
+const BDB=(()=>{let p=null;const open=()=>p||(p=new Promise(res=>{try{const q=indexedDB.open('raaderum-bonner',1);q.onupgradeneeded=()=>q.result.createObjectStore('b');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}));
+ const tx=async(m,f)=>{const d=await open();if(!d)return null;return new Promise(res=>{try{const t=d.transaction('b',m),st=t.objectStore('b'),q=f(st);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})};
+ return {put:(k,v)=>tx('readwrite',s=>s.put(v,k)),get:k=>tx('readonly',s=>s.get(k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
+function bonList(){const m={};S.tx.forEach(t=>{if(t.bon&&t.bon!==1){(m[t.bon]=m[t.bon]||{id:t.bon,date:t.date,note:t.note,sum:0,tx:[]});m[t.bon].sum-=t.amt;m[t.bon].tx.push(t)}});return Object.values(m).sort((a,b)=>b.date.localeCompare(a.date))}
+async function saveImg(id){const v=await BDB.get(id);if(!v)return toast('Billedet findes ikke på denne enhed',null);const b=bonList().find(x=>x.id===id)||{};const name=`bon-${b.date||iso(today)}-${(b.note||'bon').replace(/[^\wæøåÆØÅ-]+/g,'-')}.jpg`;
+ try{const dl=window.claude&&claude.use?await claude.use('downloads'):null;if(dl){await dl.save({filename:name,data:v});toast('Billedet er gemt',null);return}}catch(e){}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(v);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Billedet er gemt i Overførsler / Filer',null)}catch(e){toast('Kunne ikke gemme billedet her',null)}}
 function shrink(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(bl=>{res({blob:bl||file,url:u})},'image/jpeg',.85)};im.onerror=()=>res({blob:file,url:u});im.src=u})}
 async function readBon(blob){try{const smp=window.claude&&claude.use?await claude.use('sample'):null;if(!smp)return null;
  const lim=smp.limits?await smp.limits():{images:true};if(!lim||!lim.images)return null;
@@ -956,11 +988,24 @@ $('bonf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  const {blob,url}=await shrink(f);
  $('panel').innerHTML=`<div class="grip"></div><h1 style="font-size:24px;margin-bottom:4px">Bon</h1><img class="bonimg" src="${url}" alt="Billede af bonen"><div class="spin"></div><p style="text-align:center;color:var(--mute)">Læser bonen…</p>`;
  $('sheet').classList.add('open');
- const j=await readBon(blob);bonSheet(url,j)};
-function bonSheet(url,j){j=j||{};const auto=j.total>0;
- const groups={};(j.linjer||[]).forEach(l=>{const k=CATS[l.kategori]&&l.kategori!=='lon'?l.kategori:'andet';groups[k]=(groups[k]||0)+(+l.beloeb||0)});
+ const j=await readBon(blob);const bid='b'+uid();await BDB.put(bid,blob);
+ if(j&&j.total>0){const G=bonGroups(j);const d=/^\d{4}-\d\d-\d\d$/.test(j.dato||'')?j.dato:iso(today);const name=(j.butik||'Bon').trim();
+  const add=G.map(([k,v])=>({id:uid(),amt:-Math.round(v*100)/100,cat:k,note:name,who:'',date:d,bon:bid}));S.tx.push(...add);save();const dd=new Date(d+'T12:00');cur=new Date(dd.getFullYear(),dd.getMonth(),1);render();bonDone(bid,url,true)}
+ else bonSheet(url,j,bid)};
+function bonGroups(j){const groups={};(j.linjer||[]).forEach(l=>{const k=CATS[l.kategori]&&l.kategori!=='lon'?l.kategori:'andet';groups[k]=(groups[k]||0)+(+l.beloeb||0)});
  let G=Object.entries(groups).filter(([,v])=>v>0);const gsum=G.reduce((a,[,v])=>a+v,0);
- if(!auto||!G.length||Math.abs(gsum-j.total)>Math.max(2,j.total*.03))G=[[guess(j.butik||'')||'mad',auto?j.total:0]];
+ if(!(j.total>0)||!G.length||Math.abs(gsum-j.total)>Math.max(2,j.total*.03))G=[[guess(j.butik||'')||'mad',j.total>0?j.total:0]];return G}
+function bonDone(bid,url,fresh){const b=bonList().find(x=>x.id===bid);if(!b){close();return}
+ const show=u=>{$('panel').innerHTML=`<div class="grip"></div><h1 style="font-size:24px;margin-bottom:4px">${fresh?'Bonen er gemt':'Bon'}</h1>
+ ${u?`<img class="bonimg" src="${u}" alt="Billede af bonen">`:'<p class="empty" style="padding:10px">Billedet findes ikke på denne enhed</p>'}
+ <div class="card" style="margin-bottom:10px">${b.tx.map(t=>row(t)).join('')}</div>
+ <p style="margin:0 0 10px;font-size:15px">${esc(b.note)} · ${new Date(b.date+'T12:00').toLocaleDateString('da-DK',{day:'numeric',month:'long'})} · <b style="color:var(--red)">${kr(b.sum,b.sum%1?2:0)} kr</b>${fresh?' er trukket fra':''}</p>
+ <button class="save" id="bdone">Færdig</button>
+ <div class="btns"><button class="sm" style="flex:1" id="bsave">Gem billedet på telefonen</button><button class="sm" style="flex:1;color:var(--red)" id="bdel">Slet bonen</button></div>`;
+ $('sheet').classList.add('open');$('bdone').onclick=close;$('bsave').onclick=()=>saveImg(bid);
+ $('bdel').onclick=()=>confirmSheet('Slet bonen?','Billedet og beløbet på '+kr(b.sum,b.sum%1?2:0)+' kr bliver slettet. Du kan fortryde lige bagefter.','Ja, slet',async()=>{const old=b.tx.slice(),img=await BDB.get(bid);S.tx=S.tx.filter(t=>t.bon!==bid);save();render();toast('Bonen ligger i papirkurven',()=>{S.tx.push(...old)})})};
+ if(url)show(url);else BDB.get(bid).then(v=>show(v?URL.createObjectURL(v):''))}
+function bonSheet(url,j,bid){j=j||{};const auto=j.total>0;const G=bonGroups(j);
  const catOpts=v=>Object.keys(CATS).filter(k=>k!=='lon').map(k=>`<option value="${k}" ${k===v?'selected':''}>${CATS[k].n}</option>`).join('');
  $('panel').innerHTML=`<div class="grip"></div><h1 style="font-size:24px;margin-bottom:4px">${auto?'Bonen er læst':'Skriv beløbet fra bonen'}</h1>
  <img class="bonimg" src="${url}" alt="Billede af bonen">
@@ -971,13 +1016,30 @@ function bonSheet(url,j){j=j||{};const auto=j.total>0;
  ${G.map(([k,v],i)=>`<div style="display:grid;grid-template-columns:1fr 130px;gap:8px;margin-bottom:8px"><select class="field" data-bc="${i}">${catOpts(k)}</select><input class="field" data-ba="${i}" inputmode="decimal" value="${v?String(Math.round(v*100)/100).replace('.',','):''}" placeholder="0,00" style="text-align:right;font:500 18px 'Inter Tight'"></div>`).join('')}
  <div class="hint" id="berr"></div>
  <button class="save" id="bok">Gem og træk fra budgettet</button><button class="save ghost" id="bno">Annuller</button>`;
- $('sheet').classList.add('open');$('bno').onclick=close;
+ $('sheet').classList.add('open');$('bno').onclick=()=>{BDB.del(bid);close()};
  if(!auto)setTimeout(()=>{const a=$('panel').querySelector('[data-ba="0"]');a&&a.focus()},50);
  $('bok').onclick=()=>{const name=$('bb').value.trim()||'Bon',d=$('bd').value||iso(today);const add=[];
-  $('panel').querySelectorAll('[data-ba]').forEach(i=>{const a=num(i.value);if(a>0)add.push({id:uid(),amt:-a,cat:$('panel').querySelector(`[data-bc="${i.dataset.ba}"]`).value,note:name,who:'',date:d,bon:1})});
+  $('panel').querySelectorAll('[data-ba]').forEach(i=>{const a=num(i.value);if(a>0)add.push({id:uid(),amt:-a,cat:$('panel').querySelector(`[data-bc="${i.dataset.ba}"]`).value,note:name,who:'',date:d,bon:bid})});
   if(!add.length){$('berr').textContent='Skriv beløbet fra bonen';return}
-  S.tx.push(...add);save();close();const dd=new Date(d+'T12:00');cur=new Date(dd.getFullYear(),dd.getMonth(),1);render();
-  const tot=add.reduce((a,t)=>a-t.amt,0),ids=new Set(add.map(t=>t.id));toast(kr(tot,tot%1?2:0)+' kr trukket fra',()=>{S.tx=S.tx.filter(t=>!ids.has(t.id))})}}
+  S.tx.push(...add);save();const dd=new Date(d+'T12:00');cur=new Date(dd.getFullYear(),dd.getMonth(),1);render();bonDone(bid,url,true)}}
+
+/* ---------- papirkurv ---------- */
+function snapPrev(){PREV={};COLS.forEach(c=>{PREV[c]=new Map((S[c]||[]).map(x=>[x.id,x]))})}
+function trackTrash(){if(!PREV){snapPrev();return}S.trash=S.trash||[];const batch='k'+uid(),now=Date.now();
+ COLS.forEach(c=>{const cur=new Set((S[c]||[]).map(x=>x.id));PREV[c].forEach((x,id)=>{if(!cur.has(id))S.trash.unshift({id:'t'+uid(),b:batch,ts:now,kind:c,item:JSON.parse(JSON.stringify(x))})});
+  (S[c]||[]).forEach(x=>{if(!PREV[c].has(x.id))S.trash=S.trash.filter(t=>!(t.kind===c&&t.item.id===x.id))})});
+ if(S.trash.length>400)S.trash.length=400;snapPrev()}
+function tLabel(t){const x=t.item;if(t.kind==='tx')return [(x.note||(CATS[x.cat]||CATS.andet).n)+(x.bon&&x.bon!==1?' (bon)':''),(x.amt>0?'+':'−')+kr(Math.abs(x.amt),Math.abs(x.amt)%1?2:0)+' kr · '+new Date(x.date+'T12:00').toLocaleDateString('da-DK',{day:'numeric',month:'short'}),CATS[x.cat]||CATS.andet];
+ if(t.kind==='fix')return [x.n,'Fast udgift · −'+kr(x.a)+' kr',CATS[x.cat]||CATS.andet];if(t.kind==='inc')return [(x.who?x.who+': ':'')+x.n,'Fast indtægt · +'+kr(x.a)+' kr',CATS.lon];return [x.n,'Opsparing · '+kr(x.s)+' af '+kr(x.t)+' kr',CATS.opsp]}
+function restore(ids){let n=0;ids.forEach(id=>{const t=S.trash.find(z=>z.id===id);if(!t)return;const L=S[t.kind]=S[t.kind]||[];if(!L.some(x=>x.id===t.item.id)){L.push(t.item);n++;if(t.item.rec)S.skip=S.skip.filter(k=>k!==t.item.rec)}S.trash=S.trash.filter(z=>z.id!==id)});save();render();toast(n===1?'Sat ind igen':n+' ting sat ind igen',null)}
+function trashv(){const T=S.trash||[];const groups=[];T.forEach(t=>{let g=groups.find(x=>x.b===t.b);if(!g)groups.push(g={b:t.b,ts:t.ts,items:[]});g.items.push(t)});
+ return `<p style="color:var(--mute);margin:12px 2px">Det, du sletter, ligger her i 30 dage. Tryk <b style="color:var(--ink)">Sæt ind igen</b> for at få det tilbage.</p>
+ ${groups.length?groups.map(g=>`<div class="scard"><div class="t"><small>Slettet ${new Date(g.ts).toLocaleDateString('da-DK',{day:'numeric',month:'short'})} kl. ${new Date(g.ts).toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit'})}</small>${g.items.length>1?`<button class="sm" data-rall="${g.b}">Sæt alle ${g.items.length} ind igen</button>`:''}</div>
+  ${g.items.map(t=>{const [a,b2,C]=tLabel(t);return `<div class="row" style="padding:8px 0"><span class="ico" style="background:${C.c}">${ic(C.i)}</span><span class="grow"><b>${esc(a)}</b><small>${esc(b2)}</small></span><button class="sm" data-rone="${t.id}">Sæt ind igen</button></div>`}).join('')}</div>`).join('')+`<button class="save ghost" id="tempty" style="color:var(--red)">Tøm papirkurven</button>`:'<p class="empty">Papirkurven er tom.</p>'}`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#panel'))return;
+ if(b.dataset.rone)restore([b.dataset.rone]);
+ else if(b.dataset.rall)restore(S.trash.filter(t=>t.b===b.dataset.rall).map(t=>t.id));
+ else if(b.id==='tempty')confirmSheet('Tøm papirkurven?','Alt i papirkurven bliver slettet for altid og kan ikke sættes ind igen.','Ja, tøm den',()=>{const bons=new Set(S.trash.filter(t=>t.kind==='tx'&&t.item.bon&&t.item.bon!==1).map(t=>t.item.bon));S.trash=[];save();bons.forEach(id=>{if(!S.tx.some(t=>t.bon===id))BDB.del(id)});render();toast('Papirkurven er tømt',null)})});
 
 /* ---------- spoken tour ---------- */
 const TOUR=[
@@ -1012,7 +1074,7 @@ $('tstop').onclick=endTour;
 
 const setHH=()=>document.documentElement.style.setProperty('--hh',(document.querySelector('.top').offsetHeight*(parseFloat(document.body.style.zoom)||1)+8)+'px');
 new ResizeObserver(setHH).observe(document.querySelector('.top'));
-try{history.scrollRestoration='manual'}catch(e){}render();setHH();shareUI();scrollTo(0,0);
+try{history.scrollRestoration='manual'}catch(e){}snapPrev();render();setHH();shareUI();scrollTo(0,0);
 }
 </script>
 </body>
