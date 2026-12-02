@@ -238,7 +238,7 @@ button.row:hover{background:var(--card)}
    <input type="file" id="bankf" accept=".csv,.txt,text/csv" hidden>
    <input type="file" id="bakf" accept=".json,application/json" hidden>
   </section>
-  <p class="note" style="margin-bottom:4px">Budget og Mad · version 19</p>
+  <p class="note" style="margin-bottom:4px">Budget og Mad · version 20</p>
   <p class="note"><button id="reset">Slet hele budgettet og start forfra</button></p>
 </div>
 
@@ -328,7 +328,7 @@ function demo(){
   fix:[['Husleje / boligafgift',7900,'bolig',1,1],['El',450,'bolig',5,1],['Vand og afledning',570,'bolig',1,3],['Mig: Mobil',149,'abon',15,1,'odemo3','Mobil'],['Min partner: Mobil',149,'abon',15,1,'odemo4','Mobil'],['Internet',150,'abon',15,1],['Streaming (Netflix m.fl.)',129,'abon',3,1],['Musik (Spotify m.fl.)',119,'abon',2,1],['Indboforsikring',780,'fors',1,3],['Bil: Bilforsikring',1650,'fors',1,3,'odemo1','Bilforsikring'],['Bil: Grøn ejerafgift',1240,'transport',1,6,'odemo1','Grøn ejerafgift'],['Hund: Foder',350,'dyr',1,1,'odemo2','Foder'],['Hund: Sygeforsikring',219,'fors',1,1,'odemo2','Sygeforsikring']].map(([n,a,cat,day,freq,g,k])=>({id:uid(),n,a,cat,day,freq,...(g?{g,k}:{}),from:iso(new Date(today.getFullYear(),today.getMonth()-1,1,12))})),
   goals:[{id:uid(),n:'Sommerferie',t:40000,s:9500,d:'2027-06-01'},{id:uid(),n:'Buffer til uforudsete ting',t:15000,s:11200,d:''}]};
 }
-// Budget og Mad 4, version 19: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
+// Budget og Mad 4, version 20: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
 const BRO=(()=>{try{return window.parent!==window&&window.parent.RAADERUM?window.parent.RAADERUM:null}catch(e){return null}})();
 if(!BRO){location.replace('./#budget');throw new Error('Budget åbnes inde i appen')}
 const TOM=()=>({tx:[],bud:{mad:0,bolig:0,transport:0,fritid:0,abon:0,toj:0,sundhed:0,fors:0,born:0,laan:0,dyr:0,andet:0},goals:[],inc:[],skip:[],fix:[],own:[],ch:[],trash:[]});
@@ -1184,7 +1184,7 @@ function fixWizard(){let i=0,val='',fq=1,fresh=false;const from=iso(new Date(tod
   $('panel').querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{const k=b.dataset.wk;$('werr').textContent='';if(fresh){fresh=false;if(k!=='⌫')val=''}if(k==='⌫')val=val.slice(0,-1);else if(k===','){if(!val.includes(','))val=(val||'0')+','}else if(!(val.includes(',')&&val.split(',')[1].length>=2)&&val.length<8)val=(val==='0'?'':val)+k;$('wdisp').innerHTML=(val||'0')+'<span> kr</span>'});
   $('wnext').onclick=()=>{const a=num(val);if(!a){$('werr').textContent='Tast beløbet først';return}put(WZ[i],a,fq);i++;ask()}};
  const done=()=>{const n=S.fix.length,m=fixMonthly();render();
-  $('panel').innerHTML=`<div class="grip"></div><div class="wq"><div class="wi" style="background:var(--good)">${ic('star')}</div><h1>Færdig!</h1><p>I har ${n} faste udgifter på ca. <b style="color:var(--ink)">${kr(m)} kr om måneden</b>. De bliver trukket af sig selv.</p></div>
+  $('panel').innerHTML=`<div class="grip"></div><div class="wq"><div class="wi" style="background:var(--good)">${ic('star')}</div><h1>Færdig!</h1><p>I har ${n} ${n===1?'fast udgift':'faste udgifter'} på ca. <b style="color:var(--ink)">${kr(m)} kr om måneden</b>. De bliver trukket af sig selv.</p></div>
   <button class="save" id="wadd">＋ Noget andet, vi betaler fast</button><button class="save ghost" id="wfin">Færdig</button>`;
   $('wfin').onclick=()=>{close();view='bud';render();setTimeout(()=>{const t=$('s-fast');t&&t.scrollIntoView({block:'start'})},50)};$('wadd').onclick=()=>{close();PRE='';$('nf')?$('nf').click():(view='bud',render(),setTimeout(()=>$('nf').click(),50))}};
  const wire=()=>{const bk=$('wback');if(bk)bk.onclick=()=>{if(i>0){i--;ask()}};$('wstop').onclick=()=>{done()}};
