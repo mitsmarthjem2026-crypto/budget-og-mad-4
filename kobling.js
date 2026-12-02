@@ -57,6 +57,7 @@ function enkeltIndkob() {
   var li = function (x) { return `<li class="ikr ${x.kobt ? 'ikk' : ''}"><button class="ikt" role="checkbox" aria-checked="${!!x.kobt}" aria-label="${esc(x.navn)}" onclick="ikFlueben('${x.id}')"><span class="ikb">${x.kobt ? '✓' : ''}</span>${ikNavn(x)}</button><button class="iks" aria-label="Slet ${esc(x.navn)}" onclick="sletVare('${x.id}')">🗑️</button></li>` };
   var i_alt = D.indkob.length, pct = i_alt ? kobte.length / i_alt * 100 : 0;
   return `<div class="ebw">${hero('indkob', i_alt ? (mangler.length ? mangler.length + (mangler.length === 1 ? ' vare mangler' : ' varer mangler') : 'Alt er købt 🎉') : 'Indkøbsliste', i_alt ? kobte.length + ' af ' + i_alt + ' er købt' : 'Skriv det første, du mangler', (i_alt ? `<div class="h4b"><i style="width:${pct}%"></i></div>` : '') + `<form class="ikf" onsubmit="ikTilfoj();return false"><input id="iknavn" aria-label="Vare" autocomplete="off" enterkeyhint="done" placeholder="Fx 1 l mælk" oninput="ikForslag()"><button class="b" type="submit">Tilføj</button></form>`)}<div id="ikfors"></div>
+  <div class="card"><b>Tryk for at sætte på listen</b><div class="chips" style="margin-top:8px">${HURTIGVARER.filter(function (v) { return !mangler.some(function (x) { return sammeNavn(x.navn, v) }) }).map(function (v) { return `<button class="chip" data-v="${esc(v)}" onclick="hurtigVare(this.dataset.v)">+ ${esc(v)}</button>` }).join('')}</div></div>
   ${styringMaaIk('madplan') ? '<button class="l ikmp" onclick="ikFraMadplan()">📅 Hent varer fra madplanen</button>' : ''}
   <div class="card"><div class="ebt"><b>🛒 Mangler</b><b>${mangler.length}</b></div>${mangler.length ? `<ul class="ikl">${mangler.map(li).join('')}</ul>` : '<p class="muted" style="margin:10px 0 4px">Listen er tom. Skriv en vare ovenfor.</p>'}</div>
   ${kobte.length ? `<div class="card"><div class="ebt"><b>✅ Købt</b><b>${kobte.length}</b></div><ul class="ikl">${kobte.map(li).join('')}</ul>
@@ -119,6 +120,10 @@ function opListe() {
     if (k === '#dansk' && (o.tags || []).indexOf('dansk') < 0) return false;
     if (k === '#hurtig' && !(o.tid && o.tid <= 30)) return false;
     if (k === '#mine' && erStd(o.id)) return false;
+    if (k === '#billig' && !((o.tags || []).indexOf('billig') >= 0 || (caPris(o, 2) > 0 && caPris(o, 2) <= 25))) return false;
+    if (k === '#let' && !((o.tags || []).indexOf('let') >= 0 || o.kat === 'Slankemad')) return false;
+    if (k === '#udensukker' && !udenSukker(o)) return false;
+    if (k === '#jul' && !(o.kat === 'Jul' || (o.tags || []).indexOf('jul') >= 0)) return false;
     if (k && k[0] !== '#' && o.kat !== k) return false;
     return !q || (o.navn + ' ' + o.ing.map(function (i) { return i.navn }).join(' ')).toLowerCase().indexOf(q) >= 0;
   });
@@ -134,11 +139,11 @@ function opValg(k) { opVis.kat = opVis.kat === k ? '' : k; opVis.n = 30; vis() }
 function enkelteOpskrifter() {
   if (window._q) { opVis.q = window._q; window._q = '' }
   var kats = []; D.opskrifter.forEach(function (o) { if (o.kat && kats.indexOf(o.kat) < 0) kats.push(o.kat) });
-  var top = ['Danske klassikere', 'Bagning & kager', 'Wok', 'Få ting', 'Billigt & sundt']; kats.sort(function (a, b) { var x = top.indexOf(a), y = top.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) });
+  var top = ['Jul', 'Slankemad', 'Danske klassikere', 'Bagning & kager', 'Wok', 'Få ting', 'Billigt & sundt']; kats.sort(function (a, b) { var x = top.indexOf(a), y = top.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) });
   var chip = function (k, t) { return '<button class="chip ' + (opVis.kat === k ? 'on' : '') + '" onclick="opValg(\'' + esc(k).replace(/'/g, '') + '\')">' + esc(t) + '</button>' };
   opFavSaet();
   return `${hero('opskrifter', 'Hvad skal vi spise?', D.opskrifter.length + ' opskrifter', '')}<div class="ikf"><input id="opsoeg" type="search" aria-label="Søg" placeholder="🔎 Søg ret eller vare" value="${esc(opVis.q)}" oninput="opVis.q=this.value;opVis.n=30;opTegn()"></div>
-  <div class="chips opc">${chip('#fav', '⭐ Gemte')}${chip('#dansk', '🇩🇰 Dansk')}${chip('#hurtig', '⏱️ Hurtig')}${chip('#mine', '✏️ Mine')}${kats.map(function (k) { return `<button class="chip ${opVis.kat === k ? 'on' : ''}" data-kat="${esc(k)}" onclick="opValg(this.dataset.kat)">${esc(k)}</button>` }).join('')}</div>
+  <div class="chips opc">${chip('#jul', '🎄 Jul')}${chip('#billig', '💰 Billig')}${chip('#let', '🥗 Slankemad')}${chip('#udensukker', '🚫 Uden sukker')}${chip('#fav', '⭐ Gemte')}${chip('#dansk', '🇩🇰 Dansk')}${chip('#hurtig', '⏱️ Hurtig')}${chip('#mine', '✏️ Mine')}${kats.map(function (k) { return `<button class="chip ${opVis.kat === k ? 'on' : ''}" data-kat="${esc(k)}" onclick="opValg(this.dataset.kat)">${esc(k)}</button>` }).join('')}</div>
   <div id="opres">${opKort()}</div><button class="l ikmp" style="margin-top:14px" onclick="redigerOpskrift()">+ Skriv min egen opskrift</button>`;
 }
 var opNu = null;
@@ -148,7 +153,7 @@ visOpskrift = function (oid, port) {
   var p = Math.max(1, Math.min(50, port || (opNu.p || o.portioner || 4))); opNu.p = p; visPort = p;
   var dage = []; for (var i = 0; i < 7; i++) { var d = new Date(); d.setDate(d.getDate() + i); dage.push(d) }
   var ing = opIng(o), antal = ing.filter(function (x, i) { return !opNu.fra[i] }).length, kilde = typeof FOTO_KILDE === 'object' && FOTO_KILDE[o.foto];
-  dlgin.innerHTML = `${o.foto ? `<div class="dfoto" style="background-image:url('${esc(o.foto)}')"></div>` : ''}<h2>${esc(o.navn)}</h2>
+  dlgin.innerHTML = `${o.foto ? `<div class="dfoto" style="background-image:url('${esc(o.foto)}')"></div>` : ''}<label class="l" style="display:inline-block;margin:8px 0 0;cursor:pointer;font-size:15px">📷 ${o.foto ? 'Brug mit eget billede' : 'Tag et billede af retten'}<input type="file" accept="image/*" hidden onchange="retFoto('${oid}',this)"></label><h2>${esc(o.navn)}</h2>
   <p class="muted" style="margin:0 0 12px">${o.tid ? '⏱️ ' + o.tid + ' min' : ''}</p>
   ${!o.portioner ? '<p class="muted" style="margin:0 0 6px">Mængderne er til hele opskriften.</p>' : `<div class="opp"><button class="l" aria-label="Færre personer" onclick="visOpskrift('${oid}',${Math.max(1, p - 1)})">−</button><b>${p} ${p === 1 ? 'person' : 'personer'}</b><button class="l" aria-label="Flere personer" onclick="visOpskrift('${oid}',${p + 1})">+</button></div>`}
   <h3>Du skal bruge</h3>${styringMaaIk('indkob') ? '<p class="muted" style="margin:0 0 4px">Fjern fluebenet ved det, du har.</p>' : ''}

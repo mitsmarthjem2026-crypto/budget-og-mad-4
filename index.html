@@ -345,7 +345,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=23, EJER='Søren';
+  return e})();const APP_VERSION=24, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -416,10 +416,14 @@ const SIDER={
 opskrifter(){
   const q=(window._q||'').toLowerCase(),fl=window._fl||'alle',kt=window._kat||'';
   const KATS=[...new Set(D.opskrifter.map(o=>o.kat).filter(Boolean))];
-  const F={alle:'Alle',dansk:'🇩🇰 Dansk',vegetar:'🥕 Vegetar',hurtig:'⏱️ Hurtig',mine:'⭐ Mine'};
+  const F={alle:'Alle',billig:'💰 Billig',let:'🥗 Slankemad',udensukker:'🚫 Uden sukker',jul:'🎄 Jul',dansk:'🇩🇰 Dansk',vegetar:'🥕 Vegetar',hurtig:'⏱️ Hurtig',mine:'⭐ Mine'};
   let liste=D.opskrifter.filter(o=>!q||o.navn.toLowerCase().includes(q)||o.ing.some(i=>i.navn.toLowerCase().includes(q)));
   if(fl==='mine')liste=liste.filter(o=>!erStd(o.id));
   else if(fl==='hurtig')liste=liste.filter(o=>(o.tags||[]).includes('hurtig')||(o.tid&&o.tid<=30));
+  else if(fl==='billig')liste=liste.filter(o=>(o.tags||[]).includes('billig')||(caPris(o,2)>0&&caPris(o,2)<=25));
+  else if(fl==='let')liste=liste.filter(o=>(o.tags||[]).includes('let')||o.kat==='Slankemad');
+  else if(fl==='udensukker')liste=liste.filter(udenSukker);
+  else if(fl==='jul')liste=liste.filter(o=>o.kat==='Jul'||(o.tags||[]).includes('jul'));
   else if(fl!=='alle')liste=liste.filter(o=>(o.tags||[]).includes(fl));
   if(kt)liste=liste.filter(o=>o.kat===kt);
   const antal=liste.length,vis_=window._visN||40;liste=liste.slice(0,vis_);
@@ -446,9 +450,11 @@ indkob(){
   const ikke=D.indkob.filter(x=>!x.kobt),kobt=D.indkob.filter(x=>x.kobt);
   const li=x=>`<li class="${x.kobt?'done':''}"><input type="checkbox" ${x.kobt?'checked':''} onchange="kobt('${x.id}',this.checked)" style="width:22px;height:22px"><span class="n">${esc(ingTekst(x))}${x.hvem&&!x.kobt?` <span class="tag">👤 ${esc(x.hvem)}</span>`:''}${x.kobt?'':` <a class="tilbud" href="https://etilbudsavis.dk/soeg/${encodeURIComponent(x.navn)}" target="_blank" rel="noopener">🔎 tilbud</a>`}</span><input type="number" min="0" step="0.01" placeholder="pris kr" value="${x.pris??''}" style="width:100px" onchange="setPris('${x.id}',this.value)"><button class="x" title="Slet" onclick="sletVare('${x.id}')">🗑️</button></li>`;
   return `<h2>Indkøb</h2>
+  <div class="card"><b style="font-size:18px">✏️ Skriv din egen indkøbsliste</b><div class="row" style="margin-top:8px"><input class="grow" id="nyvare" placeholder="Skriv en vare, fx 1 l mælk" enterkeyhint="done"><button class="b" onclick="tilfojVare()">+ Tilføj</button></div>
+  <p class="muted" style="font-size:14px;margin:8px 0 4px">Eller tryk på en vare:</p><div class="chips">${HURTIGVARER.map(v=>`<button class="chip" onclick="hurtigVare('${v}')">+ ${v}</button>`).join('')}</div></div>
   <div class="indkobknapper" style="grid-template-columns:1fr 1fr"><label class="b">🧾 Foto af bon<input type="file" accept="image/*" capture="environment" hidden onchange="bonFoto(this)"></label><button class="b" onclick="faerdigHandlet()">✅ Færdig med at handle</button></div><div id="bonstatus" class="muted" style="margin:-4px 0 10px"></div>
   <div class="indkobknapper"><button class="b" onclick="fraOpskrifter()">📖 Fra opskrifter</button><button class="b" onclick="billigst()">💰 Hvor er det billigst?</button><button class="b" onclick="delFlere()">👥 Del mellem flere</button></div>
-  <div class="card"><div class="row"><input class="grow" id="nyvare" placeholder="Fx 1 l mælk"><button class="b" onclick="tilfojVare()">Tilføj</button><button class="l" onclick="del('indkob')">📤 Del listen</button></div>
+  <div class="card"><div class="row"><button class="l" onclick="del('indkob')">📤 Del listen</button></div>
   <div class="row" style="margin-top:8px"><label style="margin:0">🏪 Jeg handler i:</label><input id="butiknu" list="butikker" value="${esc(D.indstil.butik||'')}" placeholder="Fx Netto" style="flex:1" onchange="D.indstil.butik=this.value.trim();save()"><datalist id="butikker">${butikker().map(b=>`<option value="${esc(b)}">`).join('')}</datalist></div>
   <p class="muted" style="font-size:13px;margin:4px 0 0">Priser, du skriver, bliver husket for den butik. Så kan appen se, hvor det er billigst.</p></div>
   <div class="card"><ul class="list">${ikke.length?ikke.map(li).join(''):'<li class="empty" style="justify-content:center">Indkøbslisten er tom.</li>'}</ul>${ikke.length?`<div class="row" style="margin-top:12px"><button class="l" onclick="sletHeleListen()">🗑️ Slet hele listen</button><button class="l" onclick="document.getElementById('lnavn').focus()">💾 Gem listen</button></div>`:''}<p class="muted" style="margin:10px 0 0;font-size:14px">🔎 »tilbud« viser ugens rigtige tilbud på varen hos eTilbudsavis.</p>${(()=>{const p=ikke.filter(x=>x.pris);return p.length?`<p class="muted" style="margin:10px 0 0">💡 Ca. ${kr(p.reduce((s,x)=>s+x.pris,0))} for ${p.length} af ${ikke.length} varer – ud fra dine egne priser.</p>`:''})()}</div>
@@ -522,11 +528,14 @@ document.querySelectorAll('#nav button[data-p]').forEach(b=>b.onclick=()=>{if(b.
 const dlg=document.getElementById('dlg'),dlgin=document.getElementById('dlgin');dlg.addEventListener('close',()=>{window._enKat=null;if(window.speechSynthesis)speechSynthesis.cancel()});
 let visPort=null;
 function skal(i,o,p){if(i.maengde==null||!o.portioner)return{...i};let v=i.maengde*p/o.portioner;v=['','stk','fed','dåse','dåser'].includes(i.enhed)?Math.max(.5,Math.round(v*2)/2):Math.round(v*10)/10;return{...i,maengde:v}}
+function retFoto(oid,inp){const f=inp.files&&inp.files[0];if(!f)return;const o=D.opskrifter.find(x=>x.id===oid);if(!o)return;const img=new Image();img.onload=()=>{const m=480,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);const s=snap();o.foto=c.toDataURL('image/jpeg',.7);o.rettet=true;try{save()}catch(e){D=JSON.parse(s);alert('Billedet kunne ikke gemmes – telefonen er fuld. Prøv igen senere.');return}vis();visOpskrift(oid);toast('Dit billede er sat på retten 📷',fortrydTil(s))};img.onerror=()=>alert('Det billede kunne ikke åbnes. Prøv et andet.');img.src=URL.createObjectURL(f)}
+const SOEDT=/sukker|sirup|honning|chokolade|kakao|marcipan|nougat|syltetøj|marmelade|flormelis|\bis\b|vaniljeis|makron|kage|ketchup|sød chili|kirsebærsovs|ribsgelé|blommemos|slik|dadler|rosiner|sukat|juice|saft|lemonade/i;
+function udenSukker(o){if(['Bagning & kager','Kage & dessert','Smoothies'].includes(o.kat))return false;if(o.kat==='Jul'&&!/sild|steg|kål|sovs|kartof|salat/i.test(o.navn))return false;return !(o.ing||[]).some(i=>SOEDT.test(typeof i==='string'?i:(i.navn||'')))}
 function visOpskrift(oid,p){
   const o=D.opskrifter.find(x=>x.id===oid);if(!o)return;
   p=p||o.portioner||4;visPort=p;const niv=(window._niv||{})[o.id]||0,vr=variant(o.ing.map(i=>skal(i,o,p)),niv),ing=vr.ing,mt=match(o);
   const dage=[...Array(7)].map((_,k)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+k);return d});
-  dlgin.innerHTML=`${o.foto?`<div class="dfoto" style="background-image:url(${o.foto})"></div>${typeof FOTO_KILDE==='object'&&FOTO_KILDE[o.foto]?`<p class="muted" style="font-size:13px;margin:4px 0 0">Foto: <a href="${esc(FOTO_KILDE[o.foto][2])}" target="_blank" rel="noopener">${esc(FOTO_KILDE[o.foto][0])}</a> · ${esc(FOTO_KILDE[o.foto][1])} (gjort mindre)</p>`:''}`:''}<h2>${esc(o.navn)}</h2>
+  dlgin.innerHTML=`${o.foto?`<div class="dfoto" style="background-image:url(${o.foto})"></div>${typeof FOTO_KILDE==='object'&&FOTO_KILDE[o.foto]?`<p class="muted" style="font-size:13px;margin:4px 0 0">Foto: <a href="${esc(FOTO_KILDE[o.foto][2])}" target="_blank" rel="noopener">${esc(FOTO_KILDE[o.foto][0])}</a> · ${esc(FOTO_KILDE[o.foto][1])} (gjort mindre)</p>`:''}`:''}<label class="l" style="display:inline-block;margin:8px 0 0;cursor:pointer;font-size:14px">📷 ${o.foto?'Skift til mit eget billede':'Tag et billede af retten'}<input type="file" accept="image/*" capture="environment" hidden onchange="retFoto('${o.id}',this)"></label><h2>${esc(o.navn)}</h2>
   <div>${o.tid?`<span class="tag">⏱️ ${o.tid} min</span>`:''}${(o.tags||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
   ${o.portioner?`<div class="port" style="margin-top:12px"><button class="l" onclick="visOpskrift('${o.id}',${Math.max(1,p-1)})">−</button><input type="number" min="1" max="50" inputmode="numeric" value="${p}" style="width:76px;text-align:center;font-weight:800" onchange="visOpskrift('${o.id}',Math.max(1,Math.min(50,parseInt(this.value)||1)))"><b>personer</b><button class="l" onclick="visOpskrift('${o.id}',${p+1})">+</button></div>`:''}
   ${prisNivKort(o,niv,vr)}
@@ -578,6 +587,8 @@ function ugeTilIndkob(){
 }
 
 // Indkøb
+const HURTIGVARER=['Mælk','Brød','Rugbrød','Æg','Smør','Ost','Pålæg','Bananer','Æbler','Kartofler','Løg','Gulerødder','Pasta','Ris','Hakket kød','Kylling','Yoghurt','Kaffe','Toiletpapir','Opvaskemiddel'];
+function hurtigVare(v){const s=snap();const p=parseIng(v);if(D.indkob.some(x=>!x.kobt&&norm(x.navn)===norm(p.navn))){toast(v+' står allerede på listen');return}D.indkob.unshift({id:id(),navn:p.navn,maengde:p.maengde,enhed:p.enhed,pris:null,kobt:false});save();vis();toast(v+' er sat på listen 🛒',fortrydTil(s))}
 function tilfojVare(){const e=document.getElementById('nyvare');if(!e.value.trim())return;const p=parseIng(e.value);D.indkob.push({id:id(),...p,pris:D.priser[norm(p.navn)]??null,kobt:false});save();vis();document.getElementById('nyvare').focus()}
 function kobt(vid,v){D.indkob.find(x=>x.id===vid).kobt=v;save();vis()}
 function setPris(vid,v){const x=D.indkob.find(y=>y.id===vid);x.pris=v===''?null:parseFloat(v);if(x.pris>0){D.priser[norm(x.navn)]=x.pris;const b=(D.indstil.butik||'').trim();if(b)husk(x.navn,b,x.pris)}save()}
