@@ -1,4 +1,4 @@
 {
- "version": 25,
- "nyt": "Penge ud: Vælg gruppe, og tryk så på tingen – fx Husleje, El, Varme, Vand, Bilforsikring, Medicin. Nye grupper: Lån (alle slags lån) og Opsparing (ferie, bil, bolig, jul m.m.). Du kan selv tilføje nye ting under hver gruppe, vælge selskab og skrive hvem det er til."
+ "version": 26,
+ "nyt": "Rettet: Plus-knappen virker igen. De 4 knapper øverst er fjernet inde i Budget, Opskrifter, Madplan og Indkøb – tryk Hjem nederst for at komme tilbage."
 }

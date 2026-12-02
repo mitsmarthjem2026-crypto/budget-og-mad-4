@@ -248,6 +248,8 @@ enkeltBudget = function () {
 // ---------- Faner mellem de 4 dele + flotte toppe (version 6) ----------
 var DELE4 = [['budget', '💰', 'Budget', '#0f766e'], ['opskrifter', '📖', 'Opskrifter', '#c2410c'], ['madplan', '📅', 'Madplan', '#6d28d9'], ['indkob', '🛒', 'Indkøb', '#15803d']];
 banner = function (p) {
+  // Ejeren 2.12.2026: de 4 knapper øverst skal ikke vises inde i delene. Tilbage til forsiden med Hjem nederst.
+  return '';
   if (!DELE4.some(function (d) { return d[0] === p })) return '';
   return '<div class="faner" role="tablist">' + DELE4.filter(function (d) { return styringMaaIk(d[0]) }).map(function (d) { return `<button role="tab" aria-selected="${d[0] === p}" class="${d[0] === p ? 'on' : ''}" style="--f:${d[3]}" onclick="gaaTil('${d[0]}')"><span>${d[1]}</span>${d[2]}</button>` }).join('') + '</div>';
 };
