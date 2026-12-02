@@ -1,4 +1,4 @@
 {
- "version": 22,
- "nyt": "Rettet: Har du ikke sat et budget, regner appen nu ud fra din løn, hvad du har til overs i dag. Nemmere at skrive penge ind og ud med de tre store knapper."
+ "version": 23,
+ "nyt": "Rettet: Til overs i dag regnes nu rigtigt ud fra din løn minus faste udgifter."
 }

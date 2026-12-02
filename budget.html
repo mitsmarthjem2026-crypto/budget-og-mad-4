@@ -242,7 +242,7 @@ button.row:hover{background:var(--card)}
    <input type="file" id="bankf" accept=".csv,.txt,text/csv" hidden>
    <input type="file" id="bakf" accept=".json,application/json" hidden>
   </section>
-  <p class="note" style="margin-bottom:4px">Budget og Mad · version 22</p>
+  <p class="note" style="margin-bottom:4px">Budget og Mad · version 23</p>
   <p class="note"><button id="reset">Slet hele budgettet og start forfra</button></p>
 </div>
 
@@ -335,7 +335,7 @@ function demo(){
   fix:[['Husleje / boligafgift',7900,'bolig',1,1],['El',450,'bolig',5,1],['Vand og afledning',570,'bolig',1,3],['Mig: Mobil',149,'abon',15,1,'odemo3','Mobil'],['Min partner: Mobil',149,'abon',15,1,'odemo4','Mobil'],['Internet',150,'abon',15,1],['Streaming (Netflix m.fl.)',129,'abon',3,1],['Musik (Spotify m.fl.)',119,'abon',2,1],['Indboforsikring',780,'fors',1,3],['Bil: Bilforsikring',1650,'fors',1,3,'odemo1','Bilforsikring'],['Bil: Grøn ejerafgift',1240,'transport',1,6,'odemo1','Grøn ejerafgift'],['Hund: Foder',350,'dyr',1,1,'odemo2','Foder'],['Hund: Sygeforsikring',219,'fors',1,1,'odemo2','Sygeforsikring']].map(([n,a,cat,day,freq,g,k])=>({id:uid(),n,a,cat,day,freq,...(g?{g,k}:{}),from:iso(new Date(today.getFullYear(),today.getMonth()-1,1,12))})),
   goals:[{id:uid(),n:'Sommerferie',t:40000,s:9500,d:'2027-06-01'},{id:uid(),n:'Buffer til uforudsete ting',t:15000,s:11200,d:''}]};
 }
-// Budget og Mad 4, version 22: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
+// Budget og Mad 4, version 23: data ligger inde i appens egne data (kun på denne enhed). Ingen eksempeltal.
 const BRO=(()=>{try{return window.parent!==window&&window.parent.RAADERUM?window.parent.RAADERUM:null}catch(e){return null}})();
 if(!BRO){location.replace('./#budget');throw new Error('Budget åbnes inde i appen')}
 const TOM=()=>({tx:[],bud:{mad:0,bolig:0,transport:0,fritid:0,abon:0,toj:0,sundhed:0,fors:0,born:0,laan:0,dyr:0,andet:0},goals:[],inc:[],skip:[],fix:[],own:[],ch:[],trash:[]});
@@ -359,7 +359,7 @@ function row(t){const c=CATS[t.cat]||CATS.andet;
 
 function home(){
  const list=inMonth(cur),sp=spentBy(list),spent=Object.values(sp).reduce((a,b)=>a+b,0);
- const inc=list.filter(t=>t.amt>0).reduce((a,t)=>a+t.amt,0),incPlan=Math.max(inc,recurOn(cur).filter(r=>r.amt>0).reduce((a,r)=>a+r.amt,0)),B=budTotal()>0?budTotal():incPlan;
+ const inc=list.filter(t=>t.amt>0).reduce((a,t)=>a+t.amt,0),incPlan=Math.max(inc,recurOn(cur).filter(r=>r.amt>0).reduce((a,r)=>a+r.amt,0)),fixM=recurOn(cur).filter(r=>r.amt<0).reduce((a,r)=>a-r.amt,0),BT=budTotal(),B=BT>fixM?BT:Math.max(BT,incPlan);
  const dim=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
  const isNow=mkey(cur)===mkey(today),past=cur<new Date(today.getFullYear(),today.getMonth(),1);
  const dayNo=isNow?today.getDate():past?dim:0,left=dim-dayNo+(isNow?1:0);
@@ -368,7 +368,7 @@ function home(){
  const C=2*Math.PI*44,over=spent>B;
  const FIX=['bolig','abon'],vB=Object.entries(S.bud).filter(([k])=>!FIX.includes(k)).reduce((a,[,v])=>a+v,0),vS=Object.entries(sp).filter(([k])=>!FIX.includes(k)).reduce((a,[,v])=>a+v,0),varPace=vB?vS/vB:0;
  const forecast=dayNo>2?spent/dayNo*dim:spent;
- const fixM=recurOn(cur).filter(r=>r.amt<0).reduce((a,r)=>a-r.amt,0),VB=Math.max(0,B-fixM);
+ const VB=Math.max(0,B-fixM);
  const varOn=(ds)=>list.filter(t=>t.amt<0&&!t.rec&&t.date===ds).reduce((a,t)=>a-t.amt,0),varBefore=(ds)=>list.filter(t=>t.amt<0&&!t.rec&&t.date<ds).reduce((a,t)=>a-t.amt,0);
  const allow=(d)=>{const ds=iso(new Date(cur.getFullYear(),cur.getMonth(),d,12));return {ds,a:(VB-varBefore(ds))/(dim-d+1),u:varOn(ds)}};
  const tday=isNow?allow(dayNo):null,leftToday=tday?tday.a-tday.u:0;
