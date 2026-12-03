@@ -1,4 +1,4 @@
 {
- "version": 37,
- "nyt": "Budget bruger nu hele skærmen – helt ud til kanterne og fra top til bund. Når du trykker på en knap i Budget (fx Penge ud), fylder siden hele skærmen."
+ "version": 38,
+ "nyt": "Rettet: Appen kunne blive forstørret og skubbet til siden, når man skrev i et felt på iPhone. Nu bliver siden, som den skal."
 }

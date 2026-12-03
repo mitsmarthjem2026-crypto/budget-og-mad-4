@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- Version 97: sikkerhed – appen må kun hente fra kendte, gratis steder og kan ikke sende data til fremmede servere -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' data: blob: https://cmlxlzzsfvbwgjwwzugx.supabase.co https://cdn.jsdelivr.net https://esm.sh https://tessdata.projectnaptha.com https://storage.googleapis.com https://tfhub.dev https://www.kaggle.com https://*.openstreetmap.org https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://*.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'self'">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mad 4">
 <meta name="theme-color" content="#2f7d4f">
@@ -115,6 +115,8 @@ label{display:block;font-size:15px;color:var(--muted);margin:10px 0 4px}
   main{padding:12px 8px 110px}
   .card{padding:12px}
 }
+
+input,textarea,select{font-size:max(16px,1em)!important}html,body{overflow-x:hidden;max-width:100%}
 </style>
 <style id="ungt-look">
 /* Version 7: ungt og smart udseende – kun udseende, ingen knapper flyttet */
@@ -346,7 +348,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=37, EJER='Søren';
+  return e})();const APP_VERSION=38, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
