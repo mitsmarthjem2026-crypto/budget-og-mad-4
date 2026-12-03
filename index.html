@@ -348,7 +348,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=40, EJER='Søren';
+  return e})();const APP_VERSION=41, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -376,7 +376,7 @@ let ugeStart=mandag(new Date());
 var STD_IDS=null;function erStd(x){if(!STD_IDS)STD_IDS=new Set(STD_OPSKRIFTER.map(s=>s.id));return STD_IDS.has(x)}
 const tilGem=()=>JSON.stringify({...D,opskrifter:D.opskrifter.filter(o=>!erStd(o.id)||o.rettet)});
 function flet(){D.opskrifter=(D.opskrifter||[]).filter(o=>!erStd(o.id)||o.rettet);D.stdSlettet=D.stdSlettet||[];
-  STD_OPSKRIFTER.forEach(s=>{if(!D.opskrifter.some(o=>o.id===s.id)&&!D.stdSlettet.includes(s.id))D.opskrifter.push({...s,ing:s.ing.map(parseIng),trin:[...s.trin],tags:[...s.tags]})})}
+  STD_OPSKRIFTER.forEach(s=>{const f=D.opskrifter.find(o=>o.id===s.id);if(f){if(!f.foto&&s.foto)f.foto=s.foto;if(/^Jul/.test(s.kat)&&f.kat!==s.kat&&!f.rettet)f.kat=s.kat}else if(!D.stdSlettet.includes(s.id))D.opskrifter.push({...s,ing:s.ing.map(parseIng),trin:[...s.trin],tags:[...s.tags]})})}
 let HIST=[],sidst=tilGem();
 const save=()=>{const ny=tilGem();if(ny===sidst)return;if(sidst){HIST.push(sidst);if(HIST.length>30)HIST.shift()}sidst=ny;try{localStorage.setItem(KEY,ny)}catch(e){alert('Telefonen har ikke mere plads til appens data. Gem en kopi, og slet evt. dit eget foto.')}visFortrydKnap()};
 function visFortrydKnap(){const b=document.getElementById('fortrydknap');if(b){b.hidden=!HIST.length;b.title='Fortryd ('+HIST.length+')'}}
@@ -426,7 +426,7 @@ opskrifter(){
   else if(fl==='billig')liste=liste.filter(o=>(o.tags||[]).includes('billig')||(caPris(o,2)>0&&caPris(o,2)<=25));
   else if(fl==='let')liste=liste.filter(o=>(o.tags||[]).includes('let')||o.kat==='Slankemad');
   else if(fl==='udensukker')liste=liste.filter(udenSukker);
-  else if(fl==='jul')liste=liste.filter(o=>o.kat==='Jul'||(o.tags||[]).includes('jul'));
+  else if(fl==='jul')liste=liste.filter(o=>/^Jul/.test(o.kat||'')||(o.tags||[]).includes('jul'));
   else if(fl!=='alle')liste=liste.filter(o=>(o.tags||[]).includes(fl));
   if(kt)liste=liste.filter(o=>o.kat===kt);
   const antal=liste.length,vis_=window._visN||40;liste=liste.slice(0,vis_);

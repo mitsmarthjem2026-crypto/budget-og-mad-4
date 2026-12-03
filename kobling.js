@@ -124,7 +124,7 @@ function opListe() {
     if (k === '#billig' && !((o.tags || []).indexOf('billig') >= 0 || (caPris(o, 2) > 0 && caPris(o, 2) <= 25))) return false;
     if (k === '#let' && !((o.tags || []).indexOf('let') >= 0 || o.kat === 'Slankemad')) return false;
     if (k === '#udensukker' && !udenSukker(o)) return false;
-    if (k === '#jul' && !(o.kat === 'Jul' || (o.tags || []).indexOf('jul') >= 0)) return false;
+    if (k === '#jul' && !(/^Jul/.test(o.kat || '') || (o.tags || []).indexOf('jul') >= 0)) return false;
     if (k && k[0] !== '#' && o.kat !== k) return false;
     return !q || (o.navn + ' ' + o.ing.map(function (i) { return i.navn }).join(' ')).toLowerCase().indexOf(q) >= 0;
   });
@@ -140,11 +140,11 @@ function opValg(k) { opVis.kat = opVis.kat === k ? '' : k; opVis.n = 30; vis() }
 function enkelteOpskrifter() {
   if (window._q) { opVis.q = window._q; window._q = '' }
   var kats = []; D.opskrifter.forEach(function (o) { if (o.kat && kats.indexOf(o.kat) < 0) kats.push(o.kat) });
-  var top = ['Jul', 'Slankemad', 'Danske klassikere', 'Bagning & kager', 'Wok', 'Få ting', 'Billigt & sundt']; kats.sort(function (a, b) { var x = top.indexOf(a), y = top.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) });
+  var top = ['Julemad', 'Julebag', 'Slankemad', 'Danske klassikere', 'Bagning & kager', 'Wok', 'Få ting', 'Billigt & sundt']; kats.sort(function (a, b) { var x = top.indexOf(a), y = top.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) });
   var chip = function (k, t) { return '<button class="chip ' + (opVis.kat === k ? 'on' : '') + '" onclick="opValg(\'' + esc(k).replace(/'/g, '') + '\')">' + esc(t) + '</button>' };
   opFavSaet();
   return `${hero('opskrifter', 'Hvad skal vi spise?', D.opskrifter.length + ' opskrifter', '')}<button class="b" style="width:100%;min-height:60px;font-size:19px;margin:0 0 12px" onclick="visHarDialog()">🧺 Jeg har det her – hvad kan jeg lave?</button><div class="ikf"><input id="opsoeg" type="search" aria-label="Søg" placeholder="🔎 Søg ret eller vare" value="${esc(opVis.q)}" oninput="opVis.q=this.value;opVis.n=30;opTegn()"></div>
-  ${window._opAaben ? `<div class="chips opc">${chip('#jul', '🎄 Jul')}${chip('#billig', '💰 Billig')}${chip('#let', '🥗 Slankemad')}${chip('#udensukker', '🚫 Uden sukker')}${chip('#fav', '⭐ Gemte')}${chip('#dansk', '🇩🇰 Dansk')}${chip('#hurtig', '⏱️ Hurtig')}${chip('#mine', '✏️ Mine')}</div>` : (opVis.kat && opVis.kat.charAt(0) === '#' ? `<div class="chips opc">${chip(opVis.kat, '✕ Vis alle')}</div>` : '')}<button class="hvpil" style="margin:4px 0 10px" onclick="window._opAaben=!window._opAaben;vis()">${window._opAaben ? '▲ Skjul' : '▼ Vælg slags mad'}</button><div class="chips opc">${(window._opAaben || (opVis.kat && opVis.kat.charAt(0) !== '#') ? kats.filter(function (k) { return window._opAaben || opVis.kat === k }) : []).map(function (k) { return `<button class="chip ${opVis.kat === k ? 'on' : ''}" data-kat="${esc(k)}" onclick="opValg(this.dataset.kat)">${esc(k)}</button>` }).join('')}</div>
+  ${window._opAaben ? `<div class="chips opc">${chip('#jul', '🎄 Jul')}${chip('#billig', '💰 Billig')}${chip('#let', '🥗 Slankemad')}${chip('#udensukker', '🚫 Uden sukker')}${chip('#fav', '⭐ Gemte')}${chip('#dansk', '🇩🇰 Dansk')}${chip('#hurtig', '⏱️ Hurtig')}${chip('#mine', '✏️ Mine')}</div>` : (opVis.kat && opVis.kat.charAt(0) === '#' ? `<div class="chips opc">${chip(opVis.kat, '✕ Vis alle')}</div>` : '')}<div class="julknap"><button class="${opVis.kat === 'Julemad' ? 'on' : ''}" onclick="opValg('Julemad')">🎄 Julemad</button><button class="${opVis.kat === 'Julebag' ? 'on' : ''}" onclick="opValg('Julebag')">🍪 Julebag og julekager</button></div><button class="hvpil" style="margin:4px 0 10px" onclick="window._opAaben=!window._opAaben;vis()">${window._opAaben ? '▲ Skjul' : '▼ Vælg slags mad'}</button><div class="chips opc">${(window._opAaben || (opVis.kat && opVis.kat.charAt(0) !== '#') ? kats.filter(function (k) { return window._opAaben || opVis.kat === k }) : []).map(function (k) { return `<button class="chip ${opVis.kat === k ? 'on' : ''}" data-kat="${esc(k)}" onclick="opValg(this.dataset.kat)">${esc(k)}</button>` }).join('')}</div>
   <div id="opres">${opKort()}</div><button class="l ikmp" style="margin-top:14px" onclick="redigerOpskrift()">+ Skriv min egen opskrift</button>`;
 }
 var opNu = null;
@@ -515,3 +515,4 @@ harMatch = function (o, har) {
   var mangler = ing.filter(function (i) { return !findes(i.navn) });
   return { har: ing.length - mangler.length, af: ing.length, mangler: mangler };
 };
+(function () { var st = document.createElement('style'); st.textContent = '.julknap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.julknap button{min-height:56px;border:0;border-radius:16px;background:#b91c1c;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}.julknap button.on{background:#14532d}'; document.head.appendChild(st) })();
