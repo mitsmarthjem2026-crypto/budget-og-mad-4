@@ -1,4 +1,4 @@
 {
- "version": 42,
- "nyt": "Mindre fylde øverst på siderne: overskriften (fx »Hvad skal vi spise?«) er lavere, knapperne er mindre, og dagene i Madplan fylder halvt så meget. Nu kan man se meget mere på én gang."
+ "version": 43,
+ "nyt": "Rettet i Budget: Når der ikke er skrevet noget ind, står der nu »Skriv din løn ind for at starte« i stedet for »0 kr – Det går fint«. Tallene har fået den rigtige skrift, og den mørke kant under menuen nederst er væk."
 }
