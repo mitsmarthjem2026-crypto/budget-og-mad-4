@@ -584,6 +584,7 @@ var OPGRUPPER = [
   ['kod', '🥩', 'Kød og fars', function (o) { return (o.kat === 'Kød & fars' && !/kylling/i.test(o.navn)) }],
   ['fisk', '🐟', 'Fisk og skaldyr', function (o) { return o.kat === 'Fisk' || /laks|torsk|sej|rejer|tun\b|sild|makrel|rødspætte|fisk/i.test(o.navn) }],
   ['pasta', '🍝', 'Pasta', function (o) { return o.kat === 'Pasta & nudler' || /pasta|spaghetti|lasagne|makaroni|tagliatelle|gnocchi/i.test(o.navn) }],
+  ['kina', '🥡', 'Kinesisk mad', function (o) { return o.kat === 'Kinesisk' || /kung pao|mapo|chow mein|kinesisk|sursød|sød og sur|wonton|dumpling|forårsrul|chop suey|lo mein|hoisin/i.test(o.navn) }],
   ['wok', '🥢', 'Wok og asiatisk', function (o) { return o.kat === 'Wok' || /karry|thai|teriyaki|nudler|sushi|curry/i.test(o.navn) }],
   ['supper', '🍲', 'Supper', function (o) { return o.kat === 'Supper' || /suppe/i.test(o.navn) }],
   ['ovn', '🔥', 'Ovnretter og gratiner', function (o) { return /i ovn|ovnbagt|ovnret|gratin|tærte|lasagne|i fad/i.test(o.navn) && !/kage/i.test(o.kat) }],
@@ -604,7 +605,7 @@ var OPGRUPPER = [
   ['fav', '⭐', 'Mine gemte', function (o) { return ((D.indstil && D.indstil.fav) || []).indexOf(o.id) >= 0 }],
   ['mine', '✏️', 'Mine egne', function (o) { return !erStd(o.id) }]
 ];
-var OPG_FORETRUK = { kod: /bøf|hakkebøf|frikadelle|flæskesteg|kotelet|schnitzel|karbonade/i, fisk: /laks|rejer|torsk|fiskefrikadeller|rødspætte/i, ovn: /lasagne|gratin|tærte|i fad/i, salat: /salat/i, supper: /suppe/i, vegetar: /salat|falafel|hummus|grønt/i, billig: /frikadeller|boller|pasta|grød/i, dansk: /flæskesteg|frikadeller|stegt flæsk|æbleskiver/i, morgen: /pandekager|vafler|æg/i, born: /pizza|burger/i };
+var OPG_FORETRUK = { kina: /forårsrul|kung pao|chow mein|appelsinkylling|sesam/i, dessert: /trifli|cheesecake|mousse|fromage|crumble|is/i,  kod: /bøf|hakkebøf|frikadelle|flæskesteg|kotelet|schnitzel|karbonade/i, fisk: /laks|rejer|torsk|fiskefrikadeller|rødspætte/i, ovn: /lasagne|gratin|tærte|i fad/i, salat: /salat/i, supper: /suppe/i, vegetar: /salat|falafel|hummus|grønt/i, billig: /frikadeller|boller|pasta|grød/i, dansk: /flæskesteg|frikadeller|stegt flæsk|æbleskiver/i, morgen: /pandekager|vafler|æg/i, born: /pizza|burger/i };
 var OPG_FOTO = {}, OPG_ANTAL = {};
 function opgBeregn() {
   OPG_FOTO = {}; OPG_ANTAL = {}; var brugt = {};
