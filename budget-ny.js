@@ -65,7 +65,7 @@
     var top = f.getBoundingClientRect().top + window.scrollY, bund = window.innerHeight;
     var n = document.getElementById('nav'); // på telefonen ligger appens egen menu nederst
     if (n) { var r = n.getBoundingClientRect(); if (r.height && r.top > window.innerHeight / 2) bund = r.top }
-    f.style.height = Math.max(420, bund - top - 10) + 'px';
+    f.style.height = Math.max(420, bund - top) + 'px';
   }
   SIDER.budget = function () { setTimeout(hoejde, 0); return '<iframe id="rdframe" src="budget.html" title="Budget"></iframe>' };
   SIDER.budget._fold = true;
