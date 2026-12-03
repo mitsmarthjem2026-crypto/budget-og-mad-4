@@ -20,11 +20,11 @@ button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:10px}
 .app{max-width:520px;margin:0 auto;padding:0 18px 130px;min-height:100vh}
 html{scroll-snap-type:y proximity;scroll-padding-top:var(--hh,96px);scroll-padding-bottom:100px}
-.top{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -18px 6px;padding:12px 18px 8px;}
+.top{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -18px 6px;padding:12px 18px 8px;box-shadow:0 10px 10px -2px var(--bg)}
 .ymon summary::-webkit-details-marker{display:none}
 .hero,h2,.card,.goal,.pills,.tip,.data,.day,.jump,.card>.row{scroll-snap-align:start;scroll-margin-top:var(--hh,96px);scroll-margin-bottom:100px}
 .top::after{content:'';position:absolute;left:0;right:0;top:100%;height:22px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
-.nav::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:40px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.nav{box-shadow:0 -8px 16px var(--bg)}
 .savechip{white-space:nowrap;height:34px;padding:0 12px;border-radius:17px;background:var(--card);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mute);margin-left:4px}
 .savechip i{width:8px;height:8px;border-radius:50%;background:var(--good)}.savechip.busy i{background:var(--warn)}.savechip.bad i{background:var(--red)}
 .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:700 11px/18px Inter;padding:0 5px}.badge[hidden]{display:none}
@@ -124,8 +124,8 @@ button.row:hover{background:var(--card)}
 .nav button.on{color:var(--ink)}
 .nav button.on svg{color:var(--rose)}
 .fab{width:58px;height:58px;border-radius:20px;background:var(--rose);color:#1a0f1f;display:grid;place-items:center;margin:-22px auto 0;box-shadow:0 10px 30px rgba(255,143,163,.35)}
-.fab svg{width:28px;height:28px}
-.sheet{position:fixed;inset:0;background:rgba(10,4,12,.6);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.fab{position:relative;z-index:3}.fab svg{width:28px;height:28px}
+.sheet{position:fixed;inset:0;background:rgba(10,4,12,.92);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .sheet.open{display:flex}
 .panel{background:var(--card);width:100%;max-width:520px;border-radius:28px 28px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto;animation:up .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -218,6 +218,7 @@ button.row:hover{background:var(--card)}
 .note button{color:var(--rose);font-size:13px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .qlist{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.qrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:16px;border-radius:16px;border:0;background:var(--card2,rgba(255,255,255,.08));color:inherit;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.qrow span{flex:1}.qrow small{font-size:12px;opacity:.7;font-weight:600}.qrow b{opacity:.5}.qrow.add{background:transparent;border:2px dashed currentColor;opacity:.85}.qwho{margin:12px 0 4px}.qwho b{display:block;margin-bottom:6px}.qwho small{font-weight:500;opacity:.7}.qwho .chips{display:flex;flex-wrap:wrap;gap:6px}.qwho .chip{padding:10px 14px;border-radius:999px;border:0;background:var(--card2,rgba(255,255,255,.1));color:inherit;font:inherit;font-weight:700}.qwho .chip.on{background:var(--good);color:#06291a}
+.ptb{position:sticky;top:-14px;z-index:2;margin:0 0 8px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -250,7 +251,7 @@ button.row:hover{background:var(--card)}
    <input type="file" id="bankf" accept=".csv,.txt,text/csv" hidden>
    <input type="file" id="bakf" accept=".json,application/json" hidden>
   </section>
-  <p class="note" style="margin-bottom:4px">Budget og Mad · version 28</p>
+  <p class="note" style="margin-bottom:4px">Budget og Mad · version 31</p>
   </div>
 
 <nav class="nav"><div>
@@ -522,7 +523,7 @@ function fraIndkob(){if(!BRO)return;S.ud=S.ud||[];let n=0;
  if(n)saveLocal()}
 function render(){
  fraIndkob();runInc();
- $('ttl').textContent=TT[view];$('back').classList.toggle('show',view!=='home');
+ $('ttl').textContent=TT[view];$('back').classList.toggle('show',view!=='home'||(window.parent!==window&&typeof window.parent.gaaTil==='function'));
  $('mlab').textContent=view==='year'?'År '+cur.getFullYear():cur.toLocaleDateString('da-DK',{month:'long',year:'numeric'});
  $('view').innerHTML={trash:trashv,bon:bonv,home,tx:txv,bud:budv,goal:goalv,year:yearv,sam:samv}[view]();
  document.querySelectorAll('.nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
@@ -588,7 +589,11 @@ $('panel').addEventListener('click',e=>{
 });
 const close=()=>{beforeClose=null;$('sheet').classList.remove('open')};
 let beforeClose=null;
-$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'){if(beforeClose){const f=beforeClose;beforeClose=null;f()}else close()}});
+const sheetBack=()=>{if(beforeClose){const f=beforeClose;beforeClose=null;f()}else close()};
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')sheetBack()});
+/* Ejeren 3.12.2026: Tilbage-knap øverst på alle sider. Har en side ikke sin egen, sættes en ind. */
+new MutationObserver(()=>{const p=$('panel');if(!$('sheet').classList.contains('open')||p.querySelector('.wb,.ptb'))return;const b=document.createElement('button');b.className='sm wb ptb';b.type='button';b.innerHTML='‹ Tilbage';b.onclick=e=>{e.stopPropagation();sheetBack()};const g=p.querySelector('.grip');g?g.after(b):p.prepend(b)}).observe($('panel'),{childList:true});
+new MutationObserver(()=>{const p=$('panel');if($('sheet').classList.contains('open')&&!p.querySelector('.wb,.ptb')){const b=document.createElement('button');b.className='sm wb ptb';b.type='button';b.innerHTML='‹ Tilbage';b.onclick=e=>{e.stopPropagation();sheetBack()};const g=p.querySelector('.grip');g?g.after(b):p.prepend(b)}}).observe($('sheet'),{attributes:true,attributeFilter:['class']});
 document.addEventListener('keydown',e=>{if(!$('sheet').classList.contains('open')||!$('disp')||['INPUT','SELECT'].includes(e.target.tagName))return;
  if(e.key==='Escape')close();else{const m={Backspace:'⌫','.':',',',':',',Enter:null};const k=e.key in m?m[e.key]:/^\d$/.test(e.key)?e.key:undefined;
  if(k===null)$('ok').click();else if(k){const b=document.querySelector(`[data-k="${k}"]`);b&&b.click()}}});
@@ -651,6 +656,7 @@ document.addEventListener('click',e=>{
  else if(b.id==='undoB')undo();
  else if(b.id==='redoB')redo();
  else if(b.dataset.addcat){openAdd();F.cat=b.dataset.addcat;F.auto=false;drawSheet()}
+ else if(b.id==='back'&&view==='home'&&window.parent!==window&&typeof window.parent.gaaTil==='function'){window.parent.gaaTil('forside')}
  else if(b.id==='back'){view='home';q='';render();scrollTo({top:0,behavior:'smooth'})}
  else if(b.dataset.jump){const t=$(b.dataset.jump);t&&t.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(b.dataset.go2==='house')houseSheet();

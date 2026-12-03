@@ -210,7 +210,7 @@ async function styringGemAdgang(kode) {
   st.textContent = 'body.beskyt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
     'body.beskyt input,body.beskyt textarea,body.beskyt [contenteditable]{-webkit-user-select:text;user-select:text}' +
     'body.beskyt img{-webkit-user-drag:none}' +
-    '#beskytmaerke{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.05}';
+    '#beskytmaerke{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.05}';
   document.head.appendChild(st);
   function stop(e) { var t = e.target; if (document.body.classList.contains('beskyt') && !(t && t.closest && t.closest('input,textarea,[contenteditable]'))) e.preventDefault() }
   ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (n) { document.addEventListener(n, stop) });

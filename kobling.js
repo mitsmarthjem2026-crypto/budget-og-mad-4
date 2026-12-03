@@ -248,7 +248,10 @@ enkeltBudget = function () {
 // ---------- Faner mellem de 4 dele + flotte toppe (version 6) ----------
 var DELE4 = [['budget', '💰', 'Budget', '#0f766e'], ['opskrifter', '📖', 'Opskrifter', '#c2410c'], ['madplan', '📅', 'Madplan', '#6d28d9'], ['indkob', '🛒', 'Indkøb', '#15803d']];
 banner = function (p) {
-  // Ejeren 2.12.2026: de 4 knapper øverst skal ikke vises inde i delene. Tilbage til forsiden med Hjem nederst.
+  // Ejeren 2.12.2026: de 4 knapper øverst skal ikke vises inde i delene.
+  // Ejeren 3.12.2026: Tilbage-knap på alle sider i de 4 dele.
+  if (p === 'budget' || p === 'forside') return '';
+  if (true) return '<button class="tilbagek" onclick="gaaTil(\'forside\')" aria-label="Tilbage til forsiden">‹ Tilbage</button>';
   return '';
   if (!DELE4.some(function (d) { return d[0] === p })) return '';
   return '<div class="faner" role="tablist">' + DELE4.filter(function (d) { return styringMaaIk(d[0]) }).map(function (d) { return `<button role="tab" aria-selected="${d[0] === p}" class="${d[0] === p ? 'on' : ''}" style="--f:${d[3]}" onclick="gaaTil('${d[0]}')"><span>${d[1]}</span>${d[2]}</button>` }).join('') + '</div>';
@@ -318,7 +321,7 @@ function opFav(oid) { var o = D.opskrifter.find(function (x) { return x.id === o
 function opFavSaet() { var f = (D.indstil && D.indstil.fav) || []; D.opskrifter.forEach(function (o) { if (f.indexOf(o.id) >= 0) Object.defineProperty(o, 'fav', { value: true, configurable: true, enumerable: false }); else if (o.fav) delete o.fav }) }
 (function () {
   var st = document.createElement('style');
-  st.textContent = '#toast{min-width:min(340px,88vw)}.faner{display:flex;gap:6px;margin:0 auto 12px;max-width:640px}.faner button{flex:1;min-width:0;border:0;border-radius:16px;background:var(--card);color:var(--txt);font:inherit;font-size:13px;font-weight:800;padding:8px 2px;min-height:58px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.07)}.faner button span{display:block;font-size:22px;line-height:1.2}.faner .on{background:var(--f);color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.22)}.hero4{border-radius:26px;padding:20px 18px;margin:0 auto 14px;color:#fff;background-size:cover;background-position:center;box-shadow:0 12px 28px rgba(0,0,0,.2)}.h4t{font-size:28px;font-weight:900;line-height:1.1}.h4u{font-size:16px;margin-top:6px;font-weight:600}.h4n{display:flex;gap:8px;margin-top:14px}.h4n button{flex:none;min-width:50px;min-height:48px;border:0;border-radius:16px;background:rgba(255,255,255,.24);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}.h4n button:nth-child(2){flex:1}.h4b{height:14px;border-radius:8px;background:rgba(255,255,255,.3);overflow:hidden;margin-top:12px}.h4b i{display:block;height:100%;background:#fff;border-radius:8px}.hero4 .ikf{margin:14px 0 0}.mpd{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:20px;padding:8px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.07)}.mpd.idag{outline:3px solid #6d28d9}.mpf{flex:none;width:78px;height:78px;border:0;border-radius:15px;background:var(--felt) center/cover;font-size:30px;color:#6d28d9;font-weight:800;cursor:pointer}.mpt{flex:1;min-width:0;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:6px 0;cursor:pointer;min-height:60px}.mpt small{display:block;color:var(--muted);font-size:14px}.mpt small::first-letter{text-transform:uppercase}.mpt b{font-size:17px;line-height:1.2;overflow-wrap:anywhere}.mpx{flex:none;width:44px;min-height:48px;border:0;background:none;font-size:20px;cursor:pointer}.mpm{flex:none;width:50px;height:50px;border-radius:12px;background:var(--felt) center/cover}#ikfors{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#ikfors:empty{display:none}#ikfors .chip{min-height:44px}.ik2{display:flex;gap:8px;margin-bottom:12px}.ik2 .l{flex:1;min-height:50px;font-size:16px;margin:0}.opfav{position:absolute;right:8px;top:8px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.92);font-size:24px;line-height:1;color:#b45309;cursor:pointer}.opkw{position:relative;display:flex}.opkw .opk{flex:1;min-width:0}';
+  st.textContent = '.tilbagek{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:0 22px 0 16px;margin:0 0 12px;border:0;border-radius:26px;background:#1f2937;color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.25)}#toast{min-width:min(340px,88vw)}.faner{display:flex;gap:6px;margin:0 auto 12px;max-width:640px}.faner button{flex:1;min-width:0;border:0;border-radius:16px;background:var(--card);color:var(--txt);font:inherit;font-size:13px;font-weight:800;padding:8px 2px;min-height:58px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.07)}.faner button span{display:block;font-size:22px;line-height:1.2}.faner .on{background:var(--f);color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.22)}.hero4{border-radius:26px;padding:20px 18px;margin:0 auto 14px;color:#fff;background-size:cover;background-position:center;box-shadow:0 12px 28px rgba(0,0,0,.2)}.h4t{font-size:28px;font-weight:900;line-height:1.1}.h4u{font-size:16px;margin-top:6px;font-weight:600}.h4n{display:flex;gap:8px;margin-top:14px}.h4n button{flex:none;min-width:50px;min-height:48px;border:0;border-radius:16px;background:rgba(255,255,255,.24);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}.h4n button:nth-child(2){flex:1}.h4b{height:14px;border-radius:8px;background:rgba(255,255,255,.3);overflow:hidden;margin-top:12px}.h4b i{display:block;height:100%;background:#fff;border-radius:8px}.hero4 .ikf{margin:14px 0 0}.mpd{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:20px;padding:8px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.07)}.mpd.idag{outline:3px solid #6d28d9}.mpf{flex:none;width:78px;height:78px;border:0;border-radius:15px;background:var(--felt) center/cover;font-size:30px;color:#6d28d9;font-weight:800;cursor:pointer}.mpt{flex:1;min-width:0;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:6px 0;cursor:pointer;min-height:60px}.mpt small{display:block;color:var(--muted);font-size:14px}.mpt small::first-letter{text-transform:uppercase}.mpt b{font-size:17px;line-height:1.2;overflow-wrap:anywhere}.mpx{flex:none;width:44px;min-height:48px;border:0;background:none;font-size:20px;cursor:pointer}.mpm{flex:none;width:50px;height:50px;border-radius:12px;background:var(--felt) center/cover}#ikfors{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#ikfors:empty{display:none}#ikfors .chip{min-height:44px}.ik2{display:flex;gap:8px;margin-bottom:12px}.ik2 .l{flex:1;min-height:50px;font-size:16px;margin:0}.opfav{position:absolute;right:8px;top:8px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.92);font-size:24px;line-height:1;color:#b45309;cursor:pointer}.opkw{position:relative;display:flex}.opkw .opk{flex:1;min-width:0}';
   document.head.appendChild(st);
 })();
 (function () {
@@ -328,4 +331,22 @@ function opFavSaet() { var f = (D.indstil && D.indstil.fav) || []; D.opskrifter.
   SIDER.indkob = enkeltIndkob;
   SIDER.opskrifter = enkelteOpskrifter;
   if (side !== 'forside') vis();
+})();
+
+// Ejeren 3.12.2026: Tilbage-knap øverst i alle vinduer, der åbner i appen.
+(function () {
+  function saet() {
+    var d = document.getElementById('dlg'), ind = document.getElementById('dlgin');
+    if (!d || !ind || !d.open || ind.querySelector('.dlgtilbage')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tilbagek dlgtilbage'; b.textContent = '‹ Tilbage';
+    b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); d.close() };
+    ind.prepend(b);
+  }
+  function start() {
+    var d = document.getElementById('dlg'), ind = document.getElementById('dlgin'); if (!d || !ind) return;
+    new MutationObserver(saet).observe(ind, { childList: true });
+    new MutationObserver(saet).observe(d, { attributes: true, attributeFilter: ['open'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  var st = document.createElement('style'); st.textContent = '.dlgtilbage{position:sticky;top:0;z-index:5;margin:0 0 10px}'; document.head.appendChild(st);
 })();
