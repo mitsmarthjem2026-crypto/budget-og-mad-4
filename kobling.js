@@ -543,7 +543,7 @@ function opStart() {
   var d = f[0], resten = f.slice(1);
   var tid = function (o) { return o.tid ? '⏱️ ' + o.tid + ' min' : '' };
   return `<button class="dagret" onclick="visOpskrift('${d.id}')" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78)),url('${esc(d.foto)}')"><span class="dagmaerke">✨ Dagens ret</span><span class="dagnavn">${esc(d.navn)}</span><span class="dagtid">${tid(d)} · Tryk og se opskriften ›</span></button>
-  <div class="flotte"><div class="flottet">😋 Lækre retter at prøve</div><div class="flotteg">${resten.map(function (o) { return `<button class="flk" onclick="visOpskrift('${o.id}')" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.75)),url('${esc(o.foto)}')"><span>${esc(o.navn)}</span></button>` }).join('')}</div></div>
+  <div class="flotte"><div class="flottet">😋 Lækre retter at prøve</div><div class="flotteg">${resten.map(function (o) { return `<button class="flk" onclick="visOpskrift('${o.id}')"><span class="flb" style="background-image:url('${esc(o.foto)}')"></span><span class="fln">${esc(o.navn)}</span>${o.tid ? `<span class="flt">⏱️ ${o.tid} min</span>` : ''}</button>` }).join('')}</div></div>
   <div class="flottet" style="margin-top:6px">📖 Alle opskrifter</div>`;
 }
 (function () {
@@ -568,9 +568,11 @@ function opStart() {
     '.dagmaerke{background:#fff;color:#c2410c;font-weight:800;font-size:14px;border-radius:999px;padding:5px 12px;margin-bottom:auto}' +
     '.dagnavn{font-size:26px;font-weight:800;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.5)}.dagtid{font-size:15px;font-weight:600;opacity:.95;margin-top:4px}' +
     '.flottet{font-size:19px;font-weight:800;margin:0 0 10px}.flotte{margin-bottom:14px}' +
-    '.flotteg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
-    '.flk{aspect-ratio:1/1;border:0;border-radius:16px;background:#333 center/cover;display:flex;align-items:flex-end;padding:8px;color:#fff;text-align:left;font:inherit;font-size:13px;font-weight:800;line-height:1.15;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}' +
-    '.flk span{text-shadow:0 1px 4px rgba(0,0,0,.7);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
+    '.flotteg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}' +
+    '.flk{border:0;border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;color:var(--txt);text-align:left;font:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.1)}' +
+    '.flb{display:block;width:100%;aspect-ratio:4/3;background:#ddd center/cover}' +
+    '.fln{display:block;padding:8px 10px 2px;font-size:16px;font-weight:800;line-height:1.2}' +
+    '.flt{display:block;padding:0 10px 10px;font-size:13px;color:var(--muted)}' +
     '#opres>p.muted{display:none}';
   document.head.appendChild(st);
 })();
