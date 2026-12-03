@@ -4132,6 +4132,11 @@ STD_OPSKRIFTER.push(...[
 
 ]);
 Object.assign(CA_PRIS,{});
+// Version 77
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,
@@ -4486,4 +4491,47 @@ Object.assign(CA_PRIS,{});
   var nogler = Object.keys(grupper), valgt = [], i = 0;
   while (valgt.length < plads && nogler.some(function (k) { return grupper[k].length })) { var k = nogler[i++ % nogler.length]; if (grupper[k].length) valgt.push(grupper[k].shift()) }
   valgt.forEach(function (o) { if (typeof CA_PRIS === 'object') CA_PRIS[o.id] = o._pris; delete o._pris; delete o._t; delete o._s; STD_OPSKRIFTER.push(o) });
+})();
+
+// ===== Lignende billeder (version 77) =====
+// Ejeren 3.12.2026: »Find de billeder der mangler under opskrifter«. Retter uden eget billede får et billede af samme slags ret
+// (fx alle triflier et trifli-billede). De markeres i FOTO_LIGNENDE, så appen skriver »Billedet viser en lignende ret«.
+var FOTO_LIGNENDE = {};
+(function () {
+  if (typeof STD_OPSKRIFTER === 'undefined') return;
+  var sti = {}; STD_OPSKRIFTER.forEach(function (o) { if (o.foto) sti[o.foto.split('/').pop().replace(/\.jpg$/, '')] = o.foto });
+  var R = [
+    [/trifli/i, 'trifli'], [/muffins/i, 'b-muffins'], [/^småkager|cookies/i, 'b-cookies'], [/crêpes|pandekage/i, 'pandekager'], [/crumble/i, 'aeblecrumble'],
+    [/mousse/i, 'chokomousse'], [/fromage/i, 'k-citronfromage'], [/crème brûlée/i, 'k-creme-brulee'], [/frugtsalat/i, 'frugtsalat'], [/brownie/i, 'b-brownies'],
+    [/kanelsnegle|kanelbullar/i, 'b-kanelsnegle'], [/gulerodskage/i, 'b-gulerodskage'], [/scones/i, 'b-scones'], [/drømmekage/i, 'k-droemmekage'], [/vaniljekranse/i, 'vaniljekranse'], [/honningkage/i, 'honningkager'],
+    [/hvedeboller|morgenboller|grove boller/i, 'b-boller'], [/rugbrød \(|hjemmebagt rugbrød/i, 'k-rugbroed'],
+    [/ramen/i, 'ramen'], [/laksa/i, 'laksa'], [/\bpho\b/i, 'phoboi'], [/nudelsuppe|wonton/i, 'nudelsuppe'],
+    [/linse.*suppe|harira|mercimek/i, 'linsesuppe'], [/tomatsuppe|gazpacho/i, 'tomatsuppe'], [/kartoffel.*suppe/i, 'd-kartoffelsuppe'], [/ærtesuppe/i, 'aertesuppe'],
+    [/svampesuppe/i, 'svampesuppe'], [/broccolisuppe/i, 'broccolisuppe'], [/gulerodssuppe/i, 's-gulerodssuppe'], [/gullaschsuppe/i, 'k-gulashsuppe'],
+    [/^billig suppe|minestrone|grøntsagssuppe|bønnesuppe|hvidkålssuppe|pasta e fagioli/i, 's-minestrone'],
+    [/^tofu i (soja|sød|teriyaki|østers|peanut)/i, 'w-tofu'], [/^rejer i (soja|sød|teriyaki|østers|peanut)/i, 'w-rejer'], [/^oksekød i (soja|sød|teriyaki|østers|peanut)/i, 'w-broccolibeef'],
+    [/^svinekød i (soja|sød|teriyaki|østers|peanut)/i, 'w-ingefaersvin'], [/^(kylling|kalkun) i teriyaki/i, 'w-teriyaki'], [/^(kylling|kalkun) i (soja|sød|østers|peanut)/i, 'w-cashew'],
+    [/^(torsk|sej|rejer) i .*karry/i, 'fisk-karry'], [/^æg i .*karry/i, 'aeg-curry'], [/^kikærter i .*karry|chana/i, 's-chana'], [/^røde linser i .*karry|dal\b|dhal/i, 'dhal'], [/ i (gul|rød|grøn) karry| i tomatkarry/i, 'kyllingkarry'],
+    [/butter chicken|murgh makhani|tikka masala/i, 'u-butterchicken'], [/kung pao/i, 'w-kungpao'], [/sursød/i, 'w-sursoed'], [/mapo/i, 'w-mapo'], [/chow mein/i, 'chowmein'], [/pad thai/i, 'padthai'],
+    [/^tærte|quiche/i, 'taerte'], [/^omelet/i, 'omelet'], [/^æggekage/i, 'std-aeggekage'], [/shakshuka/i, 'shakshuka'],
+    [/^gratin med (laks|sej|torsk)|fiskegratin/i, 'fiskegratin'], [/^gratin med .*pasta$/i, 'k-ovnbagt-pastaret-med-hakket-oksekoed'],
+    [/risotto.*(svamp|champignon)/i, 'k-risotto-med-svampe-og-parmesan'], [/risotto.*bacon/i, 'k-baconrisotto'], [/risotto/i, 'k-risotto-klassisk'],
+    [/^wraps med (kylling|kalkun)/i, 'k-wraps-med-spicy-kylling'], [/^wraps/i, 'wraps'], [/fajitas/i, 'u-fajitas'], [/burrito/i, 'u-burrito'], [/quesadilla/i, 'quesadilla'], [/tacos/i, 'tacos'],
+    [/^pastasalat med tun/i, 'tunpastasalat'], [/^pastasalat.*(pesto|feta|halloumi)/i, 'mozzpastasalat'], [/^pastasalat/i, 'fetapastasalat'],
+    [/^pasta med tun/i, 'tunpasta'], [/^pasta med rejer/i, 'rejepasta'], [/^pasta med bacon/i, 'pasta-bacon-fløde'], [/^pasta med kylling/i, 'kyllingpasta'], [/^pasta med hakket/i, 'spaghetti'],
+    [/^pasta med champignon/i, 'svampepasta'], [/^pasta med .*pesto/i, 'pesto'], [/^pasta med feta/i, 'fetapasta'],
+    [/^(ovnfad med|ovnbagt) (laks|torsk|sej)/i, 'laks-ovn'], [/^(ovnfad med pølser|pølser i ovn)/i, 'ovnpoelser'], [/^(ovnfad med (kylling|kalkun)|(kylling|kyllingelår|kalkun) i ovn)/i, 'k-grillet-kyllingebryst'],
+    [/^(ovnfad med|(halloumi|kikærter) i ovn)/i, 'f-ovnkartofler'],
+    [/^bowl med .* og (ris|nudler),/i, 'u-poke'], [/^bowl med .* og (bulgur|couscous),/i, 's-tabbouleh'],
+    [/^(salat|let) .*\b(tun)\b/i, 'tunsalat'], [/^(salat|let|forretssalat) .*rejer/i, 'k-salat-med-rejer-og-avocado'], [/^(salat|let) .*(kylling|kalkun).*(salat|bulgur|quinoa|pasta|ris)/i, 'k-asiatisk-salat-med-foraarsloeg'],
+    [/^salat .*(bulgur|quinoa)/i, 's-tabbouleh'], [/rødbeder og feta|linsesalat/i, 's-linsesalat'], [/på blomkålsris/i, 'w-groentris'],
+    [/^billig tomatgryde med (bønner|kikærter|røde linser)/i, 'chili'], [/^billig tomatgryde med hakket/i, 'b2-chili-con-carne-billig'], [/på panden med stegte kartofler/i, 'biksemad'],
+    [/chili con carne|chili sin carne|bønnechili/i, 'chilicon'], [/falafel/i, 'falafel'], [/hummus/i, 's-hummus'], [/ratatouille/i, 's-ratatouille'], [/kebab|gyros|shawarma|souvlaki/i, 'u-kebab'],
+    [/frikadeller/i, 'frikadeller'], [/lasagne/i, 'lasagne'], [/pizza/i, 'pizza'], [/burger/i, 'burger'], [/stegte ris|nasi goreng|yangzhou/i, 'stegtris'], [/gullasch/i, 'd-gullasch'],
+    [/stegt flæsk/i, 'std-stegt-flaesk'], [/andesteg|helstegt and/i, 'k-andesteg'], [/rødkål/i, 'k-roedkaal'], [/brunede kartofler/i, 'k-brunede-kartofler']
+  ];
+  STD_OPSKRIFTER.forEach(function (o) {
+    if (o.foto) return;
+    for (var i = 0; i < R.length; i++) if (R[i][0].test(o.navn) && sti[R[i][1]]) { o.foto = sti[R[i][1]]; FOTO_LIGNENDE[o.id] = 1; return }
+  });
 })();

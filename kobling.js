@@ -154,7 +154,7 @@ visOpskrift = function (oid, port) {
   var p = Math.max(1, Math.min(50, port || (opNu.p || o.portioner || 4))); opNu.p = p; visPort = p;
   var dage = []; for (var i = 0; i < 7; i++) { var d = new Date(); d.setDate(d.getDate() + i); dage.push(d) }
   var ing = opIng(o), antal = ing.filter(function (x, i) { return !opNu.fra[i] }).length, kilde = typeof FOTO_KILDE === 'object' && FOTO_KILDE[o.foto];
-  dlgin.innerHTML = `${o.foto ? `<div class="dfoto" style="background-image:url('${esc(o.foto)}')"></div>` : ''}<label class="l" style="display:inline-block;margin:8px 0 0;cursor:pointer;font-size:15px">📷 ${o.foto ? 'Brug mit eget billede' : 'Tag et billede af retten'}<input type="file" accept="image/*" hidden onchange="retFoto('${oid}',this)"></label><h2>${esc(o.navn)}</h2>
+  dlgin.innerHTML = `${o.foto ? `<div class="dfoto" style="background-image:url('${esc(o.foto)}')"></div>${typeof FOTO_LIGNENDE === 'object' && FOTO_LIGNENDE[o.id] && o.foto.indexOf('fotos/') === 0 ? '<p class="muted" style="font-size:13px;margin:4px 0 0">Billedet viser en lignende ret.</p>' : ''}` : ''}<label class="l" style="display:inline-block;margin:8px 0 0;cursor:pointer;font-size:15px">📷 ${o.foto ? 'Brug mit eget billede' : 'Tag et billede af retten'}<input type="file" accept="image/*" hidden onchange="retFoto('${oid}',this)"></label><h2>${esc(o.navn)}</h2>
   <p class="muted" style="margin:0 0 12px">${o.tid ? '⏱️ ' + o.tid + ' min' : ''}</p>
   ${!o.portioner ? '<p class="muted" style="margin:0 0 6px">Mængderne er til hele opskriften.</p>' : `<div class="opp"><button class="l" aria-label="Færre personer" onclick="visOpskrift('${oid}',${Math.max(1, p - 1)})">−</button><b>${p} ${p === 1 ? 'person' : 'personer'}</b><button class="l" aria-label="Flere personer" onclick="visOpskrift('${oid}',${p + 1})">+</button></div>`}
   <h3>Du skal bruge</h3>${styringMaaIk('indkob') ? '<p class="muted" style="margin:0 0 4px">Fjern fluebenet ved det, du har.</p>' : ''}
@@ -550,7 +550,7 @@ function opStart() {
   var gl = opListe;
   opListe = function () {
     var l = gl();
-    if (!opVis.q.trim() && !opVis.kat) l = l.slice().sort(function (a, b) { var x = a.foto in FOTO_RANG ? FOTO_RANG[a.foto] : (a.foto ? 500 : 9999), y = b.foto in FOTO_RANG ? FOTO_RANG[b.foto] : (b.foto ? 500 : 9999); return x - y });
+    if (!opVis.q.trim() && !opVis.kat) l = l.slice().sort(function (a, b) { var LG = typeof FOTO_LIGNENDE === 'object' ? FOTO_LIGNENDE : {}, x = (a.foto in FOTO_RANG ? FOTO_RANG[a.foto] : (a.foto ? 500 : 9999)) + (LG[a.id] ? 1000 : 0), y = (b.foto in FOTO_RANG ? FOTO_RANG[b.foto] : (b.foto ? 500 : 9999)) + (LG[b.id] ? 1000 : 0); return x - y });
     return l;
   };
   var gt = opTegn;
