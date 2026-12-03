@@ -1,4 +1,4 @@
 {
- "version": 31,
- "nyt": "Tilbage-knap øverst på alle sider og i alle vinduer. I Budget er baggrunden nu helt mørk, når et vindue åbner, så man ikke ser noget bag det. Plus-knappen er tydelig igen."
+ "version": 32,
+ "nyt": "Ingen knapper, man skal skubbe til siden. I Indkøb åbner pilen »Vis alle slags mad og ting« en liste med alle varer delt i grupper (mejeri, brød, frugt, grønt, kød og fisk m.m.). I Opskrifter åbner »Vis alle slags mad« alle typer retter."
 }

@@ -57,7 +57,7 @@ function enkeltIndkob() {
   var li = function (x) { return `<li class="ikr ${x.kobt ? 'ikk' : ''}"><button class="ikt" role="checkbox" aria-checked="${!!x.kobt}" aria-label="${esc(x.navn)}" onclick="ikFlueben('${x.id}')"><span class="ikb">${x.kobt ? '✓' : ''}</span>${ikNavn(x)}</button><button class="iks" aria-label="Slet ${esc(x.navn)}" onclick="sletVare('${x.id}')">🗑️</button></li>` };
   var i_alt = D.indkob.length, pct = i_alt ? kobte.length / i_alt * 100 : 0;
   return `<div class="ebw">${hero('indkob', i_alt ? (mangler.length ? mangler.length + (mangler.length === 1 ? ' vare mangler' : ' varer mangler') : 'Alt er købt 🎉') : 'Indkøbsliste', i_alt ? kobte.length + ' af ' + i_alt + ' er købt' : 'Skriv det første, du mangler', (i_alt ? `<div class="h4b"><i style="width:${pct}%"></i></div>` : '') + `<form class="ikf" onsubmit="ikTilfoj();return false"><input id="iknavn" aria-label="Vare" autocomplete="off" enterkeyhint="done" placeholder="Fx 1 l mælk" oninput="ikForslag()"><button class="b" type="submit">Tilføj</button></form>`)}<div id="ikfors"></div>
-  <div class="card"><b>Tryk for at sætte på listen</b><div class="chips" style="margin-top:8px">${HURTIGVARER.filter(function (v) { return !mangler.some(function (x) { return sammeNavn(x.navn, v) }) }).map(function (v) { return `<button class="chip" data-v="${esc(v)}" onclick="hurtigVare(this.dataset.v)">+ ${esc(v)}</button>` }).join('')}</div></div>
+  ${hurtigKort(mangler)}
   ${styringMaaIk('madplan') ? '<button class="l ikmp" onclick="ikFraMadplan()">📅 Hent varer fra madplanen</button>' : ''}
   <div class="card"><div class="ebt"><b>🛒 Mangler</b><b>${mangler.length}</b></div>${mangler.length ? `<ul class="ikl">${mangler.map(li).join('')}</ul>` : '<p class="muted" style="margin:10px 0 4px">Listen er tom. Skriv en vare ovenfor.</p>'}</div>
   ${kobte.length ? `<div class="card"><div class="ebt"><b>✅ Købt</b><b>${kobte.length}</b></div><ul class="ikl">${kobte.map(li).join('')}</ul>
@@ -143,7 +143,7 @@ function enkelteOpskrifter() {
   var chip = function (k, t) { return '<button class="chip ' + (opVis.kat === k ? 'on' : '') + '" onclick="opValg(\'' + esc(k).replace(/'/g, '') + '\')">' + esc(t) + '</button>' };
   opFavSaet();
   return `${hero('opskrifter', 'Hvad skal vi spise?', D.opskrifter.length + ' opskrifter', '')}<div class="ikf"><input id="opsoeg" type="search" aria-label="Søg" placeholder="🔎 Søg ret eller vare" value="${esc(opVis.q)}" oninput="opVis.q=this.value;opVis.n=30;opTegn()"></div>
-  <div class="chips opc">${chip('#jul', '🎄 Jul')}${chip('#billig', '💰 Billig')}${chip('#let', '🥗 Slankemad')}${chip('#udensukker', '🚫 Uden sukker')}${chip('#fav', '⭐ Gemte')}${chip('#dansk', '🇩🇰 Dansk')}${chip('#hurtig', '⏱️ Hurtig')}${chip('#mine', '✏️ Mine')}${kats.map(function (k) { return `<button class="chip ${opVis.kat === k ? 'on' : ''}" data-kat="${esc(k)}" onclick="opValg(this.dataset.kat)">${esc(k)}</button>` }).join('')}</div>
+  <div class="chips opc">${chip('#jul', '🎄 Jul')}${chip('#billig', '💰 Billig')}${chip('#let', '🥗 Slankemad')}${chip('#udensukker', '🚫 Uden sukker')}${chip('#fav', '⭐ Gemte')}${chip('#dansk', '🇩🇰 Dansk')}${chip('#hurtig', '⏱️ Hurtig')}${chip('#mine', '✏️ Mine')}</div><button class="hvpil" style="margin:4px 0 10px" onclick="window._opAaben=!window._opAaben;vis()">${window._opAaben ? '▲ Skjul slags mad' : '▼ Vis alle slags mad'}</button><div class="chips opc">${(window._opAaben || (opVis.kat && opVis.kat.charAt(0) !== '#') ? kats.filter(function (k) { return window._opAaben || opVis.kat === k }) : []).map(function (k) { return `<button class="chip ${opVis.kat === k ? 'on' : ''}" data-kat="${esc(k)}" onclick="opValg(this.dataset.kat)">${esc(k)}</button>` }).join('')}</div>
   <div id="opres">${opKort()}</div><button class="l ikmp" style="margin-top:14px" onclick="redigerOpskrift()">+ Skriv min egen opskrift</button>`;
 }
 var opNu = null;
@@ -350,3 +350,27 @@ function opFavSaet() { var f = (D.indstil && D.indstil.fav) || []; D.opskrifter.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   var st = document.createElement('style'); st.textContent = '.dlgtilbage{position:sticky;top:0;z-index:5;margin:0 0 10px}'; document.head.appendChild(st);
 })();
+
+// Ejeren 3.12.2026: ingen side-scroll – en lille pil åbner alle slags mad, delt i grupper.
+var VAREGRUPPER = [
+  ['🥛 Mejeri og æg', ['Mælk', 'Letmælk', 'Yoghurt', 'Skyr', 'Smør', 'Ost', 'Revet ost', 'Fløde', 'Creme fraiche', 'Æg']],
+  ['🍞 Brød', ['Brød', 'Rugbrød', 'Boller', 'Toastbrød', 'Knækbrød', 'Tortillas']],
+  ['🍎 Frugt', ['Bananer', 'Æbler', 'Pærer', 'Appelsiner', 'Vindruer', 'Citroner', 'Bær']],
+  ['🥕 Grønt', ['Kartofler', 'Løg', 'Gulerødder', 'Agurk', 'Tomater', 'Salat', 'Peberfrugt', 'Broccoli', 'Hvidløg', 'Avocado']],
+  ['🥩 Kød og fisk', ['Hakket kød', 'Kylling', 'Pålæg', 'Leverpostej', 'Bacon', 'Pølser', 'Laks', 'Torsk', 'Rejer', 'Tun på dåse']],
+  ['🍝 Kolonial', ['Pasta', 'Ris', 'Havregryn', 'Mel', 'Sukker', 'Olie', 'Hakkede tomater', 'Ketchup', 'Syltetøj', 'Müsli', 'Krydderier']],
+  ['❄️ Frost', ['Frosne grøntsager', 'Frosne bær', 'Fiskefileter', 'Pizza', 'Is']],
+  ['☕ Drikke', ['Kaffe', 'The', 'Juice', 'Sodavand', 'Vand']],
+  ['🧻 Hjemmet', ['Toiletpapir', 'Køkkenrulle', 'Opvaskemiddel', 'Vaskemiddel', 'Sæbe', 'Tandpasta', 'Skraldeposer', 'Bleer']]
+];
+function hurtigKort(mangler) {
+  var har = function (v) { return mangler.some(function (x) { return sammeNavn(x.navn, v) }) };
+  var knap = function (v) { return har(v) ? `<button class="chip pa" disabled>✓ ${esc(v)}</button>` : `<button class="chip" data-v="${esc(v)}" onclick="hurtigVare(this.dataset.v)">+ ${esc(v)}</button>` };
+  var aaben = !!window._hvAaben;
+  var top = HURTIGVARER.slice(0, 8);
+  return `<div class="card hv"><b>Tryk for at sætte på listen</b>
+   <div class="hvwrap">${top.map(knap).join('')}</div>
+   <button class="hvpil" onclick="window._hvAaben=!window._hvAaben;vis()">${aaben ? '▲ Skjul de andre varer' : '▼ Vis alle slags mad og ting'}</button>
+   ${aaben ? VAREGRUPPER.map(function (g) { return `<div class="hvg"><div class="hvgt">${g[0]}</div><div class="hvwrap">${g[1].map(knap).join('')}</div></div>` }).join('') : ''}</div>`;
+}
+(function () { var st = document.createElement('style'); st.textContent = '.hvwrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hvwrap .chip{flex:0 0 auto}.hvwrap .chip.pa{opacity:.55}.hvpil{display:block;width:100%;margin-top:12px;min-height:52px;border:0;border-radius:16px;background:var(--acc,#15803d);color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer}.hvg{margin-top:14px}.hvgt{font-weight:800;font-size:17px}'; document.head.appendChild(st) })();

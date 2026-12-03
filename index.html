@@ -277,6 +277,7 @@ button.b,label.b{box-shadow:0 6px 16px rgba(232,85,62,.3)}
 <style>@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
 <style>.tile .te,.tile .tskift{display:none!important}
 #dlgin .chips{flex-wrap:wrap;overflow:visible}
+#main .chips{flex-wrap:wrap;overflow:visible}
 #nav{justify-content:space-between}#nav button{flex:0 0 auto;min-width:96px;padding-left:14px;padding-right:14px}
 header{display:none!important}
 body{padding-top:env(safe-area-inset-top)}
@@ -345,7 +346,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=31, EJER='Søren';
+  return e})();const APP_VERSION=32, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -588,7 +589,7 @@ function ugeTilIndkob(){
 
 // Indkøb
 const HURTIGVARER=['Mælk','Brød','Rugbrød','Æg','Smør','Ost','Pålæg','Bananer','Æbler','Kartofler','Løg','Gulerødder','Pasta','Ris','Hakket kød','Kylling','Yoghurt','Kaffe','Toiletpapir','Opvaskemiddel'];
-function hurtigVare(v){const s=snap();const p=parseIng(v);if(D.indkob.some(x=>!x.kobt&&norm(x.navn)===norm(p.navn))){toast(v+' står allerede på listen');return}D.indkob.unshift({id:id(),navn:p.navn,maengde:p.maengde,enhed:p.enhed,pris:null,kobt:false});save();vis();toast(v+' er sat på listen 🛒',fortrydTil(s))}
+function hurtigVare(v){const s=snap();const p=parseIng(v);if(D.indkob.some(x=>!x.kobt&&norm(x.navn)===norm(p.navn))){toast(v+' står allerede på listen');return}const sy=scrollY;setTimeout(()=>scrollTo(0,sy),0);D.indkob.unshift({id:id(),navn:p.navn,maengde:p.maengde,enhed:p.enhed,pris:null,kobt:false});save();vis();toast(v+' er sat på listen 🛒',fortrydTil(s))}
 function tilfojVare(){const e=document.getElementById('nyvare');if(!e.value.trim())return;const p=parseIng(e.value);D.indkob.push({id:id(),...p,pris:D.priser[norm(p.navn)]??null,kobt:false});save();vis();document.getElementById('nyvare').focus()}
 function kobt(vid,v){D.indkob.find(x=>x.id===vid).kobt=v;save();vis()}
 function setPris(vid,v){const x=D.indkob.find(y=>y.id===vid);x.pris=v===''?null:parseFloat(v);if(x.pris>0){D.priser[norm(x.navn)]=x.pris;const b=(D.indstil.butik||'').trim();if(b)husk(x.navn,b,x.pris)}save()}
