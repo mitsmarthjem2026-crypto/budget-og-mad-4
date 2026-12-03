@@ -143,7 +143,7 @@ function enkelteOpskrifter() {
   var top = ['Julemad', 'Julebag', 'Slankemad', 'Danske klassikere', 'Bagning & kager', 'Wok', 'Få ting', 'Billigt & sundt']; kats.sort(function (a, b) { var x = top.indexOf(a), y = top.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) });
   var chip = function (k, t) { return '<button class="chip ' + (opVis.kat === k ? 'on' : '') + '" onclick="opValg(\'' + esc(k).replace(/'/g, '') + '\')">' + esc(t) + '</button>' };
   opFavSaet();
-  return `${hero('opskrifter', 'Hvad skal vi spise?', D.opskrifter.length + ' opskrifter', '')}<button class="b" style="width:100%;min-height:60px;font-size:19px;margin:0 0 12px" onclick="visHarDialog()">🧺 Jeg har det her – hvad kan jeg lave?</button><div class="ikf"><input id="opsoeg" type="search" aria-label="Søg" placeholder="🔎 Søg ret eller vare" value="${esc(opVis.q)}" oninput="opVis.q=this.value;opVis.n=30;opTegn()"></div>
+  return `${hero('opskrifter', 'Hvad skal vi spise?', D.opskrifter.length + ' opskrifter', '')}<button class="b" style="width:100%;min-height:60px;font-size:19px;margin:0 0 12px" onclick="visHarDialog()">🧺 Hvad kan jeg lave af det, jeg har?</button><div class="ikf"><input id="opsoeg" type="search" aria-label="Søg" placeholder="🔎 Søg ret eller vare" value="${esc(opVis.q)}" oninput="opVis.q=this.value;opVis.n=30;opTegn()"></div>
   ${window._opAaben ? `<div class="chips opc">${chip('#jul', '🎄 Jul')}${chip('#billig', '💰 Billig')}${chip('#let', '🥗 Slankemad')}${chip('#udensukker', '🚫 Uden sukker')}${chip('#fav', '⭐ Gemte')}${chip('#dansk', '🇩🇰 Dansk')}${chip('#hurtig', '⏱️ Hurtig')}${chip('#mine', '✏️ Mine')}</div>` : (opVis.kat && opVis.kat.charAt(0) === '#' ? `<div class="chips opc">${chip(opVis.kat, '✕ Vis alle')}</div>` : '')}<div class="julknap"><button class="${opVis.kat === 'Julemad' ? 'on' : ''}" onclick="opValg('Julemad')">🎄 Julemad</button><button class="${opVis.kat === 'Julebag' ? 'on' : ''}" onclick="opValg('Julebag')">🍪 Julebag og julekager</button></div><button class="hvpil" style="margin:4px 0 10px" onclick="window._opAaben=!window._opAaben;vis()">${window._opAaben ? '▲ Skjul' : '▼ Vælg slags mad'}</button><div class="chips opc">${(window._opAaben || (opVis.kat && opVis.kat.charAt(0) !== '#') ? kats.filter(function (k) { return window._opAaben || opVis.kat === k }) : []).map(function (k) { return `<button class="chip ${opVis.kat === k ? 'on' : ''}" data-kat="${esc(k)}" onclick="opValg(this.dataset.kat)">${esc(k)}</button>` }).join('')}</div>
   <div id="opres">${opKort()}</div><button class="l ikmp" style="margin-top:14px" onclick="redigerOpskrift()">+ Skriv min egen opskrift</button>`;
 }
@@ -516,3 +516,18 @@ harMatch = function (o, har) {
   return { har: ing.length - mangler.length, af: ing.length, mangler: mangler };
 };
 (function () { var st = document.createElement('style'); st.textContent = '.julknap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.julknap button{min-height:56px;border:0;border-radius:16px;background:#b91c1c;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}.julknap button.on{background:#14532d}'; document.head.appendChild(st) })();
+// Ejeren 3.12.2026: toppen må ikke fylde så meget – mindre overskrift og knapper på alle sider.
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    '#main .hero4{padding:12px 16px!important;min-height:0!important;border-radius:18px!important;margin-bottom:10px!important}' +
+    '#main .hero4 .h4t{font-size:20px!important;line-height:1.2!important}' +
+    '#main .hero4 .h4u{font-size:14px!important;margin-top:2px!important}' +
+    '#main .hero4 .h4b{margin-top:8px!important;height:8px!important}' +
+    '#main .hero4 .ikf{margin-top:10px!important}' +
+    '.julknap{gap:6px!important;margin-bottom:6px!important}.julknap button{min-height:44px!important;font-size:15px!important;border-radius:12px!important}' +
+    '#main .hvpil{min-height:44px!important;font-size:16px!important;border-radius:12px!important;margin:4px 0 8px!important}' +
+    '#main .b[onclick="visHarDialog()"]{min-height:46px!important;font-size:16px!important;margin-bottom:8px!important;border-radius:12px!important}' +
+    '#main .ikf input{min-height:46px}#main .mpd{padding:5px!important;margin-bottom:6px!important;border-radius:14px!important;gap:8px!important}#main .mpf{width:52px!important;height:52px!important;font-size:22px!important;border-radius:11px!important}#main .mpd .mpt{font-size:13px!important}#main .mpd b{font-size:16px!important}';
+  document.head.appendChild(st);
+})();
