@@ -54,12 +54,12 @@ function kunMobil() {
 function ikNavn(x) { var m = x.maengde != null ? String(x.maengde).replace('.', ',') + (x.enhed ? ' ' + x.enhed : '') : ''; var n = x.navn.charAt(0).toUpperCase() + x.navn.slice(1); return '<span class="ikn">' + esc(n) + '</span>' + (m ? '<span class="ikm">' + esc(m) + '</span>' : '') }
 function enkeltIndkob() {
   var mangler = D.indkob.filter(function (x) { return !x.kobt }), kobte = D.indkob.filter(function (x) { return x.kobt });
-  var li = function (x) { return `<li class="ikr ${x.kobt ? 'ikk' : ''}"><button class="ikt" role="checkbox" aria-checked="${!!x.kobt}" aria-label="${esc(x.navn)}" onclick="ikFlueben('${x.id}')"><span class="ikb">${x.kobt ? '✓' : ''}</span>${ikNavn(x)}${x.retter && x.retter.length ? `<small class="ikret">til ${esc(x.retter.join(', '))}</small>` : ''}</button>${(function () { var p = ikPris(x); return `<button class="ikpr ${p ? (p.egen ? 'egen' : '') : 'ingen'}" aria-label="Pris på ${esc(x.navn)}" onclick="ikSaetPris('${x.id}')">${p ? (p.egen ? '' : 'ca. ') + String(p.kr).replace('.', ',') + ' kr' : 'Sæt pris'}</button>` })()}<button class="iks" aria-label="Slet ${esc(x.navn)}" onclick="sletVare('${x.id}')">🗑️</button></li>` };
+  var li = function (x) { return `<li class="ikr ${x.kobt ? 'ikk' : ''}"><button class="ikt" role="checkbox" aria-checked="${!!x.kobt}" aria-label="${esc(x.navn)}" onclick="ikFlueben('${x.id}')"><span class="ikb">${x.kobt ? '✓' : ''}</span><span class="ikcol"><span class="ikrow">${ikNavn(x)}</span>${ikRetTekst(x)}</span></button>${(function () { var p = ikPris(x); return `<button class="ikpr ${p ? (p.egen ? 'egen' : '') : 'ingen'}" aria-label="Pris på ${esc(x.navn)}" onclick="ikSaetPris('${x.id}')">${p ? (p.egen ? '' : 'ca. ') + String(p.kr).replace('.', ',') + ' kr' : 'Sæt pris'}</button>` })()}<button class="iks" aria-label="Slet ${esc(x.navn)}" onclick="sletVare('${x.id}')">🗑️</button></li>` };
   var i_alt = D.indkob.length, pct = i_alt ? kobte.length / i_alt * 100 : 0;
-  return `<div class="ebw">${hero('indkob', i_alt ? (mangler.length ? mangler.length + (mangler.length === 1 ? ' vare mangler' : ' varer mangler') : 'Alt er købt 🎉') : 'Indkøbsliste', i_alt ? kobte.length + ' af ' + i_alt + ' er købt' : 'Skriv det første, du mangler', (i_alt ? `<div class="h4b"><i style="width:${pct}%"></i></div>` : '') + `<form class="ikf" onsubmit="ikTilfoj();return false"><input id="iknavn" aria-label="Vare" autocomplete="off" enterkeyhint="done" placeholder="Fx 1 l mælk" oninput="ikForslag()"><button class="b" type="submit">Tilføj</button></form>`)}<div id="ikfors"></div>
+  return `<div class="ebw">${hero('indkob', i_alt ? (mangler.length ? mangler.length + (mangler.length === 1 ? ' vare mangler' : ' varer mangler') : 'Alt er købt 🎉') : 'Indkøbsliste', i_alt ? kobte.length + ' af ' + i_alt + ' er købt' : 'Skriv det første, du mangler', (i_alt ? `<div class="h4b"><i style="width:${pct}%"></i></div>` : '') + `<form class="ikf" onsubmit="ikTilfoj();return false"><input id="iknavn" aria-label="Vare" autocomplete="off" enterkeyhint="next" placeholder="Hvilken vare? Fx mælk" oninput="ikForslag()"><button class="b" type="submit">Tilføj</button></form><div class="ikf2"><input id="ikmaengde" aria-label="Hvor meget" autocomplete="off" placeholder="Hvor meget? Fx 2 eller 500 g"><input id="ikretf" aria-label="Til hvilken ret" list="ikretl" autocomplete="off" placeholder="Til hvilken ret? (kan udelades)"><datalist id="ikretl">${D.opskrifter.slice(0, 400).map(function (o) { return '<option value="' + esc(o.navn) + '">' }).join('')}</datalist></div>`)}<div id="ikfors"></div>
   ${hurtigKort(mangler)}
   ${styringMaaIk('madplan') ? '<button class="l ikmp" onclick="ikFraMadplan()">📅 Hent varer fra madplanen</button>' : ''}
-  <div class="card"><div class="ebt"><b>🛒 Mangler</b><b>${mangler.length}</b></div>${mangler.length ? `<ul class="ikl">${mangler.map(li).join('')}</ul>${(function () { var t = ikSum(mangler); return `<div class="iksum"><span>Ca. pris i alt</span><b>${t.s} kr</b></div><p class="muted ebp" style="margin-top:4px">Priserne er ca.-priser. Tryk på en pris for at skrive den rigtige${t.u ? ' · ' + t.u + (t.u === 1 ? ' vare' : ' varer') + ' uden pris' : ''}.</p>` })()}` : '<p class="muted" style="margin:10px 0 4px">Listen er tom. Skriv en vare ovenfor.</p>'}</div>
+  <div class="card"><div class="ebt"><b>🛒 Mangler</b><b>${mangler.length}</b></div><div class="ikknap"><button class="l" onclick="fortrydSidste()" ${HIST.length ? '' : 'disabled'}>↩️ Fortryd</button><button class="l" onclick="ikGemListe()" ${mangler.length ? '' : 'disabled'}>💾 Gem listen</button></div>${mangler.length ? `<ul class="ikl">${mangler.map(li).join('')}</ul>${(function () { var t = ikSum(mangler); return `<div class="iksum"><span>Ca. pris i alt</span><b>${t.s} kr</b></div><p class="muted ebp" style="margin-top:4px">Priserne er ca.-priser. Tryk på en pris for at skrive den rigtige${t.u ? ' · ' + t.u + (t.u === 1 ? ' vare' : ' varer') + ' uden pris' : ''}.</p>` })()}` : '<p class="muted" style="margin:10px 0 4px">Listen er tom. Skriv en vare ovenfor.</p>'}</div>
   ${kobte.length ? `<div class="card"><div class="ebt"><b>✅ Købt</b><b>${kobte.length}</b></div><ul class="ikl">${kobte.map(li).join('')}</ul>
   ${styringMaaIk('budget') ? '<div class="ebf" style="margin-top:14px"><input type="text" inputmode="decimal" id="ikpris" aria-label="Hvad kostede det i alt?" placeholder="Hvad kostede det i alt? (kr)" style="flex:1"></div>' : ''}<button class="b ikfa" onclick="ikFaerdig()">Færdig med at handle</button>${styringMaaIk('budget') ? '<p class="muted ebp">Beløbet kommer i Budget. Du kan lade det være tomt.</p>' : ''}</div>` : ''}
   ${D.indkob.length ? '<div class="ik2"><button class="l" onclick="ikGemListe()">💾 Gem listen</button><button class="l" onclick="ikSletAlt()">🗑️ Slet hele listen</button></div>' : ''}
@@ -70,10 +70,11 @@ function styringMaaIk(d) { return typeof styringMaa !== 'function' || styringMaa
 function ikFlueben(vid) { var x = D.indkob.find(function (y) { return y.id === vid }); if (!x) return; x.kobt = !x.kobt; save(); vis() }
 function ikTilfoj() {
   var e = document.getElementById('iknavn'), t = e.value.trim(); if (!t) { e.focus(); return }
-  var p = parseIng(t), f = D.indkob.find(function (x) { return !x.kobt && sammeNavn(x.navn, p.navn) && (x.enhed || '') === (p.enhed || '') });
-  if (f) { if (p.maengde != null) f.maengde = (f.maengde != null ? f.maengde : 0) + p.maengde; else if (f.maengde == null) toast(f.navn + ' står allerede på listen') }
-  else D.indkob.unshift({ id: id(), navn: p.navn, maengde: p.maengde, enhed: p.enhed, pris: null, kobt: false });
-  save(); vis(); document.getElementById('iknavn').focus();
+  var me = document.getElementById('ikmaengde'), re = document.getElementById('ikretf'), mt = me ? me.value.trim() : '', ret = re ? re.value.trim() : '';
+  var p = parseIng(mt ? mt + ' ' + t : t), f = D.indkob.find(function (x) { return !x.kobt && sammeNavn(x.navn, p.navn) && (x.enhed || '') === (p.enhed || '') });
+  if (f) { if (p.maengde != null) f.maengde = (f.maengde != null ? f.maengde : 0) + p.maengde; else if (f.maengde == null && !ret) toast(f.navn + ' står allerede på listen'); if (ret) ikRetTil(f, ret, p.maengde, p.enhed) }
+  else { f = { id: id(), navn: p.navn, maengde: p.maengde, enhed: p.enhed, pris: null, kobt: false }; if (ret) ikRetTil(f, ret, p.maengde, p.enhed); D.indkob.unshift(f) }
+  save(); vis(); toast('✔ ' + p.navn + ' er sat på listen', null); var n = document.getElementById('iknavn'); if (n) n.focus();
 }
 // Varer fra madplanen. Kan trykkes flere gange uden at varerne bliver dobbelt.
 function ikPlan(dage) {
@@ -177,8 +178,8 @@ function opLaeg(oid) {
   opIng(o).forEach(function (i, nr) {
     if (opNu.fra[nr]) return; n++;
     var f = D.indkob.find(function (x) { return !x.kobt && norm(x.navn) === norm(i.navn) && (x.enhed || '') === (i.enhed || '') });
-    if (f) { if (i.maengde != null) f.maengde = Math.round(((f.maengde || 0) + i.maengde) * 100) / 100; f.retter = f.retter || []; if (f.retter.indexOf(o.navn) < 0) f.retter.push(o.navn) }
-    else D.indkob.push({ id: id(), navn: i.navn, maengde: i.maengde, enhed: i.enhed || '', pris: null, kobt: false, retter: [o.navn] });
+    if (f) { if (i.maengde != null) f.maengde = Math.round(((f.maengde || 0) + i.maengde) * 100) / 100; ikRetTil(f, o.navn, i.maengde, i.enhed) }
+    else { f = { id: id(), navn: i.navn, maengde: i.maengde, enhed: i.enhed || '', pris: null, kobt: false }; ikRetTil(f, o.navn, i.maengde, i.enhed); D.indkob.push(f) }
   });
   if (!n) return;
   save(); opNu = null; opEfterListe(o, n, s);
@@ -313,9 +314,9 @@ function ikGemListe() {
   dlgin.innerHTML = `<h2>💾 Gem listen</h2><label>Hvad skal listen hedde?</label><input id="iklnavn" style="width:100%;min-height:50px" placeholder="Fx Ugens faste" maxlength="40"><div class="opbar"><button class="b" onclick="ikGemNu()">Gem</button><button class="l" onclick="dlg.close()">Luk</button></div>`;
   if (!dlg.open) dlg.showModal();
 }
-function ikGemNu() { var n = document.getElementById('iklnavn').value.trim() || 'Liste ' + new Date().toLocaleDateString('da-DK', { day: 'numeric', month: 'short' }), s = snap(); D.gemteLister.unshift({ id: id(), navn: n, dato: iso(new Date()), varer: D.indkob.filter(function (x) { return !x.kobt }).map(function (x) { return { navn: x.navn, maengde: x.maengde, enhed: x.enhed, retter: x.retter } }) }); save(); dlg.close(); vis(); toast('Listen »' + n + '« er gemt 💾', fortrydTil(s)) }
+function ikGemNu() { var n = document.getElementById('iklnavn').value.trim() || 'Liste ' + new Date().toLocaleDateString('da-DK', { day: 'numeric', month: 'short' }), s = snap(); D.gemteLister.unshift({ id: id(), navn: n, dato: iso(new Date()), varer: D.indkob.filter(function (x) { return !x.kobt }).map(function (x) { return { navn: x.navn, maengde: x.maengde, enhed: x.enhed, retter: x.retter, fra: x.fra } }) }); save(); dlg.close(); vis(); toast('Listen »' + n + '« er gemt 💾', fortrydTil(s)) }
 function ikGemte() { return (D.gemteLister || []).length ? `<div class="card"><div class="ebt"><b>📋 Gemte lister</b></div><ul class="ikl">${D.gemteLister.map(function (g) { return `<li class="ikr"><span class="ikt"><span class="ikn">${esc(g.navn)}<small class="muted" style="display:block;font-size:14px">${g.varer.length} ${g.varer.length === 1 ? 'vare' : 'varer'}</small></span></span><button class="l" style="align-self:center;min-height:44px" onclick="ikBrugListe('${g.id}')">Brug</button><button class="iks" aria-label="Slet listen ${esc(g.navn)}" onclick="sletListe('${g.id}')">🗑️</button></li>` }).join('')}</ul></div>` : '' }
-function ikBrugListe(gid) { var g = D.gemteLister.find(function (x) { return x.id === gid }); if (!g) return; var s = snap(), n = 0; g.varer.forEach(function (v) { if (D.indkob.some(function (x) { return !x.kobt && norm(x.navn) === norm(v.navn) })) return; D.indkob.push({ id: id(), navn: v.navn, maengde: v.maengde, enhed: v.enhed || '', pris: null, kobt: false, retter: v.retter || undefined }); n++ }); save(); vis(); toast(n ? n + ' varer er lagt på listen' : 'Varerne står allerede på listen', n ? fortrydTil(s) : null) }
+function ikBrugListe(gid) { var g = D.gemteLister.find(function (x) { return x.id === gid }); if (!g) return; var s = snap(), n = 0; g.varer.forEach(function (v) { if (D.indkob.some(function (x) { return !x.kobt && norm(x.navn) === norm(v.navn) })) return; D.indkob.push({ id: id(), navn: v.navn, maengde: v.maengde, enhed: v.enhed || '', pris: null, kobt: false, retter: v.retter || undefined, fra: v.fra || undefined }); n++ }); save(); vis(); toast(n ? n + ' varer er lagt på listen' : 'Varerne står allerede på listen', n ? fortrydTil(s) : null) }
 // ---------- Gem opskrift som favorit ----------
 function opFav(oid) { var o = D.opskrifter.find(function (x) { return x.id === oid }); if (!o) return; D.indstil.fav = D.indstil.fav || []; var i = D.indstil.fav.indexOf(oid); if (i >= 0) D.indstil.fav.splice(i, 1); else D.indstil.fav.push(oid); save(); opFavSaet(); if (dlg.open && opNu) { var y = dlg.scrollTop; visOpskrift(oid, opNu.p); dlg.scrollTop = y } if (side === 'opskrifter') opTegn(); toast(i >= 0 ? 'Fjernet fra gemte' : 'Gemt ⭐') }
 function opFavSaet() { var f = (D.indstil && D.indstil.fav) || []; D.opskrifter.forEach(function (o) { if (f.indexOf(o.id) >= 0) Object.defineProperty(o, 'fav', { value: true, configurable: true, enumerable: false }); else if (o.fav) delete o.fav }) }
@@ -443,7 +444,7 @@ function opGemTilSenere(navn) {
   var varer = D.indkob.filter(function (x) { return !x.kobt && x.retter && x.retter.some(function (r) { return r.replace(/'/g, '') === navn }) });
   if (!varer.length) { dlg.close(); return }
   var s = snap(); D.gemteLister = D.gemteLister || [];
-  D.gemteLister.unshift({ id: id(), navn: navn, dato: iso(new Date()), varer: varer.map(function (x) { return { navn: x.navn, maengde: x.maengde, enhed: x.enhed, retter: x.retter } }) });
+  D.gemteLister.unshift({ id: id(), navn: navn, dato: iso(new Date()), varer: varer.map(function (x) { return { navn: x.navn, maengde: x.maengde, enhed: x.enhed, retter: x.retter, fra: x.fra } }) });
   D.indkob = D.indkob.filter(function (x) { return varer.indexOf(x) < 0 || (x.retter || []).length > 1 });
   save(); dlg.close(); vis(); toast('Listen »' + navn + '« er gemt til senere. Tryk »Brug« under Indkøb › Gemte lister, når du skal handle 💾', fortrydTil(s));
 }
@@ -483,7 +484,21 @@ findRetter = function () {
 };
 function harKob(i) {
   var x = (window._harL || [])[i]; if (!x) return; var s = snap(), n = 0;
-  x.mangler.forEach(function (m) { var f = D.indkob.find(function (y) { return !y.kobt && norm(y.navn) === norm(m.navn) }); if (f) { f.retter = f.retter || []; if (f.retter.indexOf(x.o.navn) < 0) f.retter.push(x.o.navn); return } D.indkob.push({ id: id(), navn: m.navn, maengde: m.maengde, enhed: m.enhed || '', pris: null, kobt: false, retter: [x.o.navn] }); n++ });
+  x.mangler.forEach(function (m) { var f = D.indkob.find(function (y) { return !y.kobt && norm(y.navn) === norm(m.navn) }); if (f) { ikRetTil(f, x.o.navn, m.maengde, m.enhed); return } f = { id: id(), navn: m.navn, maengde: m.maengde, enhed: m.enhed || '', pris: null, kobt: false }; ikRetTil(f, x.o.navn, m.maengde, m.enhed); D.indkob.push(f); n++ });
   save(); opEfterListe(x.o, n || x.mangler.length, s);
 }
 (function () { var st = document.createElement('style'); st.textContent = '.ikret{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:2px}.harvalg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.harvalg button{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:14px 10px;font:inherit;font-size:17px;font-weight:800;color:var(--txt);cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center}.harvalg button small{font-size:13px;font-weight:500;color:var(--muted)}.harvalg button.on{border-color:var(--acc);background:var(--acc2)}.harkort{display:flex;flex-direction:column;gap:6px}.harkob{min-height:48px;font-size:15px}#dlgin .chip.on{background:var(--acc);color:#fff}'; document.head.appendChild(st) })();
+
+// Ejeren 3.12.2026: vis hvor meget der skal bruges til hver ret.
+function ikMaengdeTekst(m, e) { return m != null && m !== '' ? String(Math.round(m * 100) / 100).replace('.', ',') + (e ? ' ' + e : '') : '' }
+function ikRetTil(f, ret, m, e) {
+  f.retter = f.retter || []; if (f.retter.indexOf(ret) < 0) f.retter.push(ret);
+  f.fra = f.fra || []; var g = f.fra.find(function (z) { return z.ret === ret && (z.enhed || '') === (e || '') });
+  if (g) { if (m != null) g.maengde = (g.maengde || 0) + m } else f.fra.push({ ret: ret, maengde: m != null ? m : null, enhed: e || '' });
+}
+function ikRetTekst(x) {
+  if (x.fra && x.fra.length) return `<small class="ikret">${x.fra.map(function (z) { var t = ikMaengdeTekst(z.maengde, z.enhed); return (t ? '<b>' + esc(t) + '</b> ' : '') + 'til ' + esc(z.ret) }).join('<br>')}</small>`;
+  if (x.retter && x.retter.length) return `<small class="ikret">til ${esc(x.retter.join(', '))}</small>`;
+  return '';
+}
+(function () { var st = document.createElement('style'); st.textContent = '.ikf2{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}.ikf2 input{width:100%;min-height:50px;border-radius:14px;border:0;padding:0 14px;font:inherit;font-size:17px;background:rgba(255,255,255,.95);box-sizing:border-box}.ikknap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.ikknap button{min-height:50px;font-size:17px}.ikknap button:disabled{opacity:.45}.ikret b{color:var(--txt)}.ikcol{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;text-align:left}.ikrow{display:flex;align-items:center;gap:8px;min-width:0}.ikrow>*{min-width:0}.ikret{margin-top:4px;line-height:1.3}'; document.head.appendChild(st) })();

@@ -1,4 +1,4 @@
 {
- "version": 35,
- "nyt": "Indkøbslisten viser, hvilken ret varerne er til, og du kan vælge »Handle nu« eller »Gem listen – køb ind senere«. Ny knap i Opskrifter: »Jeg har det her – hvad kan jeg lave?« – tryk på det, du har, og vælg »Kun det jeg har« eller »Jeg vil gerne handle«."
+ "version": 36,
+ "nyt": "Indkøbslisten viser nu, hvor meget der skal bruges til hver ret (fx »500 g til Frikadeller«). Når du selv skriver en vare, kan du også skrive hvor meget og til hvilken ret. Store knapper til Fortryd og Gem listen øverst på listen. »Dine data er gemt på telefonen« (Gem kopi / Hent kopi) er flyttet fra forsiden ind under Indstillinger."
 }
