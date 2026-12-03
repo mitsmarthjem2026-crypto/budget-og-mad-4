@@ -456,7 +456,7 @@ visHarDialog = function () {
   dlgin.innerHTML = `<h2>🧺 Hvad kan jeg lave af det, jeg har?</h2>
    <p class="muted" style="margin-top:-4px">Tryk på det, du har – eller skriv det.</p>
    <div class="hvwrap">${alle.map(function (a) { var on = harL.indexOf(a.toLowerCase()) >= 0; return `<button class="chip ${on ? 'on' : ''}" data-a="${esc(a)}" onclick="harToggle(this.dataset.a)">${on ? '✓ ' : '+ '}${esc(a)}</button>` }).join('')}</div>
-   <textarea id="hartekst" style="min-height:70px;margin-top:12px" placeholder="Fx æg, kartofler, løg, bacon">${esc(v.tekst)}</textarea>
+   <input id="hartekst" style="width:100%;min-height:54px;margin-top:12px;font-size:18px;box-sizing:border-box" placeholder="Skriv det, du har – fx kylling" value="${esc(v.tekst)}" oninput="harSkriv()" autocomplete="off">
    <div class="harvalg">
     <button class="${v.kun ? 'on' : ''}" onclick="harFind(true)">🏠 Kun det jeg har<small>Jeg skal ikke ud at handle</small></button>
     <button class="${v.kun ? '' : 'on'}" onclick="harFind(false)">🛒 Jeg vil gerne handle<small>Vis retter, hvor jeg mangler lidt</small></button>
@@ -475,10 +475,12 @@ findRetter = function () {
   var v = window._har || { tekst: '', kun: true }, kun = v.kun;
   var har = v.tekst.split(/[,\n;]+/).map(function (s) { return s.trim() }).filter(Boolean); if (!har.length) return;
   var l = D.opskrifter.map(function (o) { var m = harMatch(o, har); m.o = o; return m }).filter(function (x) { return x.har > 0 });
-  if (kun) l = l.filter(function (x) { return x.mangler.length === 0 }); else l = l.filter(function (x) { return x.mangler.length > 0 && x.mangler.length <= 5 });
+  var alleL = l.slice(), faldTilbage = false;
+  if (kun) { l = l.filter(function (x) { return x.mangler.length === 0 }); if (l.length < 6) { l = l.concat(alleL.filter(function (x) { return x.mangler.length > 0 })); faldTilbage = true } }
+  else l = l.filter(function (x) { return x.mangler.length > 0 });
   l.sort(function (a, b) { return a.mangler.length - b.mangler.length || b.har - a.har }); l = l.slice(0, 30);
   window._harL = l;
-  document.getElementById('harres').innerHTML = `<h3>${l.length ? (l.length === 1 ? '1 ret' : l.length + ' retter') + (kun ? ' du kan lave uden at handle' : ' hvor du kun mangler lidt') : 'Ingen retter passer'}</h3>
+  document.getElementById('harres').innerHTML = `<h3>${l.length ? (l.length === 1 ? '1 ret' : l.length + ' retter') + (kun && !faldTilbage ? ' du kan lave uden at handle' : ' med ' + esc(har.join(', ')) + (faldTilbage ? ' – du mangler lidt' : ' – du mangler lidt')) : 'Ingen retter passer'}</h3>
   ${l.length ? `<div class="mini">${l.map(function (x, i) { return `<div class="harkort"><button class="minikort" onclick="visOpskrift('${x.o.id}')"><span class="rfoto ${x.o.foto ? '' : 'tom'}" ${x.o.foto ? `style="background-image:url(${x.o.foto})"` : ''}>${x.o.foto ? '' : '🍽️'}</span><b>${esc(x.o.navn)}</b><span class="muted">${x.mangler.length ? 'Mangler: ' + esc(x.mangler.map(function (i) { return i.navn }).join(', ')) : '✅ Du har det hele'}</span></button>${x.mangler.length ? `<button class="b harkob" onclick="harKob(${i})">🛒 Læg det, der mangler, på listen</button>` : ''}</div>` }).join('')}</div>` : `<p class="muted">${kun ? 'Med kun det, du har, passer ingen retter endnu. Tryk på flere ting, du har – eller tryk »Jeg vil gerne handle«.' : 'Tryk på flere ting, du har.'}</p>`}`;
 };
 function harKob(i) {
@@ -501,3 +503,15 @@ function ikRetTekst(x) {
   return '';
 }
 (function () { var st = document.createElement('style'); st.textContent = '.ikf2[hidden]{display:none!important}.ikf2{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}.ikf2 input{width:100%;min-height:50px;border-radius:14px;border:0;padding:0 14px;font:inherit;font-size:17px;background:rgba(255,255,255,.95);box-sizing:border-box}.ikknap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.ikknap button{min-height:50px;font-size:17px}.ikknap button:disabled{opacity:.45}.ikret b{color:var(--txt)}.ikcol{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;text-align:left}.ikrow{display:flex;align-items:center;gap:8px;min-width:0}.ikrow>*{min-width:0}.ikret{margin-top:4px;line-height:1.3}'; document.head.appendChild(st) })();
+
+var harT = null;
+function harSkriv() { clearTimeout(harT); harT = setTimeout(function () { var e = document.getElementById('hartekst'); if (!e) return; window._har = { tekst: e.value, kun: (window._har || { kun: true }).kun }; if (e.value.trim().length >= 2) findRetter(); else { var r = document.getElementById('harres'); if (r) r.innerHTML = '' } }, 350) }
+
+// Ejeren 3.12.2026: én ting man har skal finde retter – også når ordet sidder i et længere ord (kylling → kyllingebryst).
+harMatch = function (o, har) {
+  var h = har.map(function (s) { return norm(s) }).filter(function (s) { return s.length >= 2 });
+  var findes = function (n) { var w = norm(n); return h.some(function (a) { if (!a) return false; if (w === a) return true; var ord = w.split(' '); return ord.some(function (x) { return x === a || ((a.length >= 3 && x.indexOf(a) === 0) || (a.length >= 4 && x.slice(-a.length) === a)) }) || (a.indexOf(' ') > 0 && w.indexOf(a) >= 0) }) };
+  var ing = (o.ing || []).filter(function (i) { return ALTID.indexOf(norm(i.navn)) < 0 });
+  var mangler = ing.filter(function (i) { return !findes(i.navn) });
+  return { har: ing.length - mangler.length, af: ing.length, mangler: mangler };
+};
