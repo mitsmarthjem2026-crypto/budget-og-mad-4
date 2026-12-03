@@ -1,4 +1,4 @@
 {
- "version": 32,
- "nyt": "Ingen knapper, man skal skubbe til siden. I Indkøb åbner pilen »Vis alle slags mad og ting« en liste med alle varer delt i grupper (mejeri, brød, frugt, grønt, kød og fisk m.m.). I Opskrifter åbner »Vis alle slags mad« alle typer retter."
+ "version": 33,
+ "nyt": "Hjem og Indstillinger ligger nu i en fast, hel bjælke helt nede i bunden, så man ikke ser noget under eller bag den. Øverst ligger Tilbage-knappen i en fast bjælke, så indholdet ikke skinner igennem. Billederne bag overskrifterne (fx Uge 49 i Madplan) er dæmpet, og knapperne er hvide og tydelige. Plus-knappen i Budget er tydelig igen."
 }

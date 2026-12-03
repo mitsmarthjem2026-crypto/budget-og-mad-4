@@ -251,12 +251,12 @@ banner = function (p) {
   // Ejeren 2.12.2026: de 4 knapper øverst skal ikke vises inde i delene.
   // Ejeren 3.12.2026: Tilbage-knap på alle sider i de 4 dele.
   if (p === 'budget' || p === 'forside') return '';
-  if (true) return '<button class="tilbagek" onclick="gaaTil(\'forside\')" aria-label="Tilbage til forsiden">‹ Tilbage</button>';
+  if (true) return '<div class="tilbagebar"><button class="tilbagek" onclick="gaaTil(\'forside\')" aria-label="Tilbage til forsiden">‹ Tilbage</button></div>';
   return '';
   if (!DELE4.some(function (d) { return d[0] === p })) return '';
   return '<div class="faner" role="tablist">' + DELE4.filter(function (d) { return styringMaaIk(d[0]) }).map(function (d) { return `<button role="tab" aria-selected="${d[0] === p}" class="${d[0] === p ? 'on' : ''}" style="--f:${d[3]}" onclick="gaaTil('${d[0]}')"><span>${d[1]}</span>${d[2]}</button>` }).join('') + '</div>';
 };
-function hero(p, titel, under, ekstra) { var f = DELE4.find(function (d) { return d[0] === p }); return `<div class="hero4" style="background-image:linear-gradient(150deg,${f[3]}f2,${f[3]}99),url('${esc(knapFoto(p))}')"><div class="h4t">${f[1]} ${titel}</div>${under ? `<div class="h4u">${under}</div>` : ''}${ekstra || ''}</div>` }
+function hero(p, titel, under, ekstra) { var f = DELE4.find(function (d) { return d[0] === p }); return `<div class="hero4" style="background-image:linear-gradient(150deg,${f[3]}f5,${f[3]}e0),url('${esc(knapFoto(p))}')"><div class="h4t">${f[1]} ${titel}</div>${under ? `<div class="h4u">${under}</div>` : ''}${ekstra || ''}</div>` }
 // ---------- Flot og enkel Madplan (version 6) ----------
 function mpPris() { var s = 0, n = 0; ikDage(ugeStart).forEach(function (k) { var v = D.madplan[k], o = v && v.opskrift && D.opskrifter.find(function (x) { return x.id === v.opskrift }), p = o && caPris(o, 2); if (p) { s += p; n++ } }); return n ? 'Ca. ' + kr(s) + ' for 2 personer (' + n + (n === 1 ? ' ret har pris)' : ' retter har pris)') : '' }
 function enkelMadplan() {
@@ -374,3 +374,18 @@ function hurtigKort(mangler) {
    ${aaben ? VAREGRUPPER.map(function (g) { return `<div class="hvg"><div class="hvgt">${g[0]}</div><div class="hvwrap">${g[1].map(knap).join('')}</div></div>` }).join('') : ''}</div>`;
 }
 (function () { var st = document.createElement('style'); st.textContent = '.hvwrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hvwrap .chip{flex:0 0 auto}.hvwrap .chip.pa{opacity:.55}.hvpil{display:block;width:100%;margin-top:12px;min-height:52px;border:0;border-radius:16px;background:var(--acc,#15803d);color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer}.hvg{margin-top:14px}.hvgt{font-weight:800;font-size:17px}'; document.head.appendChild(st) })();
+
+// Ejeren 3.12.2026: intet må skinne igennem i bunden (Hjem/Indstillinger) eller i toppen.
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    '@media (max-width:820px){' +
+    '#nav{left:0!important;right:0!important;bottom:0!important;margin:0!important;border-radius:24px 24px 0 0!important;border:0!important;border-top:1px solid var(--line)!important;background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;padding:8px 10px max(10px,env(safe-area-inset-bottom))!important}' +
+    '}' +
+    '#topdaekke{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40;pointer-events:none}' +
+    '.tilbagebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);margin:-14px -12px 12px;padding:10px 12px 10px;box-shadow:0 8px 12px -6px rgba(0,0,0,.12)}.tilbagebar .tilbagek{margin:0}' +
+    '.hero4{background-blend-mode:normal}.hero4 button,.hero4 .l{background:rgba(255,255,255,.95)!important;color:#1f2937!important;backdrop-filter:none!important}';
+  document.head.appendChild(st);
+  function d() { if (!document.getElementById('topdaekke')) { var x = document.createElement('div'); x.id = 'topdaekke'; document.body.appendChild(x) } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', d); else d();
+})();
