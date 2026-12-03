@@ -3766,6 +3766,11 @@ STD_OPSKRIFTER.push(...[
  trin:['Kog æblerne til mos med sukker.', 'Rist makroner eller rasp i smør med lidt sukker.', 'Læg mos og krummer i lag i en skål.', 'Pynt med flødeskum og ribsgelé.']}
 ]);
 Object.assign(CA_PRIS,{"n24-jul7-andesteg": 110.0, "n24-jul7-flaeskesteg-glaseret": 45.0, "n24-jul7-hjemme-rodkaal": 14.0, "n24-jul7-laks-gravad": 60.0, "n24-jul7-kalkun": 60.0, "n24-jul7-juleand-rester": 30.0, "n24-jul7-brunkaal": 28.0, "n24-jul7-ribbensteg": 40.0, "n24-jul7-juleskinke": 50.0, "n24-julb7-honningkager": 16.0, "n24-julb7-konfekt": 30.0, "n24-julb7-julestjerner": 14.0, "n24-julb7-kanelkugler": 12.0, "n24-julb7-gaasebryst": 8.0, "n24-ky8-kylling-bacon-ovn": 34.0, "n24-ky8-svinemorbrad-bacon": 40.0, "n24-ky8-chili-cheese-gratin": 28.0, "n24-ky8-kyllingepie": 30.0, "n24-fi8-laks-teriyaki-groent": 46.0, "n24-fi8-fiskefilet-ovn": 26.0, "n24-fi8-rejesuppe": 34.0, "n24-ve8-ost-groentstaerte": 20.0, "n24-ve8-pasta-svampe": 22.0, "n24-ve8-groentsagsboller": 14.0, "n24-de8-julekage-is": 28.0, "n24-de8-aeblekage-dansk": 18.0});
+// Version 69
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,
@@ -3978,6 +3983,36 @@ Object.assign(CA_PRIS,{"n24-jul7-andesteg": 110.0, "n24-jul7-flaeskesteg-glasere
             P[p][3] + V[vv[0]][2] + V[vv[1]][2] + (b[0] === 'stor salat' ? 14 : 8), ['let'].concat(vegTag(p)));
         });
       });
+    });
+  });
+
+  // 13) Billige retter (ejeren 3.12.2026: »lav 500 mere bilige retter«)
+  SKAB = 'billig';
+  var BP = ['hakketsvin', 'polser', 'aeg', 'linser', 'bonner', 'kikaerter', 'tun', 'kyllinglaar', 'bacon'];
+  var BV = ['gulerod', 'kaal', 'porre', 'aerter', 'majs', 'blomkaal'];
+  function bStart(p) {
+    if (p === 'aeg') return 'Kog æggene i 8 min., pil dem, og halvér dem.';
+    if (p === 'tun') return 'Hæld vandet fra tunen.';
+    if (P[p][2] === 'veg') return 'Skyl ' + P[p][0] + ' i en sigte.';
+    return 'Brun ' + P[p][0] + ' i en gryde med lidt olie.';
+  }
+  BP.forEach(function (p) {
+    vpar(BV).forEach(function (vv) {
+      var vn = navnliste([V[vv[0]][0], V[vv[1]][0]]), stor = P[p][0].charAt(0).toUpperCase() + P[p][0].slice(1);
+      // a) Tomatgryde med ris eller kartofler
+      [['ris', '200 g ris', 'Kog risene.'], ['kartofler', '1 kg kartofler', 'Kog kartoflerne.']].forEach(function (b) {
+        ny('Billigt & sundt', 'Billig tomatgryde med ' + P[p][0] + ', ' + vn + ' – med ' + b[0], 35, [P[p][1], V[vv[0]][1], V[vv[1]][1], '1 løg', '1 dåse hakkede tomater', '2 dl bouillon', '1 tsk paprika', b[1], '1 spsk olie', 'salt', 'peber'],
+          [b[2], bStart(p), (P[p][2] === 'kød' ? 'Tilsæt løg, ' : 'Svits løg i olien, og tilsæt ') + vn + '. Steg 3 min.', 'Hæld tomat, bouillon og paprika ved, og simr 15 min.' + (p === 'aeg' || p === 'tun' ? ' Kom ' + P[p][0] + ' i til sidst.' : ''), 'Smag til, og servér med ' + b[0] + '.'],
+          P[p][3] + V[vv[0]][2] + V[vv[1]][2] + 8, ['billig'].concat(vegTag(p)));
+      });
+      // b) Pande med stegte kartofler
+      ny('Billigt & sundt', stor + ' på panden med stegte kartofler, ' + vn, 30, [P[p][1], '800 g kogte kartofler', V[vv[0]][1], V[vv[1]][1], '1 løg', '2 spsk olie', 'salt', 'peber', 'persille'],
+        ['Skær de kogte kartofler i tern, og steg dem gyldne i olien.', bStart(p).replace('i en gryde ', 'på panden '), 'Tilsæt løg og ' + vn + ', og steg 5 min.', 'Vend det hele sammen, smag til, og drys persille over.'],
+        P[p][3] + V[vv[0]][2] + V[vv[1]][2] + 6, ['billig'].concat(vegTag(p)));
+      // c) Suppe
+      ny('Supper', 'Billig suppe med ' + P[p][0] + ', ' + vn, 35, [P[p][1], V[vv[0]][1], V[vv[1]][1], '1 løg', '2 kartofler', '1,2 l bouillon', '1 tsk timian', 'brød'],
+        [bStart(p), 'Tilsæt løg, kartofler i tern og ' + vn + '.', 'Hæld bouillon og timian ved, og kog 20 min.', 'Smag til, og servér med brød.'],
+        P[p][3] + V[vv[0]][2] + V[vv[1]][2] + 8, ['billig'].concat(vegTag(p)));
     });
   });
 
