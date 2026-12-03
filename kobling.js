@@ -576,3 +576,99 @@ function opStart() {
     '#opres>p.muted{display:none}';
   document.head.appendChild(st);
 })();
+
+// Ejeren 3.12.2026: »Del dem op i forskellige grupper – og det skal bare være flot.«
+var OPGRUPPER = [
+  ['dansk', '🇩🇰', 'Danske klassikere', function (o) { return o.kat === 'Danske klassikere' || (o.tags || []).indexOf('dansk') >= 0 }],
+  ['kylling', '🍗', 'Kylling', function (o) { return /kylling/i.test(o.navn) && !/kage|bag/i.test(o.kat) }],
+  ['kod', '🥩', 'Kød og fars', function (o) { return (o.kat === 'Kød & fars' && !/kylling/i.test(o.navn)) }],
+  ['fisk', '🐟', 'Fisk og skaldyr', function (o) { return o.kat === 'Fisk' || /laks|torsk|sej|rejer|tun\b|sild|makrel|rødspætte|fisk/i.test(o.navn) }],
+  ['pasta', '🍝', 'Pasta', function (o) { return o.kat === 'Pasta & nudler' || /pasta|spaghetti|lasagne|makaroni|tagliatelle|gnocchi/i.test(o.navn) }],
+  ['wok', '🥢', 'Wok og asiatisk', function (o) { return o.kat === 'Wok' || /karry|thai|teriyaki|nudler|sushi|curry/i.test(o.navn) }],
+  ['supper', '🍲', 'Supper', function (o) { return o.kat === 'Supper' || /suppe/i.test(o.navn) }],
+  ['ovn', '🔥', 'Ovnretter og gratiner', function (o) { return /i ovn|ovnbagt|ovnret|gratin|tærte|lasagne|i fad/i.test(o.navn) && !/kage/i.test(o.kat) }],
+  ['salat', '🥗', 'Salater', function (o) { return /salat/i.test(o.navn) && !/kartoffelsalat med pølser/i.test(o.navn) }],
+  ['vegetar', '🥕', 'Vegetar', function (o) { return (o.tags || []).indexOf('vegetar') >= 0 && !/Kage|Bagning|Julebag|Smoothies/.test(o.kat) }],
+  ['billig', '💰', 'Billig mad', function (o) { return ((o.tags || []).indexOf('billig') >= 0 || (caPris(o, 2) > 0 && caPris(o, 2) <= 25)) && !/Julebag|Bagning|Smoothies|Sovser/.test(o.kat) }],
+  ['hurtig', '⏱️', 'Hurtig mad', function (o) { return o.tid && o.tid <= 25 && !/Kage|Bagning|Julebag|Smoothies|Sovser/.test(o.kat) }],
+  ['let', '💚', 'Slankemad', function (o) { return o.kat === 'Slankemad' || (o.tags || []).indexOf('let') >= 0 }],
+  ['udensukker', '🚫', 'Uden sukker', function (o) { return udenSukker(o) }],
+  ['mex', '🌮', 'Mexicansk og wraps', function (o) { return o.kat === 'Mexicansk & street food' }],
+  ['born', '🍕', 'Børnenes favoritter', function (o) { return o.kat === 'Unges favoritter' || /pizza|burger|nuggets|pølsehorn|hotdog|pommes/i.test(o.navn) }],
+  ['morgen', '🍳', 'Morgenmad og æg', function (o) { return o.kat === 'Æg & hurtigt' || o.kat === 'Ris, korn & grød' }],
+  ['julemad', '🎄', 'Julemad', function (o) { return o.kat === 'Julemad' }],
+  ['julebag', '🍪', 'Julebag og julekager', function (o) { return o.kat === 'Julebag' }],
+  ['kager', '🎂', 'Kager og bagværk', function (o) { return o.kat === 'Bagning & kager' }],
+  ['dessert', '🍮', 'Desserter', function (o) { return o.kat === 'Kage & dessert' }],
+  ['smoothie', '🥤', 'Smoothies og sovser', function (o) { return o.kat === 'Smoothies' || o.kat === 'Sovser' }],
+  ['fav', '⭐', 'Mine gemte', function (o) { return ((D.indstil && D.indstil.fav) || []).indexOf(o.id) >= 0 }],
+  ['mine', '✏️', 'Mine egne', function (o) { return !erStd(o.id) }]
+];
+var OPG_FORETRUK = { kod: /bøf|hakkebøf|frikadelle|flæskesteg|kotelet|schnitzel|karbonade/i, fisk: /laks|rejer|torsk|fiskefrikadeller|rødspætte/i, ovn: /lasagne|gratin|tærte|i fad/i, salat: /salat/i, supper: /suppe/i, vegetar: /salat|falafel|hummus|grønt/i, billig: /frikadeller|boller|pasta|grød/i, dansk: /flæskesteg|frikadeller|stegt flæsk|æbleskiver/i, morgen: /pandekager|vafler|æg/i, born: /pizza|burger/i };
+var OPG_FOTO = {}, OPG_ANTAL = {};
+function opgBeregn() {
+  OPG_FOTO = {}; OPG_ANTAL = {}; var brugt = {};
+  var sorteret = D.opskrifter.filter(function (o) { return o.foto }).sort(function (a, b) { return (a.foto in FOTO_RANG ? FOTO_RANG[a.foto] : 999) - (b.foto in FOTO_RANG ? FOTO_RANG[b.foto] : 999) });
+  OPGRUPPER.forEach(function (g) {
+    OPG_ANTAL[g[0]] = D.opskrifter.filter(g[3]).length;
+    var pf = OPG_FORETRUK[g[0]], f = null;
+    if (pf) f = sorteret.find(function (o) { return pf.test(o.navn) && g[3](o) && !brugt[o.foto] });
+    f = f || sorteret.find(function (o) { return g[3](o) && !brugt[o.foto] }) || sorteret.find(g[3]);
+    if (f) { OPG_FOTO[g[0]] = f.foto; brugt[f.foto] = 1 }
+  });
+}
+function opGruppe(k) { opVis.kat = '#g:' + k; opVis.q = ''; opVis.n = 30; vis(); var e = document.getElementById('opres'); if (e) setTimeout(function () { scrollTo(0, 0) }, 0) }
+function opGrupperHtml() {
+  opgBeregn();
+  return `<div class="flottet">🍽️ Vælg en gruppe</div><div class="opgr">${OPGRUPPER.filter(function (g) { return OPG_ANTAL[g[0]] > 0 }).map(function (g) {
+    var f = OPG_FOTO[g[0]];
+    return `<button class="opgk ${f ? '' : 'ingen'}" onclick="opGruppe('${g[0]}')" ${f ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.78)),url('${esc(f)}')"` : ''}><span class="opgi">${g[1]}</span><span class="opgn">${g[2]}</span><span class="opga">${OPG_ANTAL[g[0]]} ${OPG_ANTAL[g[0]] === 1 ? 'ret' : 'retter'}</span></button>`;
+  }).join('')}</div>`;
+}
+(function () {
+  var gl2 = opListe;
+  opListe = function () {
+    var k = opVis.kat || '';
+    if (k.indexOf('#g:') === 0) {
+      var g = OPGRUPPER.find(function (x) { return '#g:' + x[0] === k });
+      var gem = opVis.kat; opVis.kat = ''; var l = gl2(); opVis.kat = gem;
+      return g ? l.filter(g[3]) : l;
+    }
+    return gl2();
+  };
+  var gs2 = opStart;
+  opStart = function () {
+    var k = opVis.kat || '';
+    if (k.indexOf('#g:') === 0) {
+      var g = OPGRUPPER.find(function (x) { return '#g:' + x[0] === k }); if (!g) return '';
+      opgBeregn(); var f = OPG_FOTO[g[0]];
+      return `<div class="opgtop" ${f ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.75)),url('${esc(f)}')"` : ''}><button class="opgtilbage" onclick="opVis.kat='';opVis.n=30;vis()">‹ Alle grupper</button><div class="opgtt">${g[1]} ${g[2]}</div><div class="opgtu">${OPG_ANTAL[g[0]]} retter</div></div>`;
+    }
+    if (opVis.q.trim() || opVis.kat) return '';
+    var s = gs2();
+    var i = s.indexOf('<div class="flotte">');
+    return i < 0 ? s + opGrupperHtml() : s.slice(0, i) + opGrupperHtml() + s.slice(i);
+  };
+  var gs3 = enkelteOpskrifter;
+  enkelteOpskrifter = function () {
+    var h = gs3(), a = h.indexOf('</div><div id="opstart">'), b = h.indexOf('<div id="opres">');
+    if (a < 0 || b < 0) return h;
+    var c = h.indexOf('</div>', h.indexOf('<div id="opstart">')) ;
+    // fjern de gamle små knapper (Julemad/Julebag/Vælg slags mad/chips) mellem opstart og opres – grupperne erstatter dem
+    var slutStart = h.indexOf('<div id="opstart">');
+    var startHtml = '<div id="opstart">' + opStart() + '</div>';
+    return h.slice(0, slutStart) + startHtml + h.slice(b);
+  };
+  if (typeof SIDER === 'object' && SIDER.opskrifter) { var f = SIDER.opskrifter; SIDER.opskrifter = enkelteOpskrifter; for (var p in f) SIDER.opskrifter[p] = f[p] }
+  var st = document.createElement('style');
+  st.textContent = '.opgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}' +
+    '.opgk{position:relative;aspect-ratio:4/3;border:0;border-radius:18px;background:#e7ddd3 center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:10px 12px;color:#fff;text-align:left;font:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.14);overflow:hidden}' +
+    '.opgk.ingen{background:linear-gradient(150deg,#f97316,#c2410c)}' +
+    '.opgi{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-size:20px;box-shadow:0 2px 6px rgba(0,0,0,.2)}' +
+    '.opgn{font-size:17px;font-weight:800;line-height:1.15;text-shadow:0 1px 6px rgba(0,0,0,.6)}' +
+    '.opga{font-size:13px;font-weight:600;opacity:.95;text-shadow:0 1px 4px rgba(0,0,0,.6)}' +
+    '.opgtop{border-radius:22px;background:linear-gradient(150deg,#f97316,#c2410c) center/cover;color:#fff;padding:14px 16px 18px;margin:0 0 14px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 8px 22px rgba(0,0,0,.18)}' +
+    '.opgtilbage{align-self:flex-start;margin-bottom:auto;border:0;border-radius:999px;background:rgba(255,255,255,.95);color:#1f2937;font:inherit;font-weight:800;font-size:15px;padding:8px 14px;cursor:pointer}' +
+    '.opgtt{font-size:26px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.5);margin-top:16px}.opgtu{font-size:15px;font-weight:600;opacity:.95}';
+  document.head.appendChild(st);
+})();
