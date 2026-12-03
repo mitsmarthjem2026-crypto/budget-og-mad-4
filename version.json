@@ -1,4 +1,4 @@
 {
- "version": 34,
- "nyt": "Indkøbslisten viser nu en pris på hver vare (ca.-pris) og hvad det hele koster i alt. Tryk på en pris for at skrive den rigtige – appen husker den til næste gang."
+ "version": 35,
+ "nyt": "Indkøbslisten viser, hvilken ret varerne er til, og du kan vælge »Handle nu« eller »Gem listen – køb ind senere«. Ny knap i Opskrifter: »Jeg har det her – hvad kan jeg lave?« – tryk på det, du har, og vælg »Kun det jeg har« eller »Jeg vil gerne handle«."
 }

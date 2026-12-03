@@ -54,7 +54,7 @@ function kunMobil() {
 function ikNavn(x) { var m = x.maengde != null ? String(x.maengde).replace('.', ',') + (x.enhed ? ' ' + x.enhed : '') : ''; var n = x.navn.charAt(0).toUpperCase() + x.navn.slice(1); return '<span class="ikn">' + esc(n) + '</span>' + (m ? '<span class="ikm">' + esc(m) + '</span>' : '') }
 function enkeltIndkob() {
   var mangler = D.indkob.filter(function (x) { return !x.kobt }), kobte = D.indkob.filter(function (x) { return x.kobt });
-  var li = function (x) { return `<li class="ikr ${x.kobt ? 'ikk' : ''}"><button class="ikt" role="checkbox" aria-checked="${!!x.kobt}" aria-label="${esc(x.navn)}" onclick="ikFlueben('${x.id}')"><span class="ikb">${x.kobt ? '✓' : ''}</span>${ikNavn(x)}</button>${(function () { var p = ikPris(x); return `<button class="ikpr ${p ? (p.egen ? 'egen' : '') : 'ingen'}" aria-label="Pris på ${esc(x.navn)}" onclick="ikSaetPris('${x.id}')">${p ? (p.egen ? '' : 'ca. ') + String(p.kr).replace('.', ',') + ' kr' : 'Sæt pris'}</button>` })()}<button class="iks" aria-label="Slet ${esc(x.navn)}" onclick="sletVare('${x.id}')">🗑️</button></li>` };
+  var li = function (x) { return `<li class="ikr ${x.kobt ? 'ikk' : ''}"><button class="ikt" role="checkbox" aria-checked="${!!x.kobt}" aria-label="${esc(x.navn)}" onclick="ikFlueben('${x.id}')"><span class="ikb">${x.kobt ? '✓' : ''}</span>${ikNavn(x)}${x.retter && x.retter.length ? `<small class="ikret">til ${esc(x.retter.join(', '))}</small>` : ''}</button>${(function () { var p = ikPris(x); return `<button class="ikpr ${p ? (p.egen ? 'egen' : '') : 'ingen'}" aria-label="Pris på ${esc(x.navn)}" onclick="ikSaetPris('${x.id}')">${p ? (p.egen ? '' : 'ca. ') + String(p.kr).replace('.', ',') + ' kr' : 'Sæt pris'}</button>` })()}<button class="iks" aria-label="Slet ${esc(x.navn)}" onclick="sletVare('${x.id}')">🗑️</button></li>` };
   var i_alt = D.indkob.length, pct = i_alt ? kobte.length / i_alt * 100 : 0;
   return `<div class="ebw">${hero('indkob', i_alt ? (mangler.length ? mangler.length + (mangler.length === 1 ? ' vare mangler' : ' varer mangler') : 'Alt er købt 🎉') : 'Indkøbsliste', i_alt ? kobte.length + ' af ' + i_alt + ' er købt' : 'Skriv det første, du mangler', (i_alt ? `<div class="h4b"><i style="width:${pct}%"></i></div>` : '') + `<form class="ikf" onsubmit="ikTilfoj();return false"><input id="iknavn" aria-label="Vare" autocomplete="off" enterkeyhint="done" placeholder="Fx 1 l mælk" oninput="ikForslag()"><button class="b" type="submit">Tilføj</button></form>`)}<div id="ikfors"></div>
   ${hurtigKort(mangler)}
@@ -142,7 +142,7 @@ function enkelteOpskrifter() {
   var top = ['Jul', 'Slankemad', 'Danske klassikere', 'Bagning & kager', 'Wok', 'Få ting', 'Billigt & sundt']; kats.sort(function (a, b) { var x = top.indexOf(a), y = top.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) });
   var chip = function (k, t) { return '<button class="chip ' + (opVis.kat === k ? 'on' : '') + '" onclick="opValg(\'' + esc(k).replace(/'/g, '') + '\')">' + esc(t) + '</button>' };
   opFavSaet();
-  return `${hero('opskrifter', 'Hvad skal vi spise?', D.opskrifter.length + ' opskrifter', '')}<div class="ikf"><input id="opsoeg" type="search" aria-label="Søg" placeholder="🔎 Søg ret eller vare" value="${esc(opVis.q)}" oninput="opVis.q=this.value;opVis.n=30;opTegn()"></div>
+  return `${hero('opskrifter', 'Hvad skal vi spise?', D.opskrifter.length + ' opskrifter', '')}<button class="b" style="width:100%;min-height:60px;font-size:19px;margin:0 0 12px" onclick="visHarDialog()">🧺 Jeg har det her – hvad kan jeg lave?</button><div class="ikf"><input id="opsoeg" type="search" aria-label="Søg" placeholder="🔎 Søg ret eller vare" value="${esc(opVis.q)}" oninput="opVis.q=this.value;opVis.n=30;opTegn()"></div>
   <div class="chips opc">${chip('#jul', '🎄 Jul')}${chip('#billig', '💰 Billig')}${chip('#let', '🥗 Slankemad')}${chip('#udensukker', '🚫 Uden sukker')}${chip('#fav', '⭐ Gemte')}${chip('#dansk', '🇩🇰 Dansk')}${chip('#hurtig', '⏱️ Hurtig')}${chip('#mine', '✏️ Mine')}</div><button class="hvpil" style="margin:4px 0 10px" onclick="window._opAaben=!window._opAaben;vis()">${window._opAaben ? '▲ Skjul slags mad' : '▼ Vis alle slags mad'}</button><div class="chips opc">${(window._opAaben || (opVis.kat && opVis.kat.charAt(0) !== '#') ? kats.filter(function (k) { return window._opAaben || opVis.kat === k }) : []).map(function (k) { return `<button class="chip ${opVis.kat === k ? 'on' : ''}" data-kat="${esc(k)}" onclick="opValg(this.dataset.kat)">${esc(k)}</button>` }).join('')}</div>
   <div id="opres">${opKort()}</div><button class="l ikmp" style="margin-top:14px" onclick="redigerOpskrift()">+ Skriv min egen opskrift</button>`;
 }
@@ -177,11 +177,11 @@ function opLaeg(oid) {
   opIng(o).forEach(function (i, nr) {
     if (opNu.fra[nr]) return; n++;
     var f = D.indkob.find(function (x) { return !x.kobt && norm(x.navn) === norm(i.navn) && (x.enhed || '') === (i.enhed || '') });
-    if (f) { if (i.maengde != null) f.maengde = Math.round(((f.maengde || 0) + i.maengde) * 100) / 100 }
-    else D.indkob.push({ id: id(), navn: i.navn, maengde: i.maengde, enhed: i.enhed || '', pris: null, kobt: false });
+    if (f) { if (i.maengde != null) f.maengde = Math.round(((f.maengde || 0) + i.maengde) * 100) / 100; f.retter = f.retter || []; if (f.retter.indexOf(o.navn) < 0) f.retter.push(o.navn) }
+    else D.indkob.push({ id: id(), navn: i.navn, maengde: i.maengde, enhed: i.enhed || '', pris: null, kobt: false, retter: [o.navn] });
   });
   if (!n) return;
-  save(); dlg.close(); opNu = null; gaaTil('indkob'); toast('🛒 ' + n + (n === 1 ? ' vare' : ' varer') + ' fra ' + o.navn + ' er på listen', fortrydTil(s));
+  save(); opNu = null; opEfterListe(o, n, s);
 }
 opskriftTilIndkob = function (oid) { if (!opNu || opNu.id !== oid) { var o = D.opskrifter.find(function (x) { return x.id === oid }); opNu = { id: oid, fra: {}, p: o && o.portioner || 4 } } opLaeg(oid) };
 function opSlet(oid) { var o = D.opskrifter.find(function (x) { return x.id === oid }); if (!o || !confirm('Vil du slette »' + o.navn + '«?')) return; sletOpskrift(oid) }
@@ -313,9 +313,9 @@ function ikGemListe() {
   dlgin.innerHTML = `<h2>💾 Gem listen</h2><label>Hvad skal listen hedde?</label><input id="iklnavn" style="width:100%;min-height:50px" placeholder="Fx Ugens faste" maxlength="40"><div class="opbar"><button class="b" onclick="ikGemNu()">Gem</button><button class="l" onclick="dlg.close()">Luk</button></div>`;
   if (!dlg.open) dlg.showModal();
 }
-function ikGemNu() { var n = document.getElementById('iklnavn').value.trim() || 'Liste ' + new Date().toLocaleDateString('da-DK', { day: 'numeric', month: 'short' }), s = snap(); D.gemteLister.unshift({ id: id(), navn: n, dato: iso(new Date()), varer: D.indkob.filter(function (x) { return !x.kobt }).map(function (x) { return { navn: x.navn, maengde: x.maengde, enhed: x.enhed } }) }); save(); dlg.close(); vis(); toast('Listen »' + n + '« er gemt 💾', fortrydTil(s)) }
+function ikGemNu() { var n = document.getElementById('iklnavn').value.trim() || 'Liste ' + new Date().toLocaleDateString('da-DK', { day: 'numeric', month: 'short' }), s = snap(); D.gemteLister.unshift({ id: id(), navn: n, dato: iso(new Date()), varer: D.indkob.filter(function (x) { return !x.kobt }).map(function (x) { return { navn: x.navn, maengde: x.maengde, enhed: x.enhed, retter: x.retter } }) }); save(); dlg.close(); vis(); toast('Listen »' + n + '« er gemt 💾', fortrydTil(s)) }
 function ikGemte() { return (D.gemteLister || []).length ? `<div class="card"><div class="ebt"><b>📋 Gemte lister</b></div><ul class="ikl">${D.gemteLister.map(function (g) { return `<li class="ikr"><span class="ikt"><span class="ikn">${esc(g.navn)}<small class="muted" style="display:block;font-size:14px">${g.varer.length} ${g.varer.length === 1 ? 'vare' : 'varer'}</small></span></span><button class="l" style="align-self:center;min-height:44px" onclick="ikBrugListe('${g.id}')">Brug</button><button class="iks" aria-label="Slet listen ${esc(g.navn)}" onclick="sletListe('${g.id}')">🗑️</button></li>` }).join('')}</ul></div>` : '' }
-function ikBrugListe(gid) { var g = D.gemteLister.find(function (x) { return x.id === gid }); if (!g) return; var s = snap(), n = 0; g.varer.forEach(function (v) { if (D.indkob.some(function (x) { return !x.kobt && norm(x.navn) === norm(v.navn) })) return; D.indkob.push({ id: id(), navn: v.navn, maengde: v.maengde, enhed: v.enhed || '', pris: null, kobt: false }); n++ }); save(); vis(); toast(n ? n + ' varer er lagt på listen' : 'Varerne står allerede på listen', n ? fortrydTil(s) : null) }
+function ikBrugListe(gid) { var g = D.gemteLister.find(function (x) { return x.id === gid }); if (!g) return; var s = snap(), n = 0; g.varer.forEach(function (v) { if (D.indkob.some(function (x) { return !x.kobt && norm(x.navn) === norm(v.navn) })) return; D.indkob.push({ id: id(), navn: v.navn, maengde: v.maengde, enhed: v.enhed || '', pris: null, kobt: false, retter: v.retter || undefined }); n++ }); save(); vis(); toast(n ? n + ' varer er lagt på listen' : 'Varerne står allerede på listen', n ? fortrydTil(s) : null) }
 // ---------- Gem opskrift som favorit ----------
 function opFav(oid) { var o = D.opskrifter.find(function (x) { return x.id === oid }); if (!o) return; D.indstil.fav = D.indstil.fav || []; var i = D.indstil.fav.indexOf(oid); if (i >= 0) D.indstil.fav.splice(i, 1); else D.indstil.fav.push(oid); save(); opFavSaet(); if (dlg.open && opNu) { var y = dlg.scrollTop; visOpskrift(oid, opNu.p); dlg.scrollTop = y } if (side === 'opskrifter') opTegn(); toast(i >= 0 ? 'Fjernet fra gemte' : 'Gemt ⭐') }
 function opFavSaet() { var f = (D.indstil && D.indstil.fav) || []; D.opskrifter.forEach(function (o) { if (f.indexOf(o.id) >= 0) Object.defineProperty(o, 'fav', { value: true, configurable: true, enumerable: false }); else if (o.fav) delete o.fav }) }
@@ -425,3 +425,65 @@ function ikSaetPris(vid) {
 }
 function ikSum(l) { var s = 0, u = 0; l.forEach(function (x) { var p = ikPris(x); if (p) s += p.kr; else u++ }); return { s: Math.round(s), u: u } }
 (function () { var st = document.createElement('style'); st.textContent = '.ikpr{flex:none;align-self:center;height:auto;min-height:40px;border:0;background:var(--acc2,#e8f3ec);color:var(--txt);font:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:8px 10px;margin:0 4px;cursor:pointer;white-space:nowrap}.ikpr.egen{background:#dcfce7}.ikpr.ingen{background:#fef3c7;font-weight:600}.iksum{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--acc2,#e8f3ec);font-size:18px}.iksum b{font-size:22px}'; document.head.appendChild(st) })();
+
+// Ejeren 3.12.2026: sig hvilken ret varerne er til, og spørg om listen skal gemmes til senere.
+function opEfterListe(o, n, s) {
+  var varer = D.indkob.filter(function (x) { return !x.kobt && x.retter && x.retter.indexOf(o.navn) >= 0 });
+  var sum = ikSum(varer).s;
+  dlgin.innerHTML = `<h2>🛒 ${n} ${n === 1 ? 'vare' : 'varer'} til ${esc(o.navn)}</h2>
+   <p style="font-size:18px;margin:4px 0 6px">er sat på indkøbslisten${sum ? ` · ca. <b>${sum} kr</b>` : ''}.</p>
+   <p class="muted" style="margin:0 0 14px">Skal du handle nu, eller vil du gemme listen og købe ind senere?</p>
+   <button class="b" style="width:100%;min-height:60px;font-size:19px;margin-bottom:10px" onclick="dlg.close();gaaTil('indkob')">🛒 Jeg skal handle nu – vis listen</button>
+   <button class="l" style="width:100%;min-height:60px;font-size:19px;margin-bottom:10px" onclick="opGemTilSenere('${esc(o.navn).replace(/'/g, '')}')">💾 Gem listen – jeg køber ind senere</button>
+   <button class="l" style="width:100%;min-height:52px" onclick="dlg.close()">Bliv i opskrifterne</button>`;
+  if (!dlg.open) dlg.showModal();
+  toast('🛒 Varerne til ' + o.navn + ' er på listen', fortrydTil(s));
+}
+function opGemTilSenere(navn) {
+  var varer = D.indkob.filter(function (x) { return !x.kobt && x.retter && x.retter.some(function (r) { return r.replace(/'/g, '') === navn }) });
+  if (!varer.length) { dlg.close(); return }
+  var s = snap(); D.gemteLister = D.gemteLister || [];
+  D.gemteLister.unshift({ id: id(), navn: navn, dato: iso(new Date()), varer: varer.map(function (x) { return { navn: x.navn, maengde: x.maengde, enhed: x.enhed, retter: x.retter } }) });
+  D.indkob = D.indkob.filter(function (x) { return varer.indexOf(x) < 0 || (x.retter || []).length > 1 });
+  save(); dlg.close(); vis(); toast('Listen »' + navn + '« er gemt til senere. Tryk »Brug« under Indkøb › Gemte lister, når du skal handle 💾', fortrydTil(s));
+}
+
+// Ejeren 3.12.2026: »Jeg har det her – hvad kan jeg lave?« med to tydelige valg: uden at handle, eller jeg vil gerne handle.
+visHarDialog = function () {
+  var v = window._har || { tekst: '', kun: true };
+  var alle = []; VAREGRUPPER.slice(0, 6).forEach(function (g) { alle = alle.concat(g[1]) });
+  var harL = v.tekst.split(/[,\n;]+/).map(function (s) { return s.trim().toLowerCase() }).filter(Boolean);
+  dlgin.innerHTML = `<h2>🧺 Hvad kan jeg lave af det, jeg har?</h2>
+   <p class="muted" style="margin-top:-4px">Tryk på det, du har – eller skriv det.</p>
+   <div class="hvwrap">${alle.map(function (a) { var on = harL.indexOf(a.toLowerCase()) >= 0; return `<button class="chip ${on ? 'on' : ''}" data-a="${esc(a)}" onclick="harToggle(this.dataset.a)">${on ? '✓ ' : '+ '}${esc(a)}</button>` }).join('')}</div>
+   <textarea id="hartekst" style="min-height:70px;margin-top:12px" placeholder="Fx æg, kartofler, løg, bacon">${esc(v.tekst)}</textarea>
+   <div class="harvalg">
+    <button class="${v.kun ? 'on' : ''}" onclick="harFind(true)">🏠 Kun det jeg har<small>Jeg skal ikke ud at handle</small></button>
+    <button class="${v.kun ? '' : 'on'}" onclick="harFind(false)">🛒 Jeg vil gerne handle<small>Vis retter, hvor jeg mangler lidt</small></button>
+   </div>
+   <div id="harres"></div>`;
+  if (!dlg.open) dlg.showModal();
+  if (v.tekst) findRetter();
+};
+function harToggle(a) {
+  var e = document.getElementById('hartekst'), l = e.value.split(/[,\n;]+/).map(function (s) { return s.trim() }).filter(Boolean);
+  var i = l.findIndex(function (x) { return x.toLowerCase() === a.toLowerCase() }); if (i >= 0) l.splice(i, 1); else l.push(a);
+  window._har = { tekst: l.join(', '), kun: (window._har || { kun: true }).kun }; var y = dlg.scrollTop; visHarDialog(); dlg.scrollTop = y;
+}
+function harFind(kun) { var t = document.getElementById('hartekst').value; window._har = { tekst: t, kun: kun }; if (!t.trim()) { alert('Tryk på mindst én madvare, du har – eller skriv den.'); visHarDialog(); return } visHarDialog(); var r = document.getElementById('harres'); if (r) r.scrollIntoView({ block: 'start' }) }
+findRetter = function () {
+  var v = window._har || { tekst: '', kun: true }, kun = v.kun;
+  var har = v.tekst.split(/[,\n;]+/).map(function (s) { return s.trim() }).filter(Boolean); if (!har.length) return;
+  var l = D.opskrifter.map(function (o) { var m = harMatch(o, har); m.o = o; return m }).filter(function (x) { return x.har > 0 });
+  if (kun) l = l.filter(function (x) { return x.mangler.length === 0 }); else l = l.filter(function (x) { return x.mangler.length > 0 && x.mangler.length <= 5 });
+  l.sort(function (a, b) { return a.mangler.length - b.mangler.length || b.har - a.har }); l = l.slice(0, 30);
+  window._harL = l;
+  document.getElementById('harres').innerHTML = `<h3>${l.length ? (l.length === 1 ? '1 ret' : l.length + ' retter') + (kun ? ' du kan lave uden at handle' : ' hvor du kun mangler lidt') : 'Ingen retter passer'}</h3>
+  ${l.length ? `<div class="mini">${l.map(function (x, i) { return `<div class="harkort"><button class="minikort" onclick="visOpskrift('${x.o.id}')"><span class="rfoto ${x.o.foto ? '' : 'tom'}" ${x.o.foto ? `style="background-image:url(${x.o.foto})"` : ''}>${x.o.foto ? '' : '🍽️'}</span><b>${esc(x.o.navn)}</b><span class="muted">${x.mangler.length ? 'Mangler: ' + esc(x.mangler.map(function (i) { return i.navn }).join(', ')) : '✅ Du har det hele'}</span></button>${x.mangler.length ? `<button class="b harkob" onclick="harKob(${i})">🛒 Læg det, der mangler, på listen</button>` : ''}</div>` }).join('')}</div>` : `<p class="muted">${kun ? 'Med kun det, du har, passer ingen retter endnu. Tryk på flere ting, du har – eller tryk »Jeg vil gerne handle«.' : 'Tryk på flere ting, du har.'}</p>`}`;
+};
+function harKob(i) {
+  var x = (window._harL || [])[i]; if (!x) return; var s = snap(), n = 0;
+  x.mangler.forEach(function (m) { var f = D.indkob.find(function (y) { return !y.kobt && norm(y.navn) === norm(m.navn) }); if (f) { f.retter = f.retter || []; if (f.retter.indexOf(x.o.navn) < 0) f.retter.push(x.o.navn); return } D.indkob.push({ id: id(), navn: m.navn, maengde: m.maengde, enhed: m.enhed || '', pris: null, kobt: false, retter: [x.o.navn] }); n++ });
+  save(); opEfterListe(x.o, n || x.mangler.length, s);
+}
+(function () { var st = document.createElement('style'); st.textContent = '.ikret{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:2px}.harvalg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.harvalg button{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:14px 10px;font:inherit;font-size:17px;font-weight:800;color:var(--txt);cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center}.harvalg button small{font-size:13px;font-weight:500;color:var(--muted)}.harvalg button.on{border-color:var(--acc);background:var(--acc2)}.harkort{display:flex;flex-direction:column;gap:6px}.harkob{min-height:48px;font-size:15px}#dlgin .chip.on{background:var(--acc);color:#fff}'; document.head.appendChild(st) })();
