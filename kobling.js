@@ -621,6 +621,7 @@ var OPGRUPPER = [
   ['mex', '🌮', 'Mexicansk og wraps', function (o) { return o.kat === 'Mexicansk & street food' }],
   ['born', '🍕', 'Børnenes favoritter', function (o) { return o.kat === 'Unges favoritter' || /pizza|burger|nuggets|pølsehorn|hotdog|pommes/i.test(o.navn) }],
   ['morgen', '🍳', 'Morgenmad og æg', function (o) { return o.kat === 'Æg & hurtigt' || o.kat === 'Ris, korn & grød' }],
+  ['forret', '🥂', 'Forretter', function (o) { return o.kat === 'Forretter' || /forret|crostini|bruschetta|carpaccio|tartelet|rejecocktail|stjerneskud/i.test(o.navn) }],
   ['julemad', '🎄', 'Julemad', function (o) { return o.kat === 'Julemad' }],
   ['julebag', '🍪', 'Julebag og julekager', function (o) { return o.kat === 'Julebag' }],
   ['kager', '🎂', 'Kager og bagværk', function (o) { return o.kat === 'Bagning & kager' }],

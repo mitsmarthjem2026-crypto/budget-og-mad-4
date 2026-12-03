@@ -4127,6 +4127,11 @@ STD_OPSKRIFTER.push(...[
  trin:['Rør smør og sukker, og rør æggene i et ad gangen.', 'Rør mel, bagepulver og citronskal i.', 'Bag i en form ved 175 grader i 45 min.', 'Rør flormelis med citronsaft, og hæld glasuren over den kolde kage.']}
 ]);
 Object.assign(CA_PRIS,{"n24-dk11-kogt-hamburgerryg": 34.0, "n24-dk11-oksebryst": 40.0, "n24-dk11-leverpostej": 18.0, "n24-dk11-rugbrodsmad": 30.0, "n24-dk11-kaalpudding": 24.0, "n24-dk11-ollebrod": 10.0, "n24-kin6-kylling-cashew": 32.0, "n24-kin6-yangzhou": 26.0, "n24-kin6-tofu-svamp": 18.0, "n24-it7-penne-arrabbiata": 12.0, "n24-it7-aglio-olio": 10.0, "n24-it7-kylling-parm": 32.0, "n24-in7-keema": 20.0, "n24-th7-rejer-hvidlog": 34.0, "n24-jp7-chicken-teriyaki": 28.0, "n24-ko5-galbi": 44.0, "n24-vi5-ca-kho": 44.0, "n24-gr7-kylling-oregano": 28.0, "n24-gr7-horiatiki": 20.0, "n24-fr6-kylling-estragon": 32.0, "n24-es6-pollo-ajillo": 26.0, "n24-us6-sloppy-joe": 22.0, "n24-us6-honningkylling": 28.0, "n24-mx7-fajitas-okse": 40.0, "n24-de11-lagkage": 40.0, "n24-de11-boller": 10.0, "n24-de11-citronmaane": 16.0});
+// Version 76
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,
@@ -4411,6 +4416,65 @@ Object.assign(CA_PRIS,{"n24-dk11-kogt-hamburgerryg": 34.0, "n24-dk11-oksebryst":
           P[p][3] + V[vv[0]][2] + V[vv[1]][2] + 8, vegTag(p));
       });
     });
+  });
+
+  // 17) Forretter, desserter og bagværk (ejeren 3.12.2026: »der mangler forretter og desserter og bagværk – find mange, 500«)
+  SKAB = 'forret';
+  var FH = [['rejer', '200 g rejer', 26], ['røget laks', '150 g røget laks', 30], ['serranoskinke', '100 g serranoskinke', 24], ['mozzarella', '2 kugler mozzarella', 18], ['gedeost', '150 g gedeost', 22], ['avocado', '2 avocadoer', 14], ['rødbeder og feta', '3 kogte rødbeder og 100 g feta', 16], ['kyllingebryst', '250 g kyllingebryst', 16]];
+  var FF = [['melon', '¼ melon'], ['pære', '2 pærer'], ['appelsin', '2 appelsiner'], ['granatæble', '1 granatæble'], ['æble', '2 æbler'], ['asparges', '1 bundt grønne asparges']];
+  var FD = [['honning-sennepsdressing', ['1 spsk honning', '1 spsk sennep', '3 spsk olie', '1 spsk eddike']], ['citrondressing', ['1 citron', '3 spsk olivenolie']], ['balsamico', ['2 spsk balsamico', '2 spsk olivenolie']]];
+  FH.forEach(function (h) {
+    FF.forEach(function (f) {
+      FD.forEach(function (d) {
+        ny('Forretter', 'Forretssalat med ' + h[0] + ', ' + f[0] + ' og ' + d[0], 15, [h[1], f[1], '100 g rucola eller salat', '2 spsk ristede nødder eller kerner'].concat(d[1], ['salt', 'peber']),
+          [h[0] === 'kyllingebryst' ? 'Steg kyllingen, og skær den i tynde skiver.' : f[0] === 'asparges' ? 'Kog aspargesene 2 min., og køl dem i koldt vand.' : 'Skær ' + h[0] + ' i passende stykker.', 'Skær ' + f[0] + ' i tynde skiver eller både' + (f[0] === 'granatæble' ? ' (tag kernerne ud af granatæblet)' : '') + '.', 'Rør dressingen af ' + navnliste(d[1]) + '.', 'Anret salaten på 4 små tallerkener med ' + h[0] + ' og ' + f[0] + ', dryp med dressing, og drys nødder over.'],
+          h[2] + 10, h[0] === 'mozzarella' || h[0] === 'gedeost' || h[0] === 'avocado' || h[0] === 'rødbeder og feta' ? ['vegetar', 'let'] : ['let']);
+      });
+    });
+  });
+  var CA = [['tomat', '3 tomater', 'Skær tomaterne i små tern.'], ['svampe', '200 g champignon', 'Steg svampene i lidt smør.'], ['ricotta', '200 g ricotta', ''], ['røget laks', '150 g røget laks', ''], ['serranoskinke', '100 g serranoskinke', ''], ['gedeost', '150 g gedeost', ''], ['avocado', '2 avocadoer', 'Mos avocadoen med salt.'], ['rejer', '200 g rejer', '']];
+  var CB = [['basilikum', 'basilikum'], ['pesto', '3 spsk pesto'], ['honning', '2 spsk honning'], ['citron', '1 citron'], ['rødløg', '1 rødløg'], ['rucola', '50 g rucola']];
+  CA.forEach(function (a) {
+    CB.forEach(function (b) {
+      ny('Forretter', 'Crostini med ' + a[0] + ' og ' + b[0], 20, ['1 baguette', '3 spsk olivenolie', '1 fed hvidløg', a[1], b[1], 'salt', 'peber'],
+        ['Skær baguetten i skiver, dryp med olie, og rist dem ved 220 grader i 6 min.', 'Gnid de varme skiver med hvidløg.', (a[2] ? a[2] + ' ' : '') + 'Fordel ' + a[0] + ' på brødet.', 'Kom ' + b[0] + ' ovenpå, og smag til med salt og peber.'],
+        18, /tomat|svampe|ricotta|gedeost|avocado/.test(a[0]) ? ['vegetar'] : []);
+    });
+  });
+  SKAB = 'dessert';
+  var DF = [['jordbær', '400 g jordbær', 20], ['hindbær', '300 g hindbær', 22], ['blåbær', '300 g blåbær', 22], ['kirsebær', '1 glas kirsebær', 16], ['æble', '4 æbler', 8], ['pære', '4 pærer', 10], ['mango', '2 mangoer', 16], ['banan', '3 bananer', 6], ['appelsin', '3 appelsiner', 8], ['passionsfrugt', '6 passionsfrugter', 18]];
+  var DK = [['makroner', '100 g makroner'], ['kammerjunkere', '100 g kammerjunkere'], ['havrecrumble', '100 g havregryn, 50 g smør og 2 spsk sukker']];
+  var DC = [['vaniljecreme', ['2,5 dl vaniljecreme', '2,5 dl piskefløde'], 'Pisk fløden, og vend vaniljecremen i.'], ['skyrcreme', ['4 dl vaniljeskyr', '1 dl piskefløde'], 'Pisk fløden let, og vend skyren i.'], ['mascarponecreme', ['250 g mascarpone', '2 dl piskefløde', '2 spsk sukker'], 'Pisk mascarpone, fløde og sukker luftigt.']];
+  DF.forEach(function (f) {
+    DK.forEach(function (k) {
+      DC.forEach(function (c) {
+        ny('Kage & dessert', stor(f[0]) + 'trifli med ' + k[0] + ' og ' + c[0], 20, [f[1], k[1]].concat(c[1]),
+          [/æble|pære/.test(f[0]) ? 'Skær frugten i tern, og kog den 5 min. med 2 spsk sukker. Lad den køle af.' : 'Skær frugten i mindre stykker.', k[0] === 'havrecrumble' ? 'Rist havregryn, smør og sukker gyldent på en pande, og lad det køle af.' : 'Knus ' + k[0] + ' groft.', c[2], 'Læg ' + k[0] + ', frugt og ' + c[0] + ' i lag i glas, og pynt med frugt.'],
+          f[2] + 14, ['vegetar']);
+      });
+    });
+    [['Panna cotta', ['5 dl fløde', '60 g sukker', '3 blade husblas', '1 vaniljestang'], ['Udblød husblasen.', 'Varm fløde, sukker og vanilje, og smelt husblasen i.', 'Hæld i glas, og stil koldt i 4 timer.']], ['Is-parfait', ['4 æggeblommer', '100 g sukker', '4 dl piskefløde'], ['Pisk blommer og sukker hvidt.', 'Pisk fløden, og vend den i.', 'Frys i en form i 6 timer.']], ['Crêpes', ['3 æg', '2 dl mel', '4 dl mælk', '30 g smør', '2 spsk sukker'], ['Rør en tynd pandekagedej.', 'Steg tynde crêpes.', 'Fold dem i trekanter.']]].forEach(function (t) {
+      ny('Kage & dessert', t[0] + ' med ' + f[0], t[0] === 'Crêpes' ? 30 : 30, t[1].concat([f[1]]), t[2].concat(['Servér med ' + f[0] + (/æble|pære/.test(f[0]) ? ' kogt med lidt sukker og kanel' : '') + '.']), f[2] + (t[0] === 'Crêpes' ? 10 : 22), ['vegetar']);
+    });
+  });
+  SKAB = 'bag';
+  var BF = [['blåbær', '150 g blåbær'], ['hindbær', '150 g hindbær'], ['banan', '2 modne bananer'], ['æble og kanel', '2 æbler og 1 tsk kanel'], ['chokoladestykker', '150 g chokoladestykker'], ['citron', '2 citroner'], ['appelsin', '1 appelsin'], ['hasselnødder', '100 g hasselnødder'], ['kokos', '75 g kokosmel'], ['kirsebær', '150 g kirsebær']];
+  BF.forEach(function (f) {
+    [['vanilje', '1 tsk vanilje'], ['chokolade', '3 spsk kakao']].forEach(function (b) {
+      [['', [], ''], ['glasur', ['150 g flormelis'], 'Rør flormelis med lidt vand, og kom det på de kolde muffins.'], ['crumble', ['50 g mel', '40 g smør', '40 g sukker'], 'Smuldr mel, smør og sukker, og drys det på før bagning.']].forEach(function (t) {
+        ny('Bagning & kager', stor(b[0]) + 'muffins med ' + f[0] + (t[0] ? ' og ' + t[0] : ''), 35, ['2 æg', '150 g sukker', '100 g smør', '1,5 dl mælk', '250 g hvedemel', '2 tsk bagepulver', b[1], f[1]].concat(t[1]),
+          ['Tænd ovnen på 200 grader.', 'Pisk æg og sukker, og rør smeltet smør, mælk, mel, bagepulver og ' + b[0] + ' i.', 'Vend ' + f[0] + ' forsigtigt i, og fordel dejen i 12 forme.' + (t[0] === 'crumble' ? ' ' + t[2] : ''), 'Bag i 18–20 min.' + (t[0] === 'glasur' ? ' ' + t[2] : '')],
+          16, ['vegetar']);
+      });
+    });
+    [['Kage i bradepande', 'Pisk 4 æg og 250 g sukker, rør 250 g smeltet smør, 2 dl mælk, 350 g mel og 3 tsk bagepulver i, og vend ', 'Bag i en bradepande ved 180 grader i 25–30 min.'], ['Sandkage', 'Rør 200 g smør og 200 g sukker, rør 4 æg, 200 g mel og 1 tsk bagepulver i, og vend ', 'Bag i en aflang form ved 175 grader i 50 min.']].forEach(function (k) {
+      ny('Bagning & kager', k[0] + ' med ' + f[0], 50, ['4 æg', '250 g sukker', '250 g smør', '350 g hvedemel', '3 tsk bagepulver', '2 dl mælk', f[1]], ['Tænd ovnen.', k[1] + f[0] + ' i dejen.', k[2], 'Lad kagen køle af før den skæres.'], 24, ['vegetar']);
+    });
+  });
+  vpar(['chokoladestykker', 'hasselnødder', 'kokos', 'citron', 'appelsin', 'blåbær', 'banan', 'æble og kanel']).forEach(function (vv) {
+    var fx = {}; BF.forEach(function (f) { fx[f[0]] = f[1] });
+    ny('Bagning & kager', 'Småkager med ' + vv[0] + ' og ' + vv[1], 30, ['125 g smør', '100 g brun farin', '50 g sukker', '1 æg', '200 g hvedemel', '1 tsk bagepulver', fx[vv[0]], fx[vv[1]]],
+      ['Tænd ovnen på 180 grader.', 'Rør smør, farin og sukker, og rør ægget i.', 'Rør mel, bagepulver, ' + vv[0] + ' og ' + vv[1] + ' i.', 'Sæt klatter på bagepapir, og bag i 10–12 min.'], 14, ['vegetar']);
   });
 
   var plads = MAAL - STD_OPSKRIFTER.length;
