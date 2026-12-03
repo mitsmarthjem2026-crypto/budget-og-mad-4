@@ -579,7 +579,6 @@ function opStart() {
 
 // Ejeren 3.12.2026: »Del dem op i forskellige grupper – og det skal bare være flot.«
 var OPGRUPPER = [
-  ['dansk', '🇩🇰', 'Danske klassikere', function (o) { return o.kat === 'Danske klassikere' || (o.tags || []).indexOf('dansk') >= 0 }],
   ['kylling', '🍗', 'Kylling', function (o) { return /kylling/i.test(o.navn) && !/kage|bag/i.test(o.kat) }],
   ['kod', '🥩', 'Kød og fars', function (o) { return (o.kat === 'Kød & fars' && !/kylling/i.test(o.navn)) }],
   ['fisk', '🐟', 'Fisk og skaldyr', function (o) { return o.kat === 'Fisk' || /laks|torsk|sej|rejer|tun\b|sild|makrel|rødspætte|fisk/i.test(o.navn) }],
@@ -594,6 +593,8 @@ var OPGRUPPER = [
   ['hurtig', '⏱️', 'Hurtig mad', function (o) { return o.tid && o.tid <= 25 && !/Kage|Bagning|Julebag|Smoothies|Sovser/.test(o.kat) }],
   ['let', '💚', 'Slankemad', function (o) { return o.kat === 'Slankemad' || (o.tags || []).indexOf('let') >= 0 }],
   ['udensukker', '🚫', 'Uden sukker', function (o) { return udenSukker(o) }],
+  // Ejeren 3.12.2026: »Anbring under lande Danmark som en af de første«
+  ['dansk', '🇩🇰', 'Danmark', function (o) { return o.kat === 'Danske klassikere' || (o.tags || []).indexOf('dansk') >= 0 }],
   ['italien', '🇮🇹', 'Italien', function (o) { return /^(Italien)$/.test(o.kat || '') || /pasta|risotto|lasagne|pizza|bruschetta|carbonara|gnocchi|caprese|focaccia|saltimbocca|osso/i.test(o.navn) }],
   ['indien', '🇮🇳', 'Indien', function (o) { return /^(Indien)$/.test(o.kat || '') || /tikka|masala|dal\b|dhal|biryani|naan|paneer|raita|butter chicken|aloo/i.test(o.navn) }],
   ['thailand', '🇹🇭', 'Thailand', function (o) { return /^(Thailand)$/.test(o.kat || '') || /thai|pad thai|grøn karry|rød karry|tom kha|massaman|satay|larb/i.test(o.navn) }],
@@ -625,6 +626,7 @@ var OPGRUPPER = [
 ];
 var OPG_FORETRUK = { kina: /forårsrul|kung pao|chow mein|appelsinkylling|sesam/i, dessert: /trifli|cheesecake|mousse|fromage|crumble|is/i,  kod: /bøf|hakkebøf|frikadelle|flæskesteg|kotelet|schnitzel|karbonade/i, fisk: /laks|rejer|torsk|fiskefrikadeller|rødspætte/i, ovn: /lasagne|gratin|tærte|i fad/i, salat: /salat/i, supper: /suppe/i, vegetar: /salat|falafel|hummus|grønt/i, billig: /frikadeller|boller|pasta|grød/i, dansk: /flæskesteg|frikadeller|stegt flæsk|æbleskiver/i, morgen: /pandekager|vafler|æg/i, born: /pizza|burger/i };
 var OPG_FOTO = {}, OPG_ANTAL = {};
+(function () { var st = document.createElement('style'); st.textContent = '.opglande{grid-column:1/-1;font-weight:800;font-size:18px;margin:10px 2px 0}'; document.head.appendChild(st) })();
 function opgBeregn() {
   OPG_FOTO = {}; OPG_ANTAL = {}; var brugt = {};
   var sorteret = D.opskrifter.filter(function (o) { return o.foto }).sort(function (a, b) { return (a.foto in FOTO_RANG ? FOTO_RANG[a.foto] : 999) - (b.foto in FOTO_RANG ? FOTO_RANG[b.foto] : 999) });
@@ -641,7 +643,7 @@ function opGrupperHtml() {
   opgBeregn();
   return `<div class="flottet">🍽️ Vælg en gruppe</div><div class="opgr">${OPGRUPPER.filter(function (g) { return OPG_ANTAL[g[0]] > 0 }).map(function (g) {
     var f = OPG_FOTO[g[0]];
-    return `<button class="opgk ${f ? '' : 'ingen'}" onclick="opGruppe('${g[0]}')" ${f ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.78)),url('${esc(f)}')"` : ''}><span class="opgi">${g[1]}</span><span class="opgn">${g[2]}</span><span class="opga">${OPG_ANTAL[g[0]]} ${OPG_ANTAL[g[0]] === 1 ? 'ret' : 'retter'}</span></button>`;
+    return (g[0] === 'dansk' ? '<div class="opglande">🌍 Lande</div>' : '') + `<button class="opgk ${f ? '' : 'ingen'}" onclick="opGruppe('${g[0]}')" ${f ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.78)),url('${esc(f)}')"` : ''}><span class="opgi">${g[1]}</span><span class="opgn">${g[2]}</span><span class="opga">${OPG_ANTAL[g[0]]} ${OPG_ANTAL[g[0]] === 1 ? 'ret' : 'retter'}</span></button>`;
   }).join('')}</div>`;
 }
 (function () {

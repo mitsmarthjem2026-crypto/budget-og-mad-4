@@ -3844,6 +3844,11 @@ STD_OPSKRIFTER.push(...[
  trin:['Skær dejen i firkanter.', 'Kom creme i midten, og fold hjørnerne ind.', 'Bag ved 200 grader i 15 min.', 'Kom glasur af flormelis og kakao på.']}
 ]);
 Object.assign(CA_PRIS,{"n24-dk9-gule-aerter": 28.0, "n24-dk9-oksesteg": 70.0, "n24-dk9-kogt-torsk": 60.0, "n24-dk9-stjerneskud": 46.0, "n24-dk9-pariserbof": 36.0, "n24-kin4-char-siu": 34.0, "n24-kin4-ingefaerfisk": 42.0, "n24-kin4-sesam-nudler": 16.0, "n24-kin4-auberginer": 16.0, "n24-it4-lasagne-bolognese": 36.0, "n24-it4-saltimbocca": 52.0, "n24-it4-minestra-pasta": 12.0, "n24-in4-dal-tadka": 10.0, "n24-th4-larb": 24.0, "n24-jp4-sukiyaki": 50.0, "n24-mx4-burrito": 28.0, "n24-mx4-chilaquiles": 26.0, "n24-us4-buffalo": 32.0, "n24-us4-pancakes": 12.0, "n24-me4-mujaddara": 10.0, "n24-de9-pandekagelagkage": 24.0, "n24-de9-frugtsalat": 20.0, "n24-de9-fastelavnsboller": 20.0});
+// Version 71
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,
