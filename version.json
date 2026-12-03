@@ -1,4 +1,4 @@
 {
- "version": 33,
- "nyt": "Hjem og Indstillinger ligger nu i en fast, hel bjælke helt nede i bunden, så man ikke ser noget under eller bag den. Øverst ligger Tilbage-knappen i en fast bjælke, så indholdet ikke skinner igennem. Billederne bag overskrifterne (fx Uge 49 i Madplan) er dæmpet, og knapperne er hvide og tydelige. Plus-knappen i Budget er tydelig igen."
+ "version": 34,
+ "nyt": "Indkøbslisten viser nu en pris på hver vare (ca.-pris) og hvad det hele koster i alt. Tryk på en pris for at skrive den rigtige – appen husker den til næste gang."
 }

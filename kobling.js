@@ -54,12 +54,12 @@ function kunMobil() {
 function ikNavn(x) { var m = x.maengde != null ? String(x.maengde).replace('.', ',') + (x.enhed ? ' ' + x.enhed : '') : ''; var n = x.navn.charAt(0).toUpperCase() + x.navn.slice(1); return '<span class="ikn">' + esc(n) + '</span>' + (m ? '<span class="ikm">' + esc(m) + '</span>' : '') }
 function enkeltIndkob() {
   var mangler = D.indkob.filter(function (x) { return !x.kobt }), kobte = D.indkob.filter(function (x) { return x.kobt });
-  var li = function (x) { return `<li class="ikr ${x.kobt ? 'ikk' : ''}"><button class="ikt" role="checkbox" aria-checked="${!!x.kobt}" aria-label="${esc(x.navn)}" onclick="ikFlueben('${x.id}')"><span class="ikb">${x.kobt ? '✓' : ''}</span>${ikNavn(x)}</button><button class="iks" aria-label="Slet ${esc(x.navn)}" onclick="sletVare('${x.id}')">🗑️</button></li>` };
+  var li = function (x) { return `<li class="ikr ${x.kobt ? 'ikk' : ''}"><button class="ikt" role="checkbox" aria-checked="${!!x.kobt}" aria-label="${esc(x.navn)}" onclick="ikFlueben('${x.id}')"><span class="ikb">${x.kobt ? '✓' : ''}</span>${ikNavn(x)}</button>${(function () { var p = ikPris(x); return `<button class="ikpr ${p ? (p.egen ? 'egen' : '') : 'ingen'}" aria-label="Pris på ${esc(x.navn)}" onclick="ikSaetPris('${x.id}')">${p ? (p.egen ? '' : 'ca. ') + String(p.kr).replace('.', ',') + ' kr' : 'Sæt pris'}</button>` })()}<button class="iks" aria-label="Slet ${esc(x.navn)}" onclick="sletVare('${x.id}')">🗑️</button></li>` };
   var i_alt = D.indkob.length, pct = i_alt ? kobte.length / i_alt * 100 : 0;
   return `<div class="ebw">${hero('indkob', i_alt ? (mangler.length ? mangler.length + (mangler.length === 1 ? ' vare mangler' : ' varer mangler') : 'Alt er købt 🎉') : 'Indkøbsliste', i_alt ? kobte.length + ' af ' + i_alt + ' er købt' : 'Skriv det første, du mangler', (i_alt ? `<div class="h4b"><i style="width:${pct}%"></i></div>` : '') + `<form class="ikf" onsubmit="ikTilfoj();return false"><input id="iknavn" aria-label="Vare" autocomplete="off" enterkeyhint="done" placeholder="Fx 1 l mælk" oninput="ikForslag()"><button class="b" type="submit">Tilføj</button></form>`)}<div id="ikfors"></div>
   ${hurtigKort(mangler)}
   ${styringMaaIk('madplan') ? '<button class="l ikmp" onclick="ikFraMadplan()">📅 Hent varer fra madplanen</button>' : ''}
-  <div class="card"><div class="ebt"><b>🛒 Mangler</b><b>${mangler.length}</b></div>${mangler.length ? `<ul class="ikl">${mangler.map(li).join('')}</ul>` : '<p class="muted" style="margin:10px 0 4px">Listen er tom. Skriv en vare ovenfor.</p>'}</div>
+  <div class="card"><div class="ebt"><b>🛒 Mangler</b><b>${mangler.length}</b></div>${mangler.length ? `<ul class="ikl">${mangler.map(li).join('')}</ul>${(function () { var t = ikSum(mangler); return `<div class="iksum"><span>Ca. pris i alt</span><b>${t.s} kr</b></div><p class="muted ebp" style="margin-top:4px">Priserne er ca.-priser. Tryk på en pris for at skrive den rigtige${t.u ? ' · ' + t.u + (t.u === 1 ? ' vare' : ' varer') + ' uden pris' : ''}.</p>` })()}` : '<p class="muted" style="margin:10px 0 4px">Listen er tom. Skriv en vare ovenfor.</p>'}</div>
   ${kobte.length ? `<div class="card"><div class="ebt"><b>✅ Købt</b><b>${kobte.length}</b></div><ul class="ikl">${kobte.map(li).join('')}</ul>
   ${styringMaaIk('budget') ? '<div class="ebf" style="margin-top:14px"><input type="text" inputmode="decimal" id="ikpris" aria-label="Hvad kostede det i alt?" placeholder="Hvad kostede det i alt? (kr)" style="flex:1"></div>' : ''}<button class="b ikfa" onclick="ikFaerdig()">Færdig med at handle</button>${styringMaaIk('budget') ? '<p class="muted ebp">Beløbet kommer i Budget. Du kan lade det være tomt.</p>' : ''}</div>` : ''}
   ${D.indkob.length ? '<div class="ik2"><button class="l" onclick="ikGemListe()">💾 Gem listen</button><button class="l" onclick="ikSletAlt()">🗑️ Slet hele listen</button></div>' : ''}
@@ -389,3 +389,39 @@ function hurtigKort(mangler) {
   function d() { if (!document.getElementById('topdaekke')) { var x = document.createElement('div'); x.id = 'topdaekke'; document.body.appendChild(x) } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', d); else d();
 })();
+
+// Ejeren 3.12.2026: priser på varerne i indkøbslisten. Ca.-priser (dansk discount, pakke/stk) – kan rettes ved at trykke på prisen.
+var CA_VAREPRIS = [
+  // [ord, kr, pr. stk?]
+  ['letmælk', 11], ['kærnemælk', 12], ['mælk', 12], ['skyr', 25], ['yoghurt', 20], ['revet ost', 18], ['flødeost', 15], ['hytteost', 15], ['mozzarella', 15], ['parmesan', 30], ['feta', 20], ['ost', 45], ['smør', 25], ['margarine', 15], ['piskefløde', 20], ['madlavningsfløde', 15], ['fløde', 20], ['creme fraiche', 12], ['æg', 30],
+  ['rugbrød', 22], ['toastbrød', 15], ['franskbrød', 20], ['brød', 25], ['burgerboller', 18], ['pølsebrød', 15], ['boller', 20], ['knækbrød', 20], ['tortillas', 15], ['wraps', 15], ['pitabrød', 15],
+  ['banan', 15], ['æble', 20], ['pære', 20], ['appelsin', 20], ['vindruer', 25], ['citron', 4, 1], ['lime', 4, 1], ['frosne bær', 30], ['bær', 30], ['dadler', 25], ['rosiner', 15],
+  ['kartoffel', 20], ['kartofler', 20], ['rødløg', 12], ['forårsløg', 8], ['hvidløg', 5, 1], ['løg', 10], ['gulerød', 10], ['gulerødder', 10], ['agurk', 8, 1], ['cherrytomater', 18], ['tomat', 20], ['salat', 12, 1], ['peberfrugt', 8, 1], ['broccoli', 12, 1], ['blomkål', 15, 1], ['avocado', 8, 1], ['champignon', 15], ['svampe', 15], ['spinat', 15], ['porre', 8, 1], ['squash', 10, 1], ['aubergine', 12, 1], ['rødkål', 15, 1], ['hvidkål', 12, 1], ['spidskål', 12, 1], ['selleri', 12], ['rødbede', 12], ['pastinak', 15], ['græskar', 20, 1], ['ingefær', 8], ['chili', 5], ['persille', 10], ['dild', 10], ['purløg', 10], ['basilikum', 15], ['mynte', 15], ['frosne ærter', 15], ['ærter', 15], ['frosne grøntsager', 20], ['wokgrøntsager', 20], ['majs', 8, 1],
+  ['hakket kylling', 45], ['hakket kalkun', 45], ['kalkun', 60], ['hakket svinekød', 35], ['hakket oksekød', 45], ['hakket kød', 45], ['kyllingebryst', 55], ['kyllingelår', 35], ['kyllingeunderlår', 30], ['kylling', 55], ['bacon', 15], ['pølser', 25], ['medister', 45], ['leverpostej', 15], ['pålæg', 15], ['skinke', 15], ['mørbrad', 60], ['flæskesteg', 80], ['ribbensteg', 80], ['and', 120], ['oksekød', 60], ['svinekød', 50], ['laks', 60], ['torsk', 50], ['sej', 40], ['fiskefars', 40], ['fiskefileter', 40], ['fisk', 45], ['rejer', 40], ['tun', 12, 1], ['makrel', 10, 1], ['sild', 25],
+  ['pasta', 10], ['spaghetti', 10], ['lasagneplader', 15], ['nudler', 15], ['grødris', 15], ['risottoris', 25], ['ris', 15], ['havregryn', 12], ['müsli', 25], ['hvedemel', 12], ['mel', 12], ['flormelis', 15], ['sukker', 12], ['vaniljesukker', 15], ['bagepulver', 10], ['gær', 3, 1], ['kakao', 25], ['chokolade', 15], ['marcipan', 30], ['mandler', 25], ['valnødder', 25], ['hasselnødder', 25], ['olie', 25], ['eddike', 10], ['hakkede tomater', 6, 1], ['tomatpuré', 8], ['kokosmælk', 10, 1], ['bouillon', 15], ['kidneybønner', 8, 1], ['bønner', 8, 1], ['kikærter', 8, 1], ['linser', 15], ['bulgur', 15], ['quinoa', 25], ['sojasovs', 18], ['ketchup', 18], ['mayonnaise', 20], ['remoulade', 15], ['sennep', 12], ['syltetøj', 20], ['honning', 30], ['sirup', 20], ['hummus', 20], ['pesto', 20], ['salsa', 20], ['tacokrydderi', 8], ['tortillachips', 18], ['rasp', 10], ['krydderier', 15], ['kanel', 15], ['karry', 15], ['paprika', 15], ['laurbær', 10],
+  ['pizza', 30], ['is', 35],
+  ['kaffe', 55], ['the', 20], ['te', 20], ['juice', 15], ['sodavand', 15], ['vand', 6],
+  ['toiletpapir', 35], ['køkkenrulle', 25], ['opvaskemiddel', 15], ['vaskemiddel', 50], ['sæbe', 15], ['tandpasta', 15], ['skraldeposer', 20], ['bleer', 90]
+].sort(function (a, b) { return b[0].length - a[0].length });
+function ikCaPris(x) {
+  var n = String(x.navn || '').toLowerCase().trim();
+  for (var i = 0; i < CA_VAREPRIS.length; i++) {
+    var o = CA_VAREPRIS[i], ord = o[0];
+    var ok = n === ord || new RegExp('(^|[^a-zæøå])' + ord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(er|r|e|n)?($|[^a-zæøå])').test(n);
+    if (!ok) continue;
+    var kr = o[1];
+    if (o[2] && x.maengde > 1 && (!x.enhed || x.enhed === 'stk' || x.enhed === 'dåse' || x.enhed === 'dåser')) kr = kr * Math.min(x.maengde, 20);
+    return Math.round(kr);
+  }
+  return null;
+}
+function ikPris(x) { var p = D.priser && D.priser[norm(x.navn)]; if (p > 0) return { kr: p, egen: true }; if (x.pris > 0) return { kr: x.pris, egen: true }; var c = ikCaPris(x); return c ? { kr: c, egen: false } : null }
+function ikSaetPris(vid) {
+  var x = D.indkob.find(function (y) { return y.id === vid }); if (!x) return;
+  var p = ikPris(x), v = prompt('Hvad koster ' + x.navn + '? (kr)', p ? String(p.kr).replace('.', ',') : '');
+  if (v === null) return; v = v.replace(',', '.').trim();
+  if (v === '') { x.pris = null; delete D.priser[norm(x.navn)] } else { var t = parseFloat(v); if (!(t >= 0)) { alert('Skriv kun et tal, fx 25'); return } x.pris = t; D.priser[norm(x.navn)] = t }
+  save(); vis();
+}
+function ikSum(l) { var s = 0, u = 0; l.forEach(function (x) { var p = ikPris(x); if (p) s += p.kr; else u++ }); return { s: Math.round(s), u: u } }
+(function () { var st = document.createElement('style'); st.textContent = '.ikpr{flex:none;align-self:center;height:auto;min-height:40px;border:0;background:var(--acc2,#e8f3ec);color:var(--txt);font:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:8px 10px;margin:0 4px;cursor:pointer;white-space:nowrap}.ikpr.egen{background:#dcfce7}.ikpr.ingen{background:#fef3c7;font-weight:600}.iksum{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--acc2,#e8f3ec);font-size:18px}.iksum b{font-size:22px}'; document.head.appendChild(st) })();
