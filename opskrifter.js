@@ -3679,13 +3679,18 @@ STD_OPSKRIFTER.push(...[
  trin:['Blend det hele glat.', 'Drik den med det samme.']}
 ]);
 Object.assign(CA_PRIS,{"n24-sl8-kylling-citron-groent": 28.0, "n24-sl8-torsk-pure": 40.0, "n24-sl8-kalkun-kebab": 28.0, "n24-sl8-laks-salat": 40.0, "n24-sl8-kyllinge-fajita-bowl": 28.0, "n24-sl8-rejer-squash": 32.0, "n24-sl8-hvidkaalssuppe": 10.0, "n24-sl8-aeg-avocado": 14.0, "n24-sl8-kylling-curry-let": 24.0, "n24-sl8-ovnbagte-groentsager": 14.0, "n24-sl8-kylling-spinat-fyldt": 30.0, "n24-sl8-misosuppe-groent": 14.0, "n24-sl8-laks-ovn-groent": 44.0, "n24-sl8-hakkebof-groent": 30.0, "n24-sl8-kyllingefrikadeller": 24.0, "n24-sl8-bonnesuppe": 12.0, "n24-sl8-rejer-tomat-salat": 30.0, "n24-sl8-kylling-ratatouille": 28.0, "n24-sl8-smoothie-groen": 10.0});
+// Version 67
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,
 // æggekage, tærte, gratin, risotto) kombineret med forskellige slags kød/fisk/grønt. Alle kan laves, med rigtige mængder.
 (function () {
   if (typeof STD_OPSKRIFTER === 'undefined') return;
-  var MAAL = 6000;
+  var MAAL = 9000;
   // [navn, ingrediens, gruppe, pris (2 pers.)]
   var P = {
     kylling: ['kylling', '500 g kyllingebryst', 'kød', 28], kyllinglaar: ['kyllingelår', '600 g kyllingelår uden ben', 'kød', 22],
@@ -3863,6 +3868,33 @@ Object.assign(CA_PRIS,{"n24-sl8-kylling-citron-groent": 28.0, "n24-sl8-torsk-pur
         ny(katFor(p, 'Kød & fars', 'Fisk', 'Grønt & vegetar'), n, 50, [P[p][1], b[1], V[v][1], '3 dl madlavningsfløde', '150 g revet ost', 'salt', 'peber'],
           ['Tænd ovnen på 200 grader.', b[0] === 'pasta' ? 'Kog pastaen næsten mør.' : b[0] === 'kartofler' ? 'Kog kartoffelskiverne 5 min.' : 'Brug kogte ris.', 'Steg ' + P[p][0] + ' kort, og bland det med ' + b[0] + ' og ' + V[v][0] + ' i et fad.', 'Hæld fløden over, drys ost på, og bag i 25–30 min.'],
           P[p][3] + V[v][2] + 16, vegTag(p));
+      });
+    });
+  });
+
+  // 12) Slankemad (ejeren 3.12.2026: »find mere slanke mad«, »lav 500 mere«)
+  SKAB = 'slank';
+  var SLP = { kylling: '400 g kyllingebryst', kalkun: '400 g kalkunbryst', torsk: '500 g torskefilet', sej: '500 g sejfilet', laks: '400 g laksefilet', rejer: '300 g rejer', tun: '2 dåser tun i vand', tofu: '400 g tofu', kikaerter: '2 dåser kikærter', aeg: '6 æg' };
+  var SLK = [['citron og dild', ['1 citron', '1 bundt dild']], ['chili og lime', ['1 chili', '2 limefrugter', 'koriander']], ['ingefær og soja', ['1 stk ingefær', '2 spsk sojasovs', '1 fed hvidløg']]];
+  var SLB = [['blomkålsris', ['1 blomkål'], 'Riv blomkålen groft, så den ligner ris, og steg den 5 min. på en tør pande.'], ['stor salat', ['1 hjertesalat', '1 agurk', '200 g cherrytomater'], 'Snit salat, agurk og tomater, og fordel det på tallerkenerne.'], ['squashnudler', ['2 squash'], 'Skær squashen i lange tynde strimler, og vend dem 1–2 min. på en varm pande.']];
+  function slProt(p) {
+    if (p === 'aeg') return 'Kog æggene i 7 min., pil dem, og halvér dem.';
+    if (p === 'tun') return 'Hæld vandet fra tunen, og del den i stykker.';
+    if (p === 'kikaerter') return 'Skyl kikærterne, og rist dem 5 min. på panden.';
+    if (p === 'tofu') return 'Skær tofuen i tern, og steg den gylden på en slip-let-pande.';
+    if (p === 'rejer') return 'Steg rejerne 2 min. på panden.';
+    if (P[p][2] === 'fisk') return 'Steg ' + P[p][0] + 'en 3–4 min. på hver side, eller bag den ved 200 grader i 15 min.';
+    return 'Skær ' + P[p][0] + ' i strimler, og steg det gennem på en slip-let-pande med lidt olie.';
+  }
+  Object.keys(SLP).forEach(function (p) {
+    SLK.forEach(function (k) {
+      SLB.forEach(function (b) {
+        vpar(['broccoli', 'sukkeraerter', 'spinat', 'peberfrugt']).forEach(function (vv) {
+          var n = 'Let ' + P[p][0] + ' med ' + k[0] + ', ' + V[vv[0]][0] + ' og ' + V[vv[1]][0] + ' på ' + b[0];
+          ny('Slankemad', n, 25, [SLP[p], V[vv[0]][1], V[vv[1]][1]].concat(b[1], k[1], ['1 tsk olie', 'salt', 'peber']),
+            [b[2], slProt(p), 'Steg ' + navnliste([V[vv[0]][0], V[vv[1]][0]]) + ' kort, så det stadig er sprødt.', 'Smag til med ' + k[0] + ', salt og peber, og læg det hele på ' + ({ 'blomkålsris': 'blomkålsrisen', 'stor salat': 'salaten', 'squashnudler': 'squashnudlerne' })[b[0]] + '.'],
+            P[p][3] + V[vv[0]][2] + V[vv[1]][2] + (b[0] === 'stor salat' ? 14 : 8), ['let'].concat(vegTag(p)));
+        });
       });
     });
   });
