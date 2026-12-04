@@ -1810,3 +1810,39 @@ TK_EGNE['fotos/termometer/grill-ledning.jpg'] = ['Corvair Owner', 'CC BY-SA 2.0'
   window.addEventListener('resize', tilpas); window.addEventListener('orientationchange', function () { setTimeout(tilpas, 300) });
   setTimeout(tilpas, 0);
 })();
+
+// ===== Alt om æg – med fotos (ejeren 4.12.2026) =====
+TK_EGNE['fotos/aeg/vandglas-frisk.jpg'] = ['LuciodeMoraes', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Egg_in_a_glass_of_water.jpg'];
+TK_EGNE['fotos/aeg/vandglas-to.jpg'] = ['Castpoggio', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:%22Study_of_body_floatation_as_a_function_of_salinity%22.jpg'];
+TK_EGNE['fotos/aeg/bloedkogt-kop.jpg'] = ['cyclonebill', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Kaffe_og_bl%C3%B8dkogt_%C3%A6g_(4954047467).jpg'];
+TK_EGNE['fotos/aeg/bloedkogt-aaben.jpg'] = ['Maria Eklind', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Egg_(Explored_2015-11-02)_-_Flickr_-_Maria_Eklind.jpg'];
+(function () {
+  var F = function (s, t) { return tkFotoHtml(s, t) };
+  aegKort = function () {
+    var tider = [['4 min', 'Meget blødt', 'Hviden lige stivnet, blommen helt flydende – til at dyppe brød i.'], ['5–6 min', 'Blødkogt', 'Fast hvide, blød og cremet blomme. Klassisk i æggebægeret.'], ['7 min', 'Smilende', 'Blommen er fast i kanten og blød i midten – perfekt på rugbrød.'], ['8–9 min', 'Næsten hårdkogt', 'Blommen er fast, men stadig gylden og saftig.'], ['10–11 min', 'Hårdkogt', 'Helt fast blomme – til æggemad, salat og madpakke.']];
+    var svg = '<svg viewBox="0 0 470 225" class="aegsvg" role="img" aria-label="Fire glas med vand: ægget ligger ned, skråner, står op eller flyder">' + [[0, 165, 90, 'Frisk', '#15803d'], [118, 160, 45, 'Ca. 1 uge', '#65a30d'], [236, 152, 0, 'Ca. 2–3 uger', '#b45309'], [354, 58, 0, 'Gammelt', '#b91c1c']].map(function (g) {
+      return '<g transform="translate(' + g[0] + ',0)"><path d="M10 30h90l-8 150q-1 10-10 10H28q-9 0-10-10z" fill="#e0f2fe" stroke="#94a3b8" stroke-width="3"/><path d="M14 60h82l-6 120q-1 8-8 8H28q-7 0-8-8z" fill="#7dd3fc" opacity=".55"/><ellipse cx="55" cy="' + g[1] + '" rx="17" ry="23" fill="#fef3c7" stroke="#d6a85b" stroke-width="2.5" transform="rotate(' + g[2] + ' 55 ' + g[1] + ')"/><text x="55" y="212" text-anchor="middle" font-size="15" font-weight="700" fill="' + g[4] + '">' + g[3] + '</text></g>';
+    }).join('') + '</svg>';
+    return '<details class="card frysk"><summary><span style="font-size:26px">🥚</span> <b>Alt om æg – friskhed, kogetider og gode idéer</b><span class="muted" style="display:block;font-size:16px;font-weight:400">Med fotos – tryk for at læse</span></summary><div class="frysind">' +
+      '<h4>🥛 Er ægget friskt? Vandglas-testen</h4><ol><li>Fyld et højt glas med <b>koldt vand</b>.</li><li>Læg ægget forsigtigt ned med en ske.</li><li>Se, hvad det gør:</li></ol>' +
+      F('fotos/aeg/vandglas-frisk.jpg', 'Friskt æg: det lægger sig ned på bunden af glasset') +
+      F('fotos/aeg/vandglas-to.jpg', 'Til venstre ligger ægget på bunden. Til højre er vandet meget salt, så ægget løftes op – sådan flyder et gammelt æg også i almindeligt vand') + svg +
+      '<ul><li><b>Ligger fladt på bunden</b> – helt frisk. Bedst til spejlæg og pocherede æg.</li><li><b>Skråner op</b> – ca. en uge. Fint til alt.</li><li><b>Står op på spidsen</b> – ældre, men god. Brug det til hårdkogte æg, bagning og omelet.</li><li><b>Flyder op</b> – gammelt. Slå det ud i en kop og lugt til det. Lugter det af svovl, så smid det ud.</li></ul>' +
+      '<p><b>Hvorfor?</b> Ægget har en lille luftlomme i den brede ende. Den bliver større, jo ældre ægget er – så får det mere opdrift.</p>' +
+      '<h4>⏱️ Sådan koger du æg – trin for trin</h4><ol><li>Tag æggene ud af køleskabet 10 min før (så revner de ikke så let).</li><li>Kog vand i en gryde – så meget, at æggene dækkes.</li><li>Læg æggene forsigtigt ned i det <b>kogende</b> vand med en ske.</li><li>Skru lidt ned, så vandet småkoger, og tag tid fra nu.</li><li>Hæld vandet fra, og skyl æggene i <b>koldt vand</b> i 1–2 min. Så stopper kogningen, og de er lettere at pille.</li></ol>' +
+      '<table class="tptab">' + tider.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td><b>' + r[1] + '</b><br><span style="font-size:15px">' + r[2] + '</span></td></tr>' }).join('') + '</table>' +
+      F('fotos/teknik/aeg.jpg', 'Fra venstre: blødkogt, smilende og hårdkogt æg') +
+      F('fotos/aeg/bloedkogt-aaben.jpg', 'Blødkogt æg – fast hvide og flydende blomme') +
+      F('fotos/aeg/bloedkogt-kop.jpg', 'Et blødkogt æg i æggebæger til morgenkaffen') +
+      '<p class="muted" style="font-size:15px">Tiderne gælder for mellemstore æg, der kommer direkte fra køleskabet. Store æg: læg 1 min til. Små æg: træk 1 min fra.</p>' +
+      '<h4>🍳 Andre måder at lave æg på</h4>' +
+      F('fotos/retter/spejlaeg.jpg', 'Spejlæg') + '<p style="margin-top:0"><b>Spejlæg:</b> Smør på panden ved middel varme. Slå ægget ud, og steg 3–4 min, til hviden er stivnet. Læg låg på, hvis toppen skal være fast.</p>' +
+      F('fotos/retter/v4/f-roraeg.jpg', 'Røræg') + '<p style="margin-top:0"><b>Røræg:</b> Pisk 2 æg med 1 spsk mælk og lidt salt. Rør dem langsomt ved lav varme, og tag panden af, mens de stadig er lidt bløde.</p>' +
+      F('fotos/retter/omelet.jpg', 'Omelet') + '<p style="margin-top:0"><b>Omelet:</b> Pisk 3 æg, hæld dem på en varm pande med smør, og træk kanten ind mod midten. Kom fyld på den ene halvdel, og fold den.</p>' +
+      F('fotos/retter/v3/std-aeggekage.jpg', 'Æggekage') + '<p style="margin-top:0"><b>Æggekage:</b> 4 æg, 1 dl mælk, 1 spsk mel. Steg ved lav varme med låg i ca. 10 min. Server med bacon, purløg og rugbrød.</p>' +
+      F('fotos/retter/shakshuka.jpg', 'Shakshuka – æg i tomatsovs') + '<p style="margin-top:0"><b>Shakshuka:</b> Lav en tyk tomatsovs med løg og peber. Lav små huller, slå æggene ned i dem, og lad dem simre under låg i 6–8 min.</p>' +
+      F('fotos/retter/v4/d-aeggesalat.jpg', 'Æggesalat') + '<p style="margin-top:0"><b>Pocheret æg:</b> Lad vand simre med et skvæt eddike. Rør en hvirvel, og hæld ægget ned i midten. 3 minutter – så er blommen flydende.</p>' +
+      '<h4>💡 Gode råd om æg</h4><ul><li>Opbevar æg i køleskabet med spidsen nedad.</li><li>Gamle æg er nemmest at pille, når de er kogt. Nye æg er bedst til spejlæg og pocherede æg.</li><li>Revner ægget, når det koges? Kom en knivspids salt i vandet – så løber hviden ikke så meget ud.</li><li>Kogte æg kan holde 1 uge i køleskabet med skallen på.</li><li>Æggehvider kan fryses og bruges til marengs bagefter.</li><li>Kig altid på datoen på bakken.</li></ul>' +
+      '</div></details>';
+  };
+})();
