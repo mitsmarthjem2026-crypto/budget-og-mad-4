@@ -712,3 +712,5 @@ fotos/top/blaa-blomst.jpg (Blå blomst): peterducai/free_art, CC0 (offentligt do
 fotos/top/bi.jpg (Bi på mælkebøtte): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
 fotos/top/skyer.jpg (Skyer): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
 fotos/top/himmel.jpg (Aftenhimmel): peterducai/free_art, CC0 (offentligt domæne) – https://github.com/peterducai/free_art
+
+fotos/top/strand-solnedgang.jpg (Bjerg og strand i solnedgang, Rio de Janeiro): Donatas Dabravolskas, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Sweet_Bread_Mountain.jpg
