@@ -1,4 +1,4 @@
 {
- "version": 91,
- "nyt": "Rigtige priser: prisen på alle opskrifter regnes nu ud fra dine egne priser (fx løg 10 kr/kg, kyllingebryst 69 kr/kg, hakket oksekød 45 kr/500 g) og den mængde, retten bruger. Salt, peber, olie og krydderier tæller ikke med. Nu 48023 opskrifter."
+ "version": 92,
+ "nyt": "Bedre forklaringer i opskrifterne: under trin som »Kog kartoflerne«, »Steg frikadellerne«, »Kog risene« osv. er der nu en gul boks »📖 Sådan gør du« med en tegning, trin for trin og »✅ Sådan ser du, at det er færdigt« – fx at kniven glider let ind i kartoflen. Nu 48023 opskrifter."
 }
