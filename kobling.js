@@ -1068,3 +1068,21 @@ function andreKort() {
   var st = document.createElement('style'); st.textContent = '.andk{border-color:#c4b5fd;background:#f5f3ff}'; document.head.appendChild(st);
   if (typeof side !== 'undefined' && side === 'madplan') vis();
 })();
+
+// ===== Stavekontrol overalt, hvor man kan skrive (ejeren 4.12.2026) =====
+// Bruger telefonens egen danske stavekontrol: røde streger under forkerte ord og forslag til rettelser.
+(function () {
+  function saet(el) {
+    if (!el || el.dataset.stav) return;
+    var t = (el.getAttribute('type') || 'text').toLowerCase();
+    if (el.tagName === 'INPUT' && !/^(text|search|)$/.test(t)) return;
+    if (el.getAttribute('inputmode') === 'numeric' || el.getAttribute('inputmode') === 'decimal' || el.getAttribute('spellcheck') === 'false') return;
+    if (/kode|pin|password|email/i.test((el.id || '') + ' ' + (el.name || '') + ' ' + (el.autocomplete || ''))) return;
+    el.dataset.stav = '1';
+    el.setAttribute('spellcheck', 'true'); el.setAttribute('lang', 'da');
+    el.setAttribute('autocorrect', 'on'); if (!el.getAttribute('autocapitalize')) el.setAttribute('autocapitalize', 'sentences');
+  }
+  function alle(rod) { (rod || document).querySelectorAll('input, textarea, [contenteditable="true"]').forEach(saet) }
+  alle();
+  new MutationObserver(function (ml) { ml.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (/^(INPUT|TEXTAREA)$/.test(n.tagName)) saet(n); else alle(n) } }) }) }).observe(document.documentElement, { childList: true, subtree: true });
+})();

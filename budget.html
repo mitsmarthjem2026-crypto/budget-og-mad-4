@@ -261,7 +261,7 @@ html.iframe .app{padding-bottom:96px}
    <input type="file" id="bankf" accept=".csv,.txt,text/csv" hidden>
    <input type="file" id="bakf" accept=".json,application/json" hidden>
   </section>
-  <p class="note" style="margin-bottom:4px">Budget og Mad · version 98</p>
+  <p class="note" style="margin-bottom:4px">Budget og Mad · version 99</p>
   </div>
 
 <nav class="nav"><div>
@@ -1340,6 +1340,25 @@ const setHH=()=>document.documentElement.style.setProperty('--hh',(document.quer
 new ResizeObserver(setHH).observe(document.querySelector('.top'));
 try{history.scrollRestoration='manual'}catch(e){}snapPrev();render();setHH();shareUI();scrollTo(0,0);
 }
+</script>
+<script>
+// ===== Stavekontrol overalt, hvor man kan skrive (ejeren 4.12.2026) =====
+// Bruger telefonens egen danske stavekontrol: røde streger under forkerte ord og forslag til rettelser.
+(function () {
+  function saet(el) {
+    if (!el || el.dataset.stav) return;
+    var t = (el.getAttribute('type') || 'text').toLowerCase();
+    if (el.tagName === 'INPUT' && !/^(text|search|)$/.test(t)) return;
+    if (el.getAttribute('inputmode') === 'numeric' || el.getAttribute('inputmode') === 'decimal' || el.getAttribute('spellcheck') === 'false') return;
+    if (/kode|pin|password|email/i.test((el.id || '') + ' ' + (el.name || '') + ' ' + (el.autocomplete || ''))) return;
+    el.dataset.stav = '1';
+    el.setAttribute('spellcheck', 'true'); el.setAttribute('lang', 'da');
+    el.setAttribute('autocorrect', 'on'); if (!el.getAttribute('autocapitalize')) el.setAttribute('autocapitalize', 'sentences');
+  }
+  function alle(rod) { (rod || document).querySelectorAll('input, textarea, [contenteditable="true"]').forEach(saet) }
+  alle();
+  new MutationObserver(function (ml) { ml.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (/^(INPUT|TEXTAREA)$/.test(n.tagName)) saet(n); else alle(n) } }) }) }).observe(document.documentElement, { childList: true, subtree: true });
+})();
 </script>
 </body>
 </html>
