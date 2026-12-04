@@ -1658,3 +1658,109 @@ function raadKort() {
   st.textContent = '.tptab{width:100%;border-collapse:collapse;font-size:16px}.tptab td{padding:7px 4px;border-bottom:1px solid #e5e7eb}.tptab td:last-child{text-align:right;white-space:nowrap}.aegsvg{display:block;width:100%;max-width:470px;margin:6px auto 10px}.kraad{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:8px 10px;background:#fff;border-radius:12px}.kraad span{font-size:26px;line-height:1.1}.kraad p{margin:0;font-size:16px}';
   document.head.appendChild(st);
 })();
+
+// ===== Søg i Køkkenskolen, flere kokkeråd og slibe-»video« i fotos (ejeren 4.12.2026) =====
+TK_EGNE['fotos/slibning/udstyr.jpg'] = ['Didriks', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Whetstone_and_knife_Sharpening_tools.jpeg'];
+TK_EGNE['fotos/slibning/vinkel.jpg'] = ['xofc', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Coticule-Vielsalm-Opinel.jpg'];
+TK_EGNE['fotos/slibning/sten.jpg'] = ['Roger Griffith', 'fri brug (public domain)', 'https://commons.wikimedia.org/wiki/File:Hone_Stone.JPG'];
+var KOKKERAAD = [
+  ['🧂', 'Salt pastavandet godt', '1 spsk salt pr. 2–3 liter vand. Pastaen kan ikke saltes bagefter.'],
+  ['🥩', 'Dup kødet tørt før stegning', 'Vådt kød koger i stedet for at blive brunt. Brug køkkenrulle.'],
+  ['🍳', 'Varm panden først', 'Kødet skal sige »tsss«, når det rammer panden. Ellers hænger det fast.'],
+  ['⏳', 'Lad kødet hvile', '5 min for bøffer og 10–15 min for steg. Så løber saften ikke ud, når du skærer.'],
+  ['🥩', 'Fyld ikke panden for meget', 'Steg kødet i flere hold. Er der for meget på panden, falder varmen, og kødet koger.'],
+  ['🥩', 'Tag kødet ud af køleskabet i god tid', '20–30 min før stegning. Så steger det mere jævnt.'],
+  ['🔪', 'Skær kødet på tværs af fibrene', 'Så bliver hvert stykke mørt at tygge – vigtigt ved steg, flanksteak og kylling.'],
+  ['🧅', 'Løg uden tårer', 'Brug en skarp kniv, og læg løget i køleskabet en halv time før.'],
+  ['🧅', 'Steg løg langsomt', 'Bløde, søde løg kræver 10–15 min ved middel varme. Høj varme gør dem bitre.'],
+  ['🧄', 'Hvidløg brænder let', 'Kom det i panden til sidst, og steg det kun ½–1 minut.'],
+  ['🍋', 'Mere saft af citronen', 'Rul den hårdt på bordet, før du skærer den over.'],
+  ['🍋', 'Syre redder kedelig mad', 'Smager maden fladt, så prøv et skvæt citron eller eddike, før du kommer mere salt i.'],
+  ['👅', 'Smag til til sidst', 'Salt, syre og lidt sødme gør mest, når maden er færdig.'],
+  ['🌿', 'Friske krydderurter holder længere', 'Stil dem i et glas vand i køleskabet, og kom en pose over.'],
+  ['🌿', 'Bløde urter til sidst', 'Persille, basilikum og koriander kommes i lige før servering. Rosmarin og timian må gerne koge med.'],
+  ['🌶️', 'Rist krydderierne', 'Rist tørre krydderier et minut på en tør pande. Så dufter og smager de meget mere.'],
+  ['🫚', 'Frys ingefær og chili', 'Så kan du rive dem direkte fra fryseren, når du skal bruge dem.'],
+  ['🔪', 'Skærebrættet glider ikke', 'Læg et fugtigt viskestykke eller et stykke køkkenrulle under.'],
+  ['🔪', 'En skarp kniv er sikrest', 'En sløv kniv glider af og skærer i fingrene. Stryg kniven på strygestål ofte.'],
+  ['📖', 'Læs opskriften først', 'Find alle ting frem og skær det hele ud, før du tænder for komfuret.'],
+  ['🧽', 'Ryd op undervejs', 'Vask op, mens maden simrer. Så er køkkenet næsten rent, når I skal spise.'],
+  ['🧊', 'Køl maden hurtigt ned', 'Rester skal i køleskabet inden for 2 timer. Fordel dem i flade bokse.'],
+  ['🥔', 'Kartofler i koldt vand', 'Kom kartofler i koldt vand og kog op – så bliver de jævnt møre.'],
+  ['🥔', 'Sprøde ovnkartofler', 'Kog dem 5 min, ryst dem i gryden, og bag dem i varm olie ved 220 °C.'],
+  ['🍝', 'Gem lidt pastavand', 'En kop af kogevandet gør sovsen cremet og får den til at hænge ved pastaen.'],
+  ['🍚', 'Løft ikke låget på risene', 'Damp skal blive i gryden. Lad dem hvile 5–10 min med låg, når de er færdige.'],
+  ['🧈', 'Smør og olie sammen', 'Lidt olie i panden gør, at smørret ikke brænder så hurtigt på.'],
+  ['🥣', 'Sovs uden klumper', 'Rør mel ud i koldt vand først, og pisk det i den varme sovs, mens den koger.'],
+  ['🍲', 'Gryderetter smager bedre dagen efter', 'Smagen sætter sig natten over. Lav gerne dobbelt portion.'],
+  ['🥦', 'Grønt med farve', 'Kog grøntsager kort, og skyl dem i koldt vand. Så bliver de sprøde og flot grønne.'],
+  ['🐟', 'Fisk hænger ikke fast', 'Panden skal være varm, og fisken tør. Vend den først, når den slipper af sig selv.'],
+  ['🍗', 'Saftig kylling', 'Brug et stegetermometer, og tag kyllingen af ved 75 °C i midten. Så bliver den ikke tør.'],
+  ['🥚', 'Pæne pocherede æg', 'Brug friske æg, et skvæt eddike i vandet, og lad vandet kun simre.'],
+  ['🍞', 'Gammelt brød bliver godt igen', 'Dryp det med lidt vand, og varm det 5 min i ovnen ved 200 °C.'],
+  ['🧀', 'Riv osten selv', 'Revet ost i pose indeholder ofte mel og smelter dårligere.'],
+  ['🍅', 'Tomater i stuetemperatur', 'Tomater smager mest, når de ikke står i køleskabet.'],
+  ['🍰', 'Vej, når du bager', 'Brug en vægt i stedet for dl-mål. Så lykkes kagen hver gang.'],
+  ['🥧', 'Kold dej, sprød bund', 'Mørdej skal være kold. Læg den i køleskabet 30 min, før du ruller den ud.'],
+  ['🔥', 'Ovnen skal være varm', 'Tænd ovnen i god tid. Bag og steg først, når den har nået temperaturen.'],
+  ['🧯', 'Brand i panden', 'Hæld ALDRIG vand på brændende fedt. Læg et låg på, og sluk for varmen.']
+];
+function raadKort() {
+  return '<details class="card frysk kraadk"><summary><span style="font-size:26px">⭐</span> <b>Gode kokkeråd (' + KOKKERAAD.length + ')</b><span class="muted" style="display:block;font-size:16px;font-weight:400">Små tricks, der gør maden bedre</span></summary><div class="frysind">' +
+    KOKKERAAD.map(function (x) { return '<div class="kraad"><span>' + x[0] + '</span><p><b>' + x[1] + '</b><br>' + x[2] + '</p></div>' }).join('') + '</div></details>';
+}
+var SLIB_TRIN = [
+  ['fotos/slibning/udstyr.jpg', '1. Find udstyret frem', 'Slibesten, en skarp kniv, et viskestykke og en flaske vand.'],
+  ['fotos/slibning/sten.jpg', '2. Læg stenen i vand', 'Lad den ligge i 10 min, til der ikke kommer flere bobler. Læg den på et fugtigt viskestykke.'],
+  ['fotos/slibning/vinkel.jpg', '3. Find vinklen', 'Læg kniven på stenen i ca. 15 grader – det er cirka to mønter under ryggen af kniven.'],
+  ['fotos/teknik/slibning.jpg', '4. Træk kniven hen over stenen', 'Skub æggen frem over stenen fra hæl til spids 10 gange. Hold samme vinkel hele tiden.'],
+  ['fotos/slibning/vinkel.jpg', '5. Vend kniven', 'Slib den anden side lige så mange gange. Mærk efter en lille »grat« langs æggen.'],
+  ['fotos/slibning/udstyr.jpg', '6. Den fine side', 'Gentag på den fine side af stenen (fx 3000–6000) med lette strøg. Så bliver æggen glat.'],
+  ['fotos/knive/gyuto.jpg', '7. Skyl og test', 'Skyl og tør kniven. Den skal skære let gennem et stykke papir eller skrællen på en tomat.']
+];
+var _slib = { i: 0, t: null, kor: true };
+function slibVis(i) {
+  var b = document.getElementById('slibvideo'); if (!b) { clearInterval(_slib.t); return }
+  _slib.i = (i + SLIB_TRIN.length) % SLIB_TRIN.length; var s = SLIB_TRIN[_slib.i];
+  var img = b.querySelector('img'); img.classList.remove('kb'); void img.offsetWidth; img.src = s[0]; img.classList.add('kb');
+  b.querySelector('.sltit').textContent = s[1]; b.querySelector('.sltxt').textContent = s[2];
+  b.querySelector('.slprik').innerHTML = SLIB_TRIN.map(function (x, j) { return '<i class="' + (j === _slib.i ? 'on' : '') + '"></i>' }).join('');
+  b.querySelector('.slkredit').innerHTML = tkKredit(s[0]);
+}
+function slibAfspil(start) {
+  clearInterval(_slib.t); _slib.kor = start !== false;
+  var k = document.getElementById('slibplay'); if (k) k.textContent = _slib.kor ? '⏸️ Pause' : '▶️ Afspil';
+  if (_slib.kor) _slib.t = setInterval(function () { slibVis(_slib.i + 1) }, 4500);
+}
+function slibVideoHtml() {
+  return '<h4>🎬 Se kniven blive slebet – trin for trin</h4><div id="slibvideo" class="slvid"><div class="slbill"><img alt="" loading="lazy"></div><div class="slprik"></div><b class="sltit"></b><p class="sltxt"></p>' +
+    '<div class="row" style="gap:8px"><button class="l" onclick="slibAfspil(false);slibVis(_slib.i-1)">‹ Forrige</button><button class="l" id="slibplay" onclick="slibAfspil(!_slib.kor)">⏸️ Pause</button><button class="l" onclick="slibAfspil(false);slibVis(_slib.i+1)">Næste ›</button></div><p class="slkredit muted" style="font-size:13px;margin:6px 0 0"></p></div>';
+}
+(function () {
+  var gk = knivKort;
+  knivKort = function () { var h = gk.apply(this, arguments), i = h.indexOf('<h4>🪨'); return i >= 0 ? h.slice(0, i) + slibVideoHtml() + h.slice(i) : h };
+  function koekSoeg(q) {
+    q = (q || '').trim().toLocaleLowerCase('da-DK');
+    var kort = document.querySelectorAll('#dlgin details.card'), n = 0;
+    kort.forEach(function (d) {
+      var dele = d.querySelectorAll('.kraad'), traf = false;
+      if (dele.length) dele.forEach(function (r) { var ok = !q || r.textContent.toLocaleLowerCase('da-DK').indexOf(q) >= 0; r.style.display = ok ? '' : 'none'; if (ok && q) { traf = true; n++ } });
+      var hel = !q || d.textContent.toLocaleLowerCase('da-DK').indexOf(q) >= 0;
+      if (!dele.length && hel && q) n++;
+      d.style.display = hel ? '' : 'none'; d.open = !!q && (traf || hel);
+    });
+    var st = document.getElementById('koeksoegsvar'); if (st) st.textContent = q ? (n ? 'Fundet ' + n + ' sted' + (n === 1 ? '' : 'er') + '.' : 'Intet fundet. Prøv et andet ord, fx »kniv«, »æg« eller »kylling«.') : '';
+  }
+  window.koekSoeg = koekSoeg;
+  visKoekkenskole = function () {
+    dlgin.innerHTML = '<h2>💡 Køkkenskolen</h2><p class="muted" style="margin-top:-4px">Gode råd i køkkenet. Søg, eller tryk på et emne.</p>' +
+      '<input type="search" class="koeksoeg" placeholder="🔍 Søg fx »æg«, »kniv«, »kylling«" oninput="koekSoeg(this.value)" spellcheck="true"><p id="koeksoegsvar" class="muted" style="margin:4px 0 0"></p>' +
+      [raadKort(), termometerKort(), aegKort(), knivKort(), grillKort(), afmKort(), andreKort(), frysKort()].join('');
+    if (!dlg.open) dlg.showModal();
+    slibVis(0); slibAfspil(true);
+  };
+  var _d = document.getElementById('dlg'); if (_d) _d.addEventListener('close', function () { clearInterval(_slib.t) });
+  var st = document.createElement('style');
+  st.textContent = '.koeksoeg{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid #fde68a;margin-top:6px}.slvid{background:#0f172a;color:#fff;border-radius:16px;padding:10px;margin:8px 0 14px}.slbill{overflow:hidden;border-radius:12px;aspect-ratio:4/3;background:#000}.slbill img{width:100%;height:100%;object-fit:cover;display:block}.slbill img.kb{animation:slkb 4.5s ease-in-out both}@keyframes slkb{0%{transform:scale(1.02) translate(0,0);opacity:.2}12%{opacity:1}100%{transform:scale(1.15) translate(-3%,-2%)}}.slprik{display:flex;gap:5px;justify-content:center;margin:8px 0}.slprik i{width:8px;height:8px;border-radius:50%;background:#475569}.slprik i.on{background:#fbbf24}.slvid .sltit{font-size:18px}.slvid .sltxt{margin:4px 0 8px;color:#e2e8f0}.slvid .l{flex:1;min-height:46px}.slvid .slkredit,.slvid .slkredit a{color:#94a3b8}';
+  document.head.appendChild(st);
+})();
