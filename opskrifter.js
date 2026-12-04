@@ -4293,6 +4293,11 @@ STD_OPSKRIFTER.push(...[
 
 ]);
 Object.assign(CA_PRIS,{});
+// Version 88
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,
@@ -4827,7 +4832,7 @@ Object.assign(CA_PRIS,{});
     ['flæskesteg', '1,5 kg flæskesteg med svær', 'Rids sværen, gnid med salt, og steg ved 180 grader i 1½ time. Skru op til sværen popper.', ['brun', 'floede'], 'kød', 34],
     ['stegte sild', '8 sildefileter og 2 spsk rugmel', 'Vend sildene i rugmel, og steg dem gyldne i smør.', ['remo', 'smoer'], 'fisk', 22]
   ];
-  var DKK = [['kogte kartofler', '1 kg kartofler', 'Kog kartoflerne møre.'], ['nye kartofler med persille', '1 kg nye kartofler og persille', 'Kog kartoflerne, og vend dem i smør og persille.'], ['kartoffelmos', '1 kg kartofler, 2 dl mælk og 30 g smør', 'Kog kartoflerne, og mos dem med mælk og smør.'], ['brunede kartofler', '1 kg små kartofler, 75 g sukker og 30 g smør', 'Kog kartoflerne, og brun dem i karamel af sukker og smør.'], ['kartoffelbåde', '1 kg kartofler', 'Skær kartoflerne i både, og bag dem i olie ved 220 grader i 35 min.'], ['kartoffelsalat', '1 kg nye kartofler, 1 dl creme fraiche, 1 rødløg og purløg', 'Kog kartoflerne, og vend dem i creme fraiche, løg og purløg.']];
+  var DKK = [['kogte kartofler', '1 kg kartofler', 'Kog kartoflerne møre.'], ['nye kartofler med persille', '1 kg nye kartofler og persille', 'Kog kartoflerne, og vend dem i smør og persille.'], ['kartoffelmos', '1 kg kartofler, 2 dl mælk og 30 g smør', 'Kog kartoflerne, og mos dem med mælk og smør.'], ['brunede kartofler', '1 kg små kartofler, 75 g sukker og 30 g smør', 'Kog kartoflerne, og brun dem i karamel af sukker og smør.'], ['kartoffelbåde', '1 kg kartofler', 'Skær kartoflerne i både, og bag dem i olie ved 220 grader i 35 min.'], ['kartoffelsalat', '1 kg nye kartofler, 1 dl creme fraiche, 1 rødløg og purløg', 'Kog kartoflerne, og vend dem i creme fraiche, løg og purløg.'], ['stuvede kartofler', '1 kg kartofler, 30 g smør, 2 spsk mel og 4 dl mælk', 'Kog kartoflerne, skær dem i tern, og vend dem i en hvid sovs med persille.'], ['hasselbagte kartofler', '1 kg kartofler og 30 g smør', 'Skær tætte snit i kartoflerne, pensl med smør, og bag dem ved 200 grader i 50 min.']];
   var DKG = { kød: [['rødkål', '1 glas rødkål'], ['ærter og gulerødder', '250 g ærter og 3 gulerødder'], ['agurkesalat', '1 agurk, eddike og sukker'], ['grønne bønner', '300 g grønne bønner'], ['syltede rødbeder', '1 glas rødbeder'], ['asier', '1 glas asier'], ['stuvede ærter', '300 g ærter, smør, mel og mælk'], ['stuvet hvidkål', '½ hvidkål, smør, mel og mælk'], ['waldorfsalat', '2 æbler, selleri, valnødder og creme fraiche'], ['grøn salat', '1 hjertesalat og tomater']],
     fisk: [['agurkesalat', '1 agurk, eddike og sukker'], ['ærter og gulerødder', '250 g ærter og 3 gulerødder'], ['grønne bønner', '300 g grønne bønner'], ['syltede rødbeder', '1 glas rødbeder'], ['grønne asparges', '1 bundt asparges'], ['dampet broccoli', '1 broccoli'], ['revet gulerodssalat', '4 gulerødder og 1 citron'], ['grøn salat', '1 hjertesalat og tomater']] };
   function dkGroent(g) { return /salat/.test(g) ? 'Lav ' + g + '.' : /^stuve/.test(g) ? 'Lav ' + g + ' i en hvid sovs.' : /rødkål|rødbeder|asier/.test(g) ? 'Varm eller stil ' + g + ' frem.' : 'Kog eller damp ' + g + ' i 4 min.' }
@@ -5050,6 +5055,22 @@ Object.assign(CA_PRIS,{});
     nyG('smoothie', 968, 'Smoothies', 'Smoothie med ' + navnliste(f.map(function (x) { return x[0] })) + ' – ' + bs[0], 5, f.map(function (x) { return x[1] }).concat([bs[1]]), ['Skær frugten i stykker.', 'Blend det hele glat med ' + bs[0] + '.', 'Drik den med det samme.'], 14, ['vegetar', 'hurtig']);
   });
 
+  // 29) Flere danske retter og billige danske retter (ejeren 4.12.2026: »Find flere danske opskrifter og billigretter«)
+  SKAB = 'dkbillig';
+  [['hakket svinekød', '500 g hakket svinekød', 16], ['pølser', '8 pølser', 14], ['medisterpølse', '600 g medisterpølse', 22], ['æg', '8 æg', 12], ['fiskefrikadeller', '8 færdige fiskefrikadeller', 18], ['kyllingeoverlår', '800 g kyllingeoverlår', 18], ['bacon', '200 g bacon', 12], ['hakket kalkun', '500 g hakket kalkun', 20]].forEach(function (p) {
+    vpar(['gulerod', 'porre', 'kaal', 'aerter', 'blomkaal', 'groenneb']).forEach(function (vv) {
+      var vn = navnliste([V[vv[0]][0], V[vv[1]][0]]), aeg = p[0] === 'æg';
+      [['Biksemad', 'Skær kogte kartofler i tern, og steg dem sprøde på panden.', '800 g kogte kartofler', 'Servér med rødbeder og et spejlæg eller ketchup.'],
+       ['Ovnret', 'Skær kartofler i tynde skiver, og læg dem i et fad med fløde.', '1 kg kartofler og 2 dl madlavningsfløde', 'Bag ved 200 grader i 40 min., til kartoflerne er møre.'],
+       ['Stuvning', 'Lav en hvid sovs af smør, mel og mælk.', '30 g smør, 3 spsk mel, 5 dl mælk og 1 kg kartofler', 'Vend det i sovsen, og servér med kogte kartofler og persille.'],
+       ['Hverdagsgryde', 'Svits løg i en gryde, og hæld 4 dl bouillon ved.', '4 dl bouillon, 2 spsk mel og 1 kg kartofler', 'Jævn gryden med mel, og servér med kartofler.'],
+       ['Lun kartoffelsalat', 'Kog små kartofler, og halvér dem.', '1 kg nye kartofler, 1 dl creme fraiche og 1 spsk sennep', 'Vend det hele i creme fraiche og sennep, og servér lunt.']].forEach(function (t) {
+        nyG('dkbillig', 9999, 'Billigt & sundt', t[0] + ' med ' + p[0] + ', ' + vn, 40, [p[1], V[vv[0]][1], V[vv[1]][1], '1 løg', t[2], 'salt', 'peber', 'persille'],
+          [t[1], aeg ? 'Kog eller steg æggene.' : 'Steg ' + p[0] + ' gyldent på en pande.', 'Tilsæt ' + navnliste(['løg', V[vv[0]][0], V[vv[1]][0]]) + ', og steg 5 min.', t[3]], p[2] + V[vv[0]][2] + V[vv[1]][2] + 6, ['billig', 'dansk']);
+      });
+    });
+  });
+
   var plads = MAAL - STD_OPSKRIFTER.length;
   if (plads <= 0) return;
   // Bland grundtyperne, så det ikke bliver 500 wokretter i træk
@@ -5072,6 +5093,7 @@ var FOTO_LIGNENDE = {};
   var sti = {}; STD_OPSKRIFTER.forEach(function (o) { if (o.foto) sti[o.foto.split('/').pop().replace(/\.jpg$/, '')] = o.foto });
   var R = [
     // version 87: de små grupper fyldt op
+    [/^Biksemad med/i, 'biksemad'], [/^Ovnret med/i, 'd-floedekartofler'], [/^Stuvning med/i, 'd-hvidkaal'], [/^Hverdagsgryde med/i, 'd-gullaschmos'], [/^Lun kartoffelsalat med/i, 'd-poelserkartoffelsalat'],
     [/^Crostini med/i, 'k-tomatsalsa'], [/^Gratin med/i, 'k-ovnbagt-pastaret-med-hakket-oksekoed'], [/^(Tarteletter|Butterdejskurve|Mini-tærter) med/i, 'taerte'], [/^Blinis med/i, 'pandekager'],
     [/^(Indisk|Thai|Kinesisk|Japansk|Koreansk|Vietnamesisk|Indonesisk) suppe/i, 'nudelsuppe'], [/^\S+ suppe med/i, 's-minestrone'],
     [/^\S+ lun salat med (kylling|kyllingelår|kalkun|oksekød|svinekød)/i, 'k-asiatisk-salat-med-foraarsloeg'], [/^\S+ lun salat/i, 's-tabbouleh'], [/^(Tysk|Svensk|Norsk|Polsk|Engelsk|Ungarsk|Brasiliansk|Tyrkisk|Portugisisk|Indonesisk|Vestafrikansk|Russisk|Indisk|Thai|Kinesisk|Japansk|Koreansk|Vietnamesisk|Mellemøstlig|Marokkansk|Fransk|Spansk|Amerikansk|Mexicansk) spyd/i, 'u-kebab'],
