@@ -2081,7 +2081,7 @@ function boefKort() {
   };
   window.ksSoeg = function (q) {
     q = (q || '').trim().toLocaleLowerCase('da-DK'); var n = 0;
-    document.querySelectorAll('#dlgin .ksbtn').forEach(function (b) { var ok = !q || txt(+b.dataset.i).indexOf(q) >= 0; b.style.display = ok ? '' : 'none'; if (ok && q) n++ });
+    document.querySelectorAll('#dlgin .ksbtn').forEach(function (b) { if (isNaN(+b.dataset.i)) return; var ok = !q || txt(+b.dataset.i).indexOf(q) >= 0; b.style.display = ok ? '' : 'none'; if (ok && q) n++ });
     document.querySelectorAll('#dlgin .ksgrp').forEach(function (g) { g.style.display = [].some.call(g.querySelectorAll('.ksbtn'), function (b) { return b.style.display !== 'none' }) ? '' : 'none' });
     var s = document.getElementById('koeksoegsvar'); if (s) s.textContent = q ? (n ? 'Fundet i ' + n + ' emne' + (n > 1 ? 'r' : '') + ' – tryk for at læse.' : 'Intet fundet. Prøv fx »æg«, »kniv« eller »kylling«.') : '';
   };
@@ -2098,4 +2098,61 @@ function boefKort() {
   var st = document.createElement('style');
   st.textContent = '.ksgrp h3{margin:16px 0 8px}.ksgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ksbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:8px 4px;border-radius:16px;border:2px solid #fde68a;background:#fffbeb;font:inherit;font-size:14px;font-weight:700;line-height:1.15;text-align:center;cursor:pointer;color:inherit}.ksbtn span{font-size:28px}.ksback{margin:0 0 10px;min-height:44px}';
   document.head.appendChild(st);
+})();
+
+// ===== Køkkenskolen: mange gode råd under hvert emne + rengøring (ejeren 4.12.2026) =====
+(function () {
+  function liste(titel, l) { return '<h4>' + titel + '</h4><ul class="ksraad">' + l.map(function (x) { return '<li>' + x + '</li>' }).join('') + '</ul>' }
+  function kort(ikon, titel, under, html) { return '<details class="card frysk" open><summary><span style="font-size:26px">' + ikon + '</span> <b>' + titel + '</b><span class="muted" style="display:block;font-size:16px;font-weight:400">' + under + '</span></summary><div class="frysind">' + html + '</div></details>' }
+  var EKSTRA = {
+    'Æg': ['Stik et lille hul i den brede ende med en nål – så revner ægget sjældnere.', 'Æggehvide piskes bedst i en helt ren og fedtfri skål. Bare en dråbe blomme ødelægger det.', 'Har du tabt skal i skålen? Fisk det op med en halv æggeskal – det virker bedre end en ske.', 'Rester af æggehvide kan fryses i en isterningbakke.', 'Røræg bliver cremede, hvis du tager panden af varmen, mens de stadig ser lidt våde ud.', 'Grøn ring om blommen betyder, at ægget har kogt for længe – det er ufarligt, men ikke så pænt.'],
+    'Bøf': ['Salt bøffen lige før, den kommer på panden – eller mindst 40 min før. Ikke 10 min før, så trækker saften ud.', 'Brug en olie, der tåler høj varme, fx rapsolie. Smør brænder hurtigt.', 'Steg ikke for mange bøffer ad gangen – så falder varmen, og kødet koger i stedet for at stege.', 'Brug en tang og ikke en gaffel – huller lader saften løbe ud.', 'Skær fedtkanten i små snit, så bøffen ikke krummer sammen.', 'Gem stegeskyen: hæld lidt vand eller fløde på panden, og rør – så har du en hurtig sovs.'],
+    'Fryser': ['Skriv altid navn og dato på poser og bokse.', 'Frys brød i skiver – så kan du tage én ad gangen og riste den direkte fra frost.', 'Frys bananer uden skræl i stykker. De er perfekte til smoothies.', 'Frys krydderurter hakket i olie i en isterningbakke.', 'Fyld fryseren – en fuld fryser bruger mindre strøm end en tom.', 'Tø aldrig kød op på køkkenbordet. Brug køleskabet eller mikroovnens optø-program.', 'Mad, der er tøet op, må ikke fryses igen, medmindre det er blevet kogt først.'],
+    'Grill': ['Smør risten med olie på et stykke køkkenrulle, før maden kommer på – så hænger den ikke fast.', 'Lav en varm og en kold zone. Brun på den varme, og lad maden blive færdig på den kolde.', 'Pølser og kylling skal steges ved lavere varme, så de bliver gennemstegte uden at brænde.', 'Børst risten ren, mens den stadig er varm.', 'Brug aldrig tændvæske på en grill, der allerede er tændt.', 'Hold rå kød og færdig mad adskilt – brug et rent fad til det færdige.'],
+    'Knive': ['Skær aldrig på en tallerken eller et glasbræt – det gør kniven sløv på få sekunder.', 'Læg aldrig en kniv i vand i vasken. Nogen kan skære sig, når de stikker hånden ned.', 'Brug den stumpe side af kniven til at skrabe maden over i gryden – så bliver æggen ikke sløv.', 'Gnid hænderne mod en ståltingest under rindende vand, så forsvinder hvidløgs- og løglugt.'],
+    'Termometer': ['Sæt termometeret i, før du tror, maden er færdig – så når du at tage den af i tide.', 'Mål altid i det tykkeste sted, ikke tæt på ben.', 'Et ovntermometer viser, om ovnen virkelig er så varm, som knappen siger – mange ovne tager fejl med 10–20 grader.'],
+    'Airfryer og mikroovn': ['Fyld ikke airfryerens kurv for meget – luften skal kunne komme rundt.', 'Ryst kurven halvvejs, så det bliver sprødt over det hele.', 'Brug aldrig metal, sølvpapir eller tallerkener med guldkant i mikroovnen.', 'Lav et hul i midten af maden i mikroovnen (fx ris på en tallerken), så varmer den jævnt.', 'Læg et glas vand ved siden af pizza eller brød i mikroovnen – så bliver det ikke sejt.'],
+    'Slowcooker og mere': ['Løft ikke låget på slowcookeren – hver gang tager det 15–20 min at blive varm igen.', 'Brun kødet på en pande først – så får retten meget mere smag.', 'Kom friske krydderurter og fløde i til sidst.']
+  };
+  var KYL = kort('🍗', 'Kylling', 'Saftig kylling – og sikker', liste('🔥 Sådan bliver den god', ['Kyllingebryst bliver saftigt, når du banker det lige tykt med bunden af en gryde.', 'Steg ved middel varme – ikke højeste. Så bliver den gennemstegt uden at blive tør.', 'Kylling skal være 75 °C i midten. Saften skal være klar, ikke rosa.', 'Lad kyllingen hvile 5 min, før du skærer.', 'Marinér i yoghurt eller kærnemælk et par timer – så bliver den mør.', 'Kyllingelår er billigere og mere saftige end bryst.']) + liste('🧼 Hygiejne', ['Skyl aldrig rå kylling i vasken – bakterierne sprøjter ud over det hele.', 'Brug et særskilt skærebræt til rå kylling, og vask det i varmt vand bagefter.', 'Vask hænder med sæbe, efter du har rørt rå kylling.']));
+  var FISK = kort('🐟', 'Fisk', 'Sådan lykkes fisken', liste('🐟 Gode råd', ['Frisk fisk lugter af hav – ikke af fisk. Øjnene skal være klare.', 'Dup fisken tør, og læg den med skindsiden ned på en varm pande.', 'Vend først fisken, når den slipper panden af sig selv.', 'Fisken er færdig, når den lige er blevet mat og falder fra hinanden i flager.', 'Laks er bedst, når den stadig er lidt glasagtig i midten.', 'Citron og dild passer til næsten al fisk.', 'Frossen fisk kan steges direkte fra frost – læg låg på panden.']));
+  var RIS = kort('🍚', 'Ris og pasta', 'Undgå klistret og kogt for længe', liste('🍝 Pasta', ['Brug masser af vand – 1 liter pr. 100 g pasta.', 'Kom aldrig olie i pastavandet – så hænger sovsen ikke fast bagefter.', 'Gem en kop pastavand, og rør det i sovsen.', 'Skyl ikke pastaen – stivelsen hjælper sovsen med at sidde fast.']) + liste('🍚 Ris', ['Skyl risene, til vandet er klart.', '1 del ris og 1½ del vand. Låg på, og lad være med at kigge.', 'Rester af ris skal hurtigt i køleskabet og spises inden for 1–2 dage.', 'Stegte ris bliver bedst af ris fra i går.']));
+  var GROENT = kort('🥦', 'Grøntsager og frugt', 'Opbevaring og tilberedning', liste('🥬 Opbevaring', ['Tomater, bananer, kartofler og løg skal IKKE i køleskabet.', 'Hold kartofler og løg hver for sig – så spirer de ikke så hurtigt.', 'Bananer får andre frugter til at modne hurtigere. Læg dem for sig selv.', 'Salat holder sig frisk længere med et stykke køkkenrulle i posen.', 'Slap selleri og gulerødder bliver sprøde igen i koldt vand.']) + liste('🔪 Tilberedning', ['Skær grøntsagerne lige store, så bliver de færdige samtidig.', 'Ovnbag grøntsager ved 200–220 °C – så bliver de sprøde og søde.', 'Avocado bliver ikke brun med citronsaft og plastfolie tæt på.']));
+  var REN = kort('🧽', 'Rengøring – ovn og køkken', 'Nemme måder, så det skinner', liste('✨ Ovnen – nem og billig (natten over)', ['Tag risten og pladerne ud.', 'Rør <b>½ dl natron</b> (bagepulver duer ikke – brug natron) med lidt vand til en tyk grød.', 'Smør grøden på de beskidte steder inde i ovnen. Undgå varmelegemerne og blæseren.', 'Luk lågen, og lad det virke <b>natten over</b>.', 'Tør det af med en fugtig klud og en plastskraber.', 'Spray med <b>eddike</b> på de steder, hvor der stadig er hvidt – det bruser og løsner resten.', 'Tør efter med en ren, våd klud. Så skinner ovnen.']) +
+      liste('🪟 Ovnglasset', ['Smør natron-grød på glasset, og lad det virke 20 min.', 'Skrab med en glasskraber, og tør efter med eddikevand – så bliver det klart.']) +
+      liste('🍳 Ovnriste og bageplader', ['Læg dem i badekarret eller en stor balje med varmt vand og 2–3 opvasketabletter.', 'Lad det stå natten over – så kan snavset tørres af.', 'Brug bagepapir på pladerne næste gang, så slipper du for at skrubbe.']) +
+      liste('🔥 Pyrolyse', ['Har ovnen et pyrolyse-program, brænder den snavset til aske. Tør bare asken af bagefter.', 'Tag riste og plader ud først, og luft godt ud.']) +
+      liste('📡 Mikroovn – 5 minutter', ['Kom vand og en halv citron (eller lidt eddike) i en skål.', 'Kør mikroovnen 3–5 min, til ruden dugger.', 'Vent 5 min med lågen lukket – så tørres alt af med en klud.']) +
+      liste('🍲 Pander og gryder', ['Fastbrændt gryde: kog vand med 2 spsk natron i 10 min. Så slipper det.', 'Slip-let pander: brug aldrig ståluld eller metalredskaber.', 'Støbejern: skyl i varmt vand uden at lade det stå i blød. Tør helt, og gnid med en dråbe olie.', 'Misfarvet stål: gnid med lidt natron eller eddike.']) +
+      liste('🧊 Køleskab og fryser', ['Vask køleskabet med vand og lidt natron – så forsvinder lugt også.', 'En åben skål natron i køleskabet tager dårlig lugt.', 'Afrim fryseren, når isen er over ½ cm tyk – så bruger den mindre strøm.']) +
+      liste('💧 Elkedel, kaffemaskine og opvaskemaskine', ['Kalk i elkedlen: kog vand med 2 spsk citronsyre eller eddike, og skyl godt bagefter.', 'Rens opvaskemaskinens filter én gang om måneden – så bliver opvasken renere.', 'Kør opvaskemaskinen tom med en kop eddike i øverste kurv for at fjerne kalk og lugt.']) +
+      liste('🪵 Skærebræt og vask', ['Træbræt: skrub med groft salt og en halv citron, og lad det tørre.', 'Vasken skinner med natron og en klud – skyl efter med eddike.', 'Afløbet lugter: hæld ½ dl natron og 1 dl eddike i, vent 15 min, og skyl med kogende vand.']) +
+      '<div style="background:#fef2f2;border:2px solid #fca5a5;border-radius:12px;padding:10px;margin-top:8px"><b>⚠️ Vigtigt:</b> Bland aldrig eddike eller syre med klorin (fx Klorin, Rodalon med klor) – det giver en farlig gas. Brug handsker, og luft ud.</div>');
+  var NYE = [['mad', '🍗', 'Kylling', KYL], ['mad', '🐟', 'Fisk', FISK], ['mad', '🍚', 'Ris og pasta', RIS], ['mad', '🥦', 'Grøntsager', GROENT], ['ren', '🧽', 'Rengøring', REN]];
+  var vk = visKoekkenskole, kv = ksVis;
+  visKoekkenskole = function () {
+    vk.apply(this, arguments);
+    var grids = dlgin.querySelectorAll('.ksgrid'), mad = grids[0];
+    var renGrp = document.createElement('div'); renGrp.className = 'ksgrp'; renGrp.innerHTML = '<h3>🧽 Rengøring</h3><div class="ksgrid"></div>'; dlgin.appendChild(renGrp);
+    NYE.forEach(function (e, i) {
+      var b = document.createElement('button'); b.className = 'ksbtn'; b.dataset.i = 'n' + i; b.innerHTML = '<span>' + e[1] + '</span>' + e[2];
+      b.onclick = function () { dlgin.innerHTML = '<button class="l ksback" onclick="visKoekkenskole()">‹ Køkkenskolen</button>' + e[3]; dlg.scrollTop = 0 };
+      (e[0] === 'mad' ? mad : renGrp.querySelector('.ksgrid')).appendChild(b);
+    });
+  };
+  var gSoeg = ksSoeg;
+  ksSoeg = function (q) {
+    var ql = (q || '').trim().toLocaleLowerCase('da-DK');
+    document.querySelectorAll('#dlgin .ksbtn').forEach(function (b) { if (String(b.dataset.i).charAt(0) === 'n') { var e = NYE[+b.dataset.i.slice(1)], d = document.createElement('div'); d.innerHTML = e[3]; b.dataset.t = (e[2] + ' ' + d.textContent).toLocaleLowerCase('da-DK') } });
+    gSoeg(q);
+    var n = 0; document.querySelectorAll('#dlgin .ksbtn').forEach(function (b) { if (b.dataset.t) { var ok = !ql || b.dataset.t.indexOf(ql) >= 0; b.style.display = ok ? '' : 'none' } if (b.style.display !== 'none' && ql) n++ });
+    document.querySelectorAll('#dlgin .ksgrp').forEach(function (g) { g.style.display = [].some.call(g.querySelectorAll('.ksbtn'), function (b) { return b.style.display !== 'none' }) ? '' : 'none' });
+    var s = document.getElementById('koeksoegsvar'); if (s && ql) s.textContent = n ? 'Fundet i ' + n + ' emne' + (n > 1 ? 'r' : '') + ' – tryk for at læse.' : 'Intet fundet. Prøv fx »æg«, »ovn« eller »kylling«.';
+  };
+  var NAVNE = ['Æg', 'Bøf', 'Kokkeråd', 'Fryser', 'Grill', 'Knive', 'Termometer', 'Airfryer og mikroovn', 'Slowcooker og mere'];
+  ksVis = function (i) {
+    kv(i); var r = EKSTRA[NAVNE[i]]; if (!r) return;
+    var d = dlgin.querySelector('.frysind'); if (d) d.insertAdjacentHTML('beforeend', liste('💡 Flere gode råd – ting man ikke tænker på', r));
+  };
+  var st = document.createElement('style'); st.textContent = '.ksraad li{margin:6px 0;line-height:1.4}'; document.head.appendChild(st);
 })();
