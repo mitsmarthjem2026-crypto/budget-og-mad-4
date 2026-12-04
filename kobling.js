@@ -1441,8 +1441,8 @@ function paenMaengde(t) {
   SIDER.forside = function () {
     var h = gf.apply(this, arguments);
     h = h.replace(/<button class="idagknap"[\s\S]*?<\/button>/, '').replace(/<button class="card ksknap"[\s\S]*?<\/span><\/span><span[^>]*>›<\/span><\/button>/, '');
-    var t = '<button class="tile t-idag" onclick="visIdag()" style="background-image:url(\'fotos/retter/v9/std-frikadeller.jpg\')"><span class="tn">Hvad skal vi have i dag?</span><span class="ti">Få 3 nemme forslag</span></button>' +
-      '<button class="tile t-koekskole" onclick="visKoekkenskole()" style="background-image:url(\'fotos/knive/serie.jpg\')"><span class="tn">Køkkenskolen</span><span class="ti">Gode råd og knive</span></button>';
+    var t = '<button class="tile t-idag" onclick="visIdag()" style="background-image:url(\'' + (typeof knapFoto === 'function' && KNAPFOTOS.idag ? knapFoto('idag') : 'fotos/retter/v9/std-frikadeller.jpg') + '\')"><span class="tn">Hvad skal vi have i dag?</span><span class="ti">Få 3 nemme forslag</span></button>' +
+      '<button class="tile t-koekskole" onclick="visKoekkenskole()" style="background-image:url(\'' + (typeof knapFoto === 'function' && KNAPFOTOS.koekskole ? knapFoto('koekskole') : 'fotos/knive/serie.jpg') + '\')"><span class="tn">Køkkenskolen</span><span class="ti">Gode råd og knive</span></button>';
     var i = h.indexOf('<div class="tiles');
     if (i < 0) return h;
 
