@@ -151,7 +151,7 @@ var opNu = null;
 visOpskrift = function (oid, port) {
   var o = D.opskrifter.find(function (x) { return x.id === oid }); if (!o) return;
   if (!opNu || opNu.id !== oid) opNu = { id: oid, fra: {}, plan: false };
-  var p = Math.max(1, Math.min(50, port || (opNu.p || 2))); // ejeren 4.12.2026: alle opskrifter starter med mad til 2 opNu.p = p; visPort = p;
+  var p = Math.max(1, Math.min(50, port || (opNu.p || 2))); opNu.p = p; visPort = p; // ejeren 4.12.2026: alle opskrifter starter med mad til 2
   var dage = []; for (var i = 0; i < 7; i++) { var d = new Date(); d.setDate(d.getDate() + i); dage.push(d) }
   var ing = opIng(o), antal = ing.filter(function (x, i) { return !opNu.fra[i] }).length, kilde = typeof FOTO_KILDE === 'object' && FOTO_KILDE[o.foto];
   dlgin.innerHTML = `${o.foto ? `<div class="dfoto" style="background-image:url('${esc(o.foto)}')"></div>${typeof FOTO_LIGNENDE === 'object' && FOTO_LIGNENDE[o.id] && o.foto.indexOf('fotos/') === 0 ? '<p class="muted" style="font-size:13px;margin:4px 0 0">Billedet viser en lignende ret.</p>' : ''}` : ''}<label class="l" style="display:inline-block;margin:8px 0 0;cursor:pointer;font-size:15px">📷 ${o.foto ? 'Brug mit eget billede' : 'Tag et billede af retten'}<input type="file" accept="image/*" hidden onchange="retFoto('${oid}',this)"></label><h2>${esc(o.navn)}</h2>
@@ -1392,4 +1392,43 @@ var LAND_SOED = {
   var st = document.createElement('style');
   st.textContent = '.mtyper{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:-4px 0 6px;scroll-margin-top:70px}.mtyp{flex:0 0 auto;border:2px solid #fed7aa;background:#fff7ed;color:#7c2d12;border-radius:999px;padding:9px 14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}.mtyp span{font-weight:600;opacity:.7;font-size:13px}.mtyp.on{background:#ea580c;border-color:#ea580c;color:#fff}';
   document.head.appendChild(st);
+})();
+
+// ===== Hele ord i stedet for forkortelser (ejeren 4.12.2026: »hvad betyder alle de forkortelser – gør det bedre i alle opskrifter«) =====
+var ENHED_ORD = { g: ['gram', 'gram'], kg: ['kilo', 'kilo'], dl: ['deciliter', 'deciliter'], ml: ['milliliter', 'milliliter'], cl: ['centiliter', 'centiliter'], l: ['liter', 'liter'], spsk: ['spiseskefuld', 'spiseskefulde'], tsk: ['teskefuld', 'teskefulde'], knsp: ['knivspids', 'knivspidser'], stk: ['styk', 'styk'], min: ['minut', 'minutter'], sek: ['sekund', 'sekunder'], pk: ['pakke', 'pakker'], ds: ['dåse', 'dåser'] };
+function heleOrd(tekst) {
+  return tekst.replace(/(\d+(?:[.,]\d+)?(?:\s*[½¼¾])?|[½¼¾])(\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*(kg|g|dl|ml|cl|l|spsk|tsk|knsp|stk|min|sek|pk|ds)\.?(?![A-Za-zæøåÆØÅ])/g, function (m, n, til, e) {
+    var tal = parseFloat(String(til || n).replace(/[–-]\s*/, '').replace(',', '.')), en = (tal === 1 && !til) || /^[½¼¾]$/.test(n) ? 0 : 1;
+    return n + (til || '') + ' ' + ENHED_ORD[e][en];
+  }).replace(/\bca\.\s/g, 'cirka ').replace(/\bevt\.\s/g, 'eventuelt ').replace(/\bfx\s/g, 'for eksempel ');
+}
+function heleOrdI(rod) {
+  if (!rod) return;
+  var w = document.createTreeWalker(rod, NodeFilter.SHOW_TEXT), n, liste = [];
+  while ((n = w.nextNode())) if (/\d|ca\.|evt\.|\bfx\b/.test(n.nodeValue) && !(n.parentNode && n.parentNode.classList && n.parentNode.classList.contains('ikm'))) liste.push(n);
+  liste.forEach(function (t) { var v = heleOrd(t.nodeValue); if (v !== t.nodeValue) t.nodeValue = v });
+}
+(function () {
+  var vo = visOpskrift;
+  visOpskrift = function (oid, p) { vo(oid, p); heleOrdI(document.getElementById('dlgin')) };
+})();
+// pæne mængder: 312,5 g → 310 gram, 2,5 æg → 2½, 0,5 stk lime → ½
+function paenMaengde(t) {
+  var m = String(t).trim().match(/^(\d+(?:[.,]\d+)?)\s*([A-Za-zæøå]*)\.?$/); if (!m) return heleOrd(t);
+  var v = parseFloat(m[1].replace(',', '.')), e = m[2] || '', s;
+  function halv(x) { var r = Math.round(x * 2) / 2; if (r === 0) r = 0.5; var h = Math.floor(r), d = r - h; return (h ? h : '') + (d ? '½' : '') || '0' }
+  if (e === 'g' || e === 'ml') {
+    if (v >= 1000) { s = String(Math.round(v / 100) / 10).replace('.', ','); e = e === 'g' ? 'kg' : 'l' }
+    else s = String(v < 10 ? Math.max(1, Math.round(v)) : v < 100 ? Math.round(v / 5) * 5 : Math.round(v / 10) * 10);
+  } else if (e === 'kg' || e === 'l') s = String(Math.round(v * 10) / 10).replace('.', ',');
+  else s = halv(v);
+  if (e === 'stk') e = '';
+  if (!e) return s;
+  var ord = ENHED_ORD[e]; if (!ord) return s + ' ' + e;
+  var en = s === '1' || s === '½' || (s.indexOf(',') < 0 && /^1$/.test(s));
+  return s + ' ' + ord[en ? 0 : 1];
+}
+(function () {
+  var vo = visOpskrift;
+  visOpskrift = function (oid, p) { vo(oid, p); document.querySelectorAll('#dlgin .ikm').forEach(function (x) { if (!x.dataset.p) { x.textContent = paenMaengde(x.dataset.o || x.textContent); x.dataset.p = 1 } }) };
 })();
