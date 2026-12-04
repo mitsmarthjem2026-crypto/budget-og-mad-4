@@ -1170,10 +1170,10 @@ function visKoekkenskole() {
 (function () {
   var AFSNIT = [
     ['⭐ Dine retter', ['fav', 'mine'], true],
+    ['🌍 Lande', ['dansk', 'italien', 'kina', 'indien', 'thailand', 'japan', 'korea', 'vietnam', 'graekenland', 'mellemoesten', 'marokko', 'frankrig', 'spanien', 'usa', 'mex', 'tyskland', 'norden', 'polen', 'england', 'ungarn', 'latin', 'tyrkiet', 'portugal', 'indonesien', 'afrika', 'osteuropa'], true],
     ['🍽️ Slags mad', ['kylling', 'kod', 'fisk', 'pasta', 'supper', 'ovn', 'salat', 'vegetar', 'wok', 'forret', 'morgen', 'born', 'smoothie'], true],
     ['💰 Billigt, hurtigt og sundt', ['billig', 'hurtig', 'let', 'udensukker'], true],
     ['🍰 Kager og desserter', ['kager', 'dessert'], true],
-    ['🌍 Lande', ['dansk', 'italien', 'kina', 'indien', 'thailand', 'japan', 'korea', 'vietnam', 'graekenland', 'mellemoesten', 'marokko', 'frankrig', 'spanien', 'usa', 'mex', 'tyskland', 'norden', 'polen', 'england', 'ungarn', 'latin', 'tyrkiet', 'portugal', 'indonesien', 'afrika', 'osteuropa'], false],
     ['🎄 Jul og særlige lejligheder', ['julemad', 'julebag'], false],
     ['🔥 Måder at lave mad på', ['grill', 'airfryer', 'fryser', 'sylt'], false]
   ];
