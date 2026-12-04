@@ -2211,3 +2211,33 @@ function boefKort() {
     });
   };
 })();
+
+// ===== Mørk baggrund: tekst direkte på baggrunden bliver lys, og Tilbage-bjælken fylder mindre (ejeren 4.12.2026) =====
+(function () {
+  function lys(hex) { var n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 150 }
+  function gennemsigtig(c) { return !c || c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c) }
+  function tjek() {
+    var bi = typeof BGFARVER === 'object' && BGFARVER ? BGFARVER[Number((D.indstil || {}).bgfarve) - 1] : null;
+    var mork = !!(bi && !lys(bi[2]) && !matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('bgmork', mork);
+    var m = document.getElementById('main'); if (!m) return;
+    m.querySelectorAll('.paabg').forEach(function (e) { e.classList.remove('paabg') });
+    if (!mork) return;
+    m.querySelectorAll('h1,h2,h3,h4,p,summary,label,span,b,div').forEach(function (e) {
+      if (!e.textContent.trim() || e.children.length > 3) return;
+      for (var a = e; a && a !== m; a = a.parentElement) {
+        var cs = getComputedStyle(a);
+        if (!gennemsigtig(cs.backgroundColor) || cs.backgroundImage !== 'none') return;
+      }
+      e.classList.add('paabg');
+    });
+  }
+  var bi0 = brugIndstil; brugIndstil = function () { bi0.apply(this, arguments); setTimeout(tjek, 0) };
+  var m = document.getElementById('main');
+  if (m) new MutationObserver(function () { clearTimeout(tjek._t); tjek._t = setTimeout(tjek, 50) }).observe(m, { childList: true, subtree: true });
+  var st = document.createElement('style');
+  st.textContent = '.paabg,.paabg *{color:#fff!important}.bgmork .paabg.muted,.bgmork .paabg .muted{color:#e5e7eb!important}' +
+    '.tilbagebar{background:transparent!important;box-shadow:none!important;pointer-events:none;padding-bottom:0!important;margin-bottom:4px!important}.tilbagebar .tilbagek{pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.25)!important}';
+  document.head.appendChild(st);
+  setTimeout(tjek, 300);
+})();
