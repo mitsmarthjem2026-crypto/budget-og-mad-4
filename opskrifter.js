@@ -4253,6 +4253,31 @@ STD_OPSKRIFTER.push(...[
 
 ]);
 Object.assign(CA_PRIS,{});
+// Version 84
+STD_OPSKRIFTER.push(...[
+{id:'n24-nat-khichdi',kat:'Indien',navn:'Khichdi (ris og linser med krydderier)',foto:'',tid:35,portioner:4,tags:['vegetar', 'billig'],
+ ing:['200 g basmatiris', '150 g gule eller røde linser', '1 løg', '2 fed hvidløg', '1 stk ingefær', '1 tsk spidskommen', '1 tsk gurkemeje', '30 g smør', '1,2 l vand', 'koriander', 'yoghurt'],
+ trin:['Skyl ris og linser.', 'Svits løg, hvidløg, ingefær og spidskommen i smørret.', 'Tilsæt ris, linser, gurkemeje og vand, og kog under låg i 25 min., til det er grødet.', 'Smag til med salt, og servér med koriander og yoghurt.']},
+{id:'n24-nat-kimchi',kat:'Korea',navn:'Hjemmelavet kimchi (syrnet kinakål)',foto:'',tid:60,portioner:4,tags:['vegetar', 'let'],
+ ing:['1 kinakål', '3 spsk groft salt', '4 fed hvidløg', '1 stk ingefær', '2 spsk chiliflager (gochugaru)', '1 spsk fiskesovs eller sojasovs', '1 tsk sukker', '4 forårsløg', '1 gulerod'],
+ trin:['Skær kålen i stykker, drys med salt, og lad den stå 2 timer. Skyl den, og lad den dryppe af.', 'Rør hvidløg, ingefær, chili, fiskesovs og sukker til en pasta.', 'Vend kål, forårsløg og gulerod i strimler i pastaen.', 'Kom det i et rent glas, lad det stå på køkkenbordet 1–2 døgn, og stil det derefter i køleskabet.']},
+{id:'n24-nat-maki-sushi',kat:'Japan',navn:'Maki-sushi med laks og agurk',foto:'',tid:60,portioner:4,tags:[],
+ ing:['300 g sushiris', '3 spsk riseddike', '1 spsk sukker', '1 tsk salt', '5 noriark', '200 g laks (sushikvalitet eller røget)', '1 agurk', '1 avocado', 'sojasovs', 'syltet ingefær', 'wasabi'],
+ trin:['Kog risene, og vend dem i eddike, sukker og salt. Lad dem køle af.', 'Læg et noriark på en bambusmåtte, og fordel et tyndt lag ris.', 'Læg laks, agurk og avocado i strimler på, og rul stramt.', 'Skær rullerne i 8 stykker, og servér med soja, ingefær og wasabi.']},
+{id:'n24-nat-pot-au-feu',kat:'Frankrig',navn:'Pot-au-feu (fransk kogt oksekød med grøntsager)',foto:'',tid:210,portioner:4,tags:[],
+ ing:['1,2 kg oksebryst eller bov', '1 marvben', '4 gulerødder', '2 porrer', '1 knoldselleri', '4 kartofler', '1 løg', '2 laurbærblade', 'timian', 'dijonsennep', 'groft salt'],
+ trin:['Læg kød og marvben i en stor gryde, dæk med koldt vand, og kog op. Skum af.', 'Kom løg, laurbær og timian i, og simr i 2½ time.', 'Tilsæt grøntsager og kartofler de sidste 40 min.', 'Servér bouillonen først og derefter kød og grøntsager med sennep og groft salt.']},
+{id:'n24-nat-sauerbraten',kat:'Tyskland',navn:'Sauerbraten (syrlig tysk grydesteg)',foto:'',tid:240,portioner:4,tags:[],
+ ing:['1,2 kg oksesteg (bov eller inderlår)', '3 dl rødvinseddike', '3 dl vand', '1 løg', '1 gulerod', '4 nelliker', '2 laurbærblade', '6 enebær', '50 g honningkager eller rosiner', '1 kg kartofler', 'rødkål'],
+ trin:['Kog eddike, vand, løg, gulerod og krydderier, og lad lagen køle af. Læg kødet i, og lad det trække i køleskabet 2–3 døgn.', 'Tag kødet op, dup det tørt, og brun det.', 'Hæld halvdelen af lagen ved, og simr under låg i 2½ time.', 'Si skyen, jævn den med smuldrede honningkager, og servér med kartofler og rødkål.']},
+{id:'n24-nat-asado',kat:'Argentina',navn:'Asado (argentinsk grillet kød med chimichurri)',foto:'',tid:90,portioner:4,tags:[],
+ ing:['1 kg okseribben eller entrecote', '4 chorizopølser', 'groft salt', '1 bundt persille', '3 fed hvidløg', '1 tsk oregano', '1 chili', '3 spsk eddike', '1 dl olivenolie', 'salat'],
+ trin:['Gnid kødet med groft salt.', 'Grill det langsomt over jævn varme – ribben ca. 1 time, entrecote 4 min. på hver side. Grill pølserne med.', 'Hak persille, hvidløg og chili, og rør med oregano, eddike og olie til chimichurri.', 'Skær kødet, og servér med chimichurri og salat.']},
+{id:'n24-nat-doro-wat',kat:'Afrika',navn:'Doro wat (etiopisk kyllingegryde med æg)',foto:'',tid:90,portioner:4,tags:[],
+ ing:['8 kyllingelår', '3 løg', '4 fed hvidløg', '1 stk ingefær', '3 spsk berbere eller 2 spsk paprika og 1 tsk chili', '2 spsk tomatpuré', '50 g smør', '4 dl bouillon', '4 kogte æg', 'fladbrød'],
+ trin:['Hak løgene fint, og steg dem langsomt i en tør gryde i 20 min.', 'Tilsæt smør, hvidløg, ingefær, krydderi og puré.', 'Læg kyllingen i, hæld bouillonen ved, og simr 45 min.', 'Kom de pillede æg i de sidste 10 min., og servér med fladbrød.']}
+]);
+Object.assign(CA_PRIS,{"n24-nat-khichdi": 12.0, "n24-nat-kimchi": 20.0, "n24-nat-maki-sushi": 40.0, "n24-nat-pot-au-feu": 50.0, "n24-nat-sauerbraten": 48.0, "n24-nat-asado": 70.0, "n24-nat-doro-wat": 30.0});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,

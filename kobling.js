@@ -703,3 +703,43 @@ function opGrupperHtml() {
     '.opgtt{font-size:26px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.5);margin-top:16px}.opgtu{font-size:15px;font-weight:600;opacity:.95}';
   document.head.appendChild(st);
 })();
+
+// ===== Nationalretter (ejeren 4.12.2026: »find nationalret til hvert land og skriv, det er dets nationalret«) =====
+// [land, officiel?] – officiel = valgt eller anerkendt som nationalret; ellers »regnes ofte som«.
+var NATIONALRET = {
+  'std-stegt-flaesk': ['Danmarks', 1], 'n24-it2-pizza-margherita': ['Italiens', 0], 'n24-nat-khichdi': ['Indiens', 0], 'n24-th6-pad-thai': ['Thailands', 0],
+  'n24-nat-maki-sushi': ['Japans', 0], 'n24-nat-kimchi': ['Koreas', 0], 'n24-vi4-pho-bo': ['Vietnams', 0], 'n24-gr3-moussaka': ['Grækenlands', 0],
+  'n24-me2-kibbeh': ['Libanons', 0], 'n24-ma3-couscous-groent': ['Marokkos', 0], 'n24-nat-pot-au-feu': ['Frankrigs', 0], 'n24-es-paella': ['Spaniens', 0],
+  'std-burgere': ['USA\'s', 0], 'n24-nat-sauerbraten': ['Tysklands', 0], 'n24-se3-kottbullar': ['Sveriges', 0], 'n24-no2-faarikal': ['Norges', 1],
+  'n24-pl-pierogi': ['Polens', 0], 'n24-uk2-fish-chips': ['Englands', 0], 'n24-hu-gullasch-suppe': ['Ungarns', 0], 'n24-br-feijoada': ['Brasiliens', 0],
+  'n24-pe-ceviche': ['Perus', 1], 'n24-nat-asado': ['Argentinas', 0], 'n24-tr-iskender': ['Tyrkiets (kebab)', 0], 'n24-pt-bacalhau': ['Portugals (bacalhau)', 0],
+  'n24-id-nasi-goreng': ['Indonesiens', 1], 'n24-ph-adobo': ['Filippinernes', 0], 'n24-af-jollof': ['Nigerias og Ghanas', 0], 'n24-af-koshari': ['Egyptens', 0],
+  'n24-af-bobotie': ['Sydafrikas', 0], 'n24-nat-doro-wat': ['Etiopiens', 0], 'n24-ru-borsjtj': ['Ukraines', 1], 'n24-ru-pelmeni': ['Ruslands', 0],
+  'n24-mx8-pollo-mole': ['Mexicos (mole)', 0], 'n24-kin5-peking-pandekager': ['Kinas (pekingand)', 0]
+};
+function natTekst(id) { var n = NATIONALRET[id]; return n ? (n[1] ? '🏅 ' + n[0] + ' nationalret' : '🏅 Regnes ofte som ' + n[0] + ' nationalret') : '' }
+(function () {
+  var vo = visOpskrift;
+  visOpskrift = function (oid, p) {
+    vo(oid, p);
+    var t = natTekst(oid), h = document.querySelector('#dlgin h2');
+    if (t && h && !document.querySelector('#dlgin .natret')) h.insertAdjacentHTML('afterend', '<p class="natret" style="margin:2px 0 10px;font-weight:800;color:#b45309">' + t + '</p>');
+  };
+  var ol = opListe;
+  opListe = function () {
+    var l = ol();
+    if ((opVis.kat || '').indexOf('#g:') === 0 && !opVis.q.trim()) l = l.filter(function (o) { return NATIONALRET[o.id] }).concat(l.filter(function (o) { return !NATIONALRET[o.id] }));
+    return l;
+  };
+  var ok = opKort;
+  opKort = function () {
+    var h = ok();
+    Object.keys(NATIONALRET).forEach(function (id) {
+      var i = h.indexOf("visOpskrift('" + id + "')");
+      if (i < 0) return;
+      var j = h.indexOf('<span class="opn">', i);
+      if (j > 0) h = h.slice(0, j) + '<span class="natm" style="display:block;font-size:12px;font-weight:800;color:#b45309;padding:6px 10px 0">🏅 Nationalret</span>' + h.slice(j);
+    });
+    return h;
+  };
+})();
