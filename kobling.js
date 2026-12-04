@@ -1764,3 +1764,23 @@ function slibVideoHtml() {
   st.textContent = '.koeksoeg{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid #fde68a;margin-top:6px}.slvid{background:#0f172a;color:#fff;border-radius:16px;padding:10px;margin:8px 0 14px}.slbill{overflow:hidden;border-radius:12px;aspect-ratio:4/3;background:#000}.slbill img{width:100%;height:100%;object-fit:cover;display:block}.slbill img.kb{animation:slkb 4.5s ease-in-out both}@keyframes slkb{0%{transform:scale(1.02) translate(0,0);opacity:.2}12%{opacity:1}100%{transform:scale(1.15) translate(-3%,-2%)}}.slprik{display:flex;gap:5px;justify-content:center;margin:8px 0}.slprik i{width:8px;height:8px;border-radius:50%;background:#475569}.slprik i.on{background:#fbbf24}.slvid .sltit{font-size:18px}.slvid .sltxt{margin:4px 0 8px;color:#e2e8f0}.slvid .l{flex:1;min-height:46px}.slvid .slkredit,.slvid .slkredit a{color:#94a3b8}';
   document.head.appendChild(st);
 })();
+
+TK_EGNE['fotos/termometer/kylling-digital.jpg'] = ['USDA', 'fri brug (public domain)', 'https://commons.wikimedia.org/wiki/File:Proper_Food_Safety_Behaviors-Appliences_and_Thermometers_(20120106-OC-AMW-0080).jpg'];
+TK_EGNE['fotos/termometer/kylling-analog.jpg'] = ['USDA', 'fri brug (public domain)', 'https://commons.wikimedia.org/wiki/File:Proper_Food_Safety_Behaviors-Appliences_and_Thermometers_(20120106-OC-AMW-0072).jpg'];
+TK_EGNE['fotos/termometer/grill-digital.jpg'] = ['USDA', 'fri brug (public domain)', 'https://commons.wikimedia.org/wiki/File:Proper_Food_Safety_Behaviors-Appliences_and_Thermometers_(20120105-OC-AMW-0125).jpg'];
+TK_EGNE['fotos/termometer/infraroed.jpg'] = ['KalWadin', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Industrial_infrared_thermometer_with_additional_temperature_probe.jpg'];
+TK_EGNE['fotos/termometer/grill-ledning.jpg'] = ['Corvair Owner', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Smoked_lamb_shanks_on_the_Big_Green_Egg.jpg'];
+(function () {
+  var gt = termometerKort;
+  termometerKort = function () {
+    var ekstra = [
+      ['kylling-digital', 'Digitalt lommetermometer i kyllingebryst', 'Stik det ind fra siden, så spidsen sidder midt i det tykkeste sted.'],
+      ['kylling-analog', 'Analogt lommetermometer', 'Billigt og lille. Vent 10–15 sekunder, til viseren står stille.'],
+      ['grill-digital', 'Termometer ved grillen', 'Mål hvert stykke kød – de bliver ikke færdige på samme tid.'],
+      ['grill-ledning', 'Ledning i kødet i grillen', 'Låget kan blive lukket, mens du holder øje med temperaturen.'],
+      ['infraroed', 'Infrarødt termometer (pistol)', 'Måler kun overfladen – fx panden, pizzastenen eller olien. Det kan IKKE måle, om kødet er færdigt indeni.']
+    ];
+    var h = gt(), html = ekstra.map(function (t) { return tkFotoHtml('fotos/termometer/' + t[0] + '.jpg', t[1]) + '<p style="margin-top:0">' + t[2] + '</p>' }).join('');
+    var i = h.indexOf('<h4>✅'); return i >= 0 ? h.slice(0, i) + html + h.slice(i) : h;
+  };
+})();
