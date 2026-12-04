@@ -1997,3 +1997,22 @@ function beskedHtml(b, mig) {
   st.textContent = '.bsktraad{max-height:45vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0}.bsk{max-width:85%;align-self:flex-start;background:var(--felt,#f3f4f6);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:16px}.bsk.egen{align-self:flex-end;background:#dcfce7;border-radius:16px 16px 4px 16px}.bsk img{display:block;max-width:100%;border-radius:10px;margin-top:6px}.bsk span{display:block;font-size:12px;color:#6b7280;margin-top:4px}.indbk summary{cursor:pointer;list-style:none}.nyb{background:#e11d48;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px;margin-left:6px}';
   document.head.appendChild(st);
 })();
+
+// ===== Siden må ikke kunne skubbes til siden (ejeren 4.12.2026) =====
+(function () {
+  var st = document.createElement('style');
+  st.textContent = 'html,body{overflow-x:hidden!important;max-width:100%;overscroll-behavior-x:none;touch-action:manipulation}#main,dialog,#dlgin{overflow-x:hidden;max-width:100%}input,select,textarea{font-size:16px!important}img,video,table,svg{max-width:100%}';
+  document.head.appendChild(st);
+  // Stop vandret skub af hele siden (vandrette lister med knapper kan stadig rulles)
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY } }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches.length > 1) { e.preventDefault(); return }
+    var dx = Math.abs(e.touches[0].clientX - sx), dy = Math.abs(e.touches[0].clientY - sy);
+    if (dx <= dy) return;
+    for (var el = e.target; el && el !== document.body; el = el.parentElement) { if (el.scrollWidth > el.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) return; if (el.type === 'range') return }
+    e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('gesturestart', function (e) { e.preventDefault() });
+  window.addEventListener('scroll', function () { if (window.scrollX) window.scrollTo(0, window.scrollY) });
+})();
