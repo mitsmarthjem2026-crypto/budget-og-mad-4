@@ -1303,3 +1303,93 @@ function tkFotoHtml(src, tekst) {
   st.textContent = '.tkfig{margin:0 0 8px;text-align:center}.tkfoto{display:block;width:100%;max-width:420px;max-height:260px;object-fit:cover;margin:0 auto;border-radius:12px;background:#f3f4f6}.tkfig figcaption{font-size:13px;color:#374151;margin-top:4px}.tkfig figcaption span{display:block;font-size:11px;color:#6b7280}.tkfig figcaption a{color:inherit}.ksfotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 12px}.ksfotos .tkfoto{max-height:200px}';
   document.head.appendChild(st);
 })();
+
+// ===== Under hvert land: Forretter · Aftensmad · Desserter · Kager og bagning (ejeren 4.12.2026) =====
+var LANDE_K = ['dansk', 'italien', 'kina', 'indien', 'thailand', 'japan', 'korea', 'vietnam', 'graekenland', 'mellemoesten', 'marokko', 'frankrig', 'spanien', 'usa', 'mex', 'tyskland', 'norden', 'polen', 'england', 'ungarn', 'latin', 'tyrkiet', 'portugal', 'indonesien', 'afrika', 'osteuropa'];
+var MADTYPER = [['', '🍽️ Alt'], ['forret', '🥗 Forretter'], ['aften', '🍲 Aftensmad'], ['dessert', '🍮 Desserter'], ['kage', '🧁 Kager og bagning']];
+var TYP_IKKE = /kålpandekage|kikærtepandekage|okonomiyaki|pajeon|pandekager med (?:kylling|okse|and|hoisin|svin|hakket|skinke)|pekingand|fiskekage|kødkage|kartoffelkage|frikadelle|pitabrød med|pita med|naan med (?:kylling|okse)|med ris$|risengrød/i;
+var TYP_KAGE = /(?:^|\s)\S*kager?$|^(?:focaccia|naan|chapati|roti|paratha|croissant|brioche|baguette|ciabatta|scones|muffins|\S*muffins|cookies|biscotti|cantucci|churros|simit|pão de queijo|pastel de nata|pastéis|lefse|kanelbullar|kanelboller|kanelsnegle|panettone|stollen|\S*strudel|baklava|lángos|kürtőskalács|pączki|makowiec|msemen|chebakia|ghriba|koeksisters|mandazi|puff-puff|chin chin|hotteok|melonpan|dorayaki|måneskager|bao-boller|martabak|klepon|brigadeiros?|alfajores|rugbrød|franskbrød|boller|grove boller|rundstykker|teboller|wienerbrød|kringle|brownies|blondies|vafler|bagels?|pretzels?|kringler|kanelstang|knækbrød|tortillas|pitabrød|fladbrød|sandkage|marmorkage)/i;
+var TYP_DESS = /^(?:\S*dessert|\S*is med|vaniljeis|chokoladeis|jordbæris|\S*sorbet|\S*mousse|panna cotta|tiramisu|\S*tiramisu|\S*budding|\S*pudding|crème brûlée|crema catalana|\S*trifli|trifle|\S*fromage|cheesecake|\S*cheesecake|flan|baklava|mochi|halva|gulab|kheer|crêpes|\S*pandekager|clafoutis|arroz con leche|koldskål|rødgrød|pavlova|\S*crumble|klæbris med mango|riskrem|risalamande|semifreddo|affogato|zabaglione|granita|kaiserschmarrn|tres leches|künefe|sütlaç|lokum|bubur|halo-halo|malva|chè|bingsu|æbleskiver|bagte (?:æbler|pærer|ferskner|bananer|blommer|ananas)|frugtsalat|sticky toffee|eton mess|syllabub|palacsinta|kissel|sernik|loukoumades|galaktoboureko|rizogalo|basbousa|mahalabia|om ali|leche flan|dulce de leche|banoffee|pastel de tres|sweet potato pie|key lime|cobbler)/i;
+var TYP_FOR = /forret|^(?:bruschetta|crostini|carpaccio|tapas|meze|mezze|antipasti|hummus|hjemmelavet hummus|tzatziki|baba ganoush|forårsruller|friske forårsruller|\S* dumplings|dumplings|kinesiske dumplings|gyoza|empanadas?|samosa|grøntsags-samosa|pakora|\S*pakora|onion bhaji|løg-bhaji|edamame|tarteletter|rejecocktail|stjerneskud|ceviche|gazpacho|guacamole|blinis?|kroketter|croquetas|pintxos|dim sum|wonton|sommerruller|dolma|dolmades|börek|pâté|terrine|nachos|caprese|arancini|vitello tonnato|tostones|coxinhas?|lumpia|kimbap|mandu|gambas|hvidløgsrejer|patatas bravas|pan con tomate|melon med|saganaki|taramasalata|muhammara|labneh|fattoush|kibbeh|briouats|zaalouk|pierogi med|pelmeni|vareniki|piroger|cicchetti|fried green|devilled|deviled|scotch eggs|prawn cocktail|chicken wings|kyllingevinger|kartoffelpuffer|obatzda|smørrebrød|sild|rullepølse|tom yum|tom kha|miso|wontonsuppe|edamame|takoyaki|yakitori|chawanmushi|goi cuon|chả giò|cha gio|banh xeo|satay|lemper|bakwan|perkedel|accra|akara|suya|samosas|kachori|aloo tikki|paneer tikka|chaat|dahi vada|papdi|mini-tacos|taquitos|quesadillas|elote|esquites|ceviche|queso fundido|jalapeño poppers|pão de queijo|empanadillas|sopa de ajo|caldo verde|pastéis de bacalhau|amêijoas|sardiner|rejer pil pil|lángos med|körözött|hortobágyi|pierogi|żurek|barszcz|placki)/i;
+function madTyp(o) {
+  var k = o.kat || '', n = o.navn || '', t = o.tags || [];
+  if (/Smoothies|Sovser|Syltning/.test(k)) return '';
+  if (t.indexOf('forret') >= 0 || k === 'Forretter') return 'forret';
+  if (t.indexOf('dessert') >= 0 || k === 'Kage & dessert') return 'dessert';
+  if (t.indexOf('bag') >= 0 || k === 'Bagning & kager' || k === 'Julebag') return 'kage';
+  if (TYP_IKKE.test(n)) return 'aften';
+  if (TYP_DESS.test(n)) return 'dessert';
+  if (TYP_KAGE.test(n)) return 'kage';
+  if (TYP_FOR.test(n)) return 'forret';
+  return 'aften';
+}
+// søde sager og forretter fra de fælles grupper, der hører til et bestemt land
+var LAND_SOED = {
+  dansk: /drømmekage|rugbrød|wienerbrød|kringle|æblekage|koldskål|rødgrød|risalamande|citronfromage|lagkage|kanelsnegl|teboller|rundstykker|franskbrød|fastelavn|hindbærsnitte|othello|brunsviger|flødebolle|æbleskiver|klejner|pebernødder|jødekager|vaniljekranse|romkugler|finskbrød|kammerjunker|tarteletter|stjerneskud|rejecocktail|smørrebrød|sild/i,
+  italien: /tiramisu|panna cotta|biscotti|cantucci|semifreddo|affogato|zabaglione|focaccia|ciabatta|bruschetta|crostini|caprese|carpaccio|arancini|panettone|cannoli|granita|vitello/i,
+  frankrig: /crème brûlée|crêpe|clafoutis|madeleine|croissant|tarte tatin|mousse|profiterole|vandbakkelse|baguette|brioche|marengs|financier|gougères|pâté|terrine|soufflé|éclair|macaron/i,
+  usa: /brownie|blondie|cheesecake|ostekage|cookies|småkager med chokolade|muffin|amerikanske pandekager|donut|\bpie\b|bananbrød|gulerodskage|hotdogbrød|kyllingevinger|chicken wings|nachos|key lime|cobbler/i,
+  england: /scones|crumble|trifli|trifle|sticky toffee|shortbread|eton mess|banoffee|scotch egg|prawn cocktail|syllabub/i,
+  tyskland: /strudel|stollen|kaiserschmarrn|bienenstich|schwarzwald|pretzel|marmorkage|sandkage|kartoffelpuffer|obatzda|lebkuchen|honningkager|kanelstjerner/i,
+  norden: /kanelbull|semla|kladdkaka|klistret chokoladekage|prinsesstårta|riskrem|lefse|vafler|knækbrød|havrekager|havregrynskugler|kardemommebolle|skillingsbolle/i,
+  spanien: /churros|crema catalana|\bflan\b|turrón|tapas|tortilla española|pan con tomate|gazpacho|patatas bravas|gambas|croquetas|pintxos/i,
+  portugal: /pastel de nata|pastéis|bolo de|arroz doce|caldo verde/i,
+  graekenland: /baklava|loukoumades|galaktoboureko|tzatziki|dolma|spanakopita|saganaki|taramasalata|rizogalo/i,
+  tyrkiet: /baklava|künefe|lokum|sütlaç|simit|börek/i,
+  mellemoesten: /hummus|baba ganoush|halva|ma'amoul|basbousa|mahalabia|muhammara|labneh|fattoush/i,
+  indien: /gulab|kheer|naan|chapati|samosa|pakora|bhaji|kulfi|ladoo|chaat/i,
+  thailand: /klæbris med mango|mango sticky|tom yum|tom kha/i,
+  japan: /mochi|matcha|dorayaki|gyoza|edamame|takoyaki|yakitori/i,
+  kina: /dumpling|forårsrul|wonton|dim sum|\bbao\b|måneskage/i,
+  mex: /churros|nachos|guacamole|tres leches|quesadilla|elote/i,
+  latin: /brigadeiro|alfajor|tres leches|empanada|pão de queijo|ceviche|dulce de leche|tostones/i,
+  osteuropa: /blini|pirog|syrniki|medovik|pelmeni|vareniki|kissel/i,
+  polen: /pierogi|sernik|makowiec|pączki/i,
+  ungarn: /lángos|dobos|kürtőskalács|palacsinta|rétes/i,
+  indonesien: /lumpia|klepon|martabak|pisang goreng|halo-halo|leche flan/i,
+  afrika: /malva|koeksister|puff-puff|mandazi|chin chin|akara/i,
+  korea: /hotteok|bingsu|mandu|kimbap|tteok/i,
+  vietnam: /\bchè\b|sommerrul|friske forårsruller|bánh/i,
+  marokko: /chebakia|msemen|ghriba|briouat|zaalouk/i
+};
+(function () {
+  OPGRUPPER.forEach(function (g) {
+    var re = LAND_SOED[g[0]]; if (!re) return;
+    var f = g[3];
+    g[3] = function (o) { if (f(o)) return true; var t = madTyp(o); return t !== 'aften' && t !== '' && re.test(o.navn) };
+  });
+  // søde sager hører ikke til under »billig«, »hurtig« og »vegetar«-aftensmad
+  ['billig', 'hurtig', 'vegetar'].forEach(function (k) {
+    var g = OPGRUPPER.find(function (x) { return x[0] === k }); if (!g) return; var f = g[3];
+    g[3] = function (o) { if (!f(o)) return false; var t = madTyp(o); return t !== 'dessert' && t !== 'kage' };
+  });
+  opgBeregn._k = '';
+  var gg = opGruppe;
+  opGruppe = function (k) { opVis.under = ''; gg(k) };
+  window.opUnder = function (t) { opVis.under = t; opVis.n = 30; vis(); var e = document.querySelector('.mtyper'); if (e) e.scrollIntoView({ block: 'start' }) };
+  var TYP_N = {};
+  function antal(k) {
+    var nk = k + ':' + D.opskrifter.length; if (TYP_N[nk]) return TYP_N[nk];
+    var g = OPGRUPPER.find(function (x) { return x[0] === k }), c = { '': 0, forret: 0, aften: 0, dessert: 0, kage: 0 };
+    D.opskrifter.forEach(function (o) { if (g[3](o)) { c['']++; var t = madTyp(o); if (t) c[t]++ } });
+    return TYP_N[nk] = c;
+  }
+  function landK() { var k = opVis.kat || ''; if (k.indexOf('#g:') !== 0) return ''; k = k.slice(3); return LANDE_K.indexOf(k) >= 0 ? k : '' }
+  var os = opStart;
+  opStart = function () {
+    var h = os(), k = landK(); if (!h || !k || opVis.q.trim()) return h;
+    var c = antal(k), u = opVis.under || '';
+    return h + '<div class="mtyper">' + MADTYPER.filter(function (m) { return !m[0] || c[m[0]] > 0 }).map(function (m) {
+      return '<button class="mtyp' + (m[0] === u ? ' on' : '') + '" onclick="opUnder(\'' + m[0] + '\')">' + m[1] + ' <span>' + c[m[0]] + '</span></button>';
+    }).join('') + '</div>';
+  };
+  var ol = opListe;
+  opListe = function () {
+    var l = ol(), u = opVis.under || '';
+    if (u && landK()) l = l.filter(function (o) { return madTyp(o) === u });
+    return l;
+  };
+  var st = document.createElement('style');
+  st.textContent = '.mtyper{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:-4px 0 6px;scroll-margin-top:70px}.mtyp{flex:0 0 auto;border:2px solid #fed7aa;background:#fff7ed;color:#7c2d12;border-radius:999px;padding:9px 14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}.mtyp span{font-weight:600;opacity:.7;font-size:13px}.mtyp.on{background:#ea580c;border-color:#ea580c;color:#fff}';
+  document.head.appendChild(st);
+})();
