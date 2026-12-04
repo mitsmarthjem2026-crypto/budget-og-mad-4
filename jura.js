@@ -15,7 +15,7 @@ function juraHvem() {
 
 function juraVilkaar() {
   return `<h2>📜 Regler for brug</h2>
-<p class="muted" style="font-size:13px">Gælder fra ${JURA_DATO} (regler nr. ${JURA_VERSION})</p>
+<p class="muted" style="font-size:15px">Gælder fra ${JURA_DATO} (regler nr. ${JURA_VERSION})</p>
 <h3>1. Hvad er appen?</h3>
 <p>Budget og Mad er en gratis hjælper til budget, opskrifter, madplan og indkøb. Den er lavet af en privatperson, Søren. Der er ingen reklamer, og intet bliver solgt.</p>
 <h3>2. Dine ting er dine</h3>
@@ -50,7 +50,7 @@ function juraVilkaar() {
 
 function juraPrivat() {
   return `<h2>🔒 Privatliv – hvad sker der med dine data?</h2>
-<p class="muted" style="font-size:13px">Gælder fra ${JURA_DATO}</p>
+<p class="muted" style="font-size:15px">Gælder fra ${JURA_DATO}</p>
 <h3>Kort fortalt</h3>
 <ul><li>Det, du skriver i appen, bliver på din egen telefon. Søren kan ikke se det.</li>
 <li>Kun din kode bliver tjekket på en server.</li>
@@ -105,7 +105,7 @@ function juraVisFoersteGang() {
   <label style="display:flex;gap:10px;align-items:flex-start;background:var(--felt);border-radius:14px;padding:12px;margin-bottom:10px;font-size:15px;cursor:pointer"><input type="checkbox" id="jurastat" style="width:22px;height:22px;flex:none;margin:0"><span>Søren må gerne se, <b>hvor meget</b> jeg bruger appen – ikke hvad jeg skriver. <span class="muted">(Frivilligt. Under 15 år: spørg en forælder.)</span></span></label>
   <button class="l" style="width:100%;margin-bottom:10px" onclick="juraVis('alt')">📜 Læs alle regler</button>
   <button class="b" style="width:100%;font-size:19px;padding:14px" onclick="juraAccepter()">✅ Jeg accepterer</button>
-  <p class="muted" style="font-size:13px;text-align:center;margin:10px 0 0">Du kan altid læse reglerne igen under ⚙️ Indstillinger.</p></div>`;
+  <p class="muted" style="font-size:15px;text-align:center;margin:10px 0 0">Du kan altid læse reglerne igen under ⚙️ Indstillinger.</p></div>`;
   document.body.appendChild(b);
 }
 function juraAccepter() {
@@ -130,8 +130,8 @@ function juraIndstil() {
   var a = juraAccepteret();
   return `<h3>📜 Regler og privatliv</h3>
   <div class="row"><button class="l" style="flex:1" onclick="juraVis('regler')">📜 Regler for brug</button><button class="l" style="flex:1" onclick="juraVis('privat')">🔒 Privatliv</button></div>
-  <p class="muted" style="font-size:13px">${a ? 'Du accepterede reglerne den ' + new Date(a.dato).toLocaleDateString('da-DK') + '.' : 'Du har ikke accepteret reglerne endnu.'}</p>
-  <p style="margin:10px 0 4px"><b>📊 Må Søren se, hvor meget du bruger appen?</b><br><span class="muted" style="font-size:13px">Kun hvor meget – aldrig hvad du skriver.</span></p>
+  <p class="muted" style="font-size:15px">${a ? 'Du accepterede reglerne den ' + new Date(a.dato).toLocaleDateString('da-DK') + '.' : 'Du har ikke accepteret reglerne endnu.'}</p>
+  <p style="margin:10px 0 4px"><b>📊 Må Søren se, hvor meget du bruger appen?</b><br><span class="muted" style="font-size:15px">Kun hvor meget – aldrig hvad du skriver.</span></p>
   <div class="chips"><button class="chip ${juraStatistikOK() ? 'on' : ''}" onclick="juraSaetStatistik(true)">Ja</button><button class="chip ${juraStatistikOK() ? '' : 'on'}" onclick="juraSaetStatistik(false)">Nej</button></div>`;
 }
 // Brugsstatistik: KUN når brugeren selv har sagt ja (samtykke). Koden, der sender tal, SKAL spørge juraStatistikOK() først.

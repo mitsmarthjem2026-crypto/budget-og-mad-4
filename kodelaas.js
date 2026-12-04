@@ -216,7 +216,7 @@
     return '<h3>🔒 Kode på appen</h3><div class="chips">' + valg.map(function (v) {
       return '<button class="chip ' + (hvor === v[0] ? 'on' : '') + '" onclick="laasVaelg(\'' + v[0] + '\')">' + v[1] + '</button>';
     }).join('') + '</div>' +
-      '<p class="muted" style="margin:6px 0 0;font-size:14px">' + (g ? (g.hvor === 'app' ? 'Appen beder om din kode, når den åbner.' : 'Budget beder om din kode, når du åbner det.') +
+      '<p class="muted" style="margin:6px 0 0;font-size:16px">' + (g ? (g.hvor === 'app' ? 'Appen beder om din kode, når den åbner.' : 'Budget beder om din kode, når du åbner det.') +
         (gyldigMail(g.mail) ? ' Glemt kode sendes til ' + esc(maskMail(g.mail)) + '.' : ' ⚠️ Du har ingen mail til »Glemt kode«.') : 'Vælg, om appen eller kun Budget skal have en kode. Koden gemmes kun på denne telefon.') + '</p>' +
       (g ? '<div class="row" style="margin-top:8px"><button class="l" onclick="laasSkift()">🔑 Skift kode eller mail</button></div>' : '');
   };
@@ -241,7 +241,7 @@
   function visKodeForm(hvor, mail) {
     dlgin.innerHTML = '<h2>🔒 ' + (hvor === 'app' ? 'Kode på hele appen' : 'Kode kun på Budget') + '</h2>' + kodeFelter() +
       '<label>Din mail – til »Glemt kode?«</label><input id="kmail" type="email" autocomplete="email" value="' + esc(mail || '') + '" placeholder="navn@mail.dk" style="width:100%">' +
-      '<p class="muted" style="font-size:13px;margin:4px 0 0">Mailen gemmes kun på denne telefon. Den bruges kun, hvis du glemmer koden. ' + esc(EJER) + ' kan også altid lukke dig ind.</p>' +
+      '<p class="muted" style="font-size:15px;margin:4px 0 0">Mailen gemmes kun på denne telefon. Den bruges kun, hvis du glemmer koden. ' + esc(EJER) + ' kan også altid lukke dig ind.</p>' +
       '<p id="kbesked" role="alert" style="min-height:22px;margin:8px 0 0;font-weight:700;color:#c0392b"></p>' +
       '<div class="row"><button class="b" style="flex:1" id="kgem">Gem kode</button><button class="l" onclick="visIndstillinger()">Annullér</button></div>';
     if (!dlg.open) dlg.showModal();
@@ -259,7 +259,7 @@
   // ---------- Ejeren: luk en bruger ind igen ----------
   window.laasEjerHTML = function (kode) {
     return '<div style="background:var(--felt);border-radius:14px;padding:12px;margin-top:14px"><b>🔓 Har personen glemt sin kode til appen?</b>' +
-      '<p class="muted" style="font-size:13px;margin:4px 0 8px">Virker næste gang personen åbner appen med internet, eller trykker »Glemt kode?« → »Har ' + esc(EJER) + ' lukket mig ind?«.</p>' +
+      '<p class="muted" style="font-size:15px;margin:4px 0 8px">Virker næste gang personen åbner appen med internet, eller trykker »Glemt kode?« → »Har ' + esc(EJER) + ' lukket mig ind?«.</p>' +
       '<button class="b" style="width:100%" onclick="laasEjer(\'' + esc(kode) + '\',\'aaben\')">🔓 Luk op – fjern personens kode</button>' +
       '<div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="laasny" inputmode="numeric" maxlength="8" placeholder="Ny kode, 4-8 tal" style="flex:1"><button class="l" onclick="laasEjer(\'' + esc(kode) + '\',\'ny\')">Giv ny kode</button></div></div>';
   };
