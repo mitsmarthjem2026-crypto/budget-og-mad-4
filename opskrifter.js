@@ -5865,3 +5865,17 @@ window.FOTO_TEGNING = window.FOTO_TEGNING || {};
   });
   window._trinBedre = n;
 })();
+
+// ===== Gruppefotos fra ejeren (4.12.2026): ét foto pr. slags ret til opskrifter uden eget foto =====
+(function () {
+  if (typeof STD_OPSKRIFTER !== 'object' || typeof FOTO_TEGNING !== 'object') return;
+  var G = {"Gryde": "fotos/grupper/g01.jpg", "Ovnfad": "fotos/grupper/g02.jpg", "Pande": "fotos/grupper/g03.jpg", "Suppe": "fotos/grupper/g04.jpg", "Lun salat": "fotos/grupper/g05.jpg", "Spyd": "fotos/grupper/g06.jpg", "Skål": "fotos/grupper/g07.jpg", "Smoothie": "fotos/grupper/g08.jpg", "Salat": "fotos/grupper/g09.jpg", "Billig pasta": "fotos/grupper/g10.jpg", "Let ovnret": "fotos/grupper/g11.jpg", "Pastasalat": "fotos/grupper/g12.jpg", "Let wok uden ris": "fotos/grupper/g13.jpg", "Billig risret": "fotos/grupper/g14.jpg", "Pasta": "fotos/grupper/g15.jpg", "Frikadeller": "fotos/grupper/g16.jpg", "Flæskesteg": "fotos/grupper/g17.jpg", "Kylling": "fotos/grupper/g18.jpg", "Wraps": "fotos/grupper/g19.jpg", "Billig tomatgryde": "fotos/grupper/g20.jpg", "Kalkun": "fotos/grupper/g21.jpg", "Forretssalat": "fotos/grupper/g22.jpg", "Mørbradbøffer": "fotos/grupper/g23.jpg", "Svinekoteletter": "fotos/grupper/g24.jpg", "Hakkebøffer": "fotos/grupper/g25.jpg", "Ovnbagt laks": "fotos/grupper/g26.jpg", "Omelet": "fotos/grupper/g27.jpg", "Kogt torsk": "fotos/grupper/g28.jpg", "Fiskefrikadeller": "fotos/grupper/g29.jpg", "Stegt rødspætte": "fotos/grupper/g30.jpg", "Svinekød": "fotos/grupper/g31.jpg", "Tofu": "fotos/grupper/g32.jpg", "Rejer": "fotos/grupper/g33.jpg", "Spinatsalat": "fotos/grupper/g34.jpg", "Rucolasalat": "fotos/grupper/g35.jpg", "Hjertesalat": "fotos/grupper/g36.jpg", "Grønkålsalat": "fotos/grupper/g37.jpg", "Spidskålsalat": "fotos/grupper/g38.jpg", "Æggekage": "fotos/grupper/g39.jpg", "Tærte": "fotos/grupper/g40.jpg"};
+  var LAND = /^(Dansk|Fransk|Italiensk|Græsk|Spansk|Kinesisk|Japansk|Indisk|Thai|Thailandsk|Mexicansk|Amerikansk|Tyrkisk|Libanesisk|Marokkansk|Vietnamesisk|Koreansk|Indonesisk|Ungarsk|Tysk|Engelsk|Svensk|Norsk|Polsk|Persisk|Etiopisk|Brasiliansk|Peruviansk|Caribisk|Mellemøstlig|Nordisk)\s+/;
+  var n = 0;
+  STD_OPSKRIFTER.forEach(function (o) {
+    if (!FOTO_TEGNING[o.id]) return;
+    var b = String(o.navn).replace(LAND, '').split(/ med | i | – |, /)[0].trim(); b = b.charAt(0).toUpperCase() + b.slice(1);
+    if (G[b]) { o.foto = G[b]; delete FOTO_TEGNING[o.id]; o.gruppefoto = 1; n++ }
+  });
+  window._gruppeFoto = n;
+})();
