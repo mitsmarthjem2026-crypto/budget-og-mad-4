@@ -2223,8 +2223,8 @@ function boefKort() {
     var m = document.getElementById('main'); if (!m) return;
     m.querySelectorAll('.paabg').forEach(function (e) { e.classList.remove('paabg') });
     if (!mork) return;
-    m.querySelectorAll('h1,h2,h3,h4,p,summary,label,span,b,div').forEach(function (e) {
-      if (!e.textContent.trim() || e.children.length > 3) return;
+    m.querySelectorAll('h1,h2,h3,h4,p').forEach(function (e) {
+      if (!e.textContent.trim() || e.closest('button,a,.tilbagebar')) return;
       for (var a = e; a && a !== m; a = a.parentElement) {
         var cs = getComputedStyle(a);
         if (!gennemsigtig(cs.backgroundColor) || cs.backgroundImage !== 'none') return;
@@ -2236,7 +2236,7 @@ function boefKort() {
   var m = document.getElementById('main');
   if (m) new MutationObserver(function () { clearTimeout(tjek._t); tjek._t = setTimeout(tjek, 50) }).observe(m, { childList: true, subtree: true });
   var st = document.createElement('style');
-  st.textContent = '.paabg,.paabg *{color:#fff!important}.bgmork .paabg.muted,.bgmork .paabg .muted{color:#e5e7eb!important}' +
+  st.textContent = '.paabg,.paabg>span,.paabg>b{color:#fff!important}.bgmork p.paabg.muted{color:#e5e7eb!important}' +
     '.tilbagebar{background:transparent!important;box-shadow:none!important;pointer-events:none;padding-bottom:0!important;margin-bottom:4px!important}.tilbagebar .tilbagek{pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.25)!important}';
   document.head.appendChild(st);
   setTimeout(tjek, 300);
