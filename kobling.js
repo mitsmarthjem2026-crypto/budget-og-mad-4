@@ -1813,6 +1813,7 @@ TK_EGNE['fotos/termometer/grill-ledning.jpg'] = ['Corvair Owner', 'CC BY-SA 2.0'
 
 // ===== Alt om æg – med fotos (ejeren 4.12.2026) =====
 TK_EGNE['fotos/aeg/vandglas-frisk.jpg'] = ['LuciodeMoraes', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Egg_in_a_glass_of_water.jpg'];
+TK_EGNE['fotos/aeg/vandglas-test.jpg'] = ['Castpoggio (bearbejdet)', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:%22Study_of_body_floatation_as_a_function_of_salinity%22.jpg'];
 TK_EGNE['fotos/aeg/vandglas-to.jpg'] = ['Castpoggio', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:%22Study_of_body_floatation_as_a_function_of_salinity%22.jpg'];
 TK_EGNE['fotos/aeg/bloedkogt-kop.jpg'] = ['cyclonebill', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Kaffe_og_bl%C3%B8dkogt_%C3%A6g_(4954047467).jpg'];
 TK_EGNE['fotos/aeg/bloedkogt-aaben.jpg'] = ['Maria Eklind', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Egg_(Explored_2015-11-02)_-_Flickr_-_Maria_Eklind.jpg'];
@@ -1826,7 +1827,7 @@ TK_EGNE['fotos/aeg/bloedkogt-aaben.jpg'] = ['Maria Eklind', 'CC BY-SA 2.0', 'htt
     return '<details class="card frysk"><summary><span style="font-size:26px">🥚</span> <b>Alt om æg – friskhed, kogetider og gode idéer</b><span class="muted" style="display:block;font-size:16px;font-weight:400">Med fotos – tryk for at læse</span></summary><div class="frysind">' +
       '<h4>🥛 Er ægget friskt? Vandglas-testen</h4><ol><li>Fyld et højt glas med <b>koldt vand</b>.</li><li>Læg ægget forsigtigt ned med en ske.</li><li>Se, hvad det gør:</li></ol>' +
       F('fotos/aeg/vandglas-frisk.jpg', 'Friskt æg: det lægger sig ned på bunden af glasset') +
-      F('fotos/aeg/vandglas-to.jpg', 'Til venstre ligger ægget på bunden. Til højre er vandet meget salt, så ægget løftes op – sådan flyder et gammelt æg også i almindeligt vand') + svg +
+      F('fotos/aeg/vandglas-test.jpg', 'Sådan ser de fire trin ud: frisk, ca. 1 uge, 2–3 uger og gammelt (fotomontage lavet ud fra et rigtigt foto af et æg i vand)') +
       '<ul><li><b>Ligger fladt på bunden</b> – helt frisk. Bedst til spejlæg og pocherede æg.</li><li><b>Skråner op</b> – ca. en uge. Fint til alt.</li><li><b>Står op på spidsen</b> – ældre, men god. Brug det til hårdkogte æg, bagning og omelet.</li><li><b>Flyder op</b> – gammelt. Slå det ud i en kop og lugt til det. Lugter det af svovl, så smid det ud.</li></ul>' +
       '<p><b>Hvorfor?</b> Ægget har en lille luftlomme i den brede ende. Den bliver større, jo ældre ægget er – så får det mere opdrift.</p>' +
       '<h4>⏱️ Sådan koger du æg – trin for trin</h4><ol><li>Tag æggene ud af køleskabet 10 min før (så revner de ikke så let).</li><li>Kog vand i en gryde – så meget, at æggene dækkes.</li><li>Læg æggene forsigtigt ned i det <b>kogende</b> vand med en ske.</li><li>Skru lidt ned, så vandet småkoger, og tag tid fra nu.</li><li>Hæld vandet fra, og skyl æggene i <b>koldt vand</b> i 1–2 min. Så stopper kogningen, og de er lettere at pille.</li></ol>' +
