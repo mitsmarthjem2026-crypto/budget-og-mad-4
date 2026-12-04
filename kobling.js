@@ -1033,3 +1033,11 @@ function grillKort() {
   document.head.appendChild(st);
   if (typeof side !== 'undefined' && side === 'madplan') vis();
 })();
+
+// ===== Syltning og agurkesalat (ejeren 4.12.2026: »der mangler agurkesalat og hvordan man sylter«) =====
+TEKNIKKER.push({ re: /skoldede glas|rent glas|rene glas|lagen over|lage over/i, t: 'Sådan sylter du – rene glas og holdbarhed', svg: '<svg viewBox="0 0 220 130" class="tksvg" aria-hidden="true"><rect x="70" y="26" width="80" height="94" rx="12" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="3"/><rect x="66" y="14" width="88" height="16" rx="4" fill="#ef4444"/><g fill="#b91c1c" opacity=".85"><circle cx="92" cy="70" r="12"/><circle cx="122" cy="80" r="13"/><circle cx="100" cy="100" r="12"/><circle cx="128" cy="104" r="10"/></g><path d="M74 50h72" stroke="#fde68a" stroke-width="3"/></svg>',
+  d: ['<b>Rene glas:</b> Vask glas og låg grundigt i varmt sæbevand. Skold dem med kogende vand – eller varm glassene i ovnen ved 120 grader i 15 min. Lad dem dryppe af på et rent viskestykke. Rør ikke indersiden med fingrene.', '<b>Lagen:</b> En almindelig sød lage er 2 dele eddike (5 %), 1 del vand og sukker efter smag. Kog den op, så sukkeret opløses.', 'Fyld grøntsagerne i glassene, og hæld den <b>kogende</b> lage over, så alt er dækket. Lad 1 cm være fri i toppen.', 'Skru låget på med det samme, mens det er varmt. Når glasset køler af, suger låget sig fast.', 'Skriv navn og dato på glasset.'],
+  f: 'Glasset er lukket rigtigt, når låget er buet en smule indad og ikke »klikker«, når du trykker på det. Uåbnede glas holder typisk 3–6 måneder køligt og mørkt. Efter åbning skal de stå i køleskabet. <b>Smid indholdet ud, hvis det lugter forkert, er grumset, mugner eller bobler.</b> Hurtigt syltede ting (uden kogende lage) skal altid stå i køleskabet og holder 2–4 uger.' });
+(function () {
+  if (typeof OPGRUPPER === 'object') OPGRUPPER.splice(OPGRUPPER.findIndex(function (g) { return g[0] === 'grill' }), 0, ['sylt', '🫙', 'Syltning og agurkesalat', function (o) { return o.kat === 'Syltning' || /agurkesalat|syltet|syltede|asier|pickle|relish/i.test(o.navn) }]);
+})();
