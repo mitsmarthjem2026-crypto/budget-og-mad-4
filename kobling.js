@@ -2056,3 +2056,46 @@ function boefKort() {
   };
   var st = document.createElement('style'); st.textContent = '.bsnit{flex:none;width:72px;height:45px}'; document.head.appendChild(st);
 })();
+
+// ===== Køkkenskolen: små knapper i grupper – Mad og Udstyr (ejeren 4.12.2026) =====
+(function () {
+  var EMNER = [
+    ['mad', '🥚', 'Æg', function () { return aegKort() }],
+    ['mad', '🥩', 'Bøf', function () { return boefKort() }],
+    ['mad', '⭐', 'Kokkeråd', function () { return raadKort() }],
+    ['mad', '❄️', 'Fryser', function () { return frysKort() }],
+    ['mad', '🔥', 'Grill', function () { return grillKort() }],
+    ['udstyr', '🔪', 'Knive', function () { return knivKort() }],
+    ['udstyr', '🌡️', 'Termometer', function () { return termometerKort() }],
+    ['udstyr', '🍟', 'Airfryer og mikroovn', function () { return afmKort() }],
+    ['udstyr', '🍲', 'Slowcooker og mere', function () { return andreKort() }]
+  ];
+  var GRP = [['mad', '🍽️ Mad'], ['udstyr', '🧰 Udstyr']];
+  var tekst = {};
+  function txt(i) { if (!tekst[i]) { var d = document.createElement('div'); d.innerHTML = EMNER[i][3](); tekst[i] = (EMNER[i][2] + ' ' + d.textContent).toLocaleLowerCase('da-DK') } return tekst[i] }
+  window.ksVis = function (i) {
+    dlgin.innerHTML = '<button class="l ksback" onclick="visKoekkenskole()">‹ Køkkenskolen</button>' + EMNER[i][3]();
+    var d = dlgin.querySelector('details'); if (d) { d.open = true; var s = d.querySelector('summary'); if (s) s.style.pointerEvents = 'none' }
+    if (typeof slibVis === 'function' && document.getElementById('slibvideo')) { slibVis(0); slibAfspil(true) }
+    dlg.scrollTop = 0;
+  };
+  window.ksSoeg = function (q) {
+    q = (q || '').trim().toLocaleLowerCase('da-DK'); var n = 0;
+    document.querySelectorAll('#dlgin .ksbtn').forEach(function (b) { var ok = !q || txt(+b.dataset.i).indexOf(q) >= 0; b.style.display = ok ? '' : 'none'; if (ok && q) n++ });
+    document.querySelectorAll('#dlgin .ksgrp').forEach(function (g) { g.style.display = [].some.call(g.querySelectorAll('.ksbtn'), function (b) { return b.style.display !== 'none' }) ? '' : 'none' });
+    var s = document.getElementById('koeksoegsvar'); if (s) s.textContent = q ? (n ? 'Fundet i ' + n + ' emne' + (n > 1 ? 'r' : '') + ' – tryk for at læse.' : 'Intet fundet. Prøv fx »æg«, »kniv« eller »kylling«.') : '';
+  };
+  visKoekkenskole = function () {
+    if (typeof _slib === 'object') clearInterval(_slib.t);
+    dlgin.innerHTML = '<h2>💡 Køkkenskolen</h2><p class="muted" style="margin-top:-4px">Tryk på et emne for at læse.</p>' +
+      '<input type="search" class="koeksoeg" placeholder="🔍 Søg fx »æg«, »kniv«, »kylling«" oninput="ksSoeg(this.value)" spellcheck="true"><p id="koeksoegsvar" class="muted" style="margin:4px 0 0"></p>' +
+      GRP.map(function (g) {
+        return '<div class="ksgrp"><h3>' + g[1] + '</h3><div class="ksgrid">' + EMNER.map(function (e, i) { return e[0] === g[0] ? '<button class="ksbtn" data-i="' + i + '" onclick="ksVis(' + i + ')"><span>' + e[1] + '</span>' + e[2] + '</button>' : '' }).join('') + '</div></div>';
+      }).join('');
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  };
+  var st = document.createElement('style');
+  st.textContent = '.ksgrp h3{margin:16px 0 8px}.ksgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ksbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:8px 4px;border-radius:16px;border:2px solid #fde68a;background:#fffbeb;font:inherit;font-size:14px;font-weight:700;line-height:1.15;text-align:center;cursor:pointer;color:inherit}.ksbtn span{font-size:28px}.ksback{margin:0 0 10px;min-height:44px}';
+  document.head.appendChild(st);
+})();
