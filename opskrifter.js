@@ -4399,6 +4399,11 @@ STD_OPSKRIFTER.push(...[
  trin:['Skær citronerne i kryds næsten igennem, så de hænger sammen i bunden.', 'Fyld salt ind i snittene.', 'Pres dem tæt ned i et rent glas, og hæld citronsaft over, så de er dækket.', 'Luk glasset, og lad det stå køligt i 4 uger. Vend glasset en gang imellem. Brug skallen i tagines og salater.']}
 ]);
 Object.assign(CA_PRIS,{"n24-sy-agurkesalat": 8.0, "n24-sy-agurkesalat-let": 6.0, "n24-sy-agurkesalat-hurtig": 6.0, "n24-sy-agurkesalat-flode": 10.0, "n24-sy-agurkesalat-asiatisk": 8.0, "n24-sy-rodbeder": 14.0, "n24-sy-asier": 16.0, "n24-sy-cornichoner": 14.0, "n24-sy-rodlog": 6.0, "n24-sy-graeskar": 16.0, "n24-sy-rodkaal": 16.0, "n24-sy-blommer": 14.0, "n24-sy-gulerodder": 8.0, "n24-sy-blomkaal": 14.0, "n24-sy-chili": 8.0, "n24-sy-agurkerelish": 10.0, "n24-sy-asiatisk-pickle": 8.0, "n24-sy-citron": 10.0});
+// Version 98
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,
