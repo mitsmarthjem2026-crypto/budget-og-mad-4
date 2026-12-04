@@ -550,7 +550,9 @@ function opStart() {
   var gl = opListe;
   opListe = function () {
     var l = gl();
+    if (!opVis.q.trim() && !opVis.kat) { var nk = D.opskrifter.length + ':' + l.length; if (opListe._k === nk && opListe._d === D) return opListe._l; }
     if (!opVis.q.trim() && !opVis.kat) l = l.slice().sort(function (a, b) { var LG = typeof FOTO_LIGNENDE === 'object' ? FOTO_LIGNENDE : {}, x = (a.foto in FOTO_RANG ? FOTO_RANG[a.foto] : (a.foto ? 500 : 9999)) + (LG[a.id] ? 1000 : 0), y = (b.foto in FOTO_RANG ? FOTO_RANG[b.foto] : (b.foto ? 500 : 9999)) + (LG[b.id] ? 1000 : 0); return x - y });
+    if (!opVis.q.trim() && !opVis.kat) { opListe._k = D.opskrifter.length + ':' + l.length; opListe._d = D; opListe._l = l }
     return l;
   };
   var gt = opTegn;
@@ -634,6 +636,8 @@ var OPG_FORETRUK = { kina: /forårsrul|kung pao|chow mein|appelsinkylling|sesam/
 var OPG_FOTO = {}, OPG_ANTAL = {};
 (function () { var st = document.createElement('style'); st.textContent = '.opglande{grid-column:1/-1;font-weight:800;font-size:18px;margin:10px 2px 0}'; document.head.appendChild(st) })();
 function opgBeregn() {
+  // Hurtigere med 20.000 opskrifter: regn kun grupperne ud igen, når opskrifterne ændrer sig
+  var nk = D.opskrifter.length + ':' + (D.opskrifter[D.opskrifter.length - 1] || {}).id; if (opgBeregn._k === nk && opgBeregn._d === D) return; opgBeregn._k = nk; opgBeregn._d = D;
   OPG_FOTO = {}; OPG_ANTAL = {}; var brugt = {};
   var sorteret = D.opskrifter.filter(function (o) { return o.foto }).sort(function (a, b) { return (a.foto in FOTO_RANG ? FOTO_RANG[a.foto] : 999) - (b.foto in FOTO_RANG ? FOTO_RANG[b.foto] : 999) });
   OPGRUPPER.forEach(function (g) {
