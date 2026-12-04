@@ -1890,10 +1890,10 @@ TK_EGNE['fotos/aeg/bloedkogt-aaben.jpg'] = ['Maria Eklind', 'CC BY-SA 2.0', 'htt
     var nav = document.getElementById('nav'); if (!nav) return;
     var bi = typeof BGFARVER === 'object' && BGFARVER ? BGFARVER[Number((D.indstil || {}).bgfarve) - 1] : null;
     var mork = matchMedia('(prefers-color-scheme: dark)').matches;
-    if (bi && !mork) { nav.style.background = bi[2]; nav.style.color = lys(bi[2]) ? '#1f2937' : '#fff'; nav.classList.toggle('navmork', !lys(bi[2])) }
-    else { nav.style.background = ''; nav.style.color = ''; nav.classList.remove('navmork') }
+    if (bi && !mork) { nav.style.setProperty('background', bi[2], 'important'); nav.style.setProperty('border-color', bi[2], 'important'); nav.style.color = lys(bi[2]) ? '#1f2937' : '#fff'; nav.classList.toggle('navmork', !lys(bi[2])) }
+    else { nav.style.removeProperty('background'); nav.style.removeProperty('border-color'); nav.style.color = ''; nav.classList.remove('navmork') }
   };
-  var st = document.createElement('style'); st.textContent = '#nav.navmork button:not(.on){color:#fff}'; document.head.appendChild(st);
+  var st = document.createElement('style'); st.textContent = '#nav.navmork button:not(.on),#nav.navmork button:not(.on) *{color:#fff!important}#nav.navmork button:not(.on){background:rgba(255,255,255,.15)!important}'; document.head.appendChild(st);
   try { brugIndstil() } catch (e) {}
 })();
 
