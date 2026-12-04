@@ -2156,3 +2156,25 @@ function boefKort() {
   };
   var st = document.createElement('style'); st.textContent = '.ksraad li{margin:6px 0;line-height:1.4}'; document.head.appendChild(st);
 })();
+
+// ===== Køkkenskolen: fotos på knapperne og øverst i hvert emne (ejeren 4.12.2026) =====
+(function () {
+  var F = { 'Æg': 'fotos/aeg/bloedkogt-aaben.jpg', 'Bøf': 'fotos/boef/rosa-roed.jpg', 'Kokkeråd': 'fotos/galleri/opskrifter-21.jpg', 'Fryser': 'fotos/teknik/fryser.jpg', 'Grill': 'fotos/teknik/grill.jpg', 'Kylling': 'fotos/retter/v7/k-grillet-kyllingebryst.jpg', 'Fisk': 'fotos/retter/v4/s-torsk.jpg', 'Ris og pasta': 'fotos/retter/spaghetti.jpg', 'Grøntsager': 'fotos/galleri/opskrifter-17.jpg', 'Knive': 'fotos/knive/serie.jpg', 'Termometer': 'fotos/termometer/kylling-digital.jpg', 'Airfryer og mikroovn': 'fotos/teknik/airfryer.jpg', 'Slowcooker og mere': 'fotos/teknik/slowcooker.jpg', 'Rengøring': 'fotos/teknik/mikroovn.jpg' };
+  function navn(b) { return b.textContent.replace(/^\S+\s*/, '').trim() }
+  function pynt() {
+    document.querySelectorAll('#dlgin .ksbtn').forEach(function (b) {
+      var n = (b.lastChild && b.lastChild.nodeType === 3 ? b.lastChild.textContent : navn(b)).trim(), f = F[n]; if (!f || b.classList.contains('ksfoto')) return;
+      b.classList.add('ksfoto'); b.style.backgroundImage = 'linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72)),url(\'' + f + '\')';
+      b.addEventListener('click', function () { setTimeout(function () { top(f, n) }, 0) });
+    });
+  }
+  function top(f, n) {
+    if (dlgin.querySelector('.kstop')) return;
+    var back = dlgin.querySelector('.ksback'); if (!back) return;
+    back.insertAdjacentHTML('afterend', '<div class="kstop" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.65)),url(\'' + f + '\')"><b>' + n + '</b></div>');
+  }
+  var vk = visKoekkenskole; visKoekkenskole = function () { vk.apply(this, arguments); pynt() };
+  var st = document.createElement('style');
+  st.textContent = '.ksbtn.ksfoto{position:relative;justify-content:flex-end;min-height:104px;border:0;background-size:cover;background-position:center;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);font-size:14px;padding:8px 6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}.ksbtn.ksfoto span{position:absolute;top:6px;left:6px;font-size:18px;background:rgba(255,255,255,.9);border-radius:10px;padding:2px 5px;text-shadow:none}.kstop{height:170px;border-radius:18px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:12px 14px;margin:0 0 10px;color:#fff;font-size:24px;text-shadow:0 1px 4px rgba(0,0,0,.8)}';
+  document.head.appendChild(st);
+})();
