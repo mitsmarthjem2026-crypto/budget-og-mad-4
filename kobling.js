@@ -1233,3 +1233,73 @@ function visIdag(maade) {
 })();
 
 (function () { var vo = visOpskrift; visOpskrift = function (oid, p) { var fra = !!document.querySelector('#dlgin .idagk') && document.getElementById('dlg').open; if (fra) window._tilbageTil = 'idag'; vo(oid, p); var b = document.querySelector('#dlgin .dlgtilbage'); if (b && window._tilbageTil === 'idag') b.textContent = '‹ Tilbage til forslagene' } })();
+
+// ===== Fotos i stedet for tegninger (ejeren 4.12.2026: »skift tegningerne ud med fotobilleder, der passer – og lav flere billeder«) =====
+var TK_EGNE = {
+  'fotos/teknik/kartofler.jpg': ['benjgibbs', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Boiled,_floury_potatoes_(5299865427).jpg'],
+  'fotos/teknik/aeg.jpg': ['Wikisearcher', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Boiled_eggs,_increasing_in_boiling_time_from_left_to_right.jpg'],
+  'fotos/teknik/ris.jpg': ['Calgary Reviews', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Cooked_white_rice.jpg'],
+  'fotos/teknik/airfryer.jpg': ['Djsgmnd', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Airfryer.jpg'],
+  'fotos/teknik/mikroovn.jpg': ['NeoMeesje', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Microwave_Kitchen.jpg'],
+  'fotos/teknik/grill.jpg': ['AlphaLemur', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Charcoal_BBQ.jpg'],
+  'fotos/teknik/slowcooker.jpg': ['Your Best Digs', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:6_quart_Crock_Pot_slow_cooker.jpg'],
+  'fotos/teknik/sylt.jpg': ['Noah Sussman', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Jars_of_pickles.jpg'],
+  'fotos/teknik/dej.jpg': ['Ruth Hartnup', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Craisin_bread_dough.jpg'],
+  'fotos/teknik/slibning.jpg': ['Didriks', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Whetstone_Knife_Sharpening,_2015-(01).jpg'],
+  'fotos/teknik/fryser.jpg': ['Shixart1985', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Bags_of_frozen_fruit_in_the_freezer.jpg']
+};
+var TK_FOTO = {
+  'Sådan koger du kartofler': ['fotos/teknik/kartofler.jpg', 'Kogte kartofler – møre og lidt melede i kanten'],
+  'Sådan laver du kartoffelmos': ['fotos/retter/v4/f-kartoffelmos.jpg', 'Færdig kartoffelmos – blød og uden klumper'],
+  'Sådan koger du ris': ['fotos/teknik/ris.jpg', 'Færdigkogte ris – løse og møre'],
+  'Sådan koger du pasta og nudler': ['fotos/retter/spaghetti.jpg', 'Kogt pasta med sovs'],
+  'Sådan steger du frikadeller og bøffer': ['fotos/retter/v9/std-frikadeller.jpg', 'Færdigstegte frikadeller – brune udenpå'],
+  'Sådan ser du, at kylling og kalkun er færdige': ['fotos/retter/v7/k-grillet-kyllingebryst.jpg', 'Færdigstegt kyllingebryst'],
+  'Sådan ser du, at fisken er færdig': ['fotos/retter/v4/s-torsk.jpg', 'Færdig fisk – mat og hvid'],
+  'Sådan bruner du kød': ['fotos/retter/v4/d-gullasch.jpg', 'Brunet kød, der har simret i gryden'],
+  'Sådan laver du en jævn sovs uden klumper': ['fotos/retter/v4/so-brun.jpg', 'Jævn, blank brun sovs'],
+  'Hvad betyder »simre«?': ['fotos/retter/v7/k-lammegryde.jpg', 'Gryderet, der har simret, til kødet er mørt'],
+  'Sådan koger du æg': ['fotos/teknik/aeg.jpg', 'Fra venstre: blødkogt, smilende og hårdkogt æg'],
+  'Sådan steger du løg': ['fotos/retter/v3/std-hakkeboef.jpg', 'Bløde, brune løg på hakkebøf'],
+  'Sådan koger eller damper du grøntsager': ['fotos/retter/v4/w-broccolibeef.jpg', 'Broccoli med klar, grøn farve'],
+  'Gode råd om ovnen': ['fotos/retter/v4/f-ovnkartofler.jpg', 'Ovnkartofler – gyldne og sprøde'],
+  'Sådan hæver dejen': ['fotos/teknik/dej.jpg', 'Dej, der har hævet til dobbelt størrelse'],
+  'Sådan blender du suppe sikkert': ['fotos/retter/v4/s-gulerodssuppe.jpg', 'Blendet suppe – helt glat'],
+  'Brug airfryeren i stedet for ovnen': ['fotos/teknik/airfryer.jpg', 'Airfryer med kurven trukket ud'],
+  'Brug mikroovnen og spar tid': ['fotos/teknik/mikroovn.jpg', 'Mikroovn i køkkenet'],
+  'Sådan griller du – kul eller gas': ['fotos/teknik/grill.jpg', 'Kulgrill med gløder og pølser'],
+  'Sådan sylter du – rene glas og holdbarhed': ['fotos/teknik/sylt.jpg', 'Syltede agurker i rene glas'],
+  'Lav den i slowcooker eller trykkoger': ['fotos/teknik/slowcooker.jpg', 'Slowcooker på køkkenbordet']
+};
+function tkKredit(src) {
+  var k = TK_EGNE[src] || (typeof FOTO_KILDE !== 'undefined' && FOTO_KILDE[src]);
+  return k ? 'Foto: ' + k[0] + ' · ' + k[1] + ' · <a href="' + k[2] + '" target="_blank" rel="noopener">kilde</a>' : 'Foto: Wikimedia Commons';
+}
+function tkFotoHtml(src, tekst) {
+  return '<figure class="tkfig"><img class="tkfoto" src="' + src + '" alt="' + tekst + '" loading="lazy"><figcaption>' + tekst + '<span>' + tkKredit(src) + '</span></figcaption></figure>';
+}
+(function () {
+  var gl = teknikHtml;
+  teknikHtml = function (t) {
+    var f = TK_FOTO[t.t];
+    if (!f) return gl(t);
+    return gl(t).replace(t.svg || '§§', tkFotoHtml(f[0], f[1])).replace(/<p class="muted"[^>]*>Tegningen viser[^<]*<\/p>/, '');
+  };
+  function indsaet(navn, fotos, foer) {
+    var g = window[navn]; if (typeof g !== 'function') return;
+    window[navn] = function () {
+      var h = g.apply(this, arguments), fh = '<div class="ksfotos">' + fotos.map(function (f) { return tkFotoHtml(f[0], f[1]) }).join('') + '</div>';
+      var i = foer ? h.indexOf(foer) : -1;
+      if (i >= 0) return h.slice(0, i) + fh + h.slice(i);
+      return h.replace('<div class="frysind">', '<div class="frysind">' + fh);
+    };
+  }
+  indsaet('grillKort', [['fotos/teknik/grill.jpg', 'Kulgrill: gløderne er klar, når de er dækket af hvid aske'], ['fotos/retter/v7/k-grillet-kyllingebryst.jpg', 'Grillet kyllingebryst med grillstriber']]);
+  indsaet('afmKort', [['fotos/teknik/airfryer.jpg', 'Airfryer – en lille, hurtig varmluftsovn'], ['fotos/teknik/mikroovn.jpg', 'Mikroovn – god til grønt, grød og opvarmning']]);
+  indsaet('andreKort', [['fotos/teknik/slowcooker.jpg', 'Slowcooker – maden passer sig selv hele dagen'], ['fotos/teknik/sylt.jpg', 'Syltning – grøntsager i lage i rene glas']]);
+  indsaet('frysKort', [['fotos/teknik/fryser.jpg', 'Frys flat i poser og bokse – så tør det hurtigt op'], ['fotos/retter/v7/k-lammegryde.jpg', 'Gryderetter er perfekte at lave dobbelt af og fryse']]);
+  indsaet('knivKort', [['fotos/teknik/slibning.jpg', 'Slibning på vandsten – hold kniven i en lav, fast vinkel']], '<p><b>2. Slibesten');
+  var st = document.createElement('style');
+  st.textContent = '.tkfig{margin:0 0 8px;text-align:center}.tkfoto{display:block;width:100%;max-width:420px;max-height:260px;object-fit:cover;margin:0 auto;border-radius:12px;background:#f3f4f6}.tkfig figcaption{font-size:13px;color:#374151;margin-top:4px}.tkfig figcaption span{display:block;font-size:11px;color:#6b7280}.tkfig figcaption a{color:inherit}.ksfotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 12px}.ksfotos .tkfoto{max-height:200px}';
+  document.head.appendChild(st);
+})();
