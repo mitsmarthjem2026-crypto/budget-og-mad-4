@@ -5763,3 +5763,52 @@ var FOTO_LIGNENDE = {};
     var k = KAT[o.kat]; if (k && sti[k]) { o.foto = sti[k]; FOTO_LIGNENDE[o.id] = 1 }
   });
 })();
+
+// ===== Rigtige billeder til opskrifterne (ejeren 4.12.2026: »det skal jo vise det, det er«) =====
+// 1) Opskrifter med eget foto beholder det.
+// 2) Et »lignende« foto bruges kun, hvis det viser SAMME slags ret OG samme hovedingrediens.
+// 3) Ellers laves en tegning, der viser rettens slags og de rigtige ingredienser – så billedet aldrig viser en forkert ret.
+window.FOTO_TEGNING = window.FOTO_TEGNING || {};
+(function () {
+  if (typeof STD_OPSKRIFTER !== 'object' || typeof FOTO_LIGNENDE !== 'object') return;
+  var RET = [['lasagne','🍝'],['carbonara','🍝'],['spaghetti','🍝'],['bolognese','🍝'],['pasta','🍝'],['penne','🍝'],['tagliatelle','🍝'],['makaroni','🍝'],['nudelsuppe','🍜'],['nudler','🍜'],['ramen','🍜'],['risotto','🍚'],['pizza','🍕'],['burger','🍔'],['tacos','🌮'],['taco','🌮'],['burrito','🌯'],['quesadilla','🫓'],['wraps','🌯'],['wrap','🌯'],['tortilla','🫓'],['enchilada','🌯'],['fajitas','🌯'],['nachos','🌮'],['suppe','🥣'],['salat','🥗'],['gryde','🍲'],['gullasch','🍲'],['karry','🍛'],['curry','🍛'],['dhal','🍛'],['chili','🌶️'],['wok','🥘'],['stegte ris','🍚'],['risret','🍚'],['frikadeller','🧆'],['kødboller','🧆'],['hakkebøf','🍔'],['medister','🌭'],['pølser','🌭'],['biksemad','🍳'],['tærte','🥧'],['quiche','🥧'],['omelet','🍳'],['æggekage','🍳'],['røræg','🍳'],['spejlæg','🍳'],['shakshuka','🍳'],['pandekager','🥞'],['pandekage','🥞'],['vafler','🧇'],['risengrød','🥣'],['havregrød','🥣'],['grød','🥣'],['smoothie','🥤'],['cheesecake','🍰'],['brownies','🍫'],['muffins','🧁'],['cookies','🍪'],['småkager','🍪'],['kage','🍰'],['boller','🥯'],['brød','🍞'],['snegle','🥐'],['scones','🥯'],['crumble','🥧'],['trifli','🍨'],['mousse','🍮'],['dessert','🍨'],['gratin','🧀'],['ovnfad','🍽️'],['ovnret','🍽️'],['frikassé','🍲'],['sandwich','🥪'],['toast','🥪'],['smørrebrød','🥪'],['stjerneskud','🐟'],['sushi','🍣'],['falafel','🧆'],['hummus','🫘'],['kebab','🥙'],['spyd','🍢'],['pita','🥙'],['labskovs','🍲'],['pesto','🌿'],['tabbouleh','🥗'],['ratatouille','🍆'],['minestrone','🥣'],['bowl','🥗'],['poke','🥗'],['paella','🥘'],['moussaka','🍆'],['couscous','🥗'],['pande','🍳'],['flæskesteg','🍖'],['andesteg','🍖'],['oksesteg','🍖'],['svinesteg','🍖'],['kalkunsteg','🍖'],['lammesteg','🍖'],['roastbeef','🥩'],['schnitzel','🍖'],['koteletter','🍖'],['bøffer','🥩'],['bøf','🥩'],['fiskefilet','🐟'],['sylt','🫙'],['pickle','🫙'],['marmelade','🫙']];
+  var PROT = [['kyllingelår','🍗'],['kylling','🍗'],['kalkun','🦃'],['oksekød','🥩'],['oksefars','🥩'],['hakket okse','🥩'],['okse','🥩'],['kalv','🥩'],['svinekød','🥩'],['svinemørbrad','🥩'],['mørbrad','🥩'],['flæsk','🥓'],['bacon','🥓'],['skinke','🥓'],['lam','🍖'],['laks','🐟'],['torsk','🐟'],['tun','🐟'],['rejer','🦐'],['sild','🐟'],['makrel','🐟'],['fisk','🐟'],['muslinger','🦪'],['pølse','🌭'],['chorizo','🌭'],['tofu','🌱'],['linser','🫘'],['kikærter','🫘'],['bønner','🫘'],['æg','🥚'],['halloumi','🧀'],['feta','🧀'],['ost','🧀'],['svampe','🍄'],['champignon','🍄'],['spinat','🥬'],['broccoli','🥦'],['blomkål','🥦'],['kartofler','🥔'],['kartoffel','🥔'],['tomat','🍅'],['peberfrugt','🫑'],['squash','🥒'],['agurk','🥒'],['aubergine','🍆'],['majs','🌽'],['gulerød','🥕'],['porre','🧅'],['løg','🧅'],['kål','🥬'],['græskar','🎃'],['æble','🍎'],['banan','🍌'],['jordbær','🍓'],['blåbær','🫐'],['hindbær','🍓'],['bær','🫐'],['chokolade','🍫'],['citron','🍋'],['kokos','🥥'],['nødder','🥜'],['ris','🍚'],['nudler','🍜'],['pasta','🍝'],['brød','🥖']];
+  var FARVE = { '🍲': ['#f97316', '#b45309'], '🥣': ['#f59e0b', '#ea580c'], '🥗': ['#22c55e', '#15803d'], '🍝': ['#ef4444', '#b91c1c'], '🍜': ['#f59e0b', '#b45309'], '🍛': ['#eab308', '#c2410c'], '🥘': ['#fb923c', '#c2410c'], '🍢': ['#dc2626', '#7c2d12'], '🍰': ['#f472b6', '#be185d'], '🥞': ['#fbbf24', '#d97706'], '🍳': ['#facc15', '#ca8a04'], '🍽️': ['#a78bfa', '#6d28d9'], '🥧': ['#d97706', '#92400e'] };
+  function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/[-_–,()]/g, ' ').replace(/\s+/g, ' ') + ' ' }
+  function pos(t, w) { var i = -1; while ((i = t.indexOf(w, i + 1)) >= 0) { var a = t[i - 1], b = t[i + w.length]; if (a === ' ' || b === ' ') return i } return -1 }
+  function find(t, L) { var r = []; L.forEach(function (x) { var i = pos(t, x[0]); if (i >= 0 && !r.some(function (y) { return y.i <= i && i < y.i + y.w.length })) r.push({ w: x[0], e: x[1], i: i }) }); return r.sort(function (a, b) { return a.i - b.i }) }
+  // hvad viser hvert foto? (ud fra de retter, der har fotoet som deres eget)
+  var fotoTxt = {};
+  STD_OPSKRIFTER.forEach(function (o) { if (o.foto && !FOTO_LIGNENDE[o.id]) fotoTxt[o.foto] = (fotoTxt[o.foto] || '') + norm(o.navn) });
+  var fR = {}, fP = {}, idx = {};
+  Object.keys(fotoTxt).forEach(function (f) {
+    fR[f] = find(fotoTxt[f], RET).map(function (x) { return x.w }); fP[f] = find(fotoTxt[f], PROT).map(function (x) { return x.w });
+    fR[f].forEach(function (w) { fP[f].forEach(function (p) { (idx[w + '|' + p] = idx[w + '|' + p] || []).push(f) }) });
+  });
+  var cache = {};
+  function tegning(r, p) {
+    var hoved = r[0] ? r[0].e : '🍽️', fyld = p.filter(function (x) { return x.e !== hoved }).map(function (x) { return x.e }).filter(function (e, i, a) { return a.indexOf(e) === i }).slice(0, 4);
+    var key = hoved + fyld.join(''); if (cache[key]) return cache[key];
+    var c = FARVE[hoved] || ['#60a5fa', '#1d4ed8'], midt = fyld[0] || hoved, rund = fyld.slice(1);
+    var pos = [[95, 230], [305, 230], [305, 85]], E = 'font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif"';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient><radialGradient id="p" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e5e7eb"/></radialGradient></defs>' +
+      '<rect width="400" height="300" fill="url(#g)"/><circle cx="70" cy="40" r="90" fill="#fff" opacity=".12"/><circle cx="360" cy="290" r="110" fill="#000" opacity=".08"/>' +
+      '<ellipse cx="200" cy="168" rx="118" ry="112" fill="#000" opacity=".18"/><circle cx="200" cy="155" r="112" fill="url(#p)"/><circle cx="200" cy="155" r="86" fill="none" stroke="#d1d5db" stroke-width="3"/>' +
+      '<text x="200" y="190" text-anchor="middle" font-size="104" ' + E + '>' + midt + '</text>' +
+      rund.map(function (e, i) { return '<circle cx="' + pos[i][0] + '" cy="' + (pos[i][1] - 18) + '" r="38" fill="#fff" opacity=".95"/><text x="' + pos[i][0] + '" y="' + (pos[i][1] + 2) + '" text-anchor="middle" font-size="46" ' + E + '>' + e + '</text>' }).join('') +
+      (midt !== hoved ? '<circle cx="62" cy="62" r="40" fill="#fff" opacity=".95"/><text x="62" y="80" text-anchor="middle" font-size="50" ' + E + '>' + hoved + '</text>' : '') + '</svg>';
+    return cache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  var n = { beholdt: 0, foto: 0, tegning: 0 };
+  STD_OPSKRIFTER.forEach(function (o) {
+    if (o.foto && !FOTO_LIGNENDE[o.id]) return;
+    var t = norm(o.navn), r = find(t, RET), p = find(t, PROT);
+    var rw = r.map(function (x) { return x.w }), pw = p.map(function (x) { return x.w });
+    function passer(f) { return f && fR[f] && fR[f].some(function (w) { return rw.indexOf(w) >= 0 }) && (!pw.length || fP[f].indexOf(pw[0]) >= 0) }
+    if (passer(o.foto)) { n.beholdt++; return }
+    var k = r.length && p.length ? idx[r[0].w + '|' + p[0].w] : null;
+    if (k && k.length) { o.foto = k[0]; FOTO_LIGNENDE[o.id] = 1; n.foto++; return }
+    o.foto = tegning(r, p); FOTO_LIGNENDE[o.id] = 1; FOTO_TEGNING[o.id] = 1; n.tegning++;
+  });
+  window._fotoTal = n;
+})();
