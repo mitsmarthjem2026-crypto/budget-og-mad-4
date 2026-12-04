@@ -1092,18 +1092,20 @@ function andreKort() {
 // ===== Knive og slibning (ejeren 4.12.2026: »råd om hvilke knive der er bedst til hvad, og hvordan man sliber dem skarpe«) =====
 function kniv(farve, blad) { return '<svg viewBox="0 0 220 44" class="knsvg" aria-hidden="true"><rect x="8" y="16" width="56" height="14" rx="6" fill="' + farve + '"/><circle cx="22" cy="23" r="2" fill="#e5e7eb"/><circle cx="48" cy="23" r="2" fill="#e5e7eb"/><path d="' + blad + '" fill="#d1d5db" stroke="#6b7280" stroke-width="1.5"/></svg>' }
 function knivKort() {
+  // Fotos (ejeren 4.12.2026: »find japanske knive foto – en ens knivserie i stedet for tegningerne – og en saks«)
   var kn = [
-    ['Kokkekniv (18–22 cm)', kniv('#1f2937', 'M64 14h120q20 4 30 16q-60 4-150 2z'), 'Din vigtigste kniv. Hakker løg og krydderurter, skærer kød, grøntsager og frugt. Har du kun råd til én god kniv, så vælg denne.'],
-    ['Santoku (japansk alkniv)', kniv('#78350f', 'M64 12h110q24 0 36 20h-146z'), 'Kortere og bredere end en kokkekniv. God til grøntsager, fisk og kød i tynde skiver. Rigtig god til små hænder.'],
-    ['Urtekniv / skrælekniv (8–10 cm)', kniv('#1f2937', 'M64 18h50q14 2 20 10q-30 2-70 0z'), 'Til små opgaver i hånden: skrælle, rense, skære små stykker, tage kernehuset ud af æbler.'],
-    ['Brødkniv med takker', kniv('#1f2937', 'M64 16h140q8 4 8 10h-148z M70 30l6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4'), 'Til brød, boller og kager – den saver sig igennem uden at mase. Også god til tomater. Takkerne kan ikke slibes på almindelig vis.'],
-    ['Filetkniv (tynd og bøjelig)', kniv('#0f766e', 'M64 20h120q18 2 30 8q-70 3-150 0z'), 'Til fisk: tage fileter af og skære skindet fra. Bladet bøjer, så du kan følge benene.'],
-    ['Udbeningskniv', kniv('#7f1d1d', 'M64 18h80q16 2 26 10q-50 3-106 0z'), 'Til at skære kød fra ben, fjerne sener og fedt og skære kylling ud.'],
-    ['Forskærerkniv (lang og smal)', kniv('#1f2937', 'M64 18h140q8 4 10 10q-70 3-150 0z'), 'Til at skære steg, skinke og laks i tynde, pæne skiver.'],
-    ['Køkkensaks', '<svg viewBox="0 0 220 44" class="knsvg" aria-hidden="true"><circle cx="22" cy="14" r="9" fill="none" stroke="#dc2626" stroke-width="5"/><circle cx="22" cy="32" r="9" fill="none" stroke="#dc2626" stroke-width="5"/><path d="M30 16l150 10M30 30l150-6" stroke="#6b7280" stroke-width="5"/></svg>', 'Til krydderurter, bacon, pizza, kyllingevinger og emballage.']
+    ['gyuto', 'Gyuto – japansk kokkekniv (21–24 cm)', 'Din vigtigste kniv. Hakker løg og krydderurter, skærer kød, fisk, grøntsager og frugt. Har du kun råd til én god kniv, så vælg denne.'],
+    ['santoku', 'Santoku – alt-mulig-kniv (16–18 cm)', 'Kortere og bredere end gyutoen. God til grøntsager, kød og fisk i tynde skiver – og rigtig god til små hænder.'],
+    ['nakiri', 'Nakiri – grøntsagskniv (16–18 cm)', 'Lige æg og firkantet spids. Skærer kål, gulerødder, løg og agurk i helt tynde, lige skiver. Skal ikke bruges til ben eller frossen mad.'],
+    ['yanagiba', 'Yanagiba – til fisk og tynde skiver (24–30 cm)', 'Lang og smal. Skærer laks, sushi og steg i pæne, tynde skiver i ét langt træk. Slebet på én side – kræver lidt øvelse.'],
+    ['saks', 'Køkkensaks', 'Til krydderurter, bacon, pizza, kyllingevinger og emballage. Vælg en, der kan skilles ad, så den er nem at vaske.']
   ];
   return `<details class="card frysk knk"><summary><span style="font-size:26px">🔪</span> <b>Knive – hvilken til hvad, og hvordan du sliber dem</b><span class="muted" style="display:block;font-size:14px;font-weight:400">Tryk for at læse</span></summary><div class="frysind">
-  <h4>🔪 Hvilken kniv til hvad?</h4>${kn.map(function (k) { return '<div class="knr">' + k[1] + '<p><b>' + k[0] + '</b><br>' + k[2] + '</p></div>' }).join('')}
+  <h4>🇯🇵 Japanske knive – én serie</h4>
+  <img class="knfoto" src="fotos/knive/serie.jpg" alt="Fire japanske knive i æsker: gyuto, yanagiba, santoku og nakiri" loading="lazy">
+  ${kn.map(function (k) { return '<div class="knr"><img class="knfoto" src="fotos/knive/' + k[0] + '.jpg" alt="' + k[1] + '" loading="lazy"><p><b>' + k[1] + '</b><br>' + k[2] + '</p></div>' }).join('')}
+  <h4>🔪 Andre gode knive</h4><ul><li><b>Urtekniv / skrælekniv (8–10 cm)</b> – til små opgaver i hånden: skrælle, rense og tage kernehuset ud af æbler.</li><li><b>Brødkniv med takker</b> – til brød, boller, kager og tomater. Takkerne kan ikke slibes på almindelig vis.</li><li><b>Filetkniv</b> – tynd og bøjelig til at tage fileter af fisk.</li><li><b>Udbeningskniv</b> – til at skære kød fra ben og skære kylling ud.</li></ul>
+  <p class="muted" style="font-size:12px">Fotos af knivene: Benlisquare, CC BY-SA 4.0, Wikimedia Commons. Foto af saksen: Evan-Amos, fri brug (public domain), Wikimedia Commons.</p>
   <p><b>Godt at starte med:</b> en kokkekniv, en urtekniv og en brødkniv. Så kan du lave næsten alt.</p>
   <h4>🪨 Sådan holder du kniven skarp</h4>
   <p><b>1. Strygestål – før du bruger kniven</b></p><ul><li>Et strygestål sliber ikke, men retter æggen ud, så kniven skærer godt igen.</li><li>Hold stålet lodret med spidsen ned på et viskestykke.</li><li>Træk kniven ned langs stålet i en vinkel på ca. 15–20 grader (cirka som en tændstikæske under ryggen af kniven), fra hælen til spidsen.</li><li>Skift side hver gang: 5–6 strøg på hver side er nok.</li></ul>
@@ -1119,7 +1121,7 @@ function knivKort() {
   var gm = enkelMadplan;
   enkelMadplan = function () { var h = gm(), i = h.indexOf('<details class="card frysk andk">'); return i >= 0 ? h.slice(0, i) + knivKort() + h.slice(i) : h + knivKort() };
   SIDER.madplan = enkelMadplan;
-  var st = document.createElement('style'); st.textContent = '.knk{border-color:#94a3b8;background:#f8fafc}.knr{display:flex;flex-direction:column;gap:2px;margin:8px 0;padding:8px;background:#fff;border-radius:12px}.knr p{margin:0;font-size:16px}.knsvg{width:100%;max-width:260px;height:auto}'; document.head.appendChild(st);
+  var st = document.createElement('style'); st.textContent = '.knk{border-color:#94a3b8;background:#f8fafc}.knr{display:flex;flex-direction:column;gap:2px;margin:8px 0;padding:8px;background:#fff;border-radius:12px}.knr p{margin:0;font-size:16px}.knsvg{width:100%;max-width:260px;height:auto}.knfoto{display:block;width:100%;max-width:420px;border-radius:12px;margin:0 auto 6px}.knr .knfoto{aspect-ratio:16/7;object-fit:cover}'; document.head.appendChild(st);
   if (typeof side !== 'undefined' && side === 'madplan') vis();
 })();
 
