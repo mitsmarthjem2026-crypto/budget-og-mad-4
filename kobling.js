@@ -908,3 +908,40 @@ function teknikHtml(t) {
   st.textContent = '.teknik{margin:8px 0 4px;border:2px solid #fde68a;border-radius:14px;background:#fffbeb;color:#1f2937}.teknik summary{cursor:pointer;padding:10px 12px;font-weight:800;font-size:15px;list-style:none}.teknik summary::-webkit-details-marker{display:none}.teknik[open] summary{border-bottom:1px solid #fde68a}.tkind{padding:8px 12px 12px;font-size:15px;line-height:1.45}.tkind ol{margin:6px 0;padding-left:20px}.tkind li{margin:4px 0}.tksvg{display:block;width:100%;max-width:280px;margin:0 auto 6px;background:#fff;border-radius:12px}.tkf{background:#dcfce7;border-radius:10px;padding:8px 10px;margin:8px 0 0}';
   document.head.appendChild(st);
 })();
+
+// ===== Mad til fryseren (ejeren 4.12.2026: »råd til madplan – lav store mængder, frys ned og spar tid i hverdagen«) =====
+var FRYS_RE = /gryde|suppe|kødsovs|bolognese|chili|lasagne|frikadelle|kødboller|karbonade|gullasch|karry|curry|tagine|stroganoff|frikassé|labskovs|boller i|pastitsio|moussaka|gratin|bøffer|burgerbøf|boller\b|brød|bolle|kage|muffins|pizzasnegle|tærte|grød|bønnegryde|dal\b|kikærtegryde|biksemad|farsbrød|forloren hare/i;
+var FRYS_IKKE = /salat|sushi|ceviche|smørrebrød|rugbrødsbid|smoothie|koldskål|tartar|carpaccio|fyldte æg|gravad|is\b|parfait|mousse|panna cotta|trifli|røræg|omelet|spejlæg|pandekager/i;
+function kanFryses(o) { return FRYS_RE.test(o.navn) && !FRYS_IKKE.test(o.navn) }
+function frysMdr(o) { return /brød|bolle|kage|muffins|snegle/i.test(o.navn) ? 3 : /suppe|gryde|kødsovs|bolognese|chili|karry|curry|gullasch|dal\b/i.test(o.navn) ? 3 : 2 }
+function frysKort() {
+  return `<details class="card frysk"><summary><span style="font-size:26px">❄️</span> <b>Lav mad til fryseren – og spar tid i hverdagen</b><span class="muted" style="display:block;font-size:14px;font-weight:400">Tryk for at læse rådene</span></summary>
+  <div class="frysind">
+  <h4>💡 Idéen</h4><p>Lav dobbelt eller tredobbelt portion, når du alligevel laver mad. Spis én portion, og frys resten ned. Så har du færdige aftensmåltider på travle dage – du skal bare tage dem op og varme dem.</p>
+  <h4>🗓️ Sådan gør du en »storkogedag«</h4><ol><li>Vælg 2–3 retter, der kan fryses (fx en gryderet, en kødsovs og en suppe).</li><li>Køb ind til det hele på én gang – store pakker er tit billigere.</li><li>Brug 2–3 timer en weekenddag. Mens den ene ret simrer, laver du den næste.</li><li>Fordel maden i portionsbokse (1, 2 eller 4 personer), så du kun tager op, hvad du skal bruge.</li></ol>
+  <h4>🥶 Sådan fryser du rigtigt</h4><ul><li><b>Køl maden hurtigt ned</b>, før den kommer i fryseren – fx ved at fordele den i flade bokse og stille dem køligt. Lad den ikke stå fremme i mange timer.</li><li>Fyld boksene, men lad 1–2 cm være fri – maden udvider sig, når den fryser.</li><li><b>Skriv navn og dato</b> på låget med en tusch eller et stykke tape.</li><li>Flade poser fryser og tør hurtigere op end store klumper og fylder mindre.</li><li>De fleste retter holder sig bedst i fryseren i <b>2–3 måneder</b>. De kan godt spises senere, men smagen bliver dårligere.</li></ul>
+  <h4>🔥 Sådan tør du op og varmer</h4><ul><li>Det bedste er at tage maden op <b>i køleskabet aftenen før</b>. Så er den tøet op til aftensmaden.</li><li>Har du glemt det, kan du varme den direkte fra frost i en gryde ved lav varme med låg på, eller i mikrobølgeovnen på optøning.</li><li>Varm maden, til den er <b>rygende varm hele vejen igennem</b> – også i midten. Rør undervejs.</li><li>Frys ikke mad, der er tøet op, ned igen.</li></ul>
+  <h4>👍 Godt at fryse</h4><p>Gryderetter, supper, kødsovs, chili, karry, frikadeller, kødboller, lasagne, farsbrød, boller, brød, kager og muffins.</p>
+  <h4>👎 Ikke så godt at fryse</h4><p>Salater, rå grøntsager som agurk og salat, kogte kartofler (bliver vandede – kartoffelmos går fint), cremede sovse med meget mælk (kan skille), stegte æg og pasta, der er kogt helt mør. Kog hellere pasta og ris frisk den dag, du spiser.</p>
+  <button class="b" style="width:100%;margin-top:10px" onclick="gaaTil('opskrifter');opGruppe('fryser')">❄️ Se retter, der er gode at fryse</button>
+  </div></details>`;
+}
+(function () {
+  if (typeof OPGRUPPER === 'object') OPGRUPPER.splice(OPGRUPPER.findIndex(function (g) { return g[0] === 'julemad' }), 0, ['fryser', '❄️', 'Gode at fryse ned', kanFryses]);
+  var gm = enkelMadplan;
+  enkelMadplan = function () {
+    var h = gm(), k = frysKort(), i = h.lastIndexOf('</div>');
+    return i > 0 ? h.slice(0, i) + k + h.slice(i) : h + k;
+  };
+  SIDER.madplan = enkelMadplan;
+  var vo = visOpskrift;
+  visOpskrift = function (oid, p) {
+    vo(oid, p);
+    var o = D.opskrifter.find(function (x) { return x.id === oid }), h = document.querySelector('#dlgin h2');
+    if (o && h && kanFryses(o) && !document.querySelector('#dlgin .frysm')) h.insertAdjacentHTML('afterend', '<p class="frysm" style="margin:2px 0 8px;font-weight:700;color:#0369a1">❄️ Kan fryses i ca. ' + frysMdr(o) + ' måneder – lav gerne dobbelt portion</p>');
+  };
+  var st = document.createElement('style');
+  st.textContent = '.frysk{border:2px solid #7dd3fc;background:#f0f9ff;margin-top:14px}.frysk summary{cursor:pointer;list-style:none;font-size:18px}.frysk summary::-webkit-details-marker{display:none}.frysind h4{margin:14px 0 4px;font-size:17px}.frysind p,.frysind li{font-size:16px;line-height:1.45}.frysind ol,.frysind ul{padding-left:20px;margin:4px 0}';
+  document.head.appendChild(st);
+  if (typeof side !== 'undefined' && side === 'madplan') vis();
+})();
