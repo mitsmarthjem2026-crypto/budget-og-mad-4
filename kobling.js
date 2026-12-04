@@ -2018,3 +2018,41 @@ function beskedHtml(b, mig) {
   document.addEventListener('gesturestart', function (e) { e.preventDefault() });
   window.addEventListener('scroll', function () { if (window.scrollX) window.scrollTo(0, window.scrollY) });
 })();
+
+// ===== Sådan steger du en bøf – rød, rosa eller gennemstegt (ejeren 4.12.2026) =====
+TK_EGNE['fotos/boef/rosa-roed.jpg'] = ['CoralBrowne', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Perfectly_Done.JPG'];
+TK_EGNE['fotos/boef/rosa.jpg'] = ['MCB', 'CC BY-SA 2.5', 'https://commons.wikimedia.org/wiki/File:Tri-tip-MCB.jpg'];
+TK_EGNE['fotos/boef/gennemstegt.jpg'] = ['LuvsMG481', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Well_done_piece_of_steak.jpg'];
+function snit(c) {
+  return '<svg class="bsnit" viewBox="0 0 90 56" aria-hidden="true"><rect x="2" y="4" width="86" height="48" rx="14" fill="#5b3a22"/><rect x="6" y="8" width="78" height="40" rx="11" fill="#8b5e3c"/><rect x="11" y="13" width="68" height="30" rx="9" fill="' + c + '" opacity=".75"/><rect x="18" y="19" width="54" height="18" rx="7" fill="' + c + '"/></svg>';
+}
+function boefKort() {
+  var g = [
+    ['#7f1d1d', 'Rå (blue)', '45–50 °C', 'Helt rød og kold i midten. Kun brunet udenpå.', '½–1 min'],
+    ['#b91c1c', 'Rød (rare)', '50–52 °C', 'Rød og saftig i midten, varm hele vejen.', '1½–2 min'],
+    ['#e11d48', 'Rosa-rød (medium rare)', '54–57 °C', 'Rosa-rød i midten. Den mest populære – mør og saftig.', '2½–3 min'],
+    ['#f472b6', 'Rosa (medium)', '58–62 °C', 'Rosa i midten, lysere ud mod kanten.', '3½–4 min'],
+    ['#d6a38a', 'Næsten gennemstegt (medium well)', '63–67 °C', 'Kun en svag rosa stribe i midten.', '4½–5 min'],
+    ['#8b5e3c', 'Gennemstegt (well done)', '70 °C +', 'Brun hele vejen igennem. Mindre saftig.', '6–7 min']
+  ];
+  return '<details class="card frysk"><summary><span style="font-size:26px">🥩</span> <b>Sådan steger du en bøf – rød, rosa eller gennemstegt</b><span class="muted" style="display:block;font-size:16px;font-weight:400">Med fotos, tider og temperaturer</span></summary><div class="frysind">' +
+    '<h4>🔥 Sådan gør du</h4><ol><li>Tag bøffen ud af køleskabet <b>30 min før</b>, så den steger jævnt.</li><li>Dup den <b>tør</b> med køkkenrulle.</li><li>Varm panden godt op (høj varme) med lidt olie, til den næsten ryger.</li><li>Krydr med salt og peber lige før, og læg bøffen på panden. Lad den ligge stille – flyt den ikke.</li><li>Vend den <b>én gang</b>. Kom evt. smør, hvidløg og timian på til sidst, og øs smørret over.</li><li>Lad bøffen <b>hvile 5 min</b> på et bræt, før du skærer. Så bliver saften i kødet.</li></ol>' +
+    '<h4>🌡️ Hvor stegt skal den være?</h4><p class="muted" style="margin-top:0">Tiderne er pr. side for en bøf på ca. 2,5 cm på en meget varm pande. Det sikreste er et stegetermometer i midten. Tag bøffen af 2–3 grader før – den stiger, mens den hviler.</p>' +
+    '<div class="aegtid">' + g.map(function (r) { return '<div class="aegrk">' + snit(r[0]) + '<div><b>' + r[1] + '</b> · ' + r[2] + '<br>' + r[3] + '<br><span class="muted">⏱️ ' + r[4] + ' pr. side</span></div></div>' }).join('') + '</div>' +
+    tkFotoHtml('fotos/boef/rosa-roed.jpg', 'Rosa-rød (medium rare) – rød og saftig i midten') +
+    tkFotoHtml('fotos/boef/rosa.jpg', 'Rosa (medium) – rosa i midten, brun ud mod kanten') +
+    tkFotoHtml('fotos/boef/gennemstegt.jpg', 'Gennemstegt (well done) – brun hele vejen igennem') +
+    '<h4>👆 Uden termometer: tryk-testen</h4><p>Tryk på bøffen med en finger. Sammenlign med din håndflade under tommelfingeren:</p><ul><li><b>Blød som en slap hånd</b> – rød.</li><li><b>Som når tommel og langfinger rører hinanden</b> – rosa.</li><li><b>Fast som når tommel og lillefinger rører hinanden</b> – gennemstegt.</li></ul>' +
+    '<h4>💡 Gode råd</h4><ul><li>Tykke bøffer (over 3 cm): brun dem på panden, og steg dem færdige i ovnen ved 150 °C.</li><li>Brug en tung pande af støbejern eller stål – den holder varmen bedst.</li><li>Skær bøffen <b>på tværs af kødets fibre</b>, så bliver den mør.</li><li><b>Hakkebøffer og hakket kød</b> skal altid være gennemstegte (75 °C) – de må ikke være røde.</li></ul>' +
+    '</div></details>';
+}
+(function () {
+  var vk = visKoekkenskole;
+  visKoekkenskole = function () {
+    vk.apply(this, arguments);
+    var t = document.querySelector('#dlgin details.frysk'); var kort = document.createElement('div'); kort.innerHTML = boefKort();
+    var alle = document.querySelectorAll('#dlgin details.frysk'); var efter = alle[1] || t;
+    if (efter) efter.after(kort.firstChild);
+  };
+  var st = document.createElement('style'); st.textContent = '.bsnit{flex:none;width:72px;height:45px}'; document.head.appendChild(st);
+})();
