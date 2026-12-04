@@ -151,12 +151,12 @@ var opNu = null;
 visOpskrift = function (oid, port) {
   var o = D.opskrifter.find(function (x) { return x.id === oid }); if (!o) return;
   if (!opNu || opNu.id !== oid) opNu = { id: oid, fra: {}, plan: false };
-  var p = Math.max(1, Math.min(50, port || (opNu.p || o.portioner || 4))); opNu.p = p; visPort = p;
+  var p = Math.max(1, Math.min(50, port || (opNu.p || 2))); // ejeren 4.12.2026: alle opskrifter starter med mad til 2 opNu.p = p; visPort = p;
   var dage = []; for (var i = 0; i < 7; i++) { var d = new Date(); d.setDate(d.getDate() + i); dage.push(d) }
   var ing = opIng(o), antal = ing.filter(function (x, i) { return !opNu.fra[i] }).length, kilde = typeof FOTO_KILDE === 'object' && FOTO_KILDE[o.foto];
   dlgin.innerHTML = `${o.foto ? `<div class="dfoto" style="background-image:url('${esc(o.foto)}')"></div>${typeof FOTO_LIGNENDE === 'object' && FOTO_LIGNENDE[o.id] && o.foto.indexOf('fotos/') === 0 ? '<p class="muted" style="font-size:13px;margin:4px 0 0">Billedet viser en lignende ret.</p>' : ''}` : ''}<label class="l" style="display:inline-block;margin:8px 0 0;cursor:pointer;font-size:15px">📷 ${o.foto ? 'Brug mit eget billede' : 'Tag et billede af retten'}<input type="file" accept="image/*" hidden onchange="retFoto('${oid}',this)"></label><h2>${esc(o.navn)}</h2>
   <p class="muted" style="margin:0 0 12px">${o.tid ? '⏱️ ' + o.tid + ' min' : ''}</p>
-  ${!o.portioner ? '<p class="muted" style="margin:0 0 6px">Mængderne er til hele opskriften.</p>' : `<div class="opp"><button class="l" aria-label="Færre personer" onclick="visOpskrift('${oid}',${Math.max(1, p - 1)})">−</button><b>${p} ${p === 1 ? 'person' : 'personer'}</b><button class="l" aria-label="Flere personer" onclick="visOpskrift('${oid}',${p + 1})">+</button></div>`}
+  ${!o.portioner ? '<p class="muted" style="margin:0 0 6px">Mængderne er til hele opskriften.</p>' : `<div class="opp"><button class="l" aria-label="Færre personer" onclick="visOpskrift('${oid}',${Math.max(1, p - 1)})">−</button><label class="oppl"><input type="number" class="oppin" min="1" max="50" inputmode="numeric" value="${p}" aria-label="Antal personer" onchange="visOpskrift('${oid}',Math.max(1,Math.min(50,parseInt(this.value)||2)))" onkeydown="if(event.key==='Enter')this.blur()"><b>${p === 1 ? 'person' : 'personer'}</b></label><button class="l" aria-label="Flere personer" onclick="visOpskrift('${oid}',${p + 1})">+</button></div>`}
   <h3>Du skal bruge</h3>${styringMaaIk('indkob') ? '<p class="muted" style="margin:0 0 4px">Fjern fluebenet ved det, du har.</p>' : ''}
   <ul class="ikl">${ing.map(function (x, i) { return `<li class="ikr ${opNu.fra[i] ? '' : 'ikk opi'}"><button class="ikt" role="checkbox" aria-checked="${!opNu.fra[i]}" onclick="opHar(${i})"><span class="ikb">${opNu.fra[i] ? '' : '✓'}</span>${ikNavn(x)}</button></li>` }).join('')}</ul>
   <h3>Sådan gør du</h3>${o.trin && o.trin.length ? '<ol class="trin">' + o.trin.map(function (t) { return '<li>' + esc(t) + '</li>' }).join('') + '</ol>' : '<div style="white-space:pre-wrap">' + esc(o.frem || '') + '</div>'}
@@ -945,3 +945,5 @@ function frysKort() {
   document.head.appendChild(st);
   if (typeof side !== 'undefined' && side === 'madplan') vis();
 })();
+
+(function(){var st=document.createElement('style');st.textContent='.oppl{display:inline-flex;align-items:center;gap:8px}.oppin{width:72px;min-height:48px;font-size:22px;font-weight:800;text-align:center;border:2px solid var(--line,#ddd);border-radius:12px}';document.head.appendChild(st)})();
