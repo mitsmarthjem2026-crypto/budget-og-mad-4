@@ -2254,3 +2254,40 @@ function boefKort() {
 })();
 // Tilbage-knappen får sin egen plads øverst og ligger ikke oven på siden (ejeren 4.12.2026)
 (function () { var st = document.createElement('style'); st.textContent = '.tilbagebar{position:relative!important;top:auto!important;padding-bottom:8px!important;margin-bottom:6px!important}'; document.head.appendChild(st) })();
+
+// ===== Sprog: oversæt hele appen til alle sprog (ejeren 4.12.2026) =====
+(function () {
+  var SPROG = [['da','Dansk'],['en','English'],['de','Deutsch'],['sv','Svenska'],['no','Norsk'],['fi','Suomi'],['is','Íslenska'],['fo','Føroyskt'],['kl','Kalaallisut'],['nl','Nederlands'],['fr','Français'],['es','Español'],['pt','Português'],['it','Italiano'],['pl','Polski'],['uk','Українська'],['ru','Русский'],['tr','Türkçe'],['ar','العربية'],['fa','فارسی'],['ur','اردو'],['ku','Kurdî'],['ckb','کوردی'],['so','Soomaali'],['ti','ትግርኛ'],['am','አማርኛ'],['sw','Kiswahili'],['ps','پښتو'],['hi','हिन्दी'],['bn','বাংলা'],['pa','ਪੰਜਾਬੀ'],['ta','தமிழ்'],['te','తెలుగు'],['ne','नेपाली'],['si','සිංහල'],['zh-CN','中文 (简体)'],['zh-TW','中文 (繁體)'],['ja','日本語'],['ko','한국어'],['vi','Tiếng Việt'],['th','ไทย'],['tl','Filipino'],['id','Bahasa Indonesia'],['ms','Bahasa Melayu'],['ro','Română'],['hu','Magyar'],['cs','Čeština'],['sk','Slovenčina'],['sl','Slovenščina'],['hr','Hrvatski'],['bs','Bosanski'],['sr','Српски'],['bg','Български'],['mk','Македонски'],['sq','Shqip'],['el','Ελληνικά'],['lt','Lietuvių'],['lv','Latviešu'],['et','Eesti'],['be','Беларуская'],['ka','ქართული'],['hy','Հայերեն'],['az','Azərbaycan'],['kk','Қазақ'],['uz','Oʻzbek'],['ky','Кыргызча'],['tg','Тоҷикӣ'],['mn','Монгол'],['he','עברית'],['yi','ייִדיש'],['ga','Gaeilge'],['cy','Cymraeg'],['gd','Gàidhlig'],['eu','Euskara'],['ca','Català'],['gl','Galego'],['mt','Malti'],['lb','Lëtzebuergesch'],['fy','Frysk'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['yo','Yorùbá'],['ig','Igbo'],['ha','Hausa'],['mg','Malagasy'],['ht','Kreyòl ayisyen'],['eo','Esperanto'],['la','Latina'],['mr','मराठी'],['gu','ગુજરાતી'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['or','ଓଡ଼ିଆ'],['as','অসমীয়া'],['km','ខ្មែរ'],['lo','ລາວ'],['my','မြန်မာ'],['jw','Basa Jawa'],['su','Basa Sunda'],['ceb','Cebuano'],['haw','ʻŌlelo Hawaiʻi'],['mi','Māori'],['sm','Samoa'],['qu','Runasimi'],['gn','Avañeʼẽ']];
+  function aktivt() { try { return localStorage.getItem('mad4-sprog') || 'da' } catch (e) { return 'da' } }
+  function saetCookie(k) {
+    var v = k === 'da' ? '' : '/da/' + k, udl = k === 'da' ? ';expires=Thu, 01 Jan 1970 00:00:00 GMT' : '';
+    document.cookie = 'googtrans=' + v + ';path=/' + udl;
+    try { document.cookie = 'googtrans=' + v + ';path=/;domain=' + location.hostname + udl } catch (e) {}
+  }
+  var st = document.createElement('style');
+  st.textContent = '.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,.skiptranslate>iframe,#google_translate_element,.goog-te-spinner-pos,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,.VIpgJd-yAWNEb-L7lbkb{display:none!important}body{top:0!important;position:static!important}.goog-text-highlight{background:none!important;box-shadow:none!important}.sprogvalg{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px;border-radius:14px;border:2px solid #d1d5db;background:#fff;min-height:52px}';
+  document.head.appendChild(st);
+  function hentOversaetter() {
+    if (window._gtHentet) return; window._gtHentet = 1;
+    var d = document.createElement('div'); d.id = 'google_translate_element'; d.setAttribute('translate', 'no'); document.body.appendChild(d);
+    window._gtInit = function () { try { new google.translate.TranslateElement({ pageLanguage: 'da', autoDisplay: false }, 'google_translate_element') } catch (e) {} };
+    var s = document.createElement('script'); s.src = 'https://translate.google.com/translate_a/element.js?cb=_gtInit'; s.async = true;
+    s.onerror = function () { toast('Oversættelse kræver internet – prøv igen senere 🌐') };
+    document.body.appendChild(s);
+  }
+  window.vaelgSprog = function (k) {
+    try { localStorage.setItem('mad4-sprog', k) } catch (e) {}
+    saetCookie(k);
+    toast(k === 'da' ? 'Appen er på dansk igen 🇩🇰' : 'Skifter sprog … 🌍');
+    setTimeout(function () { location.reload() }, 400);
+  };
+  // Ved start: oversæt, hvis et andet sprog er valgt
+  if (aktivt() !== 'da') { saetCookie(aktivt()); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hentOversaetter); else hentOversaetter() }
+  var vi3 = visIndstillinger;
+  visIndstillinger = function () {
+    vi3.apply(this, arguments);
+    var a = aktivt(), d = document.createElement('div'); d.setAttribute('translate', 'no'); d.className = 'notranslate';
+    d.innerHTML = '<h3>🌍 Sprog</h3><select class="sprogvalg" onchange="vaelgSprog(this.value)">' + SPROG.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === a ? ' selected' : '') + '>' + x[1] + '</option>' }).join('') + '</select><p class="muted" style="margin:6px 0 0">Hele appen bliver oversat – også opskrifterne. Det sker med Google Oversæt og kræver internet. Vælg Dansk for at komme tilbage.</p>';
+    var os = dlgin.querySelector('#opdstatus'); if (os) os.after(d); else dlgin.appendChild(d);
+  };
+})();
