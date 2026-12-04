@@ -1784,3 +1784,29 @@ TK_EGNE['fotos/termometer/grill-ledning.jpg'] = ['Corvair Owner', 'CC BY-SA 2.0'
     var i = h.indexOf('<h4>✅'); return i >= 0 ? h.slice(0, i) + html + h.slice(i) : h;
   };
 })();
+
+// ===== Forsiden passer til skærmen – ingen rulning op og ned (ejeren 4.12.2026) =====
+(function () {
+  function tilpas() {
+    var m = document.getElementById('main'), t = m && m.querySelector(':scope > .tiles'), h = m && m.querySelector(':scope > .fhero'), nav = document.getElementById('nav');
+    var paa = !!(t && h);
+    document.documentElement.classList.toggle('forside-fast', paa);
+    if (!paa) return;
+    var H = window.innerHeight, nt = nav ? nav.getBoundingClientRect().top : H, navTop = nt > H / 2 ? nt : H;
+    h.style.height = Math.max(90, Math.min(210, Math.round(H * 0.17))) + 'px'; h.style.minHeight = '0';
+    var tiles = [].slice.call(t.children).filter(function (x) { return x.offsetParent !== null });
+    var raekker = Math.ceil(tiles.length / 2) || 1, gap = parseFloat(getComputedStyle(t).rowGap) || 12;
+    var top = t.getBoundingClientRect().top + (window.scrollY || 0) - (window.scrollY || 0);
+    var plads = navTop - t.getBoundingClientRect().top - 10;
+    var hoejde = Math.max(84, Math.floor((plads - gap * (raekker - 1)) / raekker));
+    tiles.forEach(function (x) { x.style.height = hoejde + 'px'; x.style.minHeight = '0' });
+    window.scrollTo(0, 0);
+  }
+  var st = document.createElement('style');
+  st.textContent = 'html.forside-fast,html.forside-fast body{overflow:hidden;overscroll-behavior:none}html.forside-fast #main .tile .tn{font-size:clamp(17px,4.6vw,22px)}';
+  document.head.appendChild(st);
+  var m = document.getElementById('main');
+  if (m) new MutationObserver(function () { requestAnimationFrame(tilpas) }).observe(m, { childList: true });
+  window.addEventListener('resize', tilpas); window.addEventListener('orientationchange', function () { setTimeout(tilpas, 300) });
+  setTimeout(tilpas, 0);
+})();
