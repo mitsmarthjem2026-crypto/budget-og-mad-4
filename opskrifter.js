@@ -4248,6 +4248,11 @@ STD_OPSKRIFTER.push(...[
 
 ]);
 Object.assign(CA_PRIS,{});
+// Version 83
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,
@@ -4748,6 +4753,79 @@ Object.assign(CA_PRIS,{});
     });
   });
 
+  // 26) Danske retter (ejeren 4.12.2026: »Nu finder du 2500 danske retter«)
+  SKAB = 'dansk';
+  var DSV = {
+    brun: ['brun sovs', ['30 g smør', '3 spsk mel', '4 dl bouillon', 'kulør'], 'Brun smør og mel på panden, pisk bouillonen i, og kog sovsen jævn. Smag til med kulør, salt og peber.'],
+    floede: ['flødesovs', ['2 dl fløde', '2 dl bouillon', '1 spsk mel'], 'Hæld fløde og bouillon på panden, og jævn med mel udrørt i koldt vand.'],
+    loeg: ['bløde løg og sovs', ['3 løg', '30 g smør', '3 dl bouillon', '1 spsk mel'], 'Steg løgene bløde og gyldne i smør, og lav sovs af bouillon og mel på panden.'],
+    champ: ['champignon-flødesovs', ['250 g champignon', '2 dl fløde', '1 dl bouillon'], 'Steg svampene, hæld fløde og bouillon ved, og kog sovsen lidt ind.'],
+    sennep: ['sennepssovs', ['30 g smør', '3 spsk mel', '4 dl mælk', '2 spsk grov sennep'], 'Lav en hvid sovs af smør, mel og mælk, og rør sennep i.'],
+    persille: ['persillesovs', ['30 g smør', '3 spsk mel', '5 dl mælk', '1 bundt persille'], 'Lav en hvid sovs af smør, mel og mælk, og rør hakket persille i.'],
+    smoer: ['smeltet smør og citron', ['75 g smør', '1 citron'], 'Smelt smørret, og pres citron i.'],
+    remo: ['remoulade og citron', ['1,5 dl remoulade', '1 citron'], 'Stil remoulade og citronbåde frem.'],
+    dild: ['dildsovs', ['2 dl creme fraiche', '1 bundt dild', '1 citron'], 'Rør creme fraiche med hakket dild og citron.'],
+    peberrod: ['smør og revet peberrod', ['75 g smør', '3 spsk revet peberrod'], 'Smelt smørret, og stil peberrod frem.']
+  };
+  var DKP = [
+    ['frikadeller', '500 g hakket svinekød, 1 æg, 1 løg, 3 spsk mel og 1,5 dl mælk', 'Rør farsen, form frikadellerne, og steg dem 5 min. på hver side.', ['brun', 'floede', 'loeg'], 'kød', 26],
+    ['hakkebøffer', '500 g hakket oksekød', 'Form 4 bøffer, og steg dem 4 min. på hver side.', ['loeg', 'brun', 'champ'], 'kød', 30],
+    ['krebinetter', '500 g hakket svinekød, 1 æg og 1 dl rasp', 'Form flade bøffer, vend dem i æg og rasp, og steg dem gyldne.', ['brun', 'floede'], 'kød', 26],
+    ['karbonader', '500 g hakket kalv og flæsk, 1 æg og 1 dl rasp', 'Form karbonader, vend dem i æg og rasp, og steg dem gyldne i smør.', ['brun', 'floede'], 'kød', 30],
+    ['medisterpølse', '600 g medisterpølse', 'Steg pølsen ved jævn varme i 20 min., og vend den undervejs.', ['brun', 'sennep'], 'kød', 24],
+    ['stegt flæsk', '800 g stegeflæsk i skiver', 'Steg flæsket sprødt på panden eller i ovnen ved 225 grader i 25 min.', ['persille', 'loeg'], 'kød', 28],
+    ['svinekoteletter', '4 svinekoteletter', 'Steg koteletterne 4 min. på hver side.', ['brun', 'floede', 'loeg'], 'kød', 30],
+    ['mørbradbøffer', '1 svinemørbrad', 'Skær mørbraden i bøffer, tryk dem flade, og steg dem 3 min. på hver side.', ['champ', 'loeg', 'floede'], 'kød', 40],
+    ['kyllingebryst', '4 kyllingebryst', 'Steg kyllingen gylden og gennemstegt, ca. 6 min. på hver side.', ['floede', 'champ'], 'kød', 32],
+    ['kalvelever', '500 g kalvelever i skiver', 'Vend leveren i mel, og steg den 2 min. på hver side.', ['loeg'], 'kød', 24],
+    ['kogt hamburgerryg', '1 kg hamburgerryg', 'Kog hamburgerryggen i vand i 45 min., og skær den i skiver.', ['sennep', 'floede'], 'kød', 36],
+    ['fiskefrikadeller', '500 g hakket fisk, 1 æg, 1 løg, 2 spsk mel og dild', 'Rør farsen, form frikadellerne, og steg dem i smør.', ['remo', 'persille', 'dild'], 'fisk', 28],
+    ['stegt rødspætte', '4 rødspættefileter og 2 spsk rugmel', 'Vend fisken i rugmel, og steg den 3 min. på hver side i smør.', ['persille', 'smoer', 'remo'], 'fisk', 46],
+    ['kogt torsk', '800 g torskefilet', 'Pocher torsken i letsaltet vand i 6–8 min.', ['sennep', 'peberrod', 'smoer'], 'fisk', 48],
+    ['ovnbagt laks', '600 g laks', 'Bag laksen ved 200 grader i 15–18 min.', ['dild', 'smoer'], 'fisk', 46],
+    ['kogt kylling', '1 hel kylling', 'Kog kyllingen med en gulerod og et løg i 1 time, og skær den ud.', ['persille', 'floede'], 'kød', 30],
+    ['flæskesteg', '1,5 kg flæskesteg med svær', 'Rids sværen, gnid med salt, og steg ved 180 grader i 1½ time. Skru op til sværen popper.', ['brun', 'floede'], 'kød', 34],
+    ['stegte sild', '8 sildefileter og 2 spsk rugmel', 'Vend sildene i rugmel, og steg dem gyldne i smør.', ['remo', 'smoer'], 'fisk', 22]
+  ];
+  var DKK = [['kogte kartofler', '1 kg kartofler', 'Kog kartoflerne møre.'], ['nye kartofler med persille', '1 kg nye kartofler og persille', 'Kog kartoflerne, og vend dem i smør og persille.'], ['kartoffelmos', '1 kg kartofler, 2 dl mælk og 30 g smør', 'Kog kartoflerne, og mos dem med mælk og smør.'], ['brunede kartofler', '1 kg små kartofler, 75 g sukker og 30 g smør', 'Kog kartoflerne, og brun dem i karamel af sukker og smør.'], ['kartoffelbåde', '1 kg kartofler', 'Skær kartoflerne i både, og bag dem i olie ved 220 grader i 35 min.'], ['kartoffelsalat', '1 kg nye kartofler, 1 dl creme fraiche, 1 rødløg og purløg', 'Kog kartoflerne, og vend dem i creme fraiche, løg og purløg.']];
+  var DKG = { kød: [['rødkål', '1 glas rødkål'], ['ærter og gulerødder', '250 g ærter og 3 gulerødder'], ['agurkesalat', '1 agurk, eddike og sukker'], ['grønne bønner', '300 g grønne bønner'], ['syltede rødbeder', '1 glas rødbeder'], ['asier', '1 glas asier'], ['stuvede ærter', '300 g ærter, smør, mel og mælk'], ['stuvet hvidkål', '½ hvidkål, smør, mel og mælk'], ['waldorfsalat', '2 æbler, selleri, valnødder og creme fraiche'], ['grøn salat', '1 hjertesalat og tomater']],
+    fisk: [['agurkesalat', '1 agurk, eddike og sukker'], ['ærter og gulerødder', '250 g ærter og 3 gulerødder'], ['grønne bønner', '300 g grønne bønner'], ['syltede rødbeder', '1 glas rødbeder'], ['grønne asparges', '1 bundt asparges'], ['dampet broccoli', '1 broccoli'], ['revet gulerodssalat', '4 gulerødder og 1 citron'], ['grøn salat', '1 hjertesalat og tomater']] };
+  function dkGroent(g) { return /salat/.test(g) ? 'Lav ' + g + '.' : /^stuve/.test(g) ? 'Lav ' + g + ' i en hvid sovs.' : /rødkål|rødbeder|asier/.test(g) ? 'Varm eller stil ' + g + ' frem.' : 'Kog eller damp ' + g + ' i 4 min.' }
+  DKP.forEach(function (p) {
+    p[3].forEach(function (sk) {
+      var sv = DSV[sk];
+      DKK.forEach(function (k) {
+        DKG[p[4]].forEach(function (g) {
+          ny('Danske klassikere', stor(p[0]) + ' med ' + sv[0] + ', ' + k[0] + ' og ' + g[0], 45, [p[1], k[1], g[1]].concat(sv[1], ['salt', 'peber']),
+            [k[2], p[2], sv[2], dkGroent(g[0]), 'Servér ' + p[0] + ' med ' + sv[0] + ', ' + k[0] + ' og ' + g[0] + '.'], p[5] + 10, ['dansk']);
+        });
+      });
+    });
+  });
+  [['Hønsekødsuppe', '1 høne eller 1 kg kyllingestykker, 2 gulerødder, 1 porre og 1 selleri', 'Kog kødet med grøntsagerne i 2 l vand i 1½–2 timer, og si suppen.'], ['Oksekødsuppe', '800 g oksebryst, 2 gulerødder, 1 porre og 1 selleri', 'Kog kødet med grøntsagerne i 2 l vand i 2 timer, og si suppen.'], ['Kartoffel-porresuppe', '1 kg kartofler, 2 porrer og 1,2 l bouillon', 'Kog kartofler og porrer i bouillonen i 20 min., og blend suppen.'], ['Aspargessuppe', '2 glas asparges, 30 g smør, 3 spsk mel, 1 l bouillon og 1 dl fløde', 'Lav en jævnet suppe af smør, mel, bouillon og aspargesvand, og kom asparges og fløde i.'], ['Blomkålssuppe', '1 blomkål, 1 løg og 1 l bouillon', 'Kog blomkål og løg i bouillonen i 15 min., og blend suppen.'], ['Grønkålssuppe', '300 g grønkål, 3 kartofler og 1,2 l bouillon', 'Kog kartoflerne i bouillonen i 15 min., kom hakket grønkål i, og kog 5 min.'], ['Tomatsuppe', '2 dåser hakkede tomater, 1 løg og 8 dl bouillon', 'Kog tomat, løg og bouillon i 15 min., og blend suppen.'], ['Hvidkålssuppe', '½ hvidkål, 2 gulerødder og 1,5 l bouillon', 'Kog kål og gulerødder i bouillonen i 20 min.'], ['Gulerodssuppe', '1 kg gulerødder, 1 løg og 1 l bouillon', 'Kog gulerødder og løg i bouillonen i 20 min., og blend suppen.'], ['Sellerisuppe', '1 knoldselleri, 2 kartofler og 1 l bouillon', 'Kog selleri og kartofler i bouillonen i 20 min., og blend suppen.']].forEach(function (su) {
+    [['melboller', '50 g smør, 75 g mel, 1,5 dl vand og 2 æg', 'Kog smør og vand, rør melet i, pisk æggene i, og kog små boller i suppen i 5 min.'], ['kødboller', '250 g hakket svinekød, 1 æg og 2 spsk mel', 'Rør farsen, og kog små kødboller i suppen i 6 min.'], ['sprødt bacon', '150 g bacon', 'Steg baconen sprød, og drys den over suppen.'], ['ristede rugbrødscroutoner', '3 skiver rugbrød og 20 g smør', 'Skær rugbrødet i tern, og rist dem sprøde i smør.'], ['æg og purløg', '4 kogte æg og purløg', 'Halvér æggene, og læg dem i suppen med purløg.']].forEach(function (t) {
+      ny('Danske klassikere', su[0] + ' med ' + t[0], 60, [su[1], t[1], 'salt', 'peber'], [su[2], t[2], 'Smag suppen til med salt og peber.'], 24, ['dansk']);
+    });
+  });
+  [['Gammeldags oksegryde', '800 g oksebov i tern'], ['Svinegryde', '800 g svinekød i tern'], ['Kyllingegryde', '800 g kyllingelår'], ['Kalvegryde', '800 g kalvekød i tern'], ['Pølsegryde', '8 pølser']].forEach(function (gr) {
+    [['rodfrugter', '3 gulerødder, 2 persillerødder og 1 pastinak'], ['champignon og fløde', '250 g champignon og 2 dl fløde'], ['porrer og fløde', '2 porrer og 2 dl fløde'], ['tomat og paprika', '1 dåse hakkede tomater og 2 tsk paprika'], ['perleløg og bacon', '12 perleløg og 150 g bacon']].forEach(function (t) {
+      [['kogte kartofler', '1 kg kartofler'], ['kartoffelmos', '1 kg kartofler og 2 dl mælk'], ['ris', '300 g ris'], ['rugbrød', '1 rugbrød']].forEach(function (b) {
+        ny('Danske klassikere', gr[0] + ' med ' + t[0] + ' og ' + b[0], 90, [gr[1], '1 løg', t[1], '5 dl bouillon', '2 spsk mel', '2 laurbærblade', b[1], 'salt', 'peber'],
+          ['Brun kødet i en gryde, og drys melet over.', 'Tilsæt løg, ' + t[0] + ', laurbær og bouillon.', 'Simr under låg i 1 time' + (gr[0] === 'Pølsegryde' ? ' (pølserne kun de sidste 15 min.)' : '') + '.', 'Tilbered ' + b[0] + ', og servér gryden med det.'], 34, ['dansk']);
+      });
+    });
+  });
+  [['æg og rejer', '4 kogte æg og 200 g rejer', 'mayonnaise og dild'], ['leverpostej', '200 g leverpostej', 'sprødt bacon og champignon'], ['rullepølse', '200 g rullepølse', 'sky og løg'], ['roastbeef', '200 g roastbeef', 'remoulade, ristede løg og peberrod'], ['frikadeller', '4 kolde frikadeller', 'rødkål og agurkesalat'], ['kartofler', '8 kogte kartofler', 'mayonnaise, purløg og ristede løg'], ['æg og tomat', '4 kogte æg og 3 tomater', 'mayonnaise og karse'], ['marinerede sild', '1 glas marinerede sild', 'rødløg og kapers'], ['røget laks', '200 g røget laks', 'røræg og dild'], ['hønsesalat', '300 g kylling, mayonnaise og asparges', 'sprødt bacon'], ['tun-mousse', '1 dåse tun og 1 dl creme fraiche', 'citron og karse'], ['ost', '200 g skiver ost', 'radiser og peber'], ['skinke', '200 g skinke', 'italiensk salat'], ['fiskefilet', '4 stegte fiskefileter', 'remoulade og citron'], ['pariserbøf', '4 små bøffer', 'æggeblomme, kapers og peberrod'], ['dyrlægens natmad', 'leverpostej, saltkød og sky', 'løg og karse']].forEach(function (pl) {
+    [['rugbrød', '8 skiver rugbrød'], ['groft franskbrød', '8 skiver groft franskbrød'], ['knækbrød', '8 knækbrød']].forEach(function (br) {
+      ny('Danske klassikere', 'Smørrebrød med ' + pl[0] + ' og ' + pl[2] + ' på ' + br[0], 15, [br[1], 'smør', pl[1], pl[2]], ['Smør brødet tyndt.', 'Læg ' + pl[0] + ' på.', 'Pynt med ' + pl[2] + '.'], 24, ['dansk']);
+    });
+  });
+  [['Rødgrød', '500 g blandede røde bær, 150 g sukker og 3 spsk kartoffelmel'], ['Æblegrød', '1 kg æbler, 100 g sukker og 1 vaniljestang'], ['Rabarbergrød', '600 g rabarber, 150 g sukker og 2 spsk kartoffelmel'], ['Stikkelsbærgrød', '500 g stikkelsbær, 150 g sukker og 2 spsk kartoffelmel'], ['Blommegrød', '600 g blommer, 100 g sukker og 2 spsk kartoffelmel'], ['Kirsebærgrød', '500 g kirsebær, 100 g sukker og 2 spsk kartoffelmel']].forEach(function (gd) {
+    [['fløde', '2 dl fløde'], ['mælk', '3 dl mælk'], ['flødeskum', '2,5 dl piskefløde'], ['vaniljeis', '½ l vaniljeis']].forEach(function (t) {
+      ny('Kage & dessert', gd[0] + ' med ' + t[0], 25, [gd[1], '2 dl vand', t[1]], ['Kog frugten med sukker og vand i 10 min.', 'Jævn med kartoffelmel udrørt i koldt vand (ikke ved æblegrød).', 'Lad grøden køle af.', 'Servér med ' + t[0] + '.'], 16, ['dansk', 'vegetar']);
+    });
+  });
+
   var plads = MAAL - STD_OPSKRIFTER.length;
   if (plads <= 0) return;
   // Bland grundtyperne, så det ikke bliver 500 wokretter i træk
@@ -4767,6 +4845,15 @@ var FOTO_LIGNENDE = {};
   if (typeof STD_OPSKRIFTER === 'undefined') return;
   var sti = {}; STD_OPSKRIFTER.forEach(function (o) { if (o.foto) sti[o.foto.split('/').pop().replace(/\.jpg$/, '')] = o.foto });
   var R = [
+    // version 83: danske retter
+    [/^Hakkebøffer med/i, 'std-hakkeboef'], [/^Krebinetter med/i, 'd-krebinet'], [/^Karbonader med/i, 'karbonader'], [/^Medisterpølse med/i, 'd-medister'], [/^Svinekoteletter med/i, 'd-koteletmos'],
+    [/^Mørbradbøffer med/i, 'k-pasta-med-oksekoed-i-strimler-i-floedeso'], [/^(Kyllingebryst|Kogt kylling) med/i, 'd-kylling'], [/^Kalvelever med/i, 'd-kalvelever'], [/^Kogt hamburgerryg med/i, 'd-hamburgerryg'],
+    [/^Fiskefrikadeller med/i, 'std-fiskefrikadeller'], [/^Stegt rødspætte med/i, 'd-roedspaette'], [/^Kogt torsk med/i, 'd-torsksennep'], [/^Flæskesteg med/i, 'd-flaeskesteg'], [/^Stegte sild med/i, 'd-stegtesild'],
+    [/^(Hønsekødsuppe|Oksekødsuppe) med/i, 'd-hoensekoedsuppe'], [/^Kartoffel-porresuppe/i, 'porresuppe'], [/^(Blomkålssuppe|Sellerisuppe|Aspargessuppe) med/i, 's-blomkaalssuppe'], [/^Grønkålssuppe/i, 'kaalsuppe'], [/^Hvidkålssuppe/i, 'd-hvidkaalssuppe'],
+    [/^(Gammeldags oksegryde|Kalvegryde|Svinegryde) med/i, 'd-gullaschmos'], [/^(Kyllingegryde|Pølsegryde) med/i, 'k-lammegryde'],
+    [/^Smørrebrød med æg og rejer/i, 'd-rejemad'], [/^Smørrebrød med (leverpostej|dyrlægens)/i, 'd-leverpostej'], [/^Smørrebrød med roastbeef/i, 'k-roastbeef'], [/^Smørrebrød med kartofler/i, 'd-kartoffelmad'],
+    [/^Smørrebrød med marinerede sild/i, 'k-mormors-sild'], [/^Smørrebrød med hønsesalat/i, 'd-hoensesalat'], [/^Smørrebrød med (fiskefilet|røget laks)/i, 'd-stjerneskud'], [/^Smørrebrød med pariserbøf/i, 'u-pariser'], [/^Smørrebrød/i, 'rugbrodaeg'],
+    [/^Rødgrød med/i, 'd-roedgroed'], [/^Æblegrød med/i, 'd-aeblegroed'], [/^Rabarbergrød med/i, 'd-rabarbergroed'], [/^(Stikkelsbærgrød|Blommegrød|Kirsebærgrød) med/i, 'd-roedgroed'],
     // version 80: skabelonerne fra 4.12.2026
     [/^Sandkage med chokolade|^Kage i (bradepande|springform) med chokolade/i, 'bg-chokoladekage'], [/^(Sandkage|Kage i|Yoghurtkage|Saftig kage) med citron/i, 'bg-citronkage'],
     [/^(Sandkage|Kage i|Yoghurtkage|Saftig kage) med banan/i, 'bg-banankage'], [/^(Sandkage|Kage i|Yoghurtkage|Saftig kage) med rabarber/i, 'bg-rabarberkage'], [/^(Sandkage|Kage i|Yoghurtkage|Saftig kage) med gulerod/i, 'b-gulerodskage'],
