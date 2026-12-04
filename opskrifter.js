@@ -5772,7 +5772,7 @@ window.FOTO_TEGNING = window.FOTO_TEGNING || {};
 (function () {
   if (typeof STD_OPSKRIFTER !== 'object' || typeof FOTO_LIGNENDE !== 'object') return;
   var RET = [['lasagne','🍝'],['carbonara','🍝'],['spaghetti','🍝'],['bolognese','🍝'],['pasta','🍝'],['penne','🍝'],['tagliatelle','🍝'],['makaroni','🍝'],['nudelsuppe','🍜'],['nudler','🍜'],['ramen','🍜'],['risotto','🍚'],['pizza','🍕'],['burger','🍔'],['tacos','🌮'],['taco','🌮'],['burrito','🌯'],['quesadilla','🫓'],['wraps','🌯'],['wrap','🌯'],['tortilla','🫓'],['enchilada','🌯'],['fajitas','🌯'],['nachos','🌮'],['suppe','🥣'],['salat','🥗'],['gryde','🍲'],['gullasch','🍲'],['karry','🍛'],['curry','🍛'],['dhal','🍛'],['chili','🌶️'],['wok','🥘'],['stegte ris','🍚'],['risret','🍚'],['frikadeller','🧆'],['kødboller','🧆'],['hakkebøf','🍔'],['medister','🌭'],['pølser','🌭'],['biksemad','🍳'],['tærte','🥧'],['quiche','🥧'],['omelet','🍳'],['æggekage','🍳'],['røræg','🍳'],['spejlæg','🍳'],['shakshuka','🍳'],['pandekager','🥞'],['pandekage','🥞'],['vafler','🧇'],['risengrød','🥣'],['havregrød','🥣'],['grød','🥣'],['smoothie','🥤'],['cheesecake','🍰'],['brownies','🍫'],['muffins','🧁'],['cookies','🍪'],['småkager','🍪'],['kage','🍰'],['boller','🥯'],['brød','🍞'],['snegle','🥐'],['scones','🥯'],['crumble','🥧'],['trifli','🍨'],['mousse','🍮'],['dessert','🍨'],['gratin','🧀'],['ovnfad','🍽️'],['ovnret','🍽️'],['frikassé','🍲'],['sandwich','🥪'],['toast','🥪'],['smørrebrød','🥪'],['stjerneskud','🐟'],['sushi','🍣'],['falafel','🧆'],['hummus','🫘'],['kebab','🥙'],['spyd','🍢'],['pita','🥙'],['labskovs','🍲'],['pesto','🌿'],['tabbouleh','🥗'],['ratatouille','🍆'],['minestrone','🥣'],['bowl','🥗'],['poke','🥗'],['paella','🥘'],['moussaka','🍆'],['couscous','🥗'],['pande','🍳'],['flæskesteg','🍖'],['andesteg','🍖'],['oksesteg','🍖'],['svinesteg','🍖'],['kalkunsteg','🍖'],['lammesteg','🍖'],['roastbeef','🥩'],['schnitzel','🍖'],['koteletter','🍖'],['bøffer','🥩'],['bøf','🥩'],['fiskefilet','🐟'],['sylt','🫙'],['pickle','🫙'],['marmelade','🫙']];
-  var PROT = [['kyllingelår','🍗'],['kylling','🍗'],['kalkun','🦃'],['oksekød','🥩'],['oksefars','🥩'],['hakket okse','🥩'],['okse','🥩'],['kalv','🥩'],['svinekød','🥩'],['svinemørbrad','🥩'],['mørbrad','🥩'],['flæsk','🥓'],['bacon','🥓'],['skinke','🥓'],['lam','🍖'],['laks','🐟'],['torsk','🐟'],['tun','🐟'],['rejer','🦐'],['sild','🐟'],['makrel','🐟'],['fisk','🐟'],['muslinger','🦪'],['pølse','🌭'],['chorizo','🌭'],['tofu','🌱'],['linser','🫘'],['kikærter','🫘'],['bønner','🫘'],['æg','🥚'],['halloumi','🧀'],['feta','🧀'],['ost','🧀'],['svampe','🍄'],['champignon','🍄'],['spinat','🥬'],['broccoli','🥦'],['blomkål','🥦'],['kartofler','🥔'],['kartoffel','🥔'],['tomat','🍅'],['peberfrugt','🫑'],['squash','🥒'],['agurk','🥒'],['aubergine','🍆'],['majs','🌽'],['gulerød','🥕'],['porre','🧅'],['løg','🧅'],['kål','🥬'],['græskar','🎃'],['æble','🍎'],['banan','🍌'],['jordbær','🍓'],['blåbær','🫐'],['hindbær','🍓'],['bær','🫐'],['chokolade','🍫'],['citron','🍋'],['kokos','🥥'],['nødder','🥜'],['ris','🍚'],['nudler','🍜'],['pasta','🍝'],['brød','🥖']];
+  var PROT = [['kyllingelår','🍗'],['kylling','🍗'],['kalkun','🦃'],['oksekød','🥩'],['oksefars','🥩'],['hakket okse','🥩'],['okse','🥩'],['kalv','🥩'],['svinekød','🥩'],['svinemørbrad','🥩'],['mørbrad','🥩'],['flæsk','🥓'],['bacon','🥓'],['skinke','🥓'],['lam','🍖'],['laks','🐟'],['torsk','🐟'],['tun','🐟'],['rejer','🦐'],['sild','🐟'],['makrel','🐟'],['fisk','🐟'],['muslinger','🦪'],['pølse','🌭'],['chorizo','🌭'],['tofu','🌱'],['linser','🫘'],['kikærter','🫘'],['bønner','🫘'],['æg','🥚'],['halloumi','🧀'],['feta','🧀'],['ost','🧀'],['svampe','🍄'],['champignon','🍄'],['spinat','🥬'],['broccoli','🥦'],['blomkål','🥦'],['kartofler','🥔'],['kartoffel','🥔'],['tomat','🍅'],['peberfrugt','🫑'],['squash','🥒'],['agurk','🥒'],['aubergine','🍆'],['majs','🌽'],['gulerød','🥕'],['porre','🧅'],['løg','🧅'],['kål','🥬'],['græskar','🎃'],['æble','🍎'],['banan','🍌'],['jordbær','🍓'],['blåbær','🫐'],['hindbær','🍓'],['bær','🫐'],['chokolade','🍫'],['citron','🍋'],['fløde','🥛'],['hvidløg','🧄'],['ananas','🍍'],['pepperoni','🍕'],['kødsovs','🥫'],['oliven','🫒'],['avocado','🥑'],['ingefær','🫚'],['chili','🌶️'],['peanut','🥜'],['sesam','🌰'],['mango','🥭'],['ærter','🫛'],['bacon','🥓'],['kokos','🥥'],['nødder','🥜'],['ris','🍚'],['nudler','🍜'],['pasta','🍝'],['brød','🥖']];
   var FARVE = { '🍲': ['#f97316', '#b45309'], '🥣': ['#f59e0b', '#ea580c'], '🥗': ['#22c55e', '#15803d'], '🍝': ['#ef4444', '#b91c1c'], '🍜': ['#f59e0b', '#b45309'], '🍛': ['#eab308', '#c2410c'], '🥘': ['#fb923c', '#c2410c'], '🍢': ['#dc2626', '#7c2d12'], '🍰': ['#f472b6', '#be185d'], '🥞': ['#fbbf24', '#d97706'], '🍳': ['#facc15', '#ca8a04'], '🍽️': ['#a78bfa', '#6d28d9'], '🥧': ['#d97706', '#92400e'] };
   function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/[-_–,()]/g, ' ').replace(/\s+/g, ' ') + ' ' }
   function pos(t, w) { var i = -1; while ((i = t.indexOf(w, i + 1)) >= 0) { var a = t[i - 1], b = t[i + w.length]; if (a === ' ' || b === ' ') return i } return -1 }
@@ -5786,10 +5786,13 @@ window.FOTO_TEGNING = window.FOTO_TEGNING || {};
     fR[f].forEach(function (w) { fP[f].forEach(function (p) { (idx[w + '|' + p] = idx[w + '|' + p] || []).push(f) }) });
   });
   var cache = {};
-  function tegning(r, p) {
+  var PAL = [['#f97316','#b45309'],['#22c55e','#15803d'],['#ef4444','#b91c1c'],['#3b82f6','#1d4ed8'],['#a855f7','#6d28d9'],['#eab308','#a16207'],['#14b8a6','#0f766e'],['#ec4899','#be185d'],['#64748b','#334155'],['#84cc16','#4d7c0f'],['#06b6d4','#0e7490'],['#f43f5e','#9f1239']];
+  function hash(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return Math.abs(h) }
+  function tegning(r, p, navn) {
     var hoved = r[0] ? r[0].e : '🍽️', fyld = p.filter(function (x) { return x.e !== hoved }).map(function (x) { return x.e }).filter(function (e, i, a) { return a.indexOf(e) === i }).slice(0, 4);
-    var key = hoved + fyld.join(''); if (cache[key]) return cache[key];
-    var c = FARVE[hoved] || ['#60a5fa', '#1d4ed8'], midt = fyld[0] || hoved, rund = fyld.slice(1);
+    var hv = hash(navn || ''), c = PAL[hv % PAL.length], key = hoved + fyld.join('') + (hv % PAL.length); if (cache[key]) return cache[key];
+    if (!c) c = FARVE[hoved] || ['#60a5fa', '#1d4ed8'];
+    var midt = fyld[0] || hoved, rund = fyld.slice(1);
     var pos = [[95, 230], [305, 230], [305, 85]], E = 'font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif"';
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient><radialGradient id="p" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e5e7eb"/></radialGradient></defs>' +
       '<rect width="400" height="300" fill="url(#g)"/><circle cx="70" cy="40" r="90" fill="#fff" opacity=".12"/><circle cx="360" cy="290" r="110" fill="#000" opacity=".08"/>' +
@@ -5799,16 +5802,66 @@ window.FOTO_TEGNING = window.FOTO_TEGNING || {};
       (midt !== hoved ? '<circle cx="62" cy="62" r="40" fill="#fff" opacity=".95"/><text x="62" y="80" text-anchor="middle" font-size="50" ' + E + '>' + hoved + '</text>' : '') + '</svg>';
     return cache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
-  var n = { beholdt: 0, foto: 0, tegning: 0 };
+  var n = { beholdt: 0, foto: 0, tegning: 0 }, brugt = {};
+  STD_OPSKRIFTER.forEach(function (o) { if (o.foto && !FOTO_LIGNENDE[o.id]) brugt[o.foto] = 1 });
   STD_OPSKRIFTER.forEach(function (o) {
     if (o.foto && !FOTO_LIGNENDE[o.id]) return;
     var t = norm(o.navn), r = find(t, RET), p = find(t, PROT);
     var rw = r.map(function (x) { return x.w }), pw = p.map(function (x) { return x.w });
     function passer(f) { return f && fR[f] && fR[f].some(function (w) { return rw.indexOf(w) >= 0 }) && (!pw.length || fP[f].indexOf(pw[0]) >= 0) }
-    if (passer(o.foto)) { n.beholdt++; return }
-    var k = r.length && p.length ? idx[r[0].w + '|' + p[0].w] : null;
-    if (k && k.length) { o.foto = k[0]; FOTO_LIGNENDE[o.id] = 1; n.foto++; return }
-    o.foto = tegning(r, p); FOTO_LIGNENDE[o.id] = 1; FOTO_TEGNING[o.id] = 1; n.tegning++;
+    var k = r.length && p.length ? (idx[r[0].w + '|' + p[0].w] || []) : [];
+    var fri = [o.foto].concat(k).filter(function (f) { return f && passer(f) && !brugt[f] })[0];
+    if (fri) { brugt[fri] = 1; o.foto = fri; FOTO_LIGNENDE[o.id] = 1; n.foto++; return }
+    o.foto = tegning(r, p, o.navn); FOTO_LIGNENDE[o.id] = 1; FOTO_TEGNING[o.id] = 1; n.tegning++;
   });
   window._fotoTal = n;
+  var gode = STD_OPSKRIFTER.filter(function (o) { return String(o.id).indexOf('v-') !== 0 }), var2 = STD_OPSKRIFTER.filter(function (o) { return String(o.id).indexOf('v-') === 0 });
+  STD_OPSKRIFTER.length = 0; Array.prototype.push.apply(STD_OPSKRIFTER, gode.concat(var2));
+})();
+
+// ===== Bedre fremgangsmåde i de automatisk lavede opskrifter (ejeren 4.12.2026) =====
+(function () {
+  if (typeof STD_OPSKRIFTER !== 'object') return;
+  var KOED = /kylling|kalkun|okse|svin|flæsk|bacon|lam|kalv|fars|hakket|pølse|chorizo|skinke/, FISK = /laks|torsk|tun|rejer|fisk|sej|rødspætte|makrel|sild/;
+  var GROENT = /peberfrugt|squash|broccoli|blomkål|gulerød|porre|spinat|bønner|ærter|kål|champignon|svampe|aubergine|majs|tomat|selleri|pastinak|rødbede|græskar|asparges|sukkerært|agurk|salat|rucola|grønkål|bladbede/;
+  function mg(o, ord) { var i = (o.ing || []).find(function (x) { return x.navn && ord && x.navn.indexOf(ord) >= 0 && x.maengde }); return i ? (i.maengde + ' ' + (i.enhed || '') + ' ').replace(/\s+/g, ' ') : '' }
+  function grønt(o) { return (o.ing || []).map(function (x) { return x.navn }).filter(function (n) { return n && GROENT.test(n) && !/dåse|syltet/.test(n) }) }
+  function bedre(t, o) {
+    var m;
+    if (/^Tilbered ris\.?$|^Kog risene\.?$/i.test(t)) return 'Skyl ' + (mg(o, 'ris') || '') + 'ris i en sigte, til vandet er klart. Kom dem i en gryde med 1½ gang så meget vand og lidt salt. Bring i kog, læg låg på, og lad dem simre ved svag varme i 12 minutter. Sluk, og lad dem stå 10 minutter med låg på – løft ikke låget undervejs.';
+    if (/^Tilbered nudler\.?$|^Kog nudlerne\.?$/i.test(t)) return 'Kog nudlerne i rigeligt vand i 3–4 minutter (se pakken). Hæld vandet fra, og skyl dem kort i koldt vand, så de ikke klistrer sammen.';
+    if (/^Tilbered kartoffelmos\.?$/i.test(t)) return 'Skræl kartoflerne, og skær dem i stykker. Kog dem møre i letsaltet vand i ca. 15–20 minutter. Hæld vandet fra, mos dem med en klat smør og lun mælk, til mosen er cremet, og smag til med salt og peber.';
+    if (/^Tilbered (kogte )?kartofler\.?$|^Kog kartoflerne\.?$/i.test(t)) return 'Skrub eller skræl kartoflerne. Kom dem i en gryde med koldt vand og lidt salt, bring i kog, og kog dem i 18–20 minutter, til en kniv let glider igennem.';
+    if ((m = t.match(/^Kog (.+) efter pakken\.?$/))) return 'Kog ' + m[1] + ' i rigeligt vand med salt efter pakkens anvisning. Smag en bid et minut før tid – ' + m[1] + ' skal have lidt bid. Hæld vandet fra, men gem en kop af kogevandet til sovsen.';
+    if ((m = t.match(/^Brun (.+?) med (.+?) i (.+?)\.$/))) {
+      var k = m[1], s = 'Pil og hak ' + m[2] + '. Varm ' + m[3] + ' godt op på en stor pande ved høj varme. Dup ' + mg(o, k) + k + ' tør med køkkenrulle, og brun det i to hold i 3–4 minutter, så det får en flot farve – fyld ikke panden for meget. Kom ' + m[2] + ' på de sidste 2 minutter.';
+      if (/kylling|kalkun|fars|hakket/.test(k)) s += ' Kødet skal være gennemstegt og ikke rosa i midten.';
+      if (FISK.test(k)) s = 'Pil og hak ' + m[2] + '. Varm ' + m[3] + ' op på en pande ved middel-høj varme. Dup ' + mg(o, k) + k + ' tør, og steg det 2–3 minutter på hver side, til det lige er blevet mat. Tag fisken forsigtigt op, og steg ' + m[2] + ' blødt i fedtstoffet. Fisken kommer tilbage til sidst, så den ikke falder fra hinanden.';
+      return s;
+    }
+    if ((m = t.match(/^Tilsæt (.+?)(?:, og krydr med (.+?))?\.$/))) return 'Skyl og skær ' + m[1] + ' i mundrette stykker. Skru ned til middel varme, kom det på panden, og steg det i 4–5 minutter under omrøring, til grøntsagerne er møre, men stadig har lidt bid.' + (m[2] ? ' Krydr med ' + m[2] + ', og rør godt rundt, så det hele får smag.' : '');
+    if ((m = t.match(/^Steg det hele (.+?) ved god varme\.$/))) return 'Steg det hele ' + m[1] + ' ved god varme, og rør jævnligt, så intet brænder på. Tilsæt et skvæt vand, hvis det bliver for tørt.';
+    if ((m = t.match(/^Tænd ovnen på (\d+) grader\.$/))) return 'Tænd ovnen på ' + m[1] + ' grader (varmluft: ' + (m[1] - 20) + ' grader), så den er varm, når du skal bruge den.';
+    if ((m = t.match(/^Kom det i et fad, og bag ved (\d+) grader i (.+?)\.$/))) return 'Kom det i et ovnfast fad, og jævn overfladen. Bag midt i ovnen ved ' + m[1] + ' grader i ' + m[2] + ', til retten er gylden og bobler i kanten. Lad den hvile 5 minutter, før du serverer.';
+    if ((m = t.match(/^Hæld (.+?) ved, og kog suppen i (.+?)\.$/))) return 'Hæld ' + m[1] + ' ved, og bring det i kog. Skru ned, og lad suppen småkoge under låg i ' + m[2] + ', til alt er mørt. Skum eventuelt af undervejs.';
+    if (/simr under låg i/i.test(t) && !/svag varme/.test(t)) return t.replace(/simr under låg i ([^.]+)\./i, 'simr under låg ved svag varme i $1. Rør et par gange undervejs, og tilsæt lidt vand, hvis det bliver for tørt.');
+    if ((m = t.match(/^Bag ved (\d+) grader i (.+?)\.$/))) return 'Tænd ovnen på ' + m[1] + ' grader i god tid. Bag midt i ovnen i ' + m[2] + ', til det er gyldent og sprødt – hold øje de sidste minutter, så det ikke brænder.';
+    if (/^Sæt det (skiftevis )?på spyd/.test(t)) return 'Læg træspyd i vand i 30 minutter, så de ikke brænder. ' + t;
+    if (/^Vend det lune med snittet salat/.test(t)) return 'Skyl salaten, og snit den fint. Vend det lune fyld med salaten lige før servering, så salaten ikke falder sammen.';
+    if ((m = t.match(/^Smag til med (.+?)(?:, og servér med (.+?))?\.$/))) return 'Smag til med ' + m[1] + ' og lidt peber – smag hellere en ekstra gang.' + (m[2] ? ' Servér med ' + m[2] + '.' : '');
+    if ((m = t.match(/^Varm (.+?) lige før servering\.$/))) return 'Varm ' + m[1] + ' i ovnen eller på en tør pande i et par minutter lige før servering, så det er lunt og blødt.';
+    return t;
+  }
+  var n = 0;
+  STD_OPSKRIFTER.forEach(function (o) {
+    if (String(o.id).indexOf('v-') !== 0 || !Array.isArray(o.trin)) return;
+    var t = o.trin.map(function (x) { return bedre(x, o) });
+    var g = grønt(o);
+    var forb = 'Find alle ingredienserne frem, og læs opskriften igennem.' + (g.length ? ' Skyl og skær ' + g.slice(0, 4).join(', ').replace(/, ([^,]*)$/, ' og $1') + ', så de er klar, før du tænder for varmen.' : '');
+    if (!/^Find alle/.test(t[0])) t.unshift(forb);
+    var tip = KOED.test(o.navn.toLowerCase()) ? 'Rester kan holde 2–3 dage i køleskabet i en lukket boks. Varm dem godt igennem.' : FISK.test(o.navn.toLowerCase()) ? 'Fisk smager bedst samme dag. Rester kan holde 1 dag i køleskabet.' : 'Rester kan holde 2–3 dage i køleskabet i en lukket boks.';
+    t.push('💡 ' + tip);
+    o.trin = t; o.auto = 1; n++;
+  });
+  window._trinBedre = n;
 })();
