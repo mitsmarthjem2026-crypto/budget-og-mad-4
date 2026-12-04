@@ -4298,6 +4298,11 @@ STD_OPSKRIFTER.push(...[
 
 ]);
 Object.assign(CA_PRIS,{});
+// Version 89
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,
@@ -5173,5 +5178,42 @@ var FOTO_LIGNENDE = {};
   STD_OPSKRIFTER.forEach(function (o) {
     if (o.foto) return;
     for (var i = 0; i < R.length; i++) if (R[i][0].test(o.navn) && sti[R[i][1]]) { o.foto = sti[R[i][1]]; FOTO_LIGNENDE[o.id] = 1; return }
+  });
+  // version 89: sidste runde – søgeord og til sidst kategori, så alle retter får et billede af en lignende ret
+  var R2 = [
+    [/gløgg/i, 'sm-skovbaer'], [/palak|saag/i, 'kyllingkarry'], [/bagt feta/i, 'fetapasta'], [/bourguignon/i, 'd-gullaschmos'], [/stroganoff/i, 'k-pasta-med-oksekoed-i-strimler-i-floedeso'], [/bibimbap/i, 'u-poke'], [/kibbeh/i, 'kodboller'], [/engelsk morgenmad/i, 'spejlaeg'], [/vafler/i, 'b-vafler'], [/bobotie/i, 'lasagne'], [/kimchi/i, 's-hvidkaalssalat'],
+    [/carbonara/i, 'carbonara'], [/lasagne|pastitsio|moussaka|giouvetsi/i, 'lasagne'], [/gratin|dauphinois|flødekartofler|laxpudding|jansson/i, 'd-floedekartofler'],
+    [/(fisk|torsk|sej|rejer).*(karry|curry)|(karry|curry).*(fisk|rejer)/i, 'fisk-karry'], [/karry|curry|korma|vindaloo|massaman|panang|tikka|tagine|rendang|biryani|pulao|khichdi|keema|misir|doro wat|paprikash|ají de gallina|mole/i, 'kyllingkarry'],
+    [/ramen/i, 'ramen'], [/tom yum|tom kha|misosuppe|hot and sour|ægblomst|asiatisk suppe|nudler i bouillon|udon/i, 'nudelsuppe'], [/borsjtj|rødbedesuppe/i, 'tomatsuppe'], [/suppe|zurek|caldo|avgolemono|pot-au-feu|labskovs/i, 's-minestrone'],
+    [/nudler|yakisoba|japchae|pad see ew|chow|sukiyaki|pad thai/i, 'chowmein'],
+    [/tofu/i, 'w-tofu'], [/okse.*(østers|broccoli|sort|sichuan|bulgogi|sukiyaki)|bulgogi|galbi/i, 'w-broccolibeef'], [/svin.*(ingefær|sort|østers|chop)|char siu|thit kho/i, 'w-ingefaersvin'],
+    [/teriyaki|gochujang|dakgalbi|adobo|sesamkylling|honning-sesam|appelsinkylling|yakitori/i, 'w-teriyaki'], [/cashew|østerssovs|sort ?bønne|bambusskud|chop suey|kra pao|ingefær og forårsløg|sød og sur|sursød/i, 'w-cashew'],
+    [/forårsrul|lumpia|dumpling|gyoza|pelmeni|pierogi|samosa|empanada/i, 'k-kibinai'], [/sushi|onigiri|skål med laks|laks og ris i skål/i, 'u-poke'],
+    [/nachos/i, 'u-nachos'], [/burrito/i, 'u-burrito'], [/enchilada/i, 'k-enchiladas-pulled-pork'], [/fajita/i, 'u-fajitas'], [/taco/i, 'tacos'], [/wrap/i, 'wraps'],
+    [/schnitzel|tonkatsu|katsu|kiev|parmigiana|kotlet|paneret kotelet/i, 'd-wienerschnitzel'], [/hotdog|currywurst|pølse/i, 'u-hotdog'],
+    [/asado|chimichurri|steak|bøf med pommes|lomo saltado|mager oksebøf/i, 'k-culotte'], [/oksesteg|kalvesteg|grydesteg|sauerbraten|rouladen|søndagssteg|oksebryst|ossobuco|osso buco|saltimbocca/i, 'd-oksesteg'], [/kleftiko|lam/i, 'k-lammegryde'],
+    [/frikassé|fricassé|tartelet/i, 'd-frikasse'], [/lindström|pariserbøf/i, 'u-pariser'], [/köttbullar|kjøttkaker|kofta|köfte|kefta|albóndigas|kødbolle|boller i|kyllingeboller|fiskeboller|grøntsagsboller/i, 'kodboller'], [/frikadelle|bøffer/i, 'frikadeller'],
+    [/kålrul|golabki|kålroulet|kålpudding|bigos|brunkål|hvidkål/i, 'b2-kaalruller'],
+    [/sild/i, 'd-stegtesild'], [/rødspætte|stjerneskud/i, 'd-roedspaette'], [/muslinger|moules/i, 'muslinger'], [/rejer|gambas/i, 'rejer-ris'], [/paneret fisk|fiskefilet/i, 'd-fiskefilet'], [/laks/i, 'laks-ovn'],
+    [/torsk|sej|makrel|plukfisk|ceviche|moqueca|bacalhau|fisk|torskerogn/i, 's-torsk'],
+    [/tærte|quiche|spanakopita|tarte|pie\b|pastilla/i, 'taerte'], [/hyrdetærte|shepherd|kødtærte/i, 'k-shepherd-s-pie'],
+    [/naan|focaccia|majsbrød|pão de queijo|lángos|brød\b/i, 'bg-franskbroed'], [/lagkage|roulade/i, 'd-lagkage'], [/banankage/i, 'bg-banankage'], [/citronkage|citronmåne/i, 'bg-citronkage'], [/ostekage|cheesecake/i, 'bg-cheesecake'],
+    [/tiramisu/i, 'trifli'], [/æblekage|æblestrudel|tarte tatin|æblesmuldre/i, 'd-aeblekage'], [/kringle|baklava|pastéis|alfajores|churros|fastelavn|julestjerner|kanelkage|sandkage|julekage|kage/i, 'bg-sandkage'],
+    [/fondant|chokoladekage/i, 'bg-chokoladekage'], [/is\b|vaniljeis|parfait|banansplit|banana split|bær med|jordbær med/i, 'frugtsalat'],
+    [/risengrød|risalamande/i, 'risengrod'], [/øllebrød/i, 'std-oellebroed'], [/grød|müsli|yoghurt med|skyr med|grødboller/i, 'havregrod'],
+    [/menemen|tortilla española|kartoffelomelet|æggetortilla/i, 'k-spansk-kartoffeltortilla'], [/skidne æg|æg og|æg med|æg på|røræg|omelet/i, 'f-roraeg'],
+    [/milkshake|smoothie/i, 'sm-jordbaer'], [/raita|tzatziki|dressing/i, 'tzatziki'], [/sovs/i, 'so-brun'], [/baba ganoush|hummus|zaalouk|dip/i, 's-hummus'],
+    [/polenta|risotto|arancini/i, 'k-risotto-klassisk'], [/pizza|calzone/i, 'pizza'], [/sandwich|banh mi|toast|croque|rugbrød med|kartoffelmad|knækbrød/i, 'd-bofsandwich'],
+    [/pytt i panna|biksemad|kartofler med|patatas|kartoffelpuffer|pommes frites/i, 'biksemad'], [/kartoffelsalat/i, 'd-kartoffelsalat'],
+    [/rajma|feijoada|bønne|chili/i, 'chili'], [/linse|koshari|mujaddara/i, 'dhal'], [/kikærte|chana/i, 's-chana'],
+    [/gnocchi/i, 'gnocchitomat'], [/arrabbiata/i, 'arrabbiata'], [/aglio/i, 'aglio'], [/makaroni|mac/i, 'b-makaroni-ost'], [/pasta|spaghetti|penne|orzo|cacio|amatriciana|puttanesca|tagliatelle|spätzle/i, 'spaghetti'],
+    [/konfekt|kugler|marcipan|nougat|kokostop/i, 'd-romkugler'], [/småkager|brunkager|snitter|fedtebrød|kransekage|sirupskager|pebernødder/i, 'b-cookies'],
+    [/sylte|leverpostej/i, 'jm-leverpostej'], [/salat/i, 'k-asiatisk-salat-med-foraarsloeg'], [/blomkål|aubergine|gemista|squash|grøntsag/i, 's-ratatouille'],
+    [/ris\b|ris med|risret|paella|arroz|maqluba|jollof|pulao/i, 'w-groentris'], [/kylling/i, 'k-grillet-kyllingebryst'], [/svin|nakke|mørbrad|spareribs|flæsk|skinke|bacon/i, 'k-pulled-pork'], [/okse|kalv|gullasch|gryde/i, 'd-gullaschmos']];
+  var KAT = { 'Kød & fars': 'std-hakkeboef', 'Fisk': 'laks-ovn', 'Grønt & vegetar': 's-ratatouille', 'Supper': 's-minestrone', 'Kage & dessert': 'frugtsalat', 'Bagning & kager': 'bg-sandkage', 'Julebag': 'honningkager', 'Julemad': 'k-andesteg', 'Smoothies': 'sm-skovbaer', 'Sovser': 'so-brun', 'Danske klassikere': 'std-hakkeboef', 'Billigt & sundt': 'biksemad', 'Slankemad': 'k-asiatisk-salat-med-foraarsloeg', 'Æg & hurtigt': 'f-roraeg', 'Ris, korn & grød': 'havregrod', 'Wok': 'w-cashew', 'Kinesisk': 'w-cashew', 'Pasta & nudler': 'spaghetti', 'Unges favoritter': 'burger', 'Mexicansk & street food': 'tacos', 'Få ting': 'biksemad' };
+  STD_OPSKRIFTER.forEach(function (o) {
+    if (o.foto) return;
+    for (var i = 0; i < R2.length; i++) if (R2[i][0].test(o.navn) && sti[R2[i][1]]) { o.foto = sti[R2[i][1]]; FOTO_LIGNENDE[o.id] = 1; return }
+    var k = KAT[o.kat]; if (k && sti[k]) { o.foto = sti[k]; FOTO_LIGNENDE[o.id] = 1 }
   });
 })();
