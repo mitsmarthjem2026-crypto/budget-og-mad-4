@@ -4228,6 +4228,11 @@ STD_OPSKRIFTER.push(...[
  trin:['Mos bønnerne groft.', 'Rør havregryn, æg, spidskommen og hakket løg i.', 'Form 4 bøffer, og steg dem 4 min. på hver side.', 'Byg burgerne med avocado, salat og tomat.']}
 ]);
 Object.assign(CA_PRIS,{"n24-dk12-kalvesteg": 70.0, "n24-dk12-boller-selleri": 26.0, "n24-dk12-hakkebof-spejlaeg": 28.0, "n24-dk12-kogt-kylling": 28.0, "n24-dk12-blomkaal-rejer": 30.0, "n24-dk12-rabarberkage": 18.0, "n24-dk12-hindbaerroulade": 22.0, "n24-kin7-svin-sort-bonne": 26.0, "n24-kin7-sichuan-oksekod": 36.0, "n24-kin7-aeg-tomat": 12.0, "n24-it8-kylling-marsala": 32.0, "n24-in8-saag-aloo": 12.0, "n24-in8-fisk-goa": 36.0, "n24-th8-panang": 40.0, "n24-jp8-sushi-bowl": 46.0, "n24-ko6-kylling-gochujang": 28.0, "n24-me7-kofta-yoghurt": 30.0, "n24-ma5-kylling-couscous": 28.0, "n24-fr7-dauphinois": 18.0, "n24-fr7-moules": 44.0, "n24-es7-arroz-pollo": 26.0, "n24-us7-cobb": 34.0, "n24-us7-pot-roast": 52.0, "n24-mx8-pollo-mole": 30.0, "n24-gr8-giouvetsi": 32.0, "n24-sl9-kyllingesuppe-asia": 22.0, "n24-sl9-laks-spinat": 44.0, "n24-ve9-groentsagstaerte": 20.0, "n24-ve9-bonne-burger": 20.0});
+// Version 79
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,
@@ -4571,6 +4576,69 @@ Object.assign(CA_PRIS,{"n24-dk12-kalvesteg": 70.0, "n24-dk12-boller-selleri": 26
     var fx = {}; BF.forEach(function (f) { fx[f[0]] = f[1] });
     ny('Bagning & kager', 'Småkager med ' + vv[0] + ' og ' + vv[1], 30, ['125 g smør', '100 g brun farin', '50 g sukker', '1 æg', '200 g hvedemel', '1 tsk bagepulver', fx[vv[0]], fx[vv[1]]],
       ['Tænd ovnen på 180 grader.', 'Rør smør, farin og sukker, og rør ægget i.', 'Rør mel, bagepulver, ' + vv[0] + ' og ' + vv[1] + ' i.', 'Sæt klatter på bagepapir, og bag i 10–12 min.'], 14, ['vegetar']);
+  });
+
+  // 18) Gryder, 19) Fyldte grøntsager, 20) Spyd, 21) Bøffer og frikadeller (ejeren 4.12.2026: »Find 4000 opskrifter mere«)
+  SKAB = 'gryde';
+  var GS = [['tomat og paprika', ['1 dåse hakkede tomater', '2 tsk paprika', '2 dl bouillon'], 'Hæld tomat, paprika og bouillon ved'], ['fløde og sennep', ['2 dl madlavningsfløde', '1 spsk grov sennep', '1 dl bouillon'], 'Hæld fløde, sennep og bouillon ved'],
+    ['kokos og karry', ['1 dåse kokosmælk', '2 tsk karry'], 'Rør karry i, og hæld kokosmælken ved'], ['champignon og fløde', ['250 g champignon', '2 dl madlavningsfløde', '1 dl bouillon'], 'Steg svampene med, og hæld fløde og bouillon ved'],
+    ['rodfrugter og timian', ['2 pastinakker', '1 tsk timian', '4 dl bouillon'], 'Kom pastinakker i tern og timian i, og hæld bouillonen ved']];
+  var GB = [['ris', '300 g ris', 'Kog risene.'], ['kartoffelmos', '1 kg kartofler og 2 dl mælk', 'Kog kartoflerne, og mos dem med mælken.'], ['pasta', '400 g pasta', 'Kog pastaen.'], ['brød', '1 groft brød', 'Skær brødet i skiver.']];
+  ['kylling', 'kyllinglaar', 'okse', 'svin', 'kalkun', 'kikaerter', 'linser', 'bonner'].forEach(function (p) {
+    GS.forEach(function (g) {
+      vpar(['gulerod', 'porre', 'peberfrugt', 'squash', 'blomkaal', 'groenneb']).forEach(function (vv) {
+        GB.forEach(function (b) {
+          var vn = navnliste([V[vv[0]][0], V[vv[1]][0]]), kod = P[p][2] === 'kød';
+          ny(katFor(p, 'Kød & fars', 'Fisk', 'Grønt & vegetar'), 'Gryde med ' + P[p][0] + ' i ' + g[0] + ', ' + vn + ' – med ' + b[0], kod ? 45 : 35, [P[p][1], V[vv[0]][1], V[vv[1]][1], '1 løg', '2 fed hvidløg', '1 spsk olie'].concat(g[1], [b[1], 'salt', 'peber']),
+            [kod ? 'Brun ' + P[p][0] + ' i olien i en gryde, og tag det op.' : 'Skyl ' + P[p][0] + ' i en sigte.', 'Svits løg, hvidløg, ' + vn + ' i gryden.', g[2] + (kod ? ', og kom kødet tilbage' : ', og kom ' + P[p][0] + ' i') + '.', 'Læg låg på, og simr ' + (kod ? '25' : '15') + ' min. Smag til med salt og peber.', b[2] + ' Servér gryden med ' + b[0] + '.'],
+            P[p][3] + V[vv[0]][2] + V[vv[1]][2] + (b[0] === 'brød' ? 20 : 10) + (g[0] === 'kokos og karry' ? 10 : 6), vegTag(p));
+        });
+      });
+    });
+  });
+  SKAB = 'fyldt';
+  [['peberfrugter', '4 store peberfrugter', 'Skær toppen af peberfrugterne, og tag kernerne ud.', 30], ['squash', '2 store squash', 'Halvér squashen på langs, og skrab kernerne ud.', 30], ['bagekartofler', '4 store bagekartofler', 'Bag kartoflerne ved 200 grader i 45 min., flæk dem, og skrab lidt af indmaden ud.', 60]].forEach(function (c) {
+    ['hakket', 'hakketsvin', 'kylling', 'kalkun', 'kikaerter', 'bonner', 'tun', 'feta'].forEach(function (p) {
+      vpar(['majs', 'spinat', 'tomat', 'porre', 'squash']).forEach(function (vv) {
+        if (c[0] === 'squash' && vv.indexOf('squash') >= 0) return;
+        [['ost', '100 g revet ost'], ['mozzarella', '1 kugle mozzarella']].forEach(function (o) {
+          var vn = navnliste([V[vv[0]][0], V[vv[1]][0]]);
+          ny(katFor(p, 'Kød & fars', 'Fisk', 'Grønt & vegetar'), 'Fyldte ' + c[0] + ' med ' + P[p][0] + ', ' + vn + ' – gratineret med ' + o[0], c[3] + 20, [c[1], P[p][1], V[vv[0]][1], V[vv[1]][1], '1 løg', '1 tsk oregano', o[1], 'salt', 'peber'],
+            [c[2], P[p][2] === 'kød' ? 'Brun ' + P[p][0] + ' med hakket løg.' : 'Svits løget, og kom ' + P[p][0] + ' i.', 'Rør ' + vn + ' i sammen med oregano, og smag til.', 'Fyld ' + c[0] + ' med blandingen, og kom ' + o[0] + ' ovenpå.', 'Bag ved 200 grader i 20–25 min.'],
+            P[p][3] + V[vv[0]][2] + V[vv[1]][2] + 14, vegTag(p));
+        });
+      });
+    });
+  });
+  SKAB = 'spyd';
+  var SM = [['citron og oregano', ['1 citron', '1 tsk oregano', '2 spsk olie']], ['teriyaki', ['4 spsk teriyakisovs']], ['barbecue', ['4 spsk barbecuesovs']], ['yoghurt og tandoori', ['1 dl yoghurt', '2 tsk tandoorikrydderi']]];
+  var ST = [['ris', '300 g ris', 'Kog risene.'], ['pitabrød og tzatziki', '4 pitabrød og 2 dl tzatziki', 'Varm pitabrødene.'], ['kartoffelbåde', '1 kg kartofler', 'Skær kartoflerne i både, og bag dem ved 220 grader i 35 min.']];
+  ['kylling', 'kalkun', 'svin', 'okse', 'laks', 'rejer', 'halloumi', 'tofu'].forEach(function (p) {
+    SM.forEach(function (m) {
+      ST.forEach(function (t) {
+        vpar(['peberfrugt', 'squash', 'tomat', 'aubergine', 'porre']).forEach(function (vv) {
+          var vn = navnliste([V[vv[0]][0], V[vv[1]][0]]);
+          ny(katFor(p, 'Kød & fars', 'Fisk', 'Grønt & vegetar'), stor(P[p][0]) + 'spyd med ' + m[0] + ', ' + vn + ' – med ' + t[0], 40, [P[p][1].replace(' i strimler', ' i tern'), V[vv[0]][1], V[vv[1]][1], '1 rødløg', t[1]].concat(m[1], ['salt', 'peber', 'grillspyd']),
+            [t[2], 'Skær ' + navnliste([P[p][0], V[vv[0]][0], V[vv[1]][0], 'rødløg']) + ' i store stykker, og vend det i ' + m[0] + '.', 'Sæt det skiftevis på spyd.', 'Steg eller grill spyddene ' + (P[p][2] === 'fisk' ? '6–8' : '10–12') + ' min., og vend dem undervejs.', 'Servér med ' + t[0] + '.'],
+            P[p][3] + V[vv[0]][2] + V[vv[1]][2] + (t[0] === 'ris' ? 6 : 14), vegTag(p));
+        });
+      });
+    });
+  });
+  SKAB = 'boef';
+  var BK = [['persille og løg', ['1 løg', 'persille']], ['chili og lime', ['1 chili', '1 lime']], ['karry', ['2 tsk karry', '1 løg']], ['feta og oregano', ['75 g feta', '1 tsk oregano']]];
+  var BT = [['kartofler og brun sovs', ['1 kg kartofler', '4 dl brun sovs']], ['kartoffelsalat', ['1 kg nye kartofler', '1 dl creme fraiche', '1 rødløg']], ['ris og tzatziki', ['300 g ris', '2 dl tzatziki']], ['pasta og tomatsovs', ['400 g pasta', '1 dåse hakkede tomater']]];
+  [['hakketsvin', 'Frikadeller'], ['hakket', 'Bøffer'], ['kylling', 'Kyllingefrikadeller'], ['kalkun', 'Kalkunbøffer']].forEach(function (f) {
+    BK.forEach(function (k) {
+      BT.forEach(function (t) {
+        ['gulerod', 'aerter', 'groenneb', 'broccoli', 'kaal'].forEach(function (v) {
+          var fars = f[0] === 'kylling' ? '500 g hakket kylling' : f[0] === 'kalkun' ? '500 g hakket kalkun' : P[f[0]][1].replace('400 g', '500 g');
+          ny('Kød & fars', f[1] + ' med ' + k[0] + ' – med ' + t[0] + ' og ' + V[v][0], 40, [fars, '1 æg', '3 spsk havregryn eller rasp', '1 dl mælk'].concat(k[1], t[1], [V[v][1], 'salt', 'peber']),
+            ['Rør farsen med æg, havregryn, mælk og ' + k[0] + '. Smag til med salt og peber.', 'Form ' + f[1].toLowerCase() + ', og steg dem 4–5 min. på hver side, til de er gennemstegte.', 'Lav ' + t[0] + (t[0] === 'kartoffelsalat' ? ': kog kartoflerne, og vend dem i creme fraiche og løg.' : ' imens.'), 'Kog eller damp ' + V[v][0] + ' i 4 min.', 'Servér det hele sammen.'],
+            22 + V[v][2] + 10, []);
+        });
+      });
+    });
   });
 
   var plads = MAAL - STD_OPSKRIFTER.length;
