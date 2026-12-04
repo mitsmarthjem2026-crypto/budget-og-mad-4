@@ -1879,3 +1879,121 @@ TK_EGNE['fotos/aeg/bloedkogt-aaben.jpg'] = ['Maria Eklind', 'CC BY-SA 2.0', 'htt
   st.textContent = '.indstbar{position:sticky;bottom:-1px;margin:14px -16px -16px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card,#fff);border-top:2px solid #fde68a;box-shadow:0 -6px 16px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:8px;z-index:5}.indstbar span{font-size:15px;font-weight:700;text-align:center}.indstbar div{display:flex;gap:8px}.indstbar button{flex:1;min-height:52px;font-size:18px}.indstbar button:disabled{opacity:.45}';
   document.head.appendChild(st);
 })();
+
+// ===== Baggrundsfarve også i bunden (ejeren 4.12.2026) =====
+(function () {
+  var bi0 = brugIndstil;
+  function lys(hex) { var n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 150 }
+  brugIndstil = function () {
+    bi0.apply(this, arguments);
+    var nav = document.getElementById('nav'); if (!nav) return;
+    var bi = typeof BGFARVER === 'object' && BGFARVER ? BGFARVER[Number((D.indstil || {}).bgfarve) - 1] : null;
+    var mork = matchMedia('(prefers-color-scheme: dark)').matches;
+    if (bi && !mork) { nav.style.background = bi[2]; nav.style.color = lys(bi[2]) ? '#1f2937' : '#fff'; nav.classList.toggle('navmork', !lys(bi[2])) }
+    else { nav.style.background = ''; nav.style.color = ''; nav.classList.remove('navmork') }
+  };
+  var st = document.createElement('style'); st.textContent = '#nav.navmork button:not(.on){color:#fff}'; document.head.appendChild(st);
+  try { brugIndstil() } catch (e) {}
+})();
+
+// ===== Skriv til Søren – beskeder i appen (ejeren 4.12.2026) =====
+// Kræver at supabase-beskeder.sql er kørt én gang i Supabase. Ellers bruges den gamle måde (SMS/mail).
+var SKABELONER = ['Appen virker ikke, når jeg …', 'Jeg kan ikke finde …', 'Jeg har en idé til appen: …', 'Der er en fejl i en opskrift: …', 'Tak for appen! 😊'];
+function billedTilData(f) {
+  return new Promise(function (ok) {
+    var img = new Image(); img.onload = function () {
+      var mx = 900, sk = Math.min(1, mx / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * sk); c.height = Math.round(img.height * sk); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src); ok(c.toDataURL('image/jpeg', 0.7));
+    }; img.onerror = function () { ok(null) }; img.src = URL.createObjectURL(f);
+  });
+}
+function beskedHtml(b, mig) {
+  var egen = mig ? !b.fra_ejer : b.fra_ejer;
+  return '<div class="bsk ' + (egen ? 'egen' : '') + '"><div>' + esc(b.tekst || '').replace(/\n/g, '<br>') + '</div>' +
+    (b.billeder || []).map(function (s) { return /^data:image\/jpeg;base64,/.test(s) ? '<img src="' + s + '" alt="" onclick="window.open(this.src)">' : '' }).join('') +
+    '<span>' + (b.fra_ejer ? esc(EJER) : (mig ? 'Dig' : esc(b.navn || 'Bruger'))) + ' · ' + new Date(b.dato).toLocaleString('da-DK', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</span></div>';
+}
+(function () {
+  var gammelSend = sendHjaelp;
+  visHjaelp = function () {
+    hjaelpFiler = [];
+    dlgin.innerHTML = '<h2>💬 Skriv til ' + esc(EJER) + '</h2><p class="muted" style="margin-top:-4px">Kun ' + esc(EJER) + ' kan se det, du skriver her. Andre brugere kan ikke.</p>' +
+      '<div id="bsktraad" class="bsktraad"><p class="muted">Henter beskeder …</p></div>' +
+      '<p style="margin:10px 0 4px"><b>Hurtige tekster</b> – tryk for at bruge</p><div class="chips" style="flex-wrap:wrap">' + SKABELONER.map(function (t, i) { return '<button class="chip" onclick="var x=document.getElementById(\'hjtekst\');x.value=SKABELONER[' + i + '];x.focus()">' + esc(t.replace(' …', '').replace(': …', '')) + '</button>' }).join('') + '</div>' +
+      '<textarea id="hjtekst" placeholder="Skriv din besked …" spellcheck="true" lang="da" autocapitalize="sentences" style="min-height:100px;margin-top:8px"></textarea>' +
+      '<label class="l" style="display:block;text-align:center;margin:10px 0 0;cursor:pointer;color:inherit;background:var(--felt);border-radius:14px;padding:12px;font-weight:700">🖼️ Vælg billeder (højst 3)<input type="file" accept="image/*" multiple hidden onchange="hjaelpFiler=[...this.files].slice(0,3);document.getElementById(\'hjfil\').innerHTML=hjaelpFiler.map(f=>\'✔ \'+esc(f.name)).join(\'<br>\')"></label><div id="hjfil" class="muted" style="margin-top:6px"></div>' +
+      '<div class="row" style="margin-top:12px"><button class="b" style="flex:1;min-height:52px" onclick="sendHjaelp()">📤 Send</button><button class="l" onclick="dlg.close()">Luk</button></div>';
+    if (!dlg.open) dlg.showModal();
+    hentMineBeskeder();
+  };
+  window.hentMineBeskeder = async function () {
+    var el = document.getElementById('bsktraad'); if (!el) return;
+    var g = LOGIN_TIL && loginGemt(); if (!g || !g.kode) { el.innerHTML = ''; return }
+    try {
+      var l = await rpc('mine_beskeder', { k: g.kode }) || [];
+      el.innerHTML = l.length ? l.map(function (b) { return beskedHtml(b, true) }).join('') : '<p class="muted">Ingen beskeder endnu. Skriv den første herunder.</p>';
+      el.scrollTop = el.scrollHeight;
+      var svar = l.filter(function (b) { return b.fra_ejer }).length; localStorage.setItem(KEY + '-svarset', svar);
+    } catch (e) { el.innerHTML = '' }
+  };
+  sendHjaelp = async function () {
+    var tekst = document.getElementById('hjtekst').value.trim();
+    if (!tekst && !hjaelpFiler.length) { alert('Skriv en besked først'); return }
+    if (tekst) { var fejl = tjekTekst(tekst); if (fejl) { alert('Ikke sendt: ' + fejl); return } }
+    var g = LOGIN_TIL && loginGemt();
+    if (g && g.kode && navigator.onLine !== false) {
+      try {
+        var bill = (await Promise.all(hjaelpFiler.filter(function (f) { return /^image\//.test(f.type) }).slice(0, 3).map(billedTilData))).filter(Boolean);
+        var ok = await rpc('besked_send', { k: g.kode, tekst: (tekst ? tekst + '\n\n' : '') + '(app-version ' + APP_VERSION + ')', billeder: bill });
+        if (ok === true) { hjaelpFiler = []; document.getElementById('hjtekst').value = ''; document.getElementById('hjfil').innerHTML = ''; toast('Sendt til ' + EJER + ' ✔'); hentMineBeskeder(); return }
+      } catch (e) {}
+    }
+    gammelSend();
+  };
+  // Svar fra Søren vises på forsiden
+  async function tjekSvar() {
+    var g = LOGIN_TIL && loginGemt(); if (!g || !g.kode || erEjer() || navigator.onLine === false) return;
+    try { var l = await rpc('mine_beskeder', { k: g.kode }) || []; var n = l.filter(function (b) { return b.fra_ejer }).length, set = Number(localStorage.getItem(KEY + '-svarset') || 0);
+      if (n > set) toast('📩 Du har fået svar fra ' + EJER + ' – se under ⚙️ Indstillinger'); } catch (e) {}
+  }
+  setTimeout(tjekSvar, 4000);
+
+  // ----- Ejerens indbakke -----
+  window.visIndbakke = async function (aaben) {
+    dlgin.innerHTML = '<h2>📥 Beskeder fra brugerne</h2><p class="muted" style="margin-top:-4px">Kun du kan se dette.</p><div id="indb"><p class="muted">Henter …</p></div><div class="row" style="margin-top:12px"><button class="l" style="flex:1" onclick="visIndstillinger()">‹ Tilbage</button></div>';
+    if (!dlg.open) dlg.showModal();
+    var el = document.getElementById('indb'), l;
+    try { l = await rpc('ejer_beskeder', { k: ejerKode() }) } catch (e) { l = undefined }
+    if (!Array.isArray(l)) { el.innerHTML = '<div style="background:#fff7ed;border-radius:14px;padding:12px"><b>Beskeder er ikke slået til endnu.</b><p>Det skal gøres én gang i Supabase:</p><ol><li>Tryk på knappen herunder – så kopieres opsætningen, og Supabase åbner.</li><li>Sæt ind (hold fingeren → Indsæt) og tryk <b>Run</b>.</li></ol><button class="b" style="width:100%" onclick="kopierBeskedSql()">📋 Kopiér og åbn Supabase</button></div>'; return }
+    var tr = {}; l.forEach(function (b) { (tr[b.kode] = tr[b.kode] || []).push(b) });
+    var koder = Object.keys(tr).sort(function (a, b) { return new Date(tr[b][tr[b].length - 1].dato) - new Date(tr[a][tr[a].length - 1].dato) });
+    if (!koder.length) { el.innerHTML = '<p class="muted">Ingen har skrevet endnu.</p>'; return }
+    el.innerHTML = koder.map(function (k) {
+      var t = tr[k], nye = t.filter(function (b) { return !b.fra_ejer && !b.laest }).length, navn = (t.find(function (b) { return b.navn }) || {}).navn || 'Ukendt';
+      return '<details class="card indbk" ' + (aaben === k ? 'open' : '') + ' ontoggle="if(this.open)rpc(\'ejer_laest\',{k:ejerKode(),til:\'' + k + '\'}).catch(function(){})"><summary><b>👤 ' + esc(navn) + '</b> ' + (nye ? '<span class="nyb">' + nye + ' ny' + (nye > 1 ? 'e' : '') + '</span>' : '') + '<br><span class="muted" style="font-size:14px">' + esc((t[t.length - 1].tekst || '📷 billede').slice(0, 60)) + '</span></summary>' +
+        '<div class="bsktraad">' + t.map(function (b) { return beskedHtml(b, false) }).join('') + '</div>' +
+        '<textarea id="sv_' + k + '" placeholder="Skriv et svar til ' + esc(navn) + ' …" spellcheck="true" lang="da" style="min-height:70px;margin-top:8px"></textarea><button class="b" style="width:100%;margin-top:6px" onclick="ejerSvar(\'' + k + '\')">📤 Send svar</button></details>';
+    }).join('');
+  };
+  window.ejerSvar = async function (k) {
+    var t = document.getElementById('sv_' + k).value.trim(); if (!t) return;
+    try { if ((await rpc('ejer_svar', { k: ejerKode(), til: k, tekst: t })) === true) { toast('Svar sendt ✔'); visIndbakke(k) } else alert('Svaret blev ikke sendt.') } catch (e) { alert('Svaret blev ikke sendt. Er du på nettet?') }
+  };
+  window.kopierBeskedSql = async function () {
+    try { var sql = await (await fetch('supabase-beskeder.sql', { cache: 'no-store' })).text(); await navigator.clipboard.writeText(sql); toast('Opsætningen er kopieret 📋') } catch (e) { alert('Kunne ikke kopiere. Filen hedder supabase-beskeder.sql på GitHub.') }
+    window.open(LOGIN.url.replace('https://', 'https://supabase.com/dashboard/project/').replace('.supabase.co', '') + '/sql/new', '_blank');
+  };
+  // Knap i Indstillinger – kun for ejeren
+  var vi2 = visIndstillinger;
+  visIndstillinger = function () {
+    vi2.apply(this, arguments);
+    if (!erEjer()) return;
+    var k = document.createElement('button'); k.className = 'b'; k.style.cssText = 'width:100%;margin:8px 0;min-height:56px;font-size:18px'; k.textContent = '📥 Beskeder fra brugerne'; k.onclick = function () { visIndbakke() };
+    var h2 = dlgin.querySelector('h2'); if (h2) h2.after(k);
+    rpc('ejer_beskeder', { k: ejerKode() }).then(function (l) { if (!Array.isArray(l)) return; var n = l.filter(function (b) { return !b.fra_ejer && !b.laest }).length; if (n) k.textContent = '📥 Beskeder fra brugerne (' + n + ' nye)' }).catch(function () {});
+  };
+  var st = document.createElement('style');
+  st.textContent = '.bsktraad{max-height:45vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0}.bsk{max-width:85%;align-self:flex-start;background:var(--felt,#f3f4f6);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:16px}.bsk.egen{align-self:flex-end;background:#dcfce7;border-radius:16px 16px 4px 16px}.bsk img{display:block;max-width:100%;border-radius:10px;margin-top:6px}.bsk span{display:block;font-size:12px;color:#6b7280;margin-top:4px}.indbk summary{cursor:pointer;list-style:none}.nyb{background:#e11d48;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px;margin-left:6px}';
+  document.head.appendChild(st);
+})();

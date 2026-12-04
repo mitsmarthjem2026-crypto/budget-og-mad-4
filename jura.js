@@ -2,7 +2,7 @@
 // Teksten vises én gang ved første start (efter koden) med »Jeg accepterer«,
 // og kan altid læses under ⚙️ Indstillinger. Kilder står i kilder.txt.
 // Ændres reglerne, så sæt JURA_VERSION én op – så bliver alle spurgt igen.
-var JURA_VERSION = 1, JURA_DATO = '24. november 2026';
+var JURA_VERSION = 2, JURA_DATO = '4. december 2026';
 // Ejerens kontakt. Loven kræver navn og kontakt på den dataansvarlige.
 // Udfyld fx 'Søren Jensen, mail: soeren@eksempel.dk'. Tom = kun knappen i appen.
 var JURA_KONTAKT = '';
@@ -16,6 +16,11 @@ function juraHvem() {
 function juraVilkaar() {
   return `<h2>📜 Regler for brug</h2>
 <p class="muted" style="font-size:15px">Gælder fra ${JURA_DATO} (regler nr. ${JURA_VERSION})</p>
+<div style="background:#fff1f2;border:2px solid #fda4af;border-radius:14px;padding:10px 12px;margin:8px 0"><b>⚠️ De vigtigste regler</b><ul style="margin:6px 0 0">
+<li>Appen er <b>kun til dig</b>. Du må ikke give appen, linket eller din kode videre til andre.</li>
+<li>Du må ikke kopiere appen, lave din egen udgave af den eller sælge den.</li>
+<li>Bryder du reglerne, bliver din adgang <b>lukket med det samme</b> – uden varsel.</li>
+<li>Søren kan kræve <b>erstatning og betaling</b> efter ophavsretsloven, og kopiering kan blive <b>meldt til politiet</b>. Det er retten, der kan give bøde.</li></ul></div>
 <h3>1. Hvad er appen?</h3>
 <p>Budget og Mad er en gratis hjælper til budget, opskrifter, madplan og indkøb. Den er lavet af en privatperson, Søren. Der er ingen reklamer, og intet bliver solgt.</p>
 <h3>2. Dine ting er dine</h3>
@@ -44,6 +49,8 @@ function juraVilkaar() {
 <h3>12. Appen tilhører Søren</h3>
 <p>Appen, teksterne, opskrifterne og appens udseende må ikke kopieres, efterlignes, sælges eller lægges ud et andet sted uden Sørens lov. Du må heller ikke tage skærmbilleder, fotos eller film af appen og sende dem til andre. Undtagelser: Du må sende skærmbilleder til Søren, når du skal have hjælp, og du må bruge appens egne »Del«-knapper. Fotos er fra Unsplash og bruges efter deres regler. Dine egne ting i appen er dine.</p>
 <p><b>Hvis reglerne bliver brudt:</b> Giver du din kode videre, sender billeder af appen til andre, kopierer eller sælger appen eller prøver at bryde ind, kan Søren slukke din kode med det samme og uden varsel. Søren kan også kræve at få dækket et tab, han kan vise, og ved kopiering af appen kræve betaling og erstatning efter ophavsretsloven.</p>
+<p><b>Appen må ikke gives videre:</b> Du må ikke sende linket til appen, din kode eller en kopi af appens filer til andre. Vil en anden have appen, skal de selv spørge Søren og få deres egen kode.</p>
+<p><b>Ulovlig kopiering:</b> Appen er beskyttet af ophavsretsloven. Kopierer eller deler man den uden lov, kan Søren kræve et rimeligt vederlag og erstatning for sit tab (ophavsretslovens § 83), og han kan melde det til politiet. Bøde eller anden straf bliver i så fald afgjort af retten (ophavsretslovens § 76).</p>
 <h3>13. Lov</h3>
 <p>Dansk lov gælder. Har du et problem, så skriv til Søren først – så finder vi som regel en løsning.</p>`;
 }
