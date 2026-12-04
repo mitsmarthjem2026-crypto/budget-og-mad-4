@@ -1086,3 +1086,37 @@ function andreKort() {
   alle();
   new MutationObserver(function (ml) { ml.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (/^(INPUT|TEXTAREA)$/.test(n.tagName)) saet(n); else alle(n) } }) }) }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+// ===== Knive og slibning (ejeren 4.12.2026: »råd om hvilke knive der er bedst til hvad, og hvordan man sliber dem skarpe«) =====
+function kniv(farve, blad) { return '<svg viewBox="0 0 220 44" class="knsvg" aria-hidden="true"><rect x="8" y="16" width="56" height="14" rx="6" fill="' + farve + '"/><circle cx="22" cy="23" r="2" fill="#e5e7eb"/><circle cx="48" cy="23" r="2" fill="#e5e7eb"/><path d="' + blad + '" fill="#d1d5db" stroke="#6b7280" stroke-width="1.5"/></svg>' }
+function knivKort() {
+  var kn = [
+    ['Kokkekniv (18–22 cm)', kniv('#1f2937', 'M64 14h120q20 4 30 16q-60 4-150 2z'), 'Din vigtigste kniv. Hakker løg og krydderurter, skærer kød, grøntsager og frugt. Har du kun råd til én god kniv, så vælg denne.'],
+    ['Santoku (japansk alkniv)', kniv('#78350f', 'M64 12h110q24 0 36 20h-146z'), 'Kortere og bredere end en kokkekniv. God til grøntsager, fisk og kød i tynde skiver. Rigtig god til små hænder.'],
+    ['Urtekniv / skrælekniv (8–10 cm)', kniv('#1f2937', 'M64 18h50q14 2 20 10q-30 2-70 0z'), 'Til små opgaver i hånden: skrælle, rense, skære små stykker, tage kernehuset ud af æbler.'],
+    ['Brødkniv med takker', kniv('#1f2937', 'M64 16h140q8 4 8 10h-148z M70 30l6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4'), 'Til brød, boller og kager – den saver sig igennem uden at mase. Også god til tomater. Takkerne kan ikke slibes på almindelig vis.'],
+    ['Filetkniv (tynd og bøjelig)', kniv('#0f766e', 'M64 20h120q18 2 30 8q-70 3-150 0z'), 'Til fisk: tage fileter af og skære skindet fra. Bladet bøjer, så du kan følge benene.'],
+    ['Udbeningskniv', kniv('#7f1d1d', 'M64 18h80q16 2 26 10q-50 3-106 0z'), 'Til at skære kød fra ben, fjerne sener og fedt og skære kylling ud.'],
+    ['Forskærerkniv (lang og smal)', kniv('#1f2937', 'M64 18h140q8 4 10 10q-70 3-150 0z'), 'Til at skære steg, skinke og laks i tynde, pæne skiver.'],
+    ['Køkkensaks', '<svg viewBox="0 0 220 44" class="knsvg" aria-hidden="true"><circle cx="22" cy="14" r="9" fill="none" stroke="#dc2626" stroke-width="5"/><circle cx="22" cy="32" r="9" fill="none" stroke="#dc2626" stroke-width="5"/><path d="M30 16l150 10M30 30l150-6" stroke="#6b7280" stroke-width="5"/></svg>', 'Til krydderurter, bacon, pizza, kyllingevinger og emballage.']
+  ];
+  return `<details class="card frysk knk"><summary><span style="font-size:26px">🔪</span> <b>Knive – hvilken til hvad, og hvordan du sliber dem</b><span class="muted" style="display:block;font-size:14px;font-weight:400">Tryk for at læse</span></summary><div class="frysind">
+  <h4>🔪 Hvilken kniv til hvad?</h4>${kn.map(function (k) { return '<div class="knr">' + k[1] + '<p><b>' + k[0] + '</b><br>' + k[2] + '</p></div>' }).join('')}
+  <p><b>Godt at starte med:</b> en kokkekniv, en urtekniv og en brødkniv. Så kan du lave næsten alt.</p>
+  <h4>🪨 Sådan holder du kniven skarp</h4>
+  <p><b>1. Strygestål – før du bruger kniven</b></p><ul><li>Et strygestål sliber ikke, men retter æggen ud, så kniven skærer godt igen.</li><li>Hold stålet lodret med spidsen ned på et viskestykke.</li><li>Træk kniven ned langs stålet i en vinkel på ca. 15–20 grader (cirka som en tændstikæske under ryggen af kniven), fra hælen til spidsen.</li><li>Skift side hver gang: 5–6 strøg på hver side er nok.</li></ul>
+  <p><b>2. Slibesten (vandsten) – når kniven er blevet sløv</b></p><ul><li>Læg stenen i vand i 10 min, til der ikke kommer flere bobler. Læg den på et fugtigt viskestykke, så den ikke glider.</li><li>Start med den grove side (fx 1000). Hold kniven i 15–20 grader, og træk hele æggen hen over stenen med let tryk.</li><li>Slib den ene side, til du kan mærke en lille »grat« (en ru kant) på den anden side hele vejen. Så slib den anden side.</li><li>Skift til den fine side (fx 3000–6000), og tag lettere strøg på skift for at gøre æggen glat.</li><li>Skyl og tør kniven bagefter.</li></ul>
+  <p><b>3. Knivsliber med hjul</b> – nem og hurtig, men slider mere på kniven. Træk kniven igennem nogle gange uden at trykke hårdt.</p>
+  <p><b>4. Professionel slibning</b> – 1–2 gange om året hos en isenkræmmer eller knivsliber er en god idé til de gode knive.</p>
+  <h4>✅ Er kniven skarp?</h4><ul><li>Den skærer let gennem skrællen på en tomat uden at mase.</li><li>Den skærer et stykke papir i en ren linje uden at rive.</li></ul>
+  <h4>🧼 Sådan passer du på dine knive</h4><ul><li>Vask dem i hånden, og tør dem med det samme – ikke i opvaskemaskinen.</li><li>Brug et skærebræt af træ eller plast – aldrig glas, sten eller porcelæn.</li><li>Opbevar dem på en magnetliste, i en knivblok eller med beskytter – ikke løst i en skuffe.</li></ul>
+  <h4>⚠️ Sikkerhed</h4><ul><li>En skarp kniv er sikrere end en sløv – den glider ikke af.</li><li>Brug »klogrebet«: bøj fingerspidserne ind, så knoerne styrer kniven, og fingrene er væk fra æggen.</li><li>Prøv aldrig at gribe en kniv, der falder – træd et skridt tilbage.</li><li>Læg en knivs æg væk fra dig, og skær væk fra kroppen.</li></ul>
+  </div></details>`;
+}
+(function () {
+  var gm = enkelMadplan;
+  enkelMadplan = function () { var h = gm(), i = h.indexOf('<details class="card frysk andk">'); return i >= 0 ? h.slice(0, i) + knivKort() + h.slice(i) : h + knivKort() };
+  SIDER.madplan = enkelMadplan;
+  var st = document.createElement('style'); st.textContent = '.knk{border-color:#94a3b8;background:#f8fafc}.knr{display:flex;flex-direction:column;gap:2px;margin:8px 0;padding:8px;background:#fff;border-radius:12px}.knr p{margin:0;font-size:16px}.knsvg{width:100%;max-width:260px;height:auto}'; document.head.appendChild(st);
+  if (typeof side !== 'undefined' && side === 'madplan') vis();
+})();
