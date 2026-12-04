@@ -1490,3 +1490,39 @@ function ikSletGemt(gid) {
   st.textContent = '.ikbk{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ikbb{min-height:88px}.ikbb.hent{background:#7c3aed}';
   document.head.appendChild(st);
 })();
+
+// ===== Hurtigere (ejeren 4.12.2026: »den går ikke hurtigt«) =====
+// 1) madTyp huskes pr. opskrift  2) hver gruppe husker sine opskrifter  3) antal og billeder gemmes, så de ikke regnes ud hver gang
+(function () {
+  var mt0 = madTyp, MT = new WeakMap();
+  madTyp = function (o) { var v = MT.get(o); if (v === undefined) { v = mt0(o); MT.set(o, v) } return v };
+  function gKey() { return D.opskrifter.length + '|' + ((D.indstil && D.indstil.fav) || []).length }
+  OPGRUPPER.forEach(function (g) {
+    if (g[0] === 'fav' || g[0] === 'mine') return;
+    var f = g[3], s = null, sk = '';
+    g[3] = function (o) {
+      var k = gKey();
+      if (sk !== k || !s) { s = new Set(); var l = D.opskrifter; for (var i = 0; i < l.length; i++) if (f(l[i])) s.add(l[i]); sk = k }
+      return s.has(o);
+    };
+    g[3].saet = function () { var k = gKey(); if (sk !== k || !s) g[3](D.opskrifter[0] || {}); return s };
+  });
+  function fuldKey() { var l = D.opskrifter; return (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '') + ':' + gKey() + ':' + ((l[l.length - 1] || {}).id || '') }
+  var beregn0 = opgBeregn, klar = '';
+  opgBeregn = function () {
+    var k = fuldKey(); if (klar === k) return;
+    try { var c = JSON.parse(localStorage.getItem('bom_opg') || 'null'); if (c && c.k === k) { OPG_ANTAL = c.a; OPG_FOTO = c.f; klar = k; return } } catch (e) {}
+    opgBeregn._k = ''; beregn0(); klar = k;
+    try { localStorage.setItem('bom_opg', JSON.stringify({ k: k, a: OPG_ANTAL, f: OPG_FOTO })) } catch (e) {}
+  };
+  // regn det hele ud i små bidder lige efter start, så Opskrifter åbner hurtigt
+  function forvarm() {
+    var k = fuldKey(); try { var c = JSON.parse(localStorage.getItem('bom_opg') || 'null'); if (c && c.k === k) return } catch (e) {}
+    var i = 0;
+    (function trin() {
+      if (i < OPGRUPPER.length) { var g = OPGRUPPER[i++]; if (g[3].saet) g[3].saet(); setTimeout(trin, 0) }
+      else setTimeout(function () { opgBeregn() }, 0);
+    })();
+  }
+  setTimeout(forvarm, 1200);
+})();
