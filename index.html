@@ -350,7 +350,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=122, EJER='Søren';
+  return e})();const APP_VERSION=123, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -946,6 +946,7 @@ function brugIndstil(){D.indstil=D.indstil||{};document.body.style.zoom=STR[D.in
   else ['--grad','--acc','--acc2','--bg','--felt'].forEach(v=>r.removeProperty(v));
   const bg='ingen'; // version 122: baggrundsbilleder fjernet efter ønske fra ejeren
   document.body.classList.toggle('medbg',!!(bg&&bg!=='ingen'));document.documentElement.style.setProperty('--bgfoto',bg&&bg!=='ingen'?`url('${bg}')`:'none');
+  {const bf=D.indstil.bgfarve;if(bf&&/^#[0-9a-f]{6}$/i.test(bf)&&!matchMedia('(prefers-color-scheme: dark)').matches)r.setProperty('--bg',bf);else if(!tm)r.removeProperty('--bg')}
   const th=document.querySelector('meta[name=theme-color]');if(th)th.content=tm?tm[3]:'#2f7d4f'}
 function stemmer(){return window.speechSynthesis?speechSynthesis.getVoices():[]}
 function visIndstillinger(){
@@ -957,6 +958,7 @@ function visIndstillinger(){
   <h3>✍️ Skrifttype</h3><div class="chips">${[['rund','Rund'],['klassisk','Klassisk'],['enkel','Enkel'],['laese','Let at læse']].map(([k,n])=>`<button class="chip ${(v.font||'rund')===k?'on':''}" style="font-family:${FONTE[k]||'inherit'}" onclick="setIndstil('font','${k}')">${n}</button>`).join('')}</div>
   <h3>🔲 Billeder på knapperne</h3><p class="muted" style="margin-top:0">Tryk på en knap for at vælge mellem mindst 20 billeder – eller dit eget foto.</p>
   <div class="knapvalg">${['budget','opskrifter','madplan','indkob','idag','koekskole'].filter(k=>KNAPFOTOS[k]&&(typeof styringMaa!=='function'||styringMaa(k))).map(k=>`<button class="knapv" style="background-image:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.55)),url(${knapFoto(k)})" onclick="vaelgKnapFoto('${k}')"><b>${knapNavn(k)}</b><span>Skift billede ›</span></button>`).join('')}</div>
+  <h3>🎨 Baggrundsfarve</h3><p class="muted" style="margin-top:0">Vælg mellem 50 farver bag hele appen.</p><div class="farvegitter"><button class="farvev std ${!D.indstil.bgfarve?'on':''}" onclick="setBgFarve('')" title="Standard">Std.</button>${BGFARVER.map(([f,n])=>`<button class="farvev ${D.indstil.bgfarve===f?'on':''}" style="background:${f}" title="${n}" aria-label="${n}" onclick="setBgFarve('${f}')"></button>`).join('')}</div>
   <h3>📱 App-ikon</h3><p class="muted" style="margin-top:0">Vælg mellem 40 ikoner. På iPhone skifter ikonet på hjemmeskærmen først, når du sletter appen fra hjemmeskærmen og lægger den på igen (lav en Sikkerhedskopi først).</p><div class="ikongitter">${appIkonValg()}</div>
   <h3>🖼️ Billedet øverst</h3><div class="row" style="flex-wrap:nowrap;align-items:center"><div style="width:110px;height:70px;border-radius:14px;background:url('${valgtFoto()}') center/cover;flex:none"></div><button class="b" style="flex:1" onclick="vaelgFoto()">Skift billedet øverst</button></div>
   <p class="muted" style="font-size:15px">Vælg mellem 20 billeder eller dit eget foto. Billederne på knapperne skifter du under »Skift billedet øverst« → fanen »Knapperne«.</p>
@@ -1350,6 +1352,10 @@ KNAPFOTOS.koekskole=[['fotos/knive/serie.jpg', 'Knivsæt'], ['fotos/knive/santok
 const KNAPNAVN={idag:['🍽️','Hvad skal vi have i dag?'],koekskole:['🔪','Køkkenskolen']};
 function knapNavn(k){const f=FOTO[k]||KNAPNAVN[k]&&[null,...KNAPNAVN[k]];return f?f[1]+' '+f[2]:k}
 
+
+// ---------- Version 123: 50 baggrundsfarver ----------
+const BGFARVER=[['#fcf3f3', 'Rød · meget lys'], ['#fae6e6', 'Rød · lys'], ['#f5d6d6', 'Rød · pastel'], ['#eec4c4', 'Rød · blød'], ['#e6b3b3', 'Rød · stærk'], ['#fcf7f3', 'Orange · meget lys'], ['#faeee6', 'Orange · lys'], ['#f5e3d6', 'Orange · pastel'], ['#eed5c4', 'Orange · blød'], ['#e6c8b3', 'Orange · stærk'], ['#fcfaf3', 'Gul · meget lys'], ['#faf6e6', 'Gul · lys'], ['#f5f0d6', 'Gul · pastel'], ['#eee7c4', 'Gul · blød'], ['#e6ddb3', 'Gul · stærk'], ['#f9fcf3', 'Lime · meget lys'], ['#f3fae6', 'Lime · lys'], ['#ebf5d6', 'Lime · pastel'], ['#e0eec4', 'Lime · blød'], ['#d4e6b3', 'Lime · stærk'], ['#f3fcf4', 'Grøn · meget lys'], ['#e6fae9', 'Grøn · lys'], ['#d6f5db', 'Grøn · pastel'], ['#c4eecb', 'Grøn · blød'], ['#b3e6bb', 'Grøn · stærk'], ['#f3fcf9', 'Mynte · meget lys'], ['#e6faf3', 'Mynte · lys'], ['#d6f5eb', 'Mynte · pastel'], ['#c4eee0', 'Mynte · blød'], ['#b3e6d4', 'Mynte · stærk'], ['#f3fbfc', 'Turkis · meget lys'], ['#e6f8fa', 'Turkis · lys'], ['#d6f2f5', 'Turkis · pastel'], ['#c4eaee', 'Turkis · blød'], ['#b3e1e6', 'Turkis · stærk'], ['#f3f7fc', 'Blå · meget lys'], ['#e6eefa', 'Blå · lys'], ['#d6e3f5', 'Blå · pastel'], ['#c4d5ee', 'Blå · blød'], ['#b3c8e6', 'Blå · stærk'], ['#f7f3fc', 'Lilla · meget lys'], ['#f0e6fa', 'Lilla · lys'], ['#e5d6f5', 'Lilla · pastel'], ['#d9c4ee', 'Lilla · blød'], ['#ccb3e6', 'Lilla · stærk'], ['#fcf3f7', 'Rosa · meget lys'], ['#fae6f0', 'Rosa · lys'], ['#f5d6e6', 'Rosa · pastel'], ['#eec4d9', 'Rosa · blød'], ['#e6b3cc', 'Rosa · stærk']];
+function setBgFarve(f){const s=snap();D.indstil=D.indstil||{};D.indstil.bgfarve=f;save();brugIndstil();visIndstillinger();toast(f?'Ny baggrundsfarve 🎨':'Standardfarve igen',fortrydTil(s))}
 // ---------- Version 122: vælg mellem 40 app-ikoner ----------
 const IKON_FARVE=['Fersken','Havblå','Grøn','Lilla','Sol','Mint','Guld','Lys','Hindbær','Nat'],IKON_MOTIV=['Gryde og penge','Indkøbsvogn','Sparegris','Tallerken og mønt'];
 function ikonSti(n,s){return n?'ikoner/valg/ikon-'+n+'-'+s+'.png':'ikoner/ikon-'+s+'.png'}
@@ -1366,7 +1372,7 @@ function brugAppIkon(){
 }
 function setAppIkon(n){const s=snap();D.indstil=D.indstil||{};D.indstil.appikon=n;save();brugAppIkon();visIndstillinger();toast('Nyt app-ikon: '+ikonNavn(n)+' 🎉',fortrydTil(s))}
 function appIkonValg(){const v=Number((D.indstil||{}).appikon)||0;let h='';for(let n=0;n<=40;n++)h+=`<button class="ikonv ${n===v?'on':''}" title="${ikonNavn(n)}" aria-label="${ikonNavn(n)}" onclick="setAppIkon(${n})"><img src="${ikonSti(n,180)}" alt="" loading="lazy"></button>`;return h}
-(function(){const st=document.createElement('style');st.textContent='.ikongitter{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0}.ikonv{padding:3px;border:0;background:transparent;border-radius:20px}.ikonv img{display:block;width:100%;aspect-ratio:1;border-radius:22%;box-shadow:0 3px 8px rgba(0,0,0,.25)}.ikonv.on{outline:4px solid var(--a,#e8603c);outline-offset:1px}';document.head.appendChild(st)})();
+(function(){const st=document.createElement('style');st.textContent='.farvegitter{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0}.farvev{aspect-ratio:1;border-radius:50%;border:2px solid rgba(0,0,0,.12);padding:0;min-height:0;font-size:13px;font-weight:700}.farvev.std{background:var(--card,#fff)}.farvev.on{outline:4px solid var(--acc,#2f7d4f);outline-offset:2px}.ikongitter{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0}.ikonv{padding:3px;border:0;background:transparent;border-radius:20px}.ikonv img{display:block;width:100%;aspect-ratio:1;border-radius:22%;box-shadow:0 3px 8px rgba(0,0,0,.25)}.ikonv.on{outline:4px solid var(--a,#e8603c);outline-offset:1px}';document.head.appendChild(st)})();
 try{brugAppIkon()}catch(e){}
 
 const KA=()=>Array.isArray(D.kalender)?D.kalender:(D.kalender=[]);
