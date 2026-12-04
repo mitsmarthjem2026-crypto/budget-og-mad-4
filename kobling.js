@@ -1454,3 +1454,39 @@ function paenMaengde(t) {
   st.textContent = '.t-idag .tn,.t-koekskole .tn{font-size:20px;line-height:1.15}';
   document.head.appendChild(st);
 })();
+
+// ===== »Lav indkøbsliste« – gem, hent og slet samlet ét sted (ejeren 4.12.2026) =====
+function ikHentDlg() {
+  var g = D.gemteLister || [];
+  dlgin.innerHTML = '<h2>📂 Hent en gemt liste</h2>' + (g.length ? '<p class="muted">Tryk »Hent« for at lægge varerne på din indkøbsliste. Tryk 🗑️ for at slette den gemte liste.</p><ul class="ikl">' + g.map(function (x) {
+    return '<li class="ikr" style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line,#eee)"><span style="flex:1"><b style="font-size:18px">' + esc(x.navn) + '</b><br><span class="muted">' + x.varer.length + (x.varer.length === 1 ? ' vare' : ' varer') + ' · gemt ' + new Date(x.dato).toLocaleDateString('da-DK', { day: 'numeric', month: 'long' }) + '</span></span><button class="b" style="min-height:48px" onclick="dlg.close();ikBrugListe(\'' + x.id + '\')">Hent</button><button class="l" style="min-height:48px" aria-label="Slet listen" onclick="ikSletGemt(\'' + x.id + '\')">🗑️</button></li>';
+  }).join('') + '</ul>' : '<p>Du har ikke gemt nogen lister endnu.</p><p class="muted">Skriv dine varer, og tryk »💾 Gem listen«. Så kan du hente den frem igen her.</p>') + '<div class="opbar"><button class="l" onclick="dlg.close()">Luk</button></div>';
+  if (!dlg.open) dlg.showModal();
+}
+function ikSletGemt(gid) {
+  var g = (D.gemteLister || []).find(function (x) { return x.id === gid }); if (!g) return;
+  if (!confirm('Vil du slette den gemte liste »' + g.navn + '«?')) return;
+  var s = snap(); D.gemteLister = D.gemteLister.filter(function (x) { return x.id !== gid }); save(); vis(); ikHentDlg(); toast('Den gemte liste er slettet', fortrydTil(s));
+}
+(function () {
+  var gl = enkeltIndkob;
+  enkeltIndkob = function () {
+    var h = gl(), gemte = (D.gemteLister || []).length;
+    h = h.replace('<b>📝 Din indkøbsliste</b>', '<b>📝 Lav indkøbsliste</b>').replace('Skriv flere varer i feltet ovenfor.', 'Skriv flere varer i feltet nedenfor.').replace('Skriv en vare i feltet ovenfor', 'Skriv en vare i feltet nedenfor');
+    h = h.replace(/<\/div>(<button class="l" style="width:100%;margin-top:10px;min-height:48px" onclick="var e=document.querySelector\('\.ikgemt'\)[\s\S]*?<\/button>)?<\/div>/, function (m) { return m }); // uændret, men knappen erstattes nedenfor
+    h = h.replace(/<button class="l" style="width:100%;margin-top:10px;min-height:48px" onclick="var e=document\.querySelector\('\.ikgemt'\)[^"]*">[\s\S]*?<\/button>/, '');
+    h = h.replace('<button class="ikbb fort"', '<button class="ikbb hent" onclick="ikHentDlg()"><span>📂</span><b>Hent liste</b><small>' + (gemte ? gemte + ' gemt' + (gemte === 1 ? '' : 'e') : 'ingen endnu') + '</small></button><button class="ikbb fort"');
+    // flyt kortet helt op, så det er det første man ser
+    var a = h.indexOf('<div class="card ikbar">');
+    if (a > 0) {
+      var d = 0, re = /<div\b|<\/div>/g, m, slut = -1; re.lastIndex = a;
+      while ((m = re.exec(h))) { if (m[0] === '</div>') { d--; if (d === 0) { slut = m.index + 6; break } } else d++ }
+      if (slut > 0) { var kort = h.slice(a, slut); h = h.slice(0, a) + h.slice(slut); var t = h.indexOf('<div'); h = t >= 0 ? h.slice(0, t) + kort + h.slice(t) : kort + h }
+    }
+    return h;
+  };
+  SIDER.indkob = enkeltIndkob;
+  var st = document.createElement('style');
+  st.textContent = '.ikbk{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ikbb{min-height:88px}.ikbb.hent{background:#7c3aed}';
+  document.head.appendChild(st);
+})();
