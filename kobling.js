@@ -1526,3 +1526,64 @@ function ikSletGemt(gid) {
   }
   setTimeout(forvarm, 1200);
 })();
+
+// ===== Lande: store billedknapper i stedet for små knapper (ejeren 4.12.2026: »lav det bedre«) =====
+(function () {
+  var NAT_LAND = { Danmarks: 'dansk', Italiens: 'italien', Indiens: 'indien', Thailands: 'thailand', Japans: 'japan', Koreas: 'korea', Vietnams: 'vietnam', Grækenlands: 'graekenland', Libanons: 'mellemoesten', Marokkos: 'marokko', Frankrigs: 'frankrig', Spaniens: 'spanien', "USA's": 'usa', Tysklands: 'tyskland', Sveriges: 'norden', Norges: 'norden', Polens: 'polen', Englands: 'england', Ungarns: 'ungarn', Brasiliens: 'latin', Perus: 'latin', Argentinas: 'latin', 'Tyrkiets (kebab)': 'tyrkiet', 'Portugals (bacalhau)': 'portugal', Indonesiens: 'indonesien', Filippinernes: 'indonesien', 'Nigerias og Ghanas': 'afrika', Egyptens: 'afrika', Sydafrikas: 'afrika', Etiopiens: 'afrika', Ukraines: 'osteuropa', Ruslands: 'osteuropa', 'Mexicos (mole)': 'mex', 'Kinas (pekingand)': 'kina' };
+  function landK() { var k = opVis.kat || ''; if (k.indexOf('#g:') !== 0) return ''; k = k.slice(3); return LANDE_K.indexOf(k) >= 0 ? k : '' }
+  // nationalret: kun det lands egen ret øverst og med mærke
+  var ok = opKort;
+  opKort = function () {
+    var k = landK(), h = ok(); if (!k) return h;
+    return h.replace(/<span class="natm"[^>]*>🏅 Nationalret<\/span>(?=[\s\S]*?)/g, function (m, off) {
+      var i = h.lastIndexOf("visOpskrift('", off), id = i >= 0 ? h.slice(i + 13, h.indexOf("'", i + 13)) : '', n = NATIONALRET[id];
+      return n && NAT_LAND[n[0]] === k ? m : '';
+    });
+  };
+  var ol = opListe;
+  opListe = function () {
+    var l = ol(), k = landK(); if (!k || opVis.q.trim()) return l;
+    var egne = l.filter(function (o) { var n = NATIONALRET[o.id]; return n && NAT_LAND[n[0]] === k });
+    return egne.concat(l.filter(function (o) { return egne.indexOf(o) < 0 }));
+  };
+  var TYPER = [['forret', 'Forretter', '🥗'], ['aften', 'Aftensmad', '🍲'], ['dessert', 'Desserter', '🍮'], ['kage', 'Kager og bagning', '🧁']];
+  var FOTO = {};
+  function typFoto(k, t) {
+    var nk = k + t + D.opskrifter.length; if (nk in FOTO) return FOTO[nk];
+    var g = OPGRUPPER.find(function (x) { return x[0] === k }), s = g[3].saet ? g[3].saet() : null, a = null, b = null;
+    (s ? Array.from(s) : D.opskrifter.filter(g[3])).some(function (o) { if (!o.foto || madTyp(o) !== t) return false; if (!(typeof FOTO_LIGNENDE === 'object' && FOTO_LIGNENDE[o.id])) { a = o.foto; return true } b = b || o.foto; return false });
+    return FOTO[nk] = a || b || '';
+  }
+  var os = opStart;
+  opStart = function () {
+    var h = os(), k = landK(); if (!h || !k || opVis.q.trim()) return h;
+    h = h.replace(/<div class="mtyper">[\s\S]*$/, '');
+    var g = OPGRUPPER.find(function (x) { return x[0] === k }), u = opVis.under || '', c = { forret: 0, aften: 0, dessert: 0, kage: 0 };
+    (g[3].saet ? Array.from(g[3].saet()) : D.opskrifter.filter(g[3])).forEach(function (o) { var t = madTyp(o); if (t) c[t]++ });
+    if (u) {
+      var tt = TYPER.find(function (x) { return x[0] === u });
+      h = h.replace('<div class="opgtt">', '<div class="opgtt"><span class="opgsub">' + tt[2] + ' ' + tt[1] + ' fra</span>').replace(/<div class="opgtu">[^<]*<\/div>/, '<div class="opgtu">' + c[u] + ' retter</div>');
+      return h + '<button class="opgtyptilbage" onclick="opUnder(\'\')">‹ Alle slags mad fra ' + esc(g[2]) + '</button>';
+    }
+    return h + '<div class="opgtyper">' + TYPER.map(function (t) {
+      var f = typFoto(k, t[0]), n = c[t[0]];
+      return '<button class="opgk opgtyp' + (n ? '' : ' tom') + (f ? '' : ' ingen') + '" ' + (n ? 'onclick="opUnder(\'' + t[0] + '\')"' : 'disabled') + (f ? ' style="background-image:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.78)),url(\'' + esc(f) + '\')"' : '') + '><span class="opgi">' + t[2] + '</span><span class="opgn">' + t[1] + '</span><span class="opga">' + (n ? n + ' retter' : 'Kommer snart') + '</span></button>';
+    }).join('') + '</div><div class="flottet" style="margin-top:6px">🍽️ Alle retter fra ' + esc(g[2]) + '</div>';
+  };
+  window.opUnder = function (t) { opVis.under = t; opVis.n = 30; vis(); setTimeout(function () { scrollTo(0, 0) }, 0) };
+  var st = document.createElement('style');
+  st.textContent = '.opgtyper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}.opgtyp{aspect-ratio:4/3}.opgtyp.tom{opacity:.45;cursor:default}' +
+    '.opgsub{display:block;font-size:17px;font-weight:700;opacity:.95}.opgtyptilbage{display:block;width:100%;min-height:56px;margin:0 0 14px;border:2px solid #fed7aa;background:#fff7ed;color:#7c2d12;border-radius:18px;font:inherit;font-weight:800;font-size:17px;cursor:pointer}';
+  document.head.appendChild(st);
+})();
+// retter fra et andet lands egen kategori hører ikke til her (fx »bønnepasta« under Italien)
+(function () {
+  var EGEN = { dansk: ['Danske klassikere'], italien: ['Italien'], kina: ['Kinesisk'], indien: ['Indien'], thailand: ['Thailand'], japan: ['Japan'], korea: ['Korea'], vietnam: ['Vietnam'], graekenland: ['Grækenland'], mellemoesten: ['Mellemøsten'], marokko: ['Marokko'], frankrig: ['Frankrig'], spanien: ['Spanien'], usa: ['USA'], mex: ['Mexicansk & street food'], tyskland: ['Tyskland'], norden: ['Sverige', 'Norge'], polen: ['Polen'], england: ['England'], ungarn: ['Ungarn'], latin: ['Brasilien', 'Peru', 'Caribien', 'Argentina'], tyrkiet: ['Tyrkiet'], portugal: ['Portugal'], indonesien: ['Indonesien'], afrika: ['Afrika'], osteuropa: ['Østeuropa'] };
+  var ALLE = {}; Object.keys(EGEN).forEach(function (k) { EGEN[k].forEach(function (x) { ALLE[x] = 1 }) });
+  OPGRUPPER.forEach(function (g) {
+    var egen = EGEN[g[0]]; if (!egen) return;
+    var f = g[3], fs = f.saet, s = null, sk = null;
+    g[3] = function (o) { return f(o) && !(ALLE[o.kat] && egen.indexOf(o.kat) < 0) };
+    g[3].saet = function () { var r = fs ? fs() : null; if (r && r === sk) return s; sk = r; s = new Set(); (r ? Array.from(r) : D.opskrifter.filter(f)).forEach(function (o) { if (!(ALLE[o.kat] && egen.indexOf(o.kat) < 0)) s.add(o) }); return s };
+  });
+})();
