@@ -947,3 +947,89 @@ function frysKort() {
 })();
 
 (function(){var st=document.createElement('style');st.textContent='.oppl{display:inline-flex;align-items:center;gap:8px}.oppin{width:72px;min-height:48px;font-size:22px;font-weight:800;text-align:center;border:2px solid var(--line,#ddd);border-radius:12px}';document.head.appendChild(st)})();
+
+// ===== Airfryer og mikroovn (ejeren 4.12.2026: »hvordan man kan bruge airfryer og mikroovn mere«) =====
+var AF_RE = /kartoffelbåde|pommes|ovnkartofler|kartofler i ovn|bagekartofler|søde kartofler|kylling|kyllingelår|kyllingevinger|nuggets|laks|torsk|sej|fisk|pølser|frikadelle|bøffer|krebinet|spyd|halloumi|tofu|kikærter|grøntsager|rodfrugter|blomkål|broccoli|rosenkål|squash|falafel|forårsruller|samosa|empanada|pizzasnegle|toast|quesadilla|bacon|schnitzel|kotelet|mørbrad|nachos/i;
+var AF_IKKE = /gryde|suppe|lasagne|gratin|lagkage|kage|moussaka|pastitsio|tærte|grød|smoothie|salat|risotto|is\b|mousse|flæskesteg|ribbensteg|andesteg|gåsesteg|helstegt|kalkunbryst med|hel kylling|pot roast/i;
+function airfryerTekst(o) {
+  if (!AF_RE.test(o.navn) || AF_IKKE.test(o.navn)) return '';
+  var t = (o.trin || []).join(' '), m = t.match(/(\d{3}) grader[^.]*?(\d{1,3})(?:–(\d{1,3}))? min/);
+  if (!m) return '';
+  var g = Math.max(160, Math.min(200, parseInt(m[1]) - 20)), min = Math.max(6, Math.round((parseInt(m[3] || m[2])) * 0.75));
+  return '🍟 Kan laves i airfryer: ' + g + ' grader i ca. ' + min + ' min – vend eller ryst kurven halvvejs';
+}
+TEKNIKKER.push(
+  { re: /bag (?:\S+ )?ved \d|i ovnen|tænd ovnen|bag dem|bag i \d/i, t: 'Brug airfryeren i stedet for ovnen', svg: '<svg viewBox="0 0 220 130" class="tksvg" aria-hidden="true"><rect x="60" y="8" width="100" height="112" rx="22" fill="#374151"/><rect x="72" y="62" width="76" height="46" rx="10" fill="#1f2937"/><rect x="94" y="82" width="32" height="8" rx="4" fill="#9ca3af"/><circle cx="110" cy="34" r="14" fill="#111827" stroke="#9ca3af" stroke-width="3"/><text x="96" y="39" font-size="11" font-weight="700" fill="#fbbf24">180°</text></svg>',
+    d: ['Airfryeren er en lille, kraftig varmluftsovn. Den bliver hurtigt varm og bruger mindre strøm end den store ovn, når der er tale om små portioner.', 'Brug <b>20 grader mindre</b> end der står i opskriften, og regn med ca. <b>en fjerdedel kortere tid</b>.', 'Fyld ikke kurven helt – der skal kunne komme luft rundt om maden. Lav hellere to omgange.', 'Ryst kurven eller vend maden halvvejs, så det bliver sprødt over det hele.', 'En smule olie (1 tsk) giver sprødere kartofler og grøntsager.'],
+    f: 'Maden er færdig, når den er gylden og sprød udenpå. Kød, kylling og fisk skal være stegt helt igennem – se boksen om kød eller fisk. Gryderetter, supper og store kager egner sig ikke til airfryer.' },
+  { re: /kog (?:\S+ )?(kartofl|broccoli|ærter|bønner|grøntsager|gulerødder)|damp|varm (?:op|igennem)|smelt|grød|havregryn og mælk|tø op|optø/i, t: 'Brug mikroovnen og spar tid', svg: '<svg viewBox="0 0 220 130" class="tksvg" aria-hidden="true"><rect x="24" y="16" width="172" height="100" rx="12" fill="#4b5563"/><rect x="36" y="28" width="116" height="76" rx="8" fill="#fef3c7"/><ellipse cx="94" cy="86" rx="38" ry="8" fill="#d1d5db"/><path d="M76 82q18-26 36 0z" fill="#16a34a"/><rect x="160" y="34" width="26" height="10" rx="3" fill="#111827"/><circle cx="173" cy="62" r="7" fill="#9ca3af"/><circle cx="173" cy="84" r="7" fill="#9ca3af"/></svg>',
+    d: ['<b>Grøntsager:</b> Kom dem i en skål med 2 spsk vand og låg eller en tallerken over. Broccoli, ærter og bønner: 3–4 min på fuld styrke. Gulerødder i skiver: 5–6 min.', '<b>Kartofler:</b> Prik bagekartofler med en gaffel, og kør dem 8–10 min (2 stk), vend halvvejs. Små kartofler i en skål med lidt vand og låg: 7–9 min.', '<b>Havregrød:</b> 1 dl havregryn og 2 dl mælk i en stor skål: 2–3 min. Rør halvvejs, så den ikke koger over.', '<b>Smør og chokolade:</b> Smelt i korte omgange á 20–30 sek, og rør imellem.', '<b>Rester og frostmad:</b> Brug »optøning« først, og varm derefter på fuld styrke. Rør undervejs, og læg låg på, så maden ikke tørrer ud.', 'Brug kun skåle, der må komme i mikroovn – aldrig metal eller sølvpapir.'],
+    f: 'Mad fra mikroovnen bliver varm ujævnt. Rør, og lad den stå 1 minut, før du spiser. Den skal være <b>rygende varm hele vejen igennem</b> – også i midten.' }
+);
+function afmKort() {
+  return `<details class="card frysk afmk"><summary><span style="font-size:26px">🍟</span> <b>Airfryer og mikroovn – hurtigere og billigere</b><span class="muted" style="display:block;font-size:14px;font-weight:400">Tryk for at se tider og gode råd</span></summary>
+  <div class="frysind">
+  <h4>🍟 Airfryer – tommelfingerregel</h4><p>Brug 20 grader mindre og ca. en fjerdedel kortere tid end i ovnen. Ryst kurven halvvejs, og fyld den ikke helt.</p>
+  <table class="aft"><tr><th>Mad</th><th>Grader</th><th>Tid</th></tr>
+  <tr><td>Pommes frites (frost)</td><td>200</td><td>15–18 min</td></tr><tr><td>Kartoffelbåde (rå)</td><td>190</td><td>20–25 min</td></tr><tr><td>Kyllingelår</td><td>190</td><td>22–25 min</td></tr><tr><td>Kyllingebryst</td><td>180</td><td>15–18 min</td></tr><tr><td>Laks</td><td>180</td><td>8–10 min</td></tr><tr><td>Frikadeller (færdige, opvarmning)</td><td>180</td><td>6–8 min</td></tr><tr><td>Pølser</td><td>180</td><td>8–10 min</td></tr><tr><td>Grøntsager i stykker</td><td>190</td><td>10–14 min</td></tr><tr><td>Rundstykker fra frost</td><td>170</td><td>5–7 min</td></tr></table>
+  <h4>⚡ Mikroovn – tider ved fuld styrke</h4>
+  <table class="aft"><tr><th>Mad</th><th>Tid</th></tr>
+  <tr><td>Broccoli, ærter, bønner (med 2 spsk vand og låg)</td><td>3–4 min</td></tr><tr><td>2 bagekartofler (prikket)</td><td>8–10 min</td></tr><tr><td>Havregrød, 1 portion</td><td>2–3 min</td></tr><tr><td>Rester, 1 portion</td><td>2–3 min, rør halvvejs</td></tr><tr><td>Frossen portion gryderet</td><td>optøning 5 min + 3–4 min</td></tr><tr><td>Smelte smør eller chokolade</td><td>20–30 sek ad gangen</td></tr></table>
+  <h4>💡 Spar tid i hverdagen</h4><ul><li>Tag en portion fra fryseren, og varm den i mikroovnen, mens du koger ris eller laver en salat.</li><li>Lav tilbehøret i airfryeren (kartoffelbåde eller grøntsager), mens kødet steger på panden.</li><li>Den store ovn er bedst til store fade, gratiner og kager – airfryer og mikroovn er bedst til små portioner.</li></ul>
+  <p class="muted" style="font-size:13px">Tiderne er vejledende – maskiner er forskellige. Tjek altid, at kød, kylling og fisk er gennemstegt, og at opvarmet mad er rygende varm i midten.</p>
+  <button class="b" style="width:100%;margin-top:10px" onclick="gaaTil('opskrifter');opGruppe('airfryer')">🍟 Se retter, der kan laves i airfryer</button>
+  </div></details>`;
+}
+(function () {
+  if (typeof OPGRUPPER === 'object') OPGRUPPER.splice(OPGRUPPER.findIndex(function (g) { return g[0] === 'fryser' }), 0, ['airfryer', '🍟', 'Kan laves i airfryer', function (o) { return !!airfryerTekst(o) }]);
+  var gm = enkelMadplan;
+  enkelMadplan = function () { var h = gm(), i = h.indexOf('<details class="card frysk">'); return i >= 0 ? h.slice(0, i) + afmKort() + h.slice(i) : h + afmKort() };
+  SIDER.madplan = enkelMadplan;
+  var vo = visOpskrift;
+  visOpskrift = function (oid, p) {
+    vo(oid, p);
+    var o = D.opskrifter.find(function (x) { return x.id === oid }), h = document.querySelector('#dlgin h2'), t = o && airfryerTekst(o);
+    if (t && h && !document.querySelector('#dlgin .afm')) h.insertAdjacentHTML('afterend', '<p class="afm" style="margin:2px 0 8px;font-weight:700;color:#b45309">' + t + '</p>');
+  };
+  var st = document.createElement('style');
+  st.textContent = '.afmk{border-color:#fdba74;background:#fff7ed}.aft{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}.aft th,.aft td{text-align:left;padding:6px 4px;border-bottom:1px solid #fed7aa}.aft th{font-size:13px;color:#9a3412}';
+  document.head.appendChild(st);
+  if (typeof side !== 'undefined' && side === 'madplan') vis();
+})();
+
+// ===== Grill – kul og gas (ejeren 4.12.2026: »lave mad på grillen, kul eller gasgrill«) =====
+var GRILL_RE = /spyd|grill|bøf|steak|asado|chimichurri|pølse|burger|kyllingelår|kyllingevinger|kyllingebryst|spareribs|koteletter|kotelet|nakke|mørbrad|lammekoteletter|laks|makrel|rejer|halloumi|majs|kofta|köfte|kebab|souvlaki|yakitori|satay|bulgogi|galbi|jerk|piri piri|tandoori|frikadelle/i;
+var GRILL_IKKE = /gryde|suppe|gratin|lasagne|tærte|kage|grød|smoothie|mos\b|frikassé|stuvning|biksemad|pande\b|wok/i;
+function kanGrilles(o) { return GRILL_RE.test(o.navn) && !GRILL_IKKE.test(o.navn) }
+TEKNIKKER.push({ re: /grill|spyd|steg eller grill/i, t: 'Sådan griller du – kul eller gas', svg: '<svg viewBox="0 0 220 130" class="tksvg" aria-hidden="true"><ellipse cx="110" cy="66" rx="80" ry="22" fill="#111827"/><g stroke="#9ca3af" stroke-width="3"><path d="M40 62h140M44 70h132M52 54h116"/></g><rect x="70" y="52" width="34" height="12" rx="5" fill="#7c2d12"/><rect x="116" y="56" width="40" height="10" rx="5" fill="#b45309"/><path d="M60 88l-14 36M160 88l14 36M110 88v36" stroke="#374151" stroke-width="6"/><path d="M80 34c6-10-4-14 2-24M130 34c6-10-4-14 2-24" stroke="#f97316" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  d: ['<b>Kulgrill:</b> Tænd kullene (brug en grillstarter – aldrig sprit eller benzin). De er klar efter 20–30 min, når de er <b>grå og hvide udenpå</b> og ikke længere har flammer.', 'Lav to zoner: skub de fleste kul til den ene side. Den varme side er til at give stegeskorpe, den kølige side er til at stege færdigt uden at brænde.', '<b>Gasgrill:</b> Tænd alle brændere på høj, og luk låget i 10–15 min, så risten er varm. Skru derefter ned til den varme, opskriften skal bruge.', 'Børst risten ren, og smør den let med olie, så maden ikke sætter sig fast.', 'Vend maden med en grilltang – stik ikke i kødet med en gaffel, så løber saften ud.', 'Brug forskellige fade og tænger til råt og færdigt kød.'],
+  f: 'Pølser, kylling og hakket kød skal være <b>stegt helt igennem</b>: ingen lyserød farve i midten og klar saft (kylling og hakket kød 75 grader). Bøffer kan spises rosa. Fisk er færdig, når den er mat og deler sig i flager. Bliver maden sort udenpå før den er færdig indeni, så flyt den til den kølige side og læg låg på.' });
+function grillKort() {
+  return `<details class="card frysk grk"><summary><span style="font-size:26px">🔥</span> <b>Mad på grillen – kul eller gas</b><span class="muted" style="display:block;font-size:14px;font-weight:400">Tryk for at se tider og gode råd</span></summary>
+  <div class="frysind">
+  <h4>🔥 Kul eller gas?</h4><p><b>Kul</b> giver mest grillsmag, men tager 20–30 min at blive klar. <b>Gas</b> er klar på 10–15 min, og varmen er nem at styre – godt til hverdag.</p>
+  <h4>🌡️ Sådan kender du varmen</h4><p>Hold hånden ca. 10 cm over risten: Kan du kun holde den der 2–3 sekunder, er det <b>høj varme</b>. 5–6 sekunder er <b>middel varme</b>. 8–10 sekunder er <b>lav varme</b>.</p>
+  <table class="aft"><tr><th>Mad</th><th>Varme</th><th>Tid i alt</th></tr>
+  <tr><td>Pølser</td><td>middel</td><td>8–10 min</td></tr><tr><td>Burgerbøffer</td><td>høj</td><td>8–10 min</td></tr><tr><td>Bøf, 2 cm (rosa)</td><td>høj</td><td>6–8 min</td></tr><tr><td>Kyllingebryst</td><td>middel</td><td>12–16 min</td></tr><tr><td>Kyllingelår med ben</td><td>middel, låg på</td><td>30–35 min</td></tr><tr><td>Spyd med kød</td><td>middel</td><td>10–12 min</td></tr><tr><td>Laks</td><td>middel</td><td>8–10 min</td></tr><tr><td>Rejer på spyd</td><td>høj</td><td>3–4 min</td></tr><tr><td>Majskolber</td><td>middel</td><td>12–15 min</td></tr><tr><td>Halloumi</td><td>høj</td><td>4–5 min</td></tr><tr><td>Grøntsager i skiver</td><td>middel</td><td>6–10 min</td></tr></table>
+  <h4>✅ Gode råd</h4><ul><li>Tag kødet ud af køleskabet 20–30 min før, så det griller jævnt.</li><li>Kom ikke sød marinade (honning, barbecuesovs) på før de sidste 5 minutter – sukker brænder let.</li><li>Lad bøffer og koteletter hvile 5 min, før du skærer dem.</li><li>Brug et stegetermometer til kylling og hakket kød: 75 grader i midten.</li><li>Grill aldrig indendørs eller i en garage – røgen er farlig.</li></ul>
+  <p class="muted" style="font-size:13px">Tiderne er vejledende – grill og vejr er forskellige.</p>
+  <button class="b" style="width:100%;margin-top:10px" onclick="gaaTil('opskrifter');opGruppe('grill')">🔥 Se retter, der kan laves på grillen</button>
+  </div></details>`;
+}
+(function () {
+  if (typeof OPGRUPPER === 'object') OPGRUPPER.splice(OPGRUPPER.findIndex(function (g) { return g[0] === 'airfryer' }), 0, ['grill', '🔥', 'Mad på grillen', kanGrilles]);
+  var gm = enkelMadplan;
+  enkelMadplan = function () { var h = gm(), i = h.indexOf('<details class="card frysk afmk">'); return i >= 0 ? h.slice(0, i) + grillKort() + h.slice(i) : h + grillKort() };
+  SIDER.madplan = enkelMadplan;
+  var vo = visOpskrift;
+  visOpskrift = function (oid, p) {
+    vo(oid, p);
+    var o = D.opskrifter.find(function (x) { return x.id === oid }), h = document.querySelector('#dlgin h2');
+    if (o && h && kanGrilles(o) && !document.querySelector('#dlgin .grm')) h.insertAdjacentHTML('afterend', '<p class="grm" style="margin:2px 0 8px;font-weight:700;color:#b91c1c">🔥 Kan laves på grillen (kul eller gas) – se »Sådan griller du« i trinene</p>');
+    if (o && kanGrilles(o)) { var ol = document.querySelector('#dlgin ol.trin'); if (ol && !ol.querySelector('.teknik[data-g]')) { var t = TEKNIKKER[TEKNIKKER.length - 1]; if (t.t.indexOf('griller') > 0 && !/griller du/.test(ol.textContent)) ol.insertAdjacentHTML('beforeend', '<li style="list-style:none">' + teknikHtml(t).replace('<details', '<details data-g="1"') + '</li>') } }
+  };
+  var st = document.createElement('style');
+  st.textContent = '.grk{border-color:#fca5a5;background:#fef2f2}';
+  document.head.appendChild(st);
+  if (typeof side !== 'undefined' && side === 'madplan') vis();
+})();
