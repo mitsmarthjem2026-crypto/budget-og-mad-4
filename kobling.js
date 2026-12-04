@@ -743,3 +743,39 @@ function natTekst(id) { var n = NATIONALRET[id]; return n ? (n[1] ? '🏅 ' + n[
     return h;
   };
 })();
+
+// ===== Tydelig indkøbsliste (ejeren 4.12.2026: »mere tydeligt at man kan skrive en indkøbsliste og gemme den eller slette den eller fortryde«) =====
+(function () {
+  var gammel = enkeltIndkob;
+  enkeltIndkob = function () {
+    var h = gammel(), mangler = D.indkob.filter(function (x) { return !x.kobt }).length, alle = D.indkob.length, gemte = (D.gemteLister || []).length;
+    // fjern de gamle små knapper – de samles i én tydelig bjælke
+    h = h.replace(/<div class="ikknap">[\s\S]*?<\/div>/, '').replace(/<div class="ik2">[\s\S]*?<\/div>/, '');
+    h = h.replace('<b>📋 Gemte lister</b></div>', '<b>📋 Dine gemte lister</b></div><p class="muted" style="margin:4px 0 0">Tryk »Hent« for at lægge en gemt liste på indkøbslisten igen.</p>').replace(/>Brug<\/button>/g, '>Hent</button>');
+    var bjaelke = `<div class="card ikbar"><div class="ikbt"><b>📝 Din indkøbsliste</b><span class="muted">${alle ? alle + (alle === 1 ? ' vare' : ' varer') : 'Tom'}</span></div>
+      <p class="muted" style="margin:2px 0 10px">${alle ? 'Skriv flere varer i feltet ovenfor. Gem listen, hvis du vil bruge den igen en anden gang.' : 'Skriv en vare i feltet ovenfor, og tryk »Tilføj«. Så kommer den på listen.'}</p>
+      <div class="ikbk">
+        <button class="ikbb gem" onclick="ikGemListe()" ${mangler ? '' : 'disabled'}><span>💾</span><b>Gem listen</b><small>til en anden gang</small></button>
+        <button class="ikbb fort" onclick="fortrydSidste()" ${HIST.length ? '' : 'disabled'}><span>↩️</span><b>Fortryd</b><small>det sidste du gjorde</small></button>
+        <button class="ikbb slet" onclick="ikSletAlt()" ${alle ? '' : 'disabled'}><span>🗑️</span><b>Slet listen</b><small>start forfra</small></button>
+      </div>${gemte ? `<button class="l" style="width:100%;margin-top:10px;min-height:48px" onclick="var e=document.querySelector('.ikgemt');e&&e.scrollIntoView({behavior:'smooth'})">📋 ${gemte === 1 ? 'Se din gemte liste' : 'Se dine ' + gemte + ' gemte lister'}</button>` : ''}</div>`;
+    var m = '<div class="card"><div class="ebt"><b>🛒 Mangler</b>', i = h.indexOf(m), hk = hurtigKort(D.indkob.filter(function (x) { return !x.kobt })), j = hk ? h.indexOf(hk) : -1;
+    var pos = j >= 0 && (i < 0 || j < i) ? j : i;
+    h = pos >= 0 ? h.slice(0, pos) + bjaelke + h.slice(pos) : h + bjaelke;
+    h = h.replace('<div class="card"><div class="ebt"><b>📋 Dine gemte lister', '<div class="card ikgemt"><div class="ebt"><b>📋 Dine gemte lister');
+    return h;
+  };
+  SIDER.indkob = enkeltIndkob;
+  var gs = ikSletAlt;
+  ikSletAlt = function () {
+    if (!D.indkob.length) return;
+    dlgin.innerHTML = '<h2>🗑️ Slet hele listen?</h2><p>Alle ' + D.indkob.length + ' varer bliver fjernet. Du kan fortryde bagefter.</p><div class="opbar"><button class="b" style="background:#dc2626" onclick="dlg.close();(function(){var s=snap();D.indkob=[];save();vis();toast(\'Listen er slettet\',fortrydTil(s))})()">Ja, slet listen</button><button class="l" onclick="dlg.close()">Nej, behold den</button></div>';
+    if (!dlg.open) dlg.showModal();
+  };
+  var st = document.createElement('style');
+  st.textContent = '.ikbar{border:2px solid #16a34a}.ikbt{display:flex;justify-content:space-between;align-items:baseline;font-size:20px}.ikbk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
+    '.ikbb{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:96px;padding:10px 6px;border:0;border-radius:18px;font:inherit;cursor:pointer;color:#fff;text-align:center}.ikbb span{font-size:26px}.ikbb b{font-size:16px}.ikbb small{font-size:12px;opacity:.9}' +
+    '.ikbb.gem{background:#16a34a}.ikbb.fort{background:#2563eb}.ikbb.slet{background:#dc2626}.ikbb:disabled{background:#d1d5db;color:#6b7280;cursor:default}';
+  document.head.appendChild(st);
+  if (typeof side !== 'undefined' && side === 'indkob') vis();
+})();
