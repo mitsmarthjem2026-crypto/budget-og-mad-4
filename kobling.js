@@ -1846,3 +1846,36 @@ TK_EGNE['fotos/aeg/bloedkogt-aaben.jpg'] = ['Maria Eklind', 'CC BY-SA 2.0', 'htt
       '</div></details>';
   };
 })();
+
+// ===== Indstillinger: Gem eller Fortryd (ejeren 4.12.2026) =====
+(function () {
+  var foer = null;
+  function nu() { try { return JSON.stringify(D) } catch (e) { return '' } }
+  function opfrisk() { try { brugIndstil() } catch (e) {} try { brugFoto() } catch (e) {} try { brugAppIkon() } catch (e) {} try { vis() } catch (e) {} }
+  var vi = visIndstillinger;
+  visIndstillinger = function () {
+    if (foer === null) foer = nu();
+    vi.apply(this, arguments);
+    var bar = document.createElement('div'); bar.className = 'indstbar';
+    var aendret = foer !== nu();
+    bar.innerHTML = '<span>' + (aendret ? '✏️ Du har ændringer, der ikke er gemt' : 'Ingen ændringer endnu') + '</span><div><button class="l" onclick="indstFortryd()" ' + (aendret ? '' : 'disabled') + '>↩️ Fortryd</button><button class="b" onclick="indstGem()">💾 Gem</button></div>';
+    dlgin.appendChild(bar);
+  };
+  window.indstGem = function () { foer = null; try { save() } catch (e) {} dlg.close(); toast('Indstillingerne er gemt 💾') };
+  window.indstFortryd = function () {
+    if (foer === null) return;
+    D = JSON.parse(foer); try { flet() } catch (e) {} try { save() } catch (e) {}
+    opfrisk(); var gl = foer; foer = null; visIndstillinger(); toast('Alt er sat tilbage, som det var ↩️');
+  };
+  dlg.addEventListener('close', function () {
+    setTimeout(function () {
+      if (dlg.open || foer === null) return;
+      if (foer === nu()) { foer = null; return }
+      if (confirm('Vil du gemme dine ændringer i Indstillinger?\n\nOK = Gem\nAnnuller = Fortryd og sæt alt tilbage')) { foer = null; save(); toast('Indstillingerne er gemt 💾') }
+      else { D = JSON.parse(foer); foer = null; try { flet() } catch (e) {} save(); opfrisk(); toast('Alt er sat tilbage, som det var ↩️') }
+    }, 50);
+  });
+  var st = document.createElement('style');
+  st.textContent = '.indstbar{position:sticky;bottom:-1px;margin:14px -16px -16px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card,#fff);border-top:2px solid #fde68a;box-shadow:0 -6px 16px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:8px;z-index:5}.indstbar span{font-size:15px;font-weight:700;text-align:center}.indstbar div{display:flex;gap:8px}.indstbar button{flex:1;min-height:52px;font-size:18px}.indstbar button:disabled{opacity:.45}';
+  document.head.appendChild(st);
+})();
