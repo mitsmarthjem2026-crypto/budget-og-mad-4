@@ -2252,3 +2252,5 @@ function boefKort() {
   // når indholdet i et åbent vindue skiftes (fx ‹ Køkkenskolen), skal feltet heller ikke få fokus
   var din = document.getElementById('dlgin'); if (din) new MutationObserver(function () { setTimeout(bloed, 0) }).observe(din, { childList: true });
 })();
+// Tilbage-knappen får sin egen plads øverst og ligger ikke oven på siden (ejeren 4.12.2026)
+(function () { var st = document.createElement('style'); st.textContent = '.tilbagebar{position:relative!important;top:auto!important;padding-bottom:8px!important;margin-bottom:6px!important}'; document.head.appendChild(st) })();
