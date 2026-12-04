@@ -2399,3 +2399,60 @@ function boefKort() {
     window.open(LOGIN.url.replace('https://', 'https://supabase.com/dashboard/project/').replace('.supabase.co', '') + '/sql/new', '_blank');
   };
 })();
+
+// ===== Højre-til-venstre, stavekontrol og brugerens egne tekster (ejeren 4.12.2026) =====
+(function () {
+  var RTL = ['ar', 'fa', 'ur', 'iw', 'he', 'ps', 'sd', 'ug', 'yi', 'ckb', 'dv'];
+  function appSprog() { try { return localStorage.getItem('mad4-sprog') || 'da' } catch (e) { return 'da' } }
+  function skrivSprog() { try { return localStorage.getItem('mad4-skriv') || '' } catch (e) { return '' } }
+  // Sprogkoder til stavekontrol (browserens egen) – Google-koder ændres til almindelige
+  function lang(k) { return ({ iw: 'he', jw: 'jv', 'zh-CN': 'zh-Hans', 'zh-TW': 'zh-Hant', 'mni-Mtei': 'mni' })[k] || k }
+  var a = appSprog();
+  if (RTL.indexOf(a) >= 0) {
+    document.documentElement.setAttribute('dir', 'rtl');
+    var st0 = document.createElement('style');
+    st0.textContent = 'input[type=number],input[inputmode=decimal],.belob,b{unicode-bidi:plaintext}#nav{direction:rtl}';
+    document.head.appendChild(st0);
+  }
+  // Stavekontrol i felter, hvor man selv skriver. Ingen automatisk rettelse – brugeren vælger selv forslag.
+  function stave(el) {
+    if (!el || el.dataset.stave) return;
+    var t = (el.getAttribute('type') || 'text').toLowerCase();
+    if (el.tagName === 'INPUT' && ['text', 'search', ''].indexOf(t) < 0) return;
+    if (el.getAttribute('inputmode') === 'decimal' || el.getAttribute('inputmode') === 'numeric') return;
+    if (el.closest('#sprogstart') || el.classList.contains('sprogsoeg')) return;
+    el.dataset.stave = 1;
+    el.setAttribute('spellcheck', 'true');
+    el.setAttribute('autocorrect', 'off');
+    el.setAttribute('lang', lang(skrivSprog() || appSprog()));
+    el.classList.add('notranslate'); el.setAttribute('translate', 'no');
+  }
+  function alleFelter(r) { (r || document).querySelectorAll('input,textarea').forEach(stave) }
+  new MutationObserver(function (l) { l.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.matches && n.matches('input,textarea')) stave(n); else if (n.querySelectorAll) alleFelter(n) } }) }) }).observe(document.documentElement, { childList: true, subtree: true });
+  alleFelter();
+  window.vaelgSkrivSprog = function (k) {
+    try { if (k) localStorage.setItem('mad4-skriv', k); else localStorage.removeItem('mad4-skriv') } catch (e) {}
+    document.querySelectorAll('input[data-stave],textarea[data-stave]').forEach(function (el) { el.setAttribute('lang', lang(k || appSprog())) });
+    toast('Stavekontrol: ' + (k ? (((window.SPROG_ALLE || []).find(function (x) { return x[0] === k }) || [k, k])[1]) : 'samme sprog som appen') + ' ✍️');
+  };
+  // Brugerens egne tekster (budgetposter, egne opskrifter) bliver ikke oversat
+  var std = null;
+  function stdIds() { if (!std) { std = {}; try { (STD_OPSKRIFTER || []).forEach(function (o) { std[o.id] = 1 }) } catch (e) {} } return std }
+  function egne() {
+    try {
+      document.querySelectorAll('#main .list .n').forEach(function (e) { if (side === 'budget') { e.classList.add('notranslate'); e.setAttribute('translate', 'no') } });
+      if (side === 'opskrifter') { var s = stdIds(); document.querySelectorAll('#main .rkort[onclick^="visOpskrift"]').forEach(function (c) { var m = /visOpskrift\('([^']+)'/.exec(c.getAttribute('onclick')); if (m && !s[m[1]]) { var h = c.querySelector('h3'); if (h) { h.classList.add('notranslate'); h.setAttribute('translate', 'no') } } }) }
+    } catch (e) {}
+  }
+  var v5 = vis; vis = function () { var r = v5.apply(this, arguments); egne(); return r }; egne();
+  if (typeof visOpskrift === 'function') { var vo = visOpskrift; visOpskrift = function (id) { var r = vo.apply(this, arguments); try { if (!stdIds()[id]) { var h = dlgin.querySelector('h2'); if (h) { h.classList.add('notranslate'); h.setAttribute('translate', 'no') } } } catch (e) {} return r } }
+  // Valg af skrivesprog under Indstillinger → Sprog
+  var vi6 = visIndstillinger;
+  visIndstillinger = function () {
+    vi6.apply(this, arguments);
+    var sel = dlgin.querySelector('.sprogvalg'); if (!sel) return;
+    var k = skrivSprog(), d = document.createElement('div'); d.className = 'notranslate'; d.setAttribute('translate', 'no');
+    d.innerHTML = '<p style="margin:12px 0 4px"><b>✍️ Stavekontrol – sprog jeg skriver på</b></p><select class="sprogvalg" style="margin-top:0" onchange="vaelgSkrivSprog(this.value)"><option value="">Samme som appen</option>' + (window.SPROG_ALLE || []).map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === k ? ' selected' : '') + '>' + x[1] + '</option>' }).join('') + '</select><p class="muted" style="margin:6px 0 0">Mulige stavefejl får en rød streg, når du skriver. Tryk på ordet for at se forslag – du vælger selv, om det skal rettes.</p>';
+    var p = sel.parentNode.querySelector('p.muted'); (p || sel).after(d);
+  };
+})();
