@@ -4278,6 +4278,11 @@ STD_OPSKRIFTER.push(...[
  trin:['Hak løgene fint, og steg dem langsomt i en tør gryde i 20 min.', 'Tilsæt smør, hvidløg, ingefær, krydderi og puré.', 'Læg kyllingen i, hæld bouillonen ved, og simr 45 min.', 'Kom de pillede æg i de sidste 10 min., og servér med fladbrød.']}
 ]);
 Object.assign(CA_PRIS,{"n24-nat-khichdi": 12.0, "n24-nat-kimchi": 20.0, "n24-nat-maki-sushi": 40.0, "n24-nat-pot-au-feu": 50.0, "n24-nat-sauerbraten": 48.0, "n24-nat-asado": 70.0, "n24-nat-doro-wat": 30.0});
+// Version 85
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,
@@ -4851,6 +4856,71 @@ Object.assign(CA_PRIS,{"n24-nat-khichdi": 12.0, "n24-nat-kimchi": 20.0, "n24-nat
     });
   });
 
+  // 27) Forretter, salater og desserter (ejeren 4.12.2026: »Nu finder du 1000 forretter og salater og desserter«)
+  SKAB = 'forret2';
+  [['rejer og dild', '200 g rejer, 1 dl creme fraiche og dild'], ['røget laks og peberrod', '150 g røget laks, 1 dl creme fraiche og 1 spsk revet peberrod'], ['høns i asparges', '250 g kogt kylling, 1 glas asparges, 1 dl fløde og 1 spsk mel'], ['svampe og timian', '300 g svampe, 1 dl fløde og timian'], ['spinat og feta', '150 g spinat og 100 g feta'], ['skinke og ost', '150 g skinke og 100 g revet ost'], ['gedeost og rødløg', '125 g gedeost, 1 rødløg og 1 spsk honning'], ['porre og bacon', '1 porre og 100 g bacon'], ['laks og spinat', '200 g laks og 100 g spinat'], ['ærter og mynte', '250 g ærter, 50 g feta og mynte']].forEach(function (f) {
+    [['Tarteletter', '12 små tarteletter', 'Varm tarteletterne i ovnen ved 180 grader i 5 min.', 'Fyld tarteletterne lige før servering.'], ['Butterdejskurve', '1 rulle butterdej', 'Skær butterdejen i firkanter, læg dem i en muffinform, og bag ved 200 grader i 12 min.', 'Fyld kurvene, og servér lune.'], ['Mini-tærter', '1 rulle mørdej, 2 æg og 1 dl mælk', 'Læg dejen i små forme.', 'Fordel fyldet, hæld æg pisket med mælk over, og bag ved 190 grader i 20 min.']].forEach(function (b) {
+      ny('Forretter', b[0] + ' med ' + f[0], 30, [b[1], f[1], 'salt', 'peber'], [b[2], 'Lav fyldet: ' + (/svampe|porre|spinat|høns|laks og spinat/.test(f[0]) ? 'steg og bland ' : 'bland ') + f[1].replace(/^\d+ g /, '') + '. Smag til med salt og peber.', b[3]], 22, /rejer|laks|høns|skinke|bacon/.test(f[0]) ? [] : ['vegetar']);
+    });
+  });
+  var RB = [['æg', '2 kogte æg'], ['rejer', '100 g rejer'], ['røget laks', '100 g røget laks'], ['avocado', '1 avocado'], ['rødbede', '1 kogt rødbede'], ['hønsesalat', '150 g hønsesalat'], ['røget makrel', '1 røget makrel'], ['radiser', '1 bundt radiser'], ['karse', '1 bakke karse'], ['peberrodscreme', '1 dl creme fraiche og 1 spsk peberrod']];
+  vpar(RB.map(function (x) { return x[0] })).forEach(function (vv) {
+    var fx = {}; RB.forEach(function (x) { fx[x[0]] = x[1] });
+    ny('Forretter', 'Rugbrødsbidder med ' + vv[0] + ' og ' + vv[1], 15, ['4 skiver rugbrød', 'smør', fx[vv[0]], fx[vv[1]]], ['Skær rugbrødet i små firkanter, og smør dem.', 'Læg ' + vv[0] + ' på.', 'Pynt med ' + vv[1] + ', og servér som lille forret eller snack.'], 16, ['dansk']);
+  });
+  [['rejer og citron', '100 g rejer og 1 citron'], ['tun og kapers', '1 dåse tun og 1 spsk kapers'], ['karry og æble', '1 tsk karry og ½ æble'], ['røget laks og dild', '75 g røget laks og dild'], ['avocado og lime', '1 avocado og 1 lime'], ['bacon og purløg', '75 g sprødt bacon og purløg'], ['peberrod og rødbede', '1 spsk peberrod og 1 rødbede'], ['krydderurter', 'persille, dild og purløg']].forEach(function (f) {
+    ny('Forretter', 'Fyldte æg med ' + f[0], 20, ['6 æg', '3 spsk mayonnaise', f[1]], ['Kog æggene i 9 min., køl dem, og halvér dem.', 'Tag blommerne ud, og mos dem med mayonnaise og ' + f[0] + '.', 'Fyld blandingen tilbage i de hvide halvdele, og pynt.'], 12, /rejer|tun|laks|bacon/.test(f[0]) ? [] : ['vegetar']);
+  });
+  [['røget laks', '150 g røget laks'], ['rejer', '200 g rejer'], ['røget ørred', '150 g røget ørred'], ['lakserogn', '1 glas lakserogn'], ['gravad laks', '150 g gravad laks'], ['røræg og purløg', '4 æg og purløg'], ['champignon', '200 g svampe'], ['rødbeder og gedeost', '2 rødbeder og 100 g gedeost'], ['avocado og tomat', '1 avocado og 2 tomater'], ['krabbesalat', '200 g krabbesalat']].forEach(function (t) {
+    [['blinis', '16 små blinis'], ['små kartoffelpandekager', '4 kartofler, 1 æg og 2 spsk mel']].forEach(function (b) {
+      ny('Forretter', stor(b[0]) + ' med ' + t[0] + ' og creme fraiche', 25, [b[1], t[1], '1 dl creme fraiche', 'dild'], [b[0] === 'blinis' ? 'Varm blinis på en tør pande.' : 'Riv kartoflerne, rør æg og mel i, og steg små, sprøde pandekager.', 'Kom en klat creme fraiche på hver.', 'Læg ' + t[0] + ' ovenpå, og pynt med dild.'], 26, /laks|rejer|ørred|rogn|krabbe/.test(t[0]) ? [] : ['vegetar']);
+    });
+  });
+  [['kammuslinger', '8 kammuslinger', 36], ['røget andebryst', '150 g røget andebryst', 30], ['burrata', '2 burrata', 28], ['parmaskinke', '100 g parmaskinke', 24], ['røget makrel', '2 røgede makreller', 16], ['krabbekød', '200 g krabbekød', 32]].forEach(function (h) {
+    [['melon', '¼ melon'], ['pære', '2 pærer'], ['appelsin', '2 appelsiner'], ['granatæble', '1 granatæble'], ['figner', '4 figner'], ['asparges', '1 bundt grønne asparges']].forEach(function (f) {
+      [['citrondressing', ['1 citron', '3 spsk olivenolie']], ['balsamico', ['2 spsk balsamico', '2 spsk olivenolie']], ['honning-sennepsdressing', ['1 spsk honning', '1 spsk sennep', '3 spsk olie']]].forEach(function (d) {
+        ny('Forretter', 'Forretssalat med ' + h[0] + ', ' + f[0] + ' og ' + d[0], 15, [h[1], f[1], '100 g rucola'].concat(d[1]), [h[0] === 'kammuslinger' ? 'Steg kammuslingerne 1 min. på hver side.' : 'Del ' + h[0] + ' i passende stykker.', 'Skær ' + f[0] + ' i skiver eller både.', 'Anret på 4 tallerkener med rucola, og dryp med ' + d[0] + '.'], h[2] + 10, h[0] === 'burrata' ? ['vegetar', 'let'] : ['let']);
+      });
+    });
+  });
+  SKAB = 'salat2';
+  var SA = [['tomater', '250 g cherrytomater'], ['agurk', '1 agurk'], ['avocado', '1 avocado'], ['feta', '100 g feta'], ['æble', '1 æble'], ['granatæble', '1 granatæble'], ['ristede græskarkerner', '50 g græskarkerner'], ['valnødder', '50 g valnødder'], ['rødløg', '1 rødløg'], ['majs', '1 dåse majs']];
+  [['spinat', '150 g babyspinat'], ['rucola', '100 g rucola'], ['hjertesalat', '2 hjertesalater'], ['grønkål', '200 g grønkål'], ['spidskål', '¼ spidskål']].forEach(function (b) {
+    vpar(SA.map(function (x) { return x[0] })).forEach(function (vv) {
+      var fx = {}; SA.forEach(function (x) { fx[x[0]] = x[1] });
+      [['citron og olivenolie', ['1 citron', '3 spsk olivenolie']], ['balsamico', ['2 spsk balsamico', '2 spsk olivenolie']], ['honning og sennep', ['1 spsk honning', '1 spsk sennep', '3 spsk olie', '1 spsk eddike']], ['yoghurtdressing', ['1 dl yoghurt', '1 fed hvidløg']]].forEach(function (d) {
+        ny('Salater', stor(b[0]) + 'salat med ' + vv[0] + ' og ' + vv[1] + ' – ' + d[0], 15, [b[1], fx[vv[0]], fx[vv[1]]].concat(d[1], ['salt', 'peber']),
+          [b[0] === 'grønkål' ? 'Riv grønkålen i små stykker, og massér den med lidt salt og olie, så den bliver mør.' : b[0] === 'spidskål' ? 'Snit spidskålen fint.' : 'Skyl ' + b[0] + ', og lad det dryppe af.', 'Skær ' + vv[0] + ' og ' + vv[1] + ' i mindre stykker.', 'Rør dressingen af ' + navnliste(d[1]) + ', og smag til.', 'Vend det hele sammen lige før servering.'], 14, ['vegetar', 'let']);
+      });
+    });
+  });
+  SKAB = 'dessert2';
+  [['vaniljeis', '½ l vaniljeis'], ['chokoladeis', '½ l chokoladeis'], ['jordbæris', '½ l jordbæris'], ['citronsorbet', '½ l citronsorbet']].forEach(function (is) {
+    [['varme bær', '300 g frosne bær og 2 spsk sukker', 'Varm bærrene med sukker i 3 min.'], ['karamelsovs', '1 dl fløde og 75 g sukker', 'Smelt sukkeret til karamel, og pisk fløden i.'], ['chokoladesovs', '100 g chokolade og 1 dl fløde', 'Smelt chokolade og fløde sammen.'], ['ristede mandler', '75 g mandler og 1 spsk sukker', 'Rist mandlerne med sukker på en pande.'], ['friske jordbær', '250 g jordbær', 'Skær jordbærrene i kvarte.'], ['mango og passionsfrugt', '1 mango og 2 passionsfrugter', 'Skær mangoen i tern, og tag kernerne ud af passionsfrugterne.'], ['knuste makroner', '100 g makroner', 'Knus makronerne groft.'], ['bagte æbler', '3 æbler og 1 tsk kanel', 'Steg æbletern med kanel og lidt sukker.'], ['marengs og bær', '4 små marengs og 200 g bær', 'Knus marengsen groft.'], ['brownie-stykker', '4 brownies', 'Skær brownies i tern.']].forEach(function (t) {
+      ny('Kage & dessert', stor(is[0]) + ' med ' + t[0], 15, [is[1], t[1]], [t[2], 'Tag isen ud 5 min. før, så den er nem at øse.', 'Fordel isen i skåle, og kom ' + t[0] + ' over.'], 20, ['vegetar']);
+    });
+  });
+  var DFr = [['æbler', '1 kg æbler'], ['pærer', '6 pærer'], ['blommer', '600 g blommer'], ['rabarber', '600 g rabarber'], ['blåbær', '400 g blåbær'], ['hindbær', '400 g hindbær'], ['kirsebær', '500 g kirsebær'], ['ferskner', '6 ferskner'], ['jordbær', '500 g jordbær'], ['stikkelsbær', '500 g stikkelsbær']];
+  DFr.forEach(function (f) {
+    [['mørdejstærte', '1 mørdejsbund', 'Læg frugten i mørdejsbunden med 3 spsk sukker.', 'Bag ved 200 grader i 30 min.'], ['crumble', '100 g mel, 75 g smør og 75 g sukker', 'Læg frugten i et fad med 3 spsk sukker, og smuldr mel, smør og sukker over.', 'Bag ved 200 grader i 30 min.'], ['butterdejstærte', '1 rulle butterdej', 'Læg butterdejen på en plade, og fordel frugten i midten med 3 spsk sukker.', 'Fold kanterne op, og bag ved 210 grader i 25 min.']].forEach(function (b) {
+      [['flødeskum', '2,5 dl piskefløde'], ['vaniljeis', '½ l vaniljeis'], ['vaniljecreme', '2,5 dl vaniljecreme']].forEach(function (sv) {
+        ny('Kage & dessert', stor(b[0]) + ' med ' + f[0] + ' – med ' + sv[0], 50, [f[1], '3 spsk sukker', b[1], sv[1]], ['Tænd ovnen.', 'Skær frugten i stykker, hvis den er stor.', b[2], b[3], 'Servér lun med ' + sv[0] + '.'], 22, ['vegetar']);
+      });
+    });
+  });
+  [['æbler', '4 æbler'], ['pærer', '4 pærer'], ['ferskner', '4 ferskner'], ['bananer', '4 bananer'], ['blommer', '8 blommer'], ['ananas', '1 ananas']].forEach(function (f) {
+    [['kanel og honning', '2 spsk honning og 1 tsk kanel'], ['marcipan', '75 g marcipan'], ['havregryn og smør', '50 g havregryn, 30 g smør og 2 spsk sukker'], ['nødder og rosiner', '50 g nødder og 30 g rosiner']].forEach(function (t) {
+      [['vaniljeis', '½ l vaniljeis'], ['græsk yoghurt', '3 dl græsk yoghurt'], ['flødeskum', '2,5 dl piskefløde']].forEach(function (sv) {
+        ny('Kage & dessert', 'Bagte ' + f[0] + ' med ' + t[0] + ' – med ' + sv[0], 35, [f[1], t[1], sv[1]], ['Tænd ovnen på 200 grader.', 'Halvér frugten (skær ananas i skiver), og læg den i et fad.', 'Fordel ' + t[0] + ' over.', 'Bag i 20–25 min., og servér lun med ' + sv[0] + '.'], 18, ['vegetar']);
+      });
+    });
+  });
+  [['jordbær', '250 g jordbær'], ['hindbær', '200 g hindbær'], ['blåbær', '200 g blåbær'], ['citron', '2 citroner'], ['passionsfrugt', '4 passionsfrugter'], ['mango', '1 mango'], ['chokolade', '100 g chokolade'], ['karamel', '1 dl karamelsovs'], ['kirsebær', '1 glas kirsebær'], ['lakrids', '1 spsk lakridspulver']].forEach(function (sm) {
+    [['Cheesecake i glas', '100 g digestive-kiks, 40 g smør, 200 g flødeost, 2 dl piskefløde og 3 spsk sukker', 'Knus kiksene med smeltet smør, og læg dem i bunden af glas.', 'Pisk flødeost, fløde og sukker, og læg cremen ovenpå.'], ['Mousse', '3 æg, 2,5 dl piskefløde, 3 blade husblas og 75 g sukker', 'Pisk blommer og sukker, smelt husblasen i lidt saft, og rør den i.', 'Vend piskede hvider og flødeskum i, hæld i glas, og stil koldt i 3 timer.'], ['Yoghurtdessert', '5 dl græsk yoghurt, 2 spsk honning og 100 g knust müsli', 'Rør yoghurten med honning.', 'Læg yoghurt, müsli og smag i lag i glas.']].forEach(function (b) {
+      ny('Kage & dessert', b[0] + ' med ' + sm[0], b[0] === 'Mousse' ? 30 : 15, [b[1], sm[1]], [b[2], b[3], 'Pynt med ' + sm[0] + ', og stil koldt til servering.'], 22, ['vegetar']);
+    });
+  });
+
   var plads = MAAL - STD_OPSKRIFTER.length;
   if (plads <= 0) return;
   // Bland grundtyperne, så det ikke bliver 500 wokretter i træk
@@ -4870,6 +4940,9 @@ var FOTO_LIGNENDE = {};
   if (typeof STD_OPSKRIFTER === 'undefined') return;
   var sti = {}; STD_OPSKRIFTER.forEach(function (o) { if (o.foto) sti[o.foto.split('/').pop().replace(/\.jpg$/, '')] = o.foto });
   var R = [
+    // version 85: forretter, salater og desserter
+    [/^(Spinat|Rucola|Hjerte|Grønkål|Spidskål)salat med/i, 'k-vandmelonsalat-med-feta-og-oliven'], [/^(Mørdejstærte|Butterdejstærte) med/i, 'bg-aebletaerte'], [/^Bagte (æbler|pærer|ferskner|bananer|blommer|ananas) med/i, 'f-bagtaeble'],
+    [/^Cheesecake i glas/i, 'bg-cheesecake'], [/^Mousse med/i, 'chokomousse'], [/^Yoghurtdessert/i, 's-overnight'], [/^Rugbrødsbidder/i, 'rugbrodaeg'], [/^Fyldte æg/i, 'd-aeggesalat'], [/^(Vaniljeis|Chokoladeis|Jordbæris|Citronsorbet) med/i, 'frugtsalat'],
     // version 83: danske retter
     [/^Hakkebøffer med/i, 'std-hakkeboef'], [/^Krebinetter med/i, 'd-krebinet'], [/^Karbonader med/i, 'karbonader'], [/^Medisterpølse med/i, 'd-medister'], [/^Svinekoteletter med/i, 'd-koteletmos'],
     [/^Mørbradbøffer med/i, 'k-pasta-med-oksekoed-i-strimler-i-floedeso'], [/^(Kyllingebryst|Kogt kylling) med/i, 'd-kylling'], [/^Kalvelever med/i, 'd-kalvelever'], [/^Kogt hamburgerryg med/i, 'd-hamburgerryg'],
