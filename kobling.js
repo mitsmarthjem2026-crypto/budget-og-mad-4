@@ -1432,3 +1432,5 @@ function paenMaengde(t) {
   var vo = visOpskrift;
   visOpskrift = function (oid, p) { vo(oid, p); document.querySelectorAll('#dlgin .ikm').forEach(function (x) { if (!x.dataset.p) { x.textContent = paenMaengde(x.dataset.o || x.textContent); x.dataset.p = 1 } }) };
 })();
+// nye landedesserter m.m. (id n24-lv-…) har et billede af en lignende ret
+(function () { if (typeof FOTO_LIGNENDE === 'object' && typeof STD_OPSKRIFTER === 'object') STD_OPSKRIFTER.forEach(function (o) { if (/^n24-lv-/.test(o.id)) FOTO_LIGNENDE[o.id] = 1 }) })();
