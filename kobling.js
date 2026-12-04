@@ -1831,7 +1831,7 @@ TK_EGNE['fotos/aeg/bloedkogt-aaben.jpg'] = ['Maria Eklind', 'CC BY-SA 2.0', 'htt
       '<ul><li><b>Ligger fladt på bunden</b> – helt frisk. Bedst til spejlæg og pocherede æg.</li><li><b>Skråner op</b> – ca. en uge. Fint til alt.</li><li><b>Står op på spidsen</b> – ældre, men god. Brug det til hårdkogte æg, bagning og omelet.</li><li><b>Flyder op</b> – gammelt. Slå det ud i en kop og lugt til det. Lugter det af svovl, så smid det ud.</li></ul>' +
       '<p><b>Hvorfor?</b> Ægget har en lille luftlomme i den brede ende. Den bliver større, jo ældre ægget er – så får det mere opdrift.</p>' +
       '<h4>⏱️ Sådan koger du æg – trin for trin</h4><ol><li>Tag æggene ud af køleskabet 10 min før (så revner de ikke så let).</li><li>Kog vand i en gryde – så meget, at æggene dækkes.</li><li>Læg æggene forsigtigt ned i det <b>kogende</b> vand med en ske.</li><li>Skru lidt ned, så vandet småkoger, og tag tid fra nu.</li><li>Hæld vandet fra, og skyl æggene i <b>koldt vand</b> i 1–2 min. Så stopper kogningen, og de er lettere at pille.</li></ol>' +
-      '<table class="tptab">' + tider.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td><b>' + r[1] + '</b><br><span style="font-size:15px">' + r[2] + '</span></td></tr>' }).join('') + '</table>' +
+      '<div class="aegtid">' + tider.map(function (r) { return '<div class="aegrk"><span class="aegmin">⏱️ ' + r[0] + '</span><div><b>' + r[1] + '</b><br>' + r[2] + '</div></div>' }).join('') + '</div>' +
       F('fotos/teknik/aeg.jpg', 'Fra venstre: blødkogt, smilende og hårdkogt æg') +
       F('fotos/aeg/bloedkogt-aaben.jpg', 'Blødkogt æg – fast hvide og flydende blomme') +
       F('fotos/aeg/bloedkogt-kop.jpg', 'Et blødkogt æg i æggebæger til morgenkaffen') +
@@ -1998,6 +1998,7 @@ function beskedHtml(b, mig) {
   st.textContent = '.bsktraad{max-height:45vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0}.bsk{max-width:85%;align-self:flex-start;background:var(--felt,#f3f4f6);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:16px}.bsk.egen{align-self:flex-end;background:#dcfce7;border-radius:16px 16px 4px 16px}.bsk img{display:block;max-width:100%;border-radius:10px;margin-top:6px}.bsk span{display:block;font-size:12px;color:#6b7280;margin-top:4px}.indbk summary{cursor:pointer;list-style:none}.nyb{background:#e11d48;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px;margin-left:6px}';
   document.head.appendChild(st);
 })();
+(function(){var st=document.createElement('style');st.textContent='.aegtid{display:flex;flex-direction:column;gap:8px;margin:8px 0}.aegrk{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}.aegmin{flex:none;min-width:88px;font-weight:800;color:#b45309;white-space:nowrap}.aegrk div{font-size:16px;line-height:1.35;white-space:normal}';document.head.appendChild(st)})();
 
 // ===== Siden må ikke kunne skubbes til siden (ejeren 4.12.2026) =====
 (function () {
