@@ -1,7 +1,7 @@
 // Budget og Mad – gemmer appen på telefonen, så den virker uden internet.
 // Sikre opdateringer: en ny version bliver først brugt, når brugeren selv trykker »Opdater«.
 // Har den nye version fejl, bliver den ikke taget i brug, og appen kører videre på den gamle.
-const VERSION = 100;
+const VERSION = 101;
 const CACHE = 'bom4-v' + VERSION;
 const META = 'bom4-meta';
 // Version 10: kun selve appen hentes ved en opdatering (lille og hurtig). Billeder hentes, når de vises, og gemmes i FOTOCACHE.

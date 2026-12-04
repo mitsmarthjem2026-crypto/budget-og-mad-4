@@ -4414,6 +4414,11 @@ STD_OPSKRIFTER.push(...[
 
 ]);
 Object.assign(CA_PRIS,{});
+// Version 101
+STD_OPSKRIFTER.push(...[
+
+]);
+Object.assign(CA_PRIS,{});
 
 // ===== Variationer (version 57) =====
 // Ejeren 3.12.2026: »Jeg vil have 5000 opskrifter«. Grundopskrifter (wok, karry, pasta, ovnret, suppe, salat, wraps,

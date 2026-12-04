@@ -340,7 +340,9 @@ function opFavSaet() { var f = (D.indstil && D.indstil.fav) || []; D.opskrifter.
     var d = document.getElementById('dlg'), ind = document.getElementById('dlgin');
     if (!d || !ind || !d.open || ind.querySelector('.dlgtilbage')) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'tilbagek dlgtilbage'; b.textContent = '‹ Tilbage';
-    b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); d.close() };
+    var fraHar = window._tilbageTil === 'har' && !document.getElementById('hartekst');
+    if (fraHar) b.textContent = '‹ Tilbage til listen';
+    b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); if (window._tilbageTil === 'har' && !document.getElementById('hartekst')) { window._tilbageTil = null; var y = window._harY || 0; visHarDialog(); setTimeout(function () { var r = document.getElementById('harres'); if (r) r.scrollIntoView({ block: 'start' }) }, 50); return } window._tilbageTil = null; d.close() };
     ind.prepend(b);
   }
   function start() {
@@ -1119,4 +1121,17 @@ function knivKort() {
   SIDER.madplan = enkelMadplan;
   var st = document.createElement('style'); st.textContent = '.knk{border-color:#94a3b8;background:#f8fafc}.knr{display:flex;flex-direction:column;gap:2px;margin:8px 0;padding:8px;background:#fff;border-radius:12px}.knr p{margin:0;font-size:16px}.knsvg{width:100%;max-width:260px;height:auto}'; document.head.appendChild(st);
   if (typeof side !== 'undefined' && side === 'madplan') vis();
+})();
+
+// Ejeren 4.12.2026: »man kan ikke komme tilbage, når man er inde i Hvad kan jeg lave« – en ret åbnet fra listen går tilbage til listen
+(function () {
+  var vo = visOpskrift;
+  visOpskrift = function (oid, p) {
+    if (document.getElementById('hartekst') && document.getElementById('dlg').open) window._tilbageTil = 'har';
+    else if (!document.getElementById('dlg').open) window._tilbageTil = null;
+    vo(oid, p);
+    var b = document.querySelector('#dlgin .dlgtilbage');
+    if (b && window._tilbageTil === 'har') b.textContent = '‹ Tilbage til listen';
+  };
+  document.getElementById('dlg') && document.getElementById('dlg').addEventListener('close', function () { window._tilbageTil = null });
 })();
