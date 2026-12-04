@@ -75,7 +75,7 @@ function juraPrivat() {
 <li><b>Links:</b> Trykker du på »Kort«, tilbud eller lignende, åbnes en anden side (fx Google Maps eller eTilbudsavis), og den får det, du søger på.</li>
 </ul>
 <h3>Brugsstatistik – kun hvis du siger ja</h3>
-<p>Siger du ja, sender appen tal om, <i>hvor meget</i> du bruger den – aldrig <i>hvad</i> du skriver. Det er: hvilke dage du har brugt appen, hvor mange gange du åbner den, hvor mange minutter, og hvilke dele du bruger (fx Budget eller Opskrifter). Tallene hører til din kode, så Søren kan se dem ud for det navn, koden har.</p>
+<p>Siger du ja, sender appen tal om, <i>hvor meget</i> du bruger den – aldrig <i>hvad</i> du skriver. Det er: hvilke dage du har brugt appen, hvor mange gange du åbner den, hvor mange minutter, og hvilke dele du bruger, og hvor mange gange du åbner dem (fx Budget eller Opskrifter). Tallene hører til din kode, så Søren kan se dem ud for det navn, koden har.</p>
 <ul><li><b>Formål:</b> at gøre appen bedre og se, hvad der bliver brugt.</li>
 <li><b>Grundlag:</b> dit samtykke (GDPR art. 6, stk. 1, litra a, og cookiereglerne). Siger du nej, virker appen præcis lige så godt.</li>
 <li><b>Hvor:</b> Supabase, server i EU (Irland).</li>

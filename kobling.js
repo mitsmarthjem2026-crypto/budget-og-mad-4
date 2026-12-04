@@ -2291,3 +2291,96 @@ function boefKort() {
     var os = dlgin.querySelector('#opdstatus'); if (os) os.after(d); else dlgin.appendChild(d);
   };
 })();
+
+// ===== Vælg sprog første gang appen åbnes (ejeren 4.12.2026) =====
+(function () {
+  var harValgt = false; try { harValgt = !!localStorage.getItem('mad4-sprog') } catch (e) {}
+  if (harValgt) return;
+  var SPR = [['da','🇩🇰 Dansk'],['en','🇬🇧 English'],['de','🇩🇪 Deutsch'],['sv','🇸🇪 Svenska'],['no','🇳🇴 Norsk'],['pl','🇵🇱 Polski'],['uk','🇺🇦 Українська'],['ar','🇸🇦 العربية'],['tr','🇹🇷 Türkçe'],['es','🇪🇸 Español'],['fr','🇫🇷 Français'],['it','🇮🇹 Italiano'],['ro','🇷🇴 Română'],['lt','🇱🇹 Lietuvių'],['so','🇸🇴 Soomaali'],['fa','🇮🇷 فارسی'],['ur','🇵🇰 اردو'],['vi','🇻🇳 Tiếng Việt'],['th','🇹🇭 ไทย'],['zh-CN','🇨🇳 中文']];
+  function vis() {
+    var o = document.createElement('dialog'); o.id = 'sprogstart'; o.addEventListener('cancel', function (e) { e.preventDefault() }); o.className = 'notranslate'; o.setAttribute('translate', 'no');
+    o.innerHTML = '<div class="spbox"><div style="font-size:44px">🌍</div><h2 style="margin:4px 0">Vælg sprog</h2><p class="muted" style="margin:0 0 12px">Choose language · Sprache wählen</p><div class="spgrid">' +
+      SPR.map(function (x) { return '<button data-k="' + x[0] + '">' + x[1] + '</button>' }).join('') +
+      '</div><button class="spflere" data-k="flere">🌐 Flere sprog / More languages …</button><p class="muted" style="font-size:14px;margin:10px 0 0">Du kan altid skifte under ⚙️ Indstillinger → 🌍 Sprog.</p></div>';
+    o.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k;
+      if (k === 'flere') { o.remove(); try { localStorage.setItem('mad4-sprog', 'da') } catch (x) {} if (typeof visIndstillinger === 'function') { visIndstillinger(); setTimeout(function () { var s = document.querySelector('.sprogvalg'); if (s) { s.scrollIntoView({ block: 'center' }); s.focus() } }, 300) } return }
+      if (k === 'da') { try { localStorage.setItem('mad4-sprog', 'da') } catch (x) {} o.remove(); return }
+      if (typeof vaelgSprog === 'function') vaelgSprog(k);
+    };
+    document.body.appendChild(o); o.showModal();
+    // Andre vinduer (login, regler) må ikke lægge sig over sprogvalget
+    var mo = new MutationObserver(function (l) { if (!o.isConnected) { mo.disconnect(); return } if (l.some(function (m) { return m.target !== o && m.target.open })) { try { o.close(); o.showModal() } catch (x) {} } });
+    mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
+  }
+  var st = document.createElement('style');
+  st.textContent = '#sprogstart{border:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}#sprogstart:not([open]){display:none}#sprogstart::backdrop{background:transparent}#sprogstart .spbox{background:#fff;color:#111;border-radius:22px;padding:18px;width:100%;max-width:440px;max-height:92vh;overflow:auto;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}#sprogstart .spgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sprogstart button{font:inherit;font-size:17px;min-height:50px;border-radius:14px;border:2px solid #e5e7eb;background:#f9fafb;color:#111;cursor:pointer;padding:6px}#sprogstart button:active{transform:scale(.97)}#sprogstart .spflere{width:100%;margin-top:8px;background:#eef2ff;border-color:#c7d2fe}';
+  document.head.appendChild(st);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vis); else vis();
+})();
+
+// ===== Ejeren kan se, HVILKE STEDER folk bruger i appen – aldrig hvad de skriver eller deres tal (ejeren 4.12.2026) =====
+// Sendes kun, hvis brugeren selv har sagt ja til brugsstatistik (juraStatistikOK).
+(function () {
+  var K = 'madapp4-v1-steder', SK = 'madapp4-v1-steder-sendt';
+  function ok() { try { return typeof juraStatistikOK === 'function' && juraStatistikOK() && loginGemt() && loginGemt().kode && !erEjer() } catch (e) { return false } }
+  function dag() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }
+  function hent(k) { try { return JSON.parse(localStorage.getItem(k) || '{}') } catch (e) { return {} } }
+  var sidst = '';
+  window.stedTael = function (sted) {
+    if (!sted || !ok()) return;
+    if (sted === sidst) return; sidst = sted;
+    var b = hent(K), d = dag(); b[d] = b[d] || {}; b[d][sted] = (b[d][sted] || 0) + 1;
+    Object.keys(b).sort().slice(0, -14).forEach(function (x) { delete b[x] });
+    try { localStorage.setItem(K, JSON.stringify(b)) } catch (e) {}
+  };
+  async function send() {
+    if (!ok() || navigator.onLine === false) return;
+    var b = hent(K), s = hent(SK);
+    for (var d of Object.keys(b)) {
+      var sig = JSON.stringify(b[d]); if (s[d] === sig) continue;
+      try { var r = await rpc('brug_steder_meld', { k: loginGemt().kode, dag: d, steder: b[d] }); if (r !== true) return; s[d] = sig } catch (e) { return }
+    }
+    Object.keys(s).forEach(function (x) { if (!b[x]) delete s[x] });
+    try { localStorage.setItem(SK, JSON.stringify(s)) } catch (e) {}
+  }
+  setInterval(send, 60000); setTimeout(send, 8000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') send() });
+  // Tæl, når man skifter side
+  var gammelVis = vis;
+  vis = function () { var r = gammelVis.apply(this, arguments); try { stedTael(side) } catch (e) {} return r };
+  var vi4 = visIndstillinger;
+  visIndstillinger = function () {
+    vi4.apply(this, arguments);
+    stedTael('indstillinger');
+    if (!erEjer()) return;
+    var k = document.createElement('button'); k.className = 'b'; k.style.cssText = 'width:100%;margin:0 0 8px;min-height:56px;font-size:18px'; k.textContent = '📍 Hvor bruger folk appen?'; k.onclick = function () { visSteder() };
+    var b = [].slice.call(dlgin.querySelectorAll('button')).find(function (x) { return /Beskeder fra brugerne/.test(x.textContent) });
+    if (b) b.after(k); else { var h2 = dlgin.querySelector('h2'); if (h2) h2.after(k) }
+  };
+  function navn(s) {
+    var N = { forside: '🏠 Forsiden', indstillinger: '⚙️ Indstillinger', koekskole: '👩‍🍳 Køkkenskolen', idag: '📆 I dag' };
+    try { if (typeof STYR_NAVN !== 'undefined' && STYR_NAVN[s]) return STYR_NAVN[s] } catch (e) {}
+    if (N[s]) return N[s];
+    try { var n = knapNavn(s); if (n && n !== s) return n } catch (e) {}
+    return s;
+  }
+  function e(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
+  window.visSteder = async function () {
+    dlgin.innerHTML = '<h2>📍 Hvor bruger folk appen?</h2><p class="muted" style="margin-top:-4px">Kun du kan se dette. Du ser kun, hvilke steder i appen de åbner – aldrig hvad de skriver, deres tal eller billeder. Kun folk, der har sagt ja til brugsstatistik, er med. Sidste 30 dage.</p><div id="stedliste"><p class="muted">Henter …</p></div><div class="row" style="margin-top:12px"><button class="l" style="flex:1" onclick="visIndstillinger()">‹ Tilbage</button></div>';
+    if (!dlg.open) dlg.showModal();
+    var el = document.getElementById('stedliste'), l;
+    try { l = await rpc('ejer_brug_steder', { k: ejerKode() }) } catch (x) { l = 'fejl' }
+    if (!Array.isArray(l)) { el.innerHTML = '<div style="background:#fff7ed;border-radius:14px;padding:12px"><b>Det er ikke slået til endnu.</b><p>Det skal gøres én gang i Supabase:</p><ol><li>Tryk på knappen herunder – så kopieres opsætningen, og Supabase åbner.</li><li>Sæt ind (hold fingeren → Indsæt) og tryk <b>Run</b>.</li></ol><button class="b" style="width:100%" onclick="kopierStederSql()">📋 Kopiér og åbn Supabase</button></div>'; return }
+    if (!l.length) { el.innerHTML = '<p>Ingen tal endnu. De kommer, når folk bruger appen og har sagt ja til brugsstatistik.</p>'; return }
+    el.innerHTML = l.map(function (p) {
+      var st = Object.keys(p.steder || {}).map(function (k) { return [k, +p.steder[k] || 0] }).sort(function (a, b) { return b[1] - a[1] }), mx = st.length ? Math.max(1, st[0][1]) : 1;
+      return '<details style="background:var(--felt,#f3f4f6);border-radius:14px;padding:10px 12px;margin:8px 0"><summary style="font-weight:800;font-size:17px;cursor:pointer">' + e(p.navn || p.kode) + ' <span class="muted" style="font-weight:400;font-size:15px">· sidst ' + e(new Date(p.sidst).toLocaleDateString('da-DK', { day: 'numeric', month: 'short' })) + ' · ' + (+p.dage || 0) + ' dage</span></summary>' +
+        st.map(function (x) { return '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:16px"><span>' + e(navn(x[0])) + '</span><b>' + x[1] + ' gange</b></div><div style="height:10px;background:#fff;border-radius:5px;overflow:hidden"><div style="height:100%;width:' + Math.max(3, Math.round(x[1] / mx * 100)) + '%;background:var(--acc,#2f7d4f);border-radius:5px"></div></div></div>' }).join('') + '</details>';
+    }).join('');
+  };
+  window.kopierStederSql = async function () {
+    try { var sql = await (await fetch('supabase-brug-steder.sql', { cache: 'no-store' })).text(); await navigator.clipboard.writeText(sql); toast('Opsætningen er kopieret 📋') } catch (x) { alert('Kunne ikke kopiere. Filen hedder supabase-brug-steder.sql på GitHub.') }
+    window.open(LOGIN.url.replace('https://', 'https://supabase.com/dashboard/project/').replace('.supabase.co', '') + '/sql/new', '_blank');
+  };
+})();
