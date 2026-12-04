@@ -2241,3 +2241,14 @@ function boefKort() {
   document.head.appendChild(st);
   setTimeout(tjek, 300);
 })();
+
+// ===== Tastaturet må ikke springe op af sig selv, når et vindue åbner (ejeren 4.12.2026) =====
+(function () {
+  function bloed() { var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.closest('dialog')) a.blur() }
+  document.querySelectorAll('dialog').forEach(function (d) {
+    var sm = d.showModal; if (!sm) return;
+    d.showModal = function () { var r = sm.apply(this, arguments); bloed(); setTimeout(bloed, 0); return r };
+  });
+  // når indholdet i et åbent vindue skiftes (fx ‹ Køkkenskolen), skal feltet heller ikke få fokus
+  var din = document.getElementById('dlgin'); if (din) new MutationObserver(function () { setTimeout(bloed, 0) }).observe(din, { childList: true });
+})();
