@@ -132,7 +132,7 @@ function opListe() {
 function opKort() {
   var l = opListe();
   return '<p class="muted" style="margin:0 0 10px">' + l.length + (l.length === 1 ? ' opskrift' : ' opskrifter') + '</p>' + (l.length ? '<div class="opg">' + l.slice(0, opVis.n).map(function (o) {
-    return `<div class="opkw"><button class="opk" onclick="visOpskrift('${o.id}')"><span class="opf ${o.foto ? '' : 'tom'}" ${o.foto ? `style="background-image:url('${esc(o.foto)}')"` : ''}>${o.foto ? '' : '🍽️'}</span><span class="opn">${esc(o.navn)}</span><span class="opt">${o.tid ? '⏱️ ' + o.tid + ' min' : ''}${caPris(o, o.portioner || 4) ? (o.tid ? ' · ' : '') + '💰 ' + caPris(o, o.portioner || 4) + ' kr' : ''}</span></button><button class="opfav" aria-label="Gem ${esc(o.navn)}" onclick="opFav('${o.id}')">${((D.indstil && D.indstil.fav) || []).indexOf(o.id) >= 0 ? '⭐' : '☆'}</button></div>`;
+    return `<div class="opkw"><button class="opk" onclick="visOpskrift('${o.id}')"><span class="opf ${o.foto ? '' : 'tom'}" ${o.foto ? `style="background-image:url('${esc(o.foto)}')"` : ''}>${o.foto ? '' : '🍽️'}</span><span class="opn">${esc(o.navn)}</span><span class="opt">${o.tid ? '⏱️ ' + o.tid + ' min' : ''}${caPris(o, 2) ? (o.tid ? ' · ' : '') + '💰 ' + caPris(o, 2) + ' kr for 2' : ''}</span></button><button class="opfav" aria-label="Gem ${esc(o.navn)}" onclick="opFav('${o.id}')">${((D.indstil && D.indstil.fav) || []).indexOf(o.id) >= 0 ? '⭐' : '☆'}</button></div>`;
   }).join('') + '</div>' + (l.length > opVis.n ? '<button class="b ikmp" style="margin-top:14px" onclick="opVis.n+=30;opTegn()">Vis flere</button>' : '') : '<div class="card empty">Ingen opskrifter passer. Prøv et andet ord.</div>');
 }
 function opTegn() { var e = document.getElementById('opres'); if (e) e.innerHTML = opKort() }
