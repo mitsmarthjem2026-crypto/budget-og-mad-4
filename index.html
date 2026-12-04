@@ -348,7 +348,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=90, EJER='Søren';
+  return e})();const APP_VERSION=91, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -544,7 +544,7 @@ function visOpskrift(oid,p){
   ${prisNivKort(o,niv,vr)}
   ${(()=>{const har=ing.filter(i=>harAltid(i.navn)),mangler=ing.filter(i=>!harAltid(i.navn)),pr=prisOverslag(mangler.length?mangler:ing,p);
    return `<div class="infobar"><span>⏱️ <b>${o.tid?o.tid+' min':'–'}</b><br><small>tid</small></span><span>👥 <b>${p}</b><br><small>personer</small></span><span>💰 <b>${pr.sum?kr(pr.sum):caPris(o,p)?kr(caPris(o,p)):'?'}</b><br><small>${pr.sum?'at købe':caPris(o,p)?'ca. pris':'ingen priser endnu'}</small></span></div>
-   ${pr.sum?`<p class="muted" style="font-size:13px;margin:4px 0 0">Det er prisen for ${pr.n} af de ${pr.af} varer, du skal købe – hele pakker, ud fra de priser, du selv har skrevet. Du får rester med hjem til næste gang.</p>`:caPris(o,p)?`<p class="muted" style="font-size:13px;margin:4px 0 0">Pris for ${p} ${p===1?'person':'personer'} ud fra almindelige discountpriser. I butikken kan det koste mere, fordi man køber hele pakker. Skriv dine egne priser på indkøb, så bliver prisen mere præcis.</p>`:`<p class="muted" style="font-size:13px;margin:4px 0 0">Skriv priser på dine indkøb, så regner appen prisen ud her. Jeg gætter aldrig priser.</p>`}
+   ${pr.sum?`<p class="muted" style="font-size:13px;margin:4px 0 0">Det er prisen for ${pr.n} af de ${pr.af} varer, du skal købe – hele pakker, ud fra de priser, du selv har skrevet. Du får rester med hjem til næste gang.</p>`:caPris(o,p)?`<p class="muted" style="font-size:13px;margin:4px 0 0">Pris for ${p} ${p===1?'person':'personer'} – regnet ud fra dine priser (fx løg 10 kr pr. kg). Det er prisen for den mængde, retten bruger. Salt, peber, olie og krydderier tæller ikke med.</p>`:`<p class="muted" style="font-size:13px;margin:4px 0 0">Skriv priser på dine indkøb, så regner appen prisen ud her. Jeg gætter aldrig priser.</p>`}
    ${mangler.length?`<h3>🛒 Du mangler (${mangler.length})</h3><ul class="ingl">${mangler.map(i=>`<li>▫️ ${esc(ingTekst(i))} <a class="tilbud" href="https://etilbudsavis.dk/soeg/${encodeURIComponent(i.navn)}" target="_blank" rel="noopener">tilbud ↗</a></li>`).join('')}</ul>`:''}
    ${har.length?`<h3>✅ Det regner vi med, du har (${har.length})</h3><ul class="ingl">${har.map(i=>`<li>✅ ${esc(ingTekst(i))}</li>`).join('')}</ul>`:''}`})()}
   ${o.trin&&o.trin.length?`<h3>Sådan gør du</h3><ol class="trin">${o.trin.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:o.frem?`<h3>Sådan gør du</h3><div style="white-space:pre-wrap">${esc(o.frem)}</div>`:''}

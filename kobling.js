@@ -779,3 +779,53 @@ function natTekst(id) { var n = NATIONALRET[id]; return n ? (n[1] ? '🏅 ' + n[
   document.head.appendChild(st);
   if (typeof side !== 'undefined' && side === 'indkob') vis();
 })();
+
+// ===== Rigtige priser (ejeren 4.12.2026 skrev sine priser ind) =====
+// [søgeord, pris for pakken, pakkens størrelse, enhed (g/ml/stk), vægt pr. stk i g]
+var EJER_PRISER = [
+  ['[a-zæøå]*bouillon|fond', 10, 10000, 'ml'], ['ægnudler|risnudler|nudler|glasnudler|udonnudler|ramennudler', 5, 250, 'g'],
+  ['hvidløg', 4, 1, 'stk', 50, 10], ['forårsløg', 10, 1000, 'g', 25], ['rødløg', 10, 1000, 'g', 125], ['løg', 10, 1000, 'g', 125],
+  ['gulerødder|gulerod', 10, 1000, 'g', 80], ['søde kartofler|sød kartoffel', 18, 2000, 'g', 300], ['kartofler|kartoffel', 18, 2000, 'g', 100],
+  ['broccoli', 12, 1, 'stk', 400], ['blomkål', 18, 1, 'stk', 800], ['squash', 10, 1, 'stk', 300], ['porre', 7, 1, 'stk', 250], ['peberfrugt', 8, 1, 'stk', 180],
+  ['spinat', 15, 200, 'g'], ['spidskål|hvidkål|kinakål', 15, 1, 'stk', 800], ['hjertesalat|salat', 7.5, 1, 'stk', 200], ['agurk', 8, 1, 'stk', 400],
+  ['cherrytomater|tomater|tomat', 12, 250, 'g', 80], ['champignon|svampe', 15, 250, 'g'], ['citron', 4, 1, 'stk', 100], ['lime', 4, 1, 'stk', 70], ['ingefær', 5, 100, 'g', 100],
+  ['grønne bønner', 12, 500, 'g'], ['ærter', 12, 500, 'g'], ['majs', 8, 1, 'stk', 340],
+  ['kyllingelår|kyllingeoverlår|kyllingeunderlår', 65, 1000, 'g', 150], ['hakket kylling|kyllingebryst|kylling', 69, 1000, 'g', 150], ['hakket oksekød|hakket kød|hakket okse', 45, 500, 'g'],
+  ['hakket svinekød|hakket svin|medister', 25, 500, 'g'], ['svinekød|svinemørbrad|mørbrad|nakke|kotelet', 35, 500, 'g', 150], ['oksekød|bøf|okse', 50, 400, 'g', 150],
+  ['kalkun', 40, 500, 'g', 150], ['bacon', 10, 150, 'g'], ['stegeflæsk|flæskesteg|ribbensteg|flæsk', 35, 500, 'g', 100], ['pølser|pølse', 20, 8, 'stk'], ['laks', 60, 400, 'g', 125], ['torsk|sej|hvid fisk|fiskefilet|fisk', 45, 400, 'g', 125],
+  ['rejer', 35, 300, 'g', 10], ['tun', 12, 1, 'stk'],
+  ['madlavningsfløde', 12, 250, 'ml'], ['piskefløde|fløde', 15, 250, 'ml'], ['creme fraiche|cremefraiche', 12, 250, 'ml'], ['yoghurt|skyr', 15, 1000, 'ml'], ['mælk', 12, 1000, 'ml'],
+  ['smør', 25, 250, 'g'], ['feta', 18, 150, 'g'], ['revet ost|mozzarella|parmesan|cheddar|ost', 20, 175, 'g'], ['æg', 22, 10, 'stk'],
+  ['basmatiris|jasminris|grødris|risottoris|ris', 18, 1000, 'g'], ['pasta|spaghetti|makaroni|penne|tagliatelle|lasagneplader|fusilli', 8, 500, 'g'],
+  ['bulgur', 15, 500, 'g'], ['couscous', 15, 500, 'g'], ['hvedemel|mel', 10, 1000, 'g'],
+  ['hakkede tomater|flåede tomater', 7, 1, 'stk', 400], ['kokosmælk', 12, 1, 'stk', 400], ['kikærter', 8, 1, 'stk', 400], ['kidneybønner|sorte bønner|bønner', 8, 1, 'stk', 400],
+  ['sojasovs|soja', 15, 500, 'ml'], ['tortillas|tortilla', 12, 8, 'stk'], ['pitabrød|burgerboller|pølsebrød|hotdogbrød', 15, 6, 'stk'], ['brød|baguette', 15, 1, 'stk'], ['tofu', 20, 400, 'g']
+].map(function (r) { return { re: new RegExp('(^|[^a-zæøå])(' + r[0] + ')', 'i'), kr: r[1], str: r[2], enh: r[3], stk: r[4] || 0, perstk: r[5] || 0 } });
+var SKAB_IKKE = /\b(salt|peber|olie|olivenolie|vand|krydderi|spidskommen|paprika|karry|oregano|timian|kanel|chili|laurbær|nelliker|kardemomme|muskat|allehånde|garam masala|gurkemeje|rosmarin|basilikum|persille|dild|purløg|koriander|mynte|eddike|sukker|honning|sennep|kulør|bagepulver|natron|vanilje|ketchup|grillspyd|cocktailpinde)\b/i;
+function maengdeIGram(i, r) {
+  var m = i.maengde, e = (i.enhed || '').toLowerCase(), n = String(i.navn || '');
+  if (/^skive/i.test(n) && m != null && !e) return r.enh === 'stk' ? m / 20 / r.str : m * 20 / r.str;
+  if (m == null) { var f = n.match(/^(½|¼|¾)\s/); m = f ? ({ '½': .5, '¼': .25, '¾': .75 })[f[1]] : 1; e = 'stk' }
+  var x;
+  if (e === 'g') x = m; else if (e === 'kg') x = m * 1000; else if (e === 'ml') x = m; else if (e === 'cl') x = m * 10; else if (e === 'dl') x = m * 100; else if (e === 'l') x = m * 1000;
+  else if (e === 'spsk') x = m * 15; else if (e === 'tsk' || e === 'knsp') x = m * 5; else if (e === 'fed') return r.perstk ? m / r.perstk : m * .1; else x = null;
+  if (r.enh === 'stk') { if (x == null) return m / r.str; return r.stk ? x / (r.stk * r.str) : m / r.str }
+  if (x == null) return (r.stk ? m * r.stk : m * 100) / r.str;
+  return x / r.str;
+}
+var PRIS_HUSK = {}, PRIS_ORD = {};
+function prisRegel(n) { if (n in PRIS_ORD) return PRIS_ORD[n]; var r = null; for (var k = 0; k < EJER_PRISER.length; k++) if (EJER_PRISER[k].re.test(n)) { r = EJER_PRISER[k]; break } if (!r && !SKAB_IKKE.test(n)) { var c = typeof ikCaPris === 'function' ? ikCaPris({ navn: n, maengde: null }) : null; r = c ? { fast: c * 0.5 } : 0 } return (PRIS_ORD[n] = r || 0) }
+function prisFraVarer(o) {
+  if (!o || !o.ing) return 0;
+  if (PRIS_HUSK[o.id] != null) return PRIS_HUSK[o.id];
+  var sum = 0;
+  o.ing.forEach(function (i) {
+    var n = String(i.navn || i).toLowerCase().split(/,\s*\d| og \d/)[0], r = prisRegel(n);
+    if (!r) return; if (r.fast) { sum += r.fast; return }
+    var a = maengdeIGram(typeof i === 'string' ? parseIng(i) : i, r); if (a > 0) sum += Math.min(a, 6) * r.kr;
+  });
+  return (PRIS_HUSK[o.id] = Math.round(sum));
+}
+caPris = function (o, p) {
+  try { var tot = prisFraVarer(o), por = o.portioner || 4; if (tot > 0) return Math.max(1, Math.round(tot * (p || 2) / por)); var v = typeof CA_PRIS === 'object' && CA_PRIS[o.id]; return v ? Math.round(v * (p || 2) / 2) : 0 } catch (e) { return 0 }
+};

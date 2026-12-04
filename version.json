@@ -1,4 +1,4 @@
 {
- "version": 90,
- "nyt": "Priser på alle opskrifter: hver ret viser nu sin pris direkte i listen (fx 💰 60 kr), og de 238 retter, der manglede en pris, har fået en. Ordet »ca.« er fjernet. Nu 48023 opskrifter."
+ "version": 91,
+ "nyt": "Rigtige priser: prisen på alle opskrifter regnes nu ud fra dine egne priser (fx løg 10 kr/kg, kyllingebryst 69 kr/kg, hakket oksekød 45 kr/500 g) og den mængde, retten bruger. Salt, peber, olie og krydderier tæller ikke med. Nu 48023 opskrifter."
 }
