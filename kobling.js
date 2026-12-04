@@ -340,9 +340,9 @@ function opFavSaet() { var f = (D.indstil && D.indstil.fav) || []; D.opskrifter.
     var d = document.getElementById('dlg'), ind = document.getElementById('dlgin');
     if (!d || !ind || !d.open || ind.querySelector('.dlgtilbage')) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'tilbagek dlgtilbage'; b.textContent = '‹ Tilbage';
-    var fraHar = window._tilbageTil === 'har' && !document.getElementById('hartekst');
-    if (fraHar) b.textContent = '‹ Tilbage til listen';
-    b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); if (window._tilbageTil === 'har' && !document.getElementById('hartekst')) { window._tilbageTil = null; var y = window._harY || 0; visHarDialog(); setTimeout(function () { var r = document.getElementById('harres'); if (r) r.scrollIntoView({ block: 'start' }) }, 50); return } window._tilbageTil = null; d.close() };
+    var fraHar = (window._tilbageTil === 'har' && !document.getElementById('hartekst')) || (window._tilbageTil === 'idag' && !document.querySelector('#dlgin .idagk'));
+    if (fraHar) b.textContent = window._tilbageTil === 'idag' ? '‹ Tilbage til forslagene' : '‹ Tilbage til listen';
+    b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); if (window._tilbageTil === 'idag' && !document.querySelector('#dlgin .idagk')) { window._tilbageTil = null; visIdag(); return } if (window._tilbageTil === 'har' && !document.getElementById('hartekst')) { window._tilbageTil = null; var y = window._harY || 0; visHarDialog(); setTimeout(function () { var r = document.getElementById('harres'); if (r) r.scrollIntoView({ block: 'start' }) }, 50); return } window._tilbageTil = null; d.close() };
     ind.prepend(b);
   }
   function start() {
@@ -1137,3 +1137,99 @@ function knivKort() {
   };
   document.getElementById('dlg') && document.getElementById('dlg').addEventListener('close', function () { window._tilbageTil = null });
 })();
+
+// ===== Køkkenskolen (ejeren 4.12.2026: »ryd op i Madplan« – rådene samlet ét sted) =====
+function visKoekkenskole() {
+  dlgin.innerHTML = '<h2>💡 Køkkenskolen</h2><p class="muted" style="margin-top:-4px">Gode råd i køkkenet. Tryk på et emne for at læse.</p>' +
+    [grillKort(), afmKort(), andreKort(), knivKort(), frysKort()].join('');
+  if (!dlg.open) dlg.showModal();
+}
+(function () {
+  var gm = enkelMadplan;
+  enkelMadplan = function () {
+    var h = gm();
+    // fjern de store råd-bokse fra Madplan – de ligger nu i Køkkenskolen
+    h = h.replace(/<details class="card frysk[\s\S]*?<\/div><\/details>/g, '');
+    var knap = '<button class="card ksknap" onclick="visKoekkenskole()"><span style="font-size:30px">💡</span><span><b>Køkkenskolen</b><br><span class="muted">Fryser, grill, airfryer, knive og andre gode råd</span></span><span style="font-size:24px">›</span></button>';
+    var i = h.lastIndexOf('</div>');
+    return i > 0 ? h.slice(0, i) + knap + h.slice(i) : h + knap;
+  };
+  SIDER.madplan = enkelMadplan;
+  var gf = SIDER.forside;
+  SIDER.forside = function () {
+    var h = gf.apply(this, arguments);
+    return h + '<button class="card ksknap" style="margin-top:12px" onclick="visKoekkenskole()"><span style="font-size:30px">💡</span><span><b>Køkkenskolen</b><br><span class="muted">Gode råd: fryser, grill, airfryer, knive og meget mere</span></span><span style="font-size:24px">›</span></button>';
+  };
+  var st = document.createElement('style');
+  st.textContent = '.ksknap{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #fde68a;background:#fffbeb;font:inherit;cursor:pointer;padding:14px 16px;border-radius:20px}.ksknap b{font-size:18px}#dlgin .frysk{margin-top:10px}';
+  document.head.appendChild(st);
+  if (typeof side !== 'undefined' && (side === 'madplan' || side === 'forside')) vis();
+})();
+
+// ===== Nemmere grupper (ejeren 4.12.2026) – delt op i afsnit, dine favoritter først, lande foldet sammen =====
+(function () {
+  var AFSNIT = [
+    ['⭐ Dine retter', ['fav', 'mine'], true],
+    ['🍽️ Slags mad', ['kylling', 'kod', 'fisk', 'pasta', 'supper', 'ovn', 'salat', 'vegetar', 'wok', 'forret', 'morgen', 'born', 'smoothie'], true],
+    ['💰 Billigt, hurtigt og sundt', ['billig', 'hurtig', 'let', 'udensukker'], true],
+    ['🍰 Kager og desserter', ['kager', 'dessert'], true],
+    ['🌍 Lande', ['dansk', 'italien', 'kina', 'indien', 'thailand', 'japan', 'korea', 'vietnam', 'graekenland', 'mellemoesten', 'marokko', 'frankrig', 'spanien', 'usa', 'mex', 'tyskland', 'norden', 'polen', 'england', 'ungarn', 'latin', 'tyrkiet', 'portugal', 'indonesien', 'afrika', 'osteuropa'], false],
+    ['🎄 Jul og særlige lejligheder', ['julemad', 'julebag'], false],
+    ['🔥 Måder at lave mad på', ['grill', 'airfryer', 'fryser', 'sylt'], false]
+  ];
+  var gammel = opGrupperHtml;
+  opGrupperHtml = function () {
+    var h = gammel(), knap = {}, re = /<button class="opgk[\s\S]*?<\/button>/g, m;
+    while ((m = re.exec(h))) { var k = (m[0].match(/opGruppe\('([^']+)'\)/) || [])[1]; if (k) knap[k] = m[0] }
+    var brugt = {}, ud = '<div class="flottet">🍽️ Vælg en gruppe</div>';
+    AFSNIT.forEach(function (a) {
+      var kn = a[1].filter(function (k) { return knap[k] }); if (!kn.length) return;
+      kn.forEach(function (k) { brugt[k] = 1 });
+      ud += '<details class="opafs" ' + (a[2] ? 'open' : '') + '><summary>' + a[0] + ' <span class="muted">(' + kn.length + ')</span></summary><div class="opgr">' + kn.map(function (k) { return knap[k] }).join('') + '</div></details>';
+    });
+    var rest = Object.keys(knap).filter(function (k) { return !brugt[k] });
+    if (rest.length) ud += '<details class="opafs"><summary>📚 Andet <span class="muted">(' + rest.length + ')</span></summary><div class="opgr">' + rest.map(function (k) { return knap[k] }).join('') + '</div></details>';
+    return ud;
+  };
+  var st = document.createElement('style');
+  st.textContent = '.opafs{margin:10px 0}.opafs>summary{cursor:pointer;list-style:none;font-weight:800;font-size:19px;padding:12px 14px;border-radius:16px;background:var(--card,#fff);box-shadow:0 1px 4px #0001;display:flex;justify-content:space-between;align-items:center}.opafs>summary::-webkit-details-marker{display:none}.opafs>summary::after{content:"›";font-size:24px;transition:transform .2s}.opafs[open]>summary::after{transform:rotate(90deg)}.opafs>.opgr{margin-top:10px}.opafs .opglande{display:none}';
+  document.head.appendChild(st);
+})();
+
+// ===== »Hvad skal vi have i dag?« (ejeren 4.12.2026) – 3 forslag ud fra pris og tid, med ét tryk på madplanen =====
+var IDAG = { maade: 'alle', nr: 0 };
+function idagForslag() {
+  var LG = typeof FOTO_LIGNENDE === 'object' ? FOTO_LIGNENDE : {};
+  var l = D.opskrifter.filter(function (o) { return o.foto && !LG[o.id] && !/^v-/.test(o.id) && (o.tid || 30) <= (IDAG.maade === 'hurtig' ? 25 : 50) && !/Kage & dessert|Bagning|Julebag|Smoothies|Syltning|Sovser/.test(o.kat || '') });
+  if (IDAG.maade === 'billig') l = l.filter(function (o) { var p = caPris(o, 2); return p > 0 && p <= 35 });
+  if (IDAG.maade === 'let') l = l.filter(function (o) { return (o.tags || []).indexOf('let') >= 0 || o.kat === 'Slankemad' || /salat|suppe|fisk|laks|torsk/i.test(o.navn) });
+  var dag = new Date(); var froe = dag.getFullYear() * 400 + dag.getMonth() * 32 + dag.getDate() + IDAG.nr * 7919;
+  var ud = [], n = l.length; if (!n) return ud;
+  for (var i = 0; ud.length < 3 && i < 50; i++) { var o = l[(froe * 2654435761 + i * 40503) % n | 0]; o = l[Math.abs(((froe + 1) * (i + 3) * 9301 + 49297) % n)]; if (ud.indexOf(o) < 0) ud.push(o) }
+  return ud;
+}
+function idagIDag(oid) { var s = snap(); setPlan(iso(new Date()), 'opskrift', oid); vis(); toast('Sat på madplanen i dag 📅', fortrydTil(s)) }
+function visIdag(maade) {
+  if (maade) { IDAG.maade = maade; IDAG.nr = 0 }
+  var f = idagForslag();
+  dlgin.innerHTML = '<h2>🍽️ Hvad skal vi have i dag?</h2><div class="chips" style="margin:6px 0 10px">' +
+    [['alle', '🎲 Overrask mig'], ['billig', '💰 Billigt'], ['hurtig', '⏱️ Hurtigt'], ['let', '🥗 Let']].map(function (c) { return '<button class="chip ' + (IDAG.maade === c[0] ? 'on' : '') + '" onclick="visIdag(\'' + c[0] + '\')">' + c[1] + '</button>' }).join('') + '</div>' +
+    (f.length ? f.map(function (o) { var p = caPris(o, 2); return '<div class="idagk"><button class="idagf" style="background-image:url(\'' + esc(o.foto) + '\')" onclick="visOpskrift(\'' + o.id + '\')"></button><div class="idagt"><b>' + esc(o.navn) + '</b><span class="muted">' + (o.tid ? '⏱️ ' + o.tid + ' min' : '') + (p ? ' · 💰 ' + p + ' kr for 2' : '') + '</span><div class="idagb"><button class="l" onclick="visOpskrift(\'' + o.id + '\')">Se opskrift</button><button class="b" onclick="idagIDag(\'' + o.id + '\')">📅 Spis i dag</button></div></div></div>' }).join('') : '<p>Ingen retter passer – prøv en anden knap.</p>') +
+    '<button class="l" style="width:100%;margin-top:10px;min-height:52px" onclick="IDAG.nr++;visIdag()">🔄 Vis 3 andre forslag</button>';
+  if (!dlg.open) dlg.showModal();
+}
+(function () {
+  var gf = SIDER.forside;
+  SIDER.forside = function () {
+    var h = gf.apply(this, arguments), knap = '<button class="idagknap" onclick="visIdag()"><span style="font-size:30px">🍽️</span><span><b>Hvad skal vi have i dag?</b><br><span>Få 3 forslag – billige og nemme</span></span><span style="font-size:26px">›</span></button>';
+    var i = h.indexOf('<div class="tiles');
+    return i >= 0 ? h.slice(0, i) + knap + h.slice(i) : knap + h;
+  };
+  var st = document.createElement('style');
+  st.textContent = '.idagknap{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;font:inherit;cursor:pointer;padding:16px 18px;border-radius:22px;margin:12px 0;color:#fff;background:linear-gradient(135deg,#f97316,#e11d48);box-shadow:0 4px 14px #e11d4840}.idagknap b{font-size:20px}.idagknap span span{opacity:.95}' +
+    '.idagk{display:flex;gap:12px;align-items:stretch;margin:10px 0;background:var(--card,#fff);border-radius:18px;padding:8px;box-shadow:0 1px 6px #0001}.idagf{flex:none;width:110px;border:0;border-radius:14px;background-size:cover;background-position:center;cursor:pointer}.idagt{display:flex;flex-direction:column;gap:4px;flex:1}.idagt b{font-size:17px;line-height:1.2}.idagb{display:flex;gap:6px;margin-top:4px}.idagb button{flex:1;min-height:44px;font-size:15px}';
+  document.head.appendChild(st);
+  if (typeof side !== 'undefined' && side === 'forside') vis();
+})();
+
+(function () { var vo = visOpskrift; visOpskrift = function (oid, p) { var fra = !!document.querySelector('#dlgin .idagk') && document.getElementById('dlg').open; if (fra) window._tilbageTil = 'idag'; vo(oid, p); var b = document.querySelector('#dlgin .dlgtilbage'); if (b && window._tilbageTil === 'idag') b.textContent = '‹ Tilbage til forslagene' } })();
