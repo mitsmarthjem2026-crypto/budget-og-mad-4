@@ -1587,3 +1587,74 @@ function ikSletGemt(gid) {
     g[3].saet = function () { var r = fs ? fs() : null; if (r && r === sk) return s; sk = r; s = new Set(); (r ? Array.from(r) : D.opskrifter.filter(f)).forEach(function (o) { if (!(ALLE[o.kat] && egen.indexOf(o.kat) < 0)) s.add(o) }); return s };
   });
 })();
+
+// ===== Køkkenskolen: stegetermometer, æg i vandglas og flere gode råd (ejeren 4.12.2026) =====
+TK_EGNE['fotos/termometer/analog-ovn.jpg'] = ['Rainer Zenz', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Bratenthermometer-1.jpg'];
+TK_EGNE['fotos/termometer/analog-rund.jpg'] = ['Bev Sykes', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Meat_thermometer.jpg'];
+TK_EGNE['fotos/termometer/digital-stik.jpg'] = ['USDA', 'fri brug (public domain)', 'https://commons.wikimedia.org/wiki/File:Pork_thermometer.jpg'];
+TK_EGNE['fotos/termometer/ledning.jpg'] = ['Chrizz', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Stektermometer.JPG'];
+TK_EGNE['fotos/termometer/traadloes.jpg'] = ['Pannet', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:%D0%9A%D1%83%D0%BB%D0%B8%D0%BD%D0%B0%D1%80%D0%BD%D1%8B%D0%B9_%D1%82%D0%B5%D1%80%D0%BC%D0%BE%D0%BC%D0%B5%D1%82%D1%80.jpg'];
+function termometerKort() {
+  var typer = [
+    ['digital-stik', 'Digitalt stiktermometer', 'Det nemmeste og mest præcise. Stik det ind i det tykkeste sted, og læs temperaturen efter få sekunder. Godt til alt: kød, kylling, fisk og brød.'],
+    ['ledning', 'Termometer med ledning', 'Spidsen sidder i kødet i ovnen, og displayet står udenfor. Det bipper, når kødet når den temperatur, du har valgt – så skal du ikke åbne ovnen.'],
+    ['traadloes', 'Trådløst termometer', 'Som termometeret med ledning, men du kan have displayet med dig rundt i huset eller ved grillen.'],
+    ['analog-ovn', 'Analogt stegetermometer med viser', 'Bliver siddende i kødet under hele stegningen. Billigt og kræver ingen batterier, men er lidt langsommere og mindre præcist.'],
+    ['analog-rund', 'Lille rundt analogt termometer', 'Skalaen viser ofte, hvor varmt forskellige slags kød skal være. Tjek, at der står °C – nogle viser kun °F.']
+  ];
+  var temp = [['🐔 Kylling og kalkun', '75 °C'], ['🍔 Hakket kød (frikadeller, burger, kødsovs)', '75 °C'], ['🐷 Svinekød (flæskesteg, mørbrad, koteletter)', '65 °C'], ['🐮 Oksesteg – rød', '55 °C'], ['🐮 Oksesteg – rosa', '58–60 °C'], ['🐮 Oksesteg – gennemstegt', '70 °C'], ['🐑 Lam – rosa', '60 °C'], ['🐟 Fisk', '50–55 °C'], ['🍲 Rester, der varmes op igen', '75 °C']];
+  return '<details class="card frysk"><summary><span style="font-size:26px">🌡️</span> <b>Stegetermometer – hvilket, og hvor varmt skal maden være?</b><span class="muted" style="display:block;font-size:16px;font-weight:400">Tryk for at læse</span></summary><div class="frysind">' +
+    '<p>Med et stegetermometer gætter du ikke længere. Du ser præcis, hvornår maden er færdig – så bliver kødet hverken råt eller tørt.</p>' +
+    '<h4>🌡️ Forskellige slags</h4>' + typer.map(function (t) { return tkFotoHtml('fotos/termometer/' + t[0] + '.jpg', t[1]) + '<p style="margin-top:0">' + t[2] + '</p>' }).join('') +
+    '<h4>✅ Sådan bruger du det</h4><ul><li>Stik spidsen ind i det <b>tykkeste sted</b> midt i kødet.</li><li>Rør ikke ben eller fedt med spidsen – så viser det forkert.</li><li>Tag kødet ud 2–3 grader <b>før</b> det er færdigt. Det stiger lidt, mens det hviler.</li><li>Lad stegen hvile 10–15 min under staniol, før du skærer i den.</li><li>Vask spidsen, når du har stukket i råt kød – især kylling.</li><li>Tjek termometeret i kogende vand en gang imellem. Det skal vise ca. 100 °C.</li></ul>' +
+    '<h4>🔥 Hvor varmt skal det være i midten?</h4><table class="tptab">' + temp.map(function (r) { return '<tr><td>' + r[0] + '</td><td><b>' + r[1] + '</b></td></tr>' }).join('') + '</table>' +
+    '<p class="muted" style="font-size:15px">Temperaturerne er gode tommelfingerregler. Er du i tvivl, så følg Fødevarestyrelsens råd på foedevarestyrelsen.dk.</p>' +
+    '</div></details>';
+}
+function aegKort() {
+  var glas = function (x, y, rot, tekst, farve) {
+    return '<g transform="translate(' + x + ',0)"><path d="M10 30h90l-8 150q-1 10-10 10H28q-9 0-10-10z" fill="#e0f2fe" stroke="#94a3b8" stroke-width="3"/><path d="M14 60h82l-6 120q-1 8-8 8H28q-7 0-8-8z" fill="#7dd3fc" opacity=".55"/>' +
+      '<ellipse cx="55" cy="' + y + '" rx="17" ry="23" fill="#fef3c7" stroke="#d6a85b" stroke-width="2.5" transform="rotate(' + rot + ' 55 ' + y + ')"/>' +
+      '<text x="55" y="212" text-anchor="middle" font-size="15" font-weight="700" fill="' + farve + '">' + tekst + '</text></g>';
+  };
+  var svg = '<svg viewBox="0 0 470 225" class="aegsvg" role="img" aria-label="Fire glas med vand: ægget ligger ned, skråner, står op eller flyder">' +
+    glas(0, 165, 90, 'Frisk', '#15803d') + glas(118, 160, 45, 'Ca. 1 uge', '#65a30d') + glas(236, 152, 0, 'Ca. 2–3 uger', '#b45309') + glas(354, 58, 0, 'Gammelt', '#b91c1c') + '</svg>';
+  return '<details class="card frysk"><summary><span style="font-size:26px">🥚</span> <b>Er ægget friskt? Prøv vandglas-testen</b><span class="muted" style="display:block;font-size:16px;font-weight:400">Tryk for at læse</span></summary><div class="frysind">' +
+    tkFotoHtml('fotos/teknik/aeg.jpg', 'Kogte æg – fra blødkogt til hårdkogt') +
+    '<h4>🥛 Sådan gør du</h4><ol><li>Fyld et højt glas eller en skål med <b>koldt vand</b>.</li><li>Læg ægget forsigtigt ned i vandet med en ske.</li><li>Se, hvad ægget gør:</li></ol>' + svg +
+    '<ul><li><b>Lægger sig fladt på bunden</b> – helt frisk. Perfekt til spejlæg og pocherede æg.</li><li><b>Skråner op i den ene ende</b> – ca. en uge gammelt. Fint til alt.</li><li><b>Står op på spidsen</b> – ældre. Kan sagtens spises – brug det til hårdkogte æg, bagning eller omelet.</li><li><b>Flyder op til overfladen</b> – gammelt. Smid det ud, eller slå det ud i en kop og lugt til det først.</li></ul>' +
+    '<h4>🤔 Hvorfor virker det?</h4><p>Inde i ægget er der en lille luftlomme i den brede ende. Jo ældre ægget bliver, jo mere vand fordamper gennem skallen, og jo større bliver luftlommen. Så får ægget mere opdrift og rejser sig i vandet.</p>' +
+    '<h4>💡 Gode råd om æg</h4><ul><li>Opbevar æg i køleskabet med spidsen nedad.</li><li>Gamle æg er nemmere at pille, når de er kogt – nye æg er bedst til spejlæg.</li><li>Ægget lugter af svovl, når du slår det ud? Så skal det smides ud.</li><li>Kig altid på datoen på bakken.</li></ul>' +
+    '<p class="muted" style="font-size:15px">Der findes ingen gode frie fotos af selve vandglas-testen, så den er vist som en tegning.</p>' +
+    '</div></details>';
+}
+function raadKort() {
+  var r = [
+    ['🧂', 'Salt pastavandet godt', '1 spsk salt pr. 2–3 liter vand. Pastaen kan ikke saltes bagefter.'],
+    ['🥩', 'Dup kødet tørt før stegning', 'Vådt kød koger i stedet for at blive brunt. Brug køkkenrulle.'],
+    ['🍳', 'Varm panden først', 'Kødet skal sige »tsss«, når det rammer panden. Ellers hænger det fast.'],
+    ['⏳', 'Lad kødet hvile', '5 min for bøffer og 10–15 min for steg. Så løber saften ikke ud, når du skærer.'],
+    ['🧅', 'Løg uden tårer', 'Brug en skarp kniv, og læg løget i køleskabet en halv time før.'],
+    ['🍋', 'Mere saft af citronen', 'Rul den hårdt på bordet, før du skærer den over.'],
+    ['🌿', 'Friske krydderurter holder længere', 'Stil dem i et glas vand i køleskabet, og kom en pose over.'],
+    ['🫚', 'Frys ingefær og chili', 'Så kan du rive dem direkte fra fryseren, når du skal bruge dem.'],
+    ['🔪', 'Skærebrættet glider ikke', 'Læg et fugtigt viskestykke eller et stykke køkkenrulle under.'],
+    ['👅', 'Smag til til sidst', 'Salt, syre (citron/eddike) og lidt sødme gør mest, når maden er færdig.'],
+    ['📖', 'Læs opskriften først', 'Find alle ting frem og skær det hele ud, før du tænder for komfuret.'],
+    ['🧊', 'Køl maden hurtigt ned', 'Rester skal i køleskabet inden for 2 timer. Fordel dem i flade bokse.'],
+    ['🥔', 'Kartofler i koldt vand', 'Kom kartofler i koldt vand og kog op – så bliver de jævnt møre.'],
+    ['🧈', 'Smør og olie sammen', 'Lidt olie i panden gør, at smørret ikke brænder så hurtigt på.']
+  ];
+  return '<details class="card frysk"><summary><span style="font-size:26px">⭐</span> <b>Flere gode køkkenråd</b><span class="muted" style="display:block;font-size:16px;font-weight:400">Små tricks, der gør maden bedre</span></summary><div class="frysind">' +
+    r.map(function (x) { return '<div class="kraad"><span>' + x[0] + '</span><p><b>' + x[1] + '</b><br>' + x[2] + '</p></div>' }).join('') + '</div></details>';
+}
+(function () {
+  visKoekkenskole = function () {
+    dlgin.innerHTML = '<h2>💡 Køkkenskolen</h2><p class="muted" style="margin-top:-4px">Gode råd i køkkenet. Tryk på et emne for at læse.</p>' +
+      [termometerKort(), aegKort(), raadKort(), grillKort(), afmKort(), andreKort(), knivKort(), frysKort()].join('');
+    if (!dlg.open) dlg.showModal();
+  };
+  var st = document.createElement('style');
+  st.textContent = '.tptab{width:100%;border-collapse:collapse;font-size:16px}.tptab td{padding:7px 4px;border-bottom:1px solid #e5e7eb}.tptab td:last-child{text-align:right;white-space:nowrap}.aegsvg{display:block;width:100%;max-width:470px;margin:6px auto 10px}.kraad{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:8px 10px;background:#fff;border-radius:12px}.kraad span{font-size:26px;line-height:1.1}.kraad p{margin:0;font-size:16px}';
+  document.head.appendChild(st);
+})();
