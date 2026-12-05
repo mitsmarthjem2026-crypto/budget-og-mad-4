@@ -1,8 +1,8 @@
 {
- "version": 209,
- "nyt": "📁 Retter uden billede ligger nu samlet i mappen »Flere opskrifter – billede kommer« under Opskrifter. Søgning finder dem stadig.",
+ "version": 210,
+ "nyt": "✏️ Ny knap under ⚙️ Indstillinger: »Rettelser eller fejl« – send et forslag, en rettelse eller en fejl til Søren.",
  "tjek": {
-  "index.html": "137026707e94c0484c024540ae675b6f12590295417d89341cd571addba7242e",
+  "index.html": "22283b9893ee8cecc84762d92d102223a936827d146a40fefef75cfad5fbf861",
   "opskrifter.js": "0426b123efea11dc6becf522ecbde38bcac0be887580104f78d94339683f16d0",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
@@ -27,6 +27,7 @@
   "fotoregel.js": "5d9366920bb3b33c2058c913e658a5af4dd8441a2308dbc7a76654e8664aff42",
   "opskriftvalg.js": "4eff98265bb6ce4341995d638566405b2635dfc70523ff65cb8e88803041abb3",
   "paa-nu.js": "af1c65ba8e1f850b610a085e82eacba8e3626d475cd8190ab3974e52a8d656c0",
+  "rettelser.js": "831993f18773874be858a70aef44d7e7ba1bceb5bd072f3eb7fcb574633122fd",
   "budget.html": "9ffa75e098c9960ccfbed796969c9078565dcff78e27462414c60f598a99a863",
   "fotos/budget.jpg": "53cbd77fb265c23fa0532bfe74921f098496dc12ac5225c60f09171b6e0fec5f",
   "fotos/opskrifter.jpg": "eefd0c924219a74546382f63de02238c2a110a7e35f84867568394a0cbe5a83f",
