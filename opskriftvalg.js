@@ -10,7 +10,7 @@
   const LANDE = ['Afrika', 'Argentina', 'Brasilien', 'Caribien', 'England', 'Frankrig', 'Grækenland', 'Indien', 'Indonesien', 'Italien', 'Japan', 'Kinesisk', 'Korea', 'Marokko', 'Mellemøsten', 'Mexicansk & street food', 'Norge', 'Peru', 'Polen', 'Portugal', 'Spanien', 'Sverige', 'Thailand', 'Tyrkiet', 'Tyskland', 'USA', 'Ungarn', 'Vietnam', 'Østeuropa'];
   const har = (o, t) => (o.tags || []).indexOf(t) >= 0;
   const GRUPPER = [
-    ['Danske', '🇩🇰', o => o.kat === 'Danske klassikere' || har(o, 'dansk')],
+    ['Danske', (typeof flagSVG === 'function' ? flagSVG('dk', 18) : '🇩🇰'), o => o.kat === 'Danske klassikere' || har(o, 'dansk')],
     ['Hurtige', '⏱️', o => o.kat === 'Æg & hurtigt' || har(o, 'hurtig') || (o.tid && o.tid <= 20)],
     ['Billige', '💰', o => o.kat === 'Billigt & sundt' || har(o, 'billig')],
     ['Sunde', '🥗', o => ['Slankemad', 'Salater', 'Billigt & sundt', 'Grønt & vegetar', 'Smoothies'].indexOf(o.kat) >= 0 || har(o, 'sund') || har(o, 'let')],
