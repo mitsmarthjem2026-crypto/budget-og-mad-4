@@ -1,8 +1,8 @@
 {
- "version": 205,
- "nyt": "🛡️ Sikkerhedsrettelse: beskeder med flere linjer fra ukendte afsendere bliver nu altid spærret.",
+ "version": 206,
+ "nyt": "🔕 Appen forstyrrer dig aldrig om natten, og du vælger selv, om du vil have besked. 📖 Vælg selv, hvilke opskrifter du vil se (⚙️ Indstillinger → Mine opskrifter). 📋 Svar på spørgeskemaer, hvis du har lyst. 🖼️ Kun ægte billeder af retterne.",
  "tjek": {
-  "index.html": "34b4247f524aa501d4ce9aa41edd5ac0f1b401457244c2d26d94a4ed0a85e8cc",
+  "index.html": "f7f0551f75a0d895496aa1f4add517e67149bab4b8cb6fa0338c28f3e2206b92",
   "opskrifter.js": "0426b123efea11dc6becf522ecbde38bcac0be887580104f78d94339683f16d0",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
@@ -21,6 +21,10 @@
   "offline.js": "b0ba1732d47cd577755a76881a82c6a4dc5333a950afd10d6182ac7cac60b002",
   "fejlkoder.js": "6c4c2123efe0c41591cf1c6f1eada1a1862f3c8563ad084f5859ff3961605b9e",
   "backup.js": "10655484292b388345c400b4f4b8375307071e24d5bdf118868abf2e103f0a17",
+  "stille.js": "95b5156781a03f083f20051fbf3d32994e9554a896425c964a6ef9e9c3984a6f",
+  "skema.js": "5e95b76977272801b7e3ad328f7c331c1c3d656400a0b7af8b126588a2ef66d3",
+  "fotoregel.js": "6cd4b28c735a90216598afcce63c4e7846e7ee07580c83f1b00f8221763f4118",
+  "opskriftvalg.js": "5f77367b85c24c148442f15150f7f7c12cbefeae01ad846239503f9947230174",
   "budget.html": "9ffa75e098c9960ccfbed796969c9078565dcff78e27462414c60f598a99a863",
   "fotos/budget.jpg": "53cbd77fb265c23fa0532bfe74921f098496dc12ac5225c60f09171b6e0fec5f",
   "fotos/opskrifter.jpg": "eefd0c924219a74546382f63de02238c2a110a7e35f84867568394a0cbe5a83f",
