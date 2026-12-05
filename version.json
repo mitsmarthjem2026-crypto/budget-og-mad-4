@@ -1,8 +1,8 @@
 {
- "version": 214,
- "nyt": "🔧 Små rettelser bag kulisserne.",
+ "version": 215,
+ "nyt": "‹ Ny stor »Tilbage«-knap nederst på alle sider og i alle vinduer.",
  "tjek": {
-  "index.html": "85ad58102b816980cd5c60331ce853337ab11760e0ab7c191fe04e9cfd0eea25",
+  "index.html": "7ce17402b5cce4de268717d5528f93fadcf63511f01051c2d68649c2788d0ec7",
   "opskrifter.js": "0426b123efea11dc6becf522ecbde38bcac0be887580104f78d94339683f16d0",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
@@ -25,6 +25,7 @@
   "skema.js": "5e95b76977272801b7e3ad328f7c331c1c3d656400a0b7af8b126588a2ef66d3",
   "egne-fotos.js": "f46f7b8022bd9ba257568a797fa09dfb1646cf89bc381eed2fbf7f6224490e6b",
   "fotoregel.js": "5d9366920bb3b33c2058c913e658a5af4dd8441a2308dbc7a76654e8664aff42",
+  "tilbage-bund.js": "c2847864ec4bb9cff8bc24390fc279e88646e1da4fe102b7ef91830ebe21a363",
   "opskriftvalg.js": "4eff98265bb6ce4341995d638566405b2635dfc70523ff65cb8e88803041abb3",
   "paa-nu.js": "af1c65ba8e1f850b610a085e82eacba8e3626d475cd8190ab3974e52a8d656c0",
   "rettelser.js": "831993f18773874be858a70aef44d7e7ba1bceb5bd072f3eb7fcb574633122fd",
