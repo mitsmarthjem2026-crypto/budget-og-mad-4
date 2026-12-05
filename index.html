@@ -352,7 +352,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=210, EJER='Søren';
+  return e})();const APP_VERSION=211, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -781,6 +781,8 @@ function importer(inp){const f=inp.files[0];if(!f)return;f.text().then(tx=>{let 
 
 // Forside med fotoknapper (version 8)
 const KUN_DELE=['budget','opskrifter','madplan','indkob'];
+// v211: ekstra dele vises KUN for brugere, hvis dele-liste udtrykkeligt nævner dem (styres fra Kontrolcentret). Standard: kun de 4.
+const EKSTRA_FOTO={kalender:['fotos/kalender.jpg','🗓️','Kalender'],motion:['fotos/motion.jpg','🏃','Motion'],spil:['fotos/spil.jpg','🎮','Spil']};
 const FOTO={budget:['fotos/budget.jpg','💰','Budget'],opskrifter:['fotos/opskrifter.jpg','📖','Opskrifter'],madplan:['fotos/madplan.jpg','📅','Madplan'],indkob:['fotos/indkob.jpg','🛒','Indkøb']};
 function gaaTil(p){if(typeof styringMaa==='function'&&!styringMaa(p)){styringIkke(p);return}side=p;localStorage.setItem(KEY+'-side',p);vis();scrollTo(0,0)}
 function banner(p){const f=FOTO[p];return f?`<div class="banner" style="background-image:url(${knapFoto(p)})"><span>${f[1]} ${f[2]}</span><button class="tskift bskift" title="Skift billede" onclick="vaelgKnapFoto('${p}')">🖼️ Skift</button></div>`:''}
@@ -793,7 +795,7 @@ SIDER.forside=function(){
   info.kalender=kalInfo();if(typeof motionInfo==='function')info.motion=motionInfo();if(typeof spilInfo==='function')info.spil=spilInfo();const h=nu.getHours(),hilsen=h<10?'Godmorgen':h<17?'Hej':'Godaften';
   return `<div class="fhero" style="background-image:url('${valgtFoto()}')"><div><div class="fh1">Budget og Mad</div></div></div>
   ${typeof styringForside==='function'?styringForside():''}
-  <div class="tiles">${Object.entries(FOTO).filter(([k])=>KUN_DELE.includes(k)&&(typeof styringMaa!=='function'||styringMaa(k))).map(([k,f])=>`<button class="tile t-${k}" onclick="gaaTil('${k}')" style="background-image:url(${knapFoto(k)})"><span class="te">${f[1]}</span><span class="tskift" role="button" title="Skift billede" onclick="event.stopPropagation();vaelgKnapFoto('${k}')">🖼️</span><span class="tn">${f[2]}</span><span class="ti">${esc(info[k])}</span></button>`).join('')}</div>
+  <div class="tiles">${Object.entries(FOTO).filter(([k])=>KUN_DELE.includes(k)&&(typeof styringMaa!=='function'||styringMaa(k))).concat(Object.entries(EKSTRA_FOTO).filter(([k])=>typeof styringMaa==='function'&&styringMaa(k))).map(([k,f])=>`<button class="tile t-${k}" onclick="gaaTil('${k}')" style="background-image:url(${FOTO[k]?knapFoto(k):f[0]})"><span class="te">${f[1]}</span>${FOTO[k]?`<span class="tskift" role="button" title="Skift billede" onclick="event.stopPropagation();vaelgKnapFoto('${k}')">🖼️</span>`:''}<span class="tn">${f[2]}</span><span class="ti">${esc(info[k]||'')}</span></button>`).join('')}</div>
   ${erEjer()&&!(typeof proevSom!=='undefined'&&proevSom)?'<button class="b" style="width:100%;font-size:19px;padding:16px;margin:14px 0 4px" onclick="visAndreBrugere()">👥 Til andre app-brugere</button>':''}
 `;
 };

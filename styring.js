@@ -1,25 +1,27 @@
-// Budget og Mad – ejerens styring + brugstal (version 51)
+// Budget og Mad – ejerens styring + brugstal (version 51 · v211: ekstra dele kun for udvalgte brugere)
 // Brugstal sendes KUN, hvis brugeren selv har sagt ja (juraStatistikOK). Kun antal minutter og dele – aldrig brugerens egne tal.
 var STYR_KEY = 'madapp4-v1-styring', BRUG_KEY = 'madapp4-v1-brug';
-var STYR_DELE = [['opskrifter', '📖 Opskrifter'], ['madplan', '📅 Madplan'], ['indkob', '🛒 Indkøb'], ['lager', '🥫 Lager'], ['budget', '💰 Budget'], ['kalender', '🗓️ Kalender'], ['motion', '🏃 Motion']];
+var STYR_DELE = [['opskrifter', '📖 Opskrifter'], ['madplan', '📅 Madplan'], ['indkob', '🛒 Indkøb'], ['lager', '🥫 Lager'], ['budget', '💰 Budget'], ['kalender', '🗓️ Kalender'], ['motion', '🏃 Motion'], ['spil', '🎮 Spil']];
 var STYR_NAVN = { forside: '🏠 Forsiden' }; STYR_DELE.forEach(function (d) { STYR_NAVN[d[0]] = d[1] });
 
 function styrLoggetInd() { try { return LOGIN_TIL && loginGemt() && loginGemt().kode } catch (e) { return false } }
 function styrStatus() { try { return JSON.parse(localStorage.getItem(STYR_KEY) || 'null') || {} } catch (e) { return {} } }
 
 // ---------- Hvad må brugeren se? ----------
-// Den lille app: kun disse dele vises, for alle.
+// Grunddelene: dem ser alle (medmindre koden har en liste uden dem).
 var ANDRE_DELE = ['budget', 'opskrifter', 'madplan', 'indkob'];
-function styringSkjult(del) {
-  return !!(ANDRE_DELE && typeof FOTO !== 'undefined' && FOTO[del] && ANDRE_DELE.indexOf(del) < 0);
-}
+// v211: Ekstra dele vises KUN, hvis kodens dele-liste UDTRYKKELIGT nævner dem (Søren vælger i Kontrolcentret).
+// Ingen liste (null/tom) = kun de 4 grunddele – ingen får noget nyt af sig selv. Kontakter følger med Kalender (fanen).
+// Lager findes ikke i Mad 4 – navnet står her, så en liste med »lager« ikke giver fejl.
+var EKSTRA_DELE = ['kalender', 'motion', 'lager', 'spil'];
+function styringSkjult(del) { return !styringMaa(del) }
 // Genveje (fx på forsiden) til skjulte dele skjules også
 function styringGenveje() {
   var st = document.getElementById('styrskjul');
   if (!st) { st = document.createElement('style'); st.id = 'styrskjul'; document.head.appendChild(st) }
   // Genveje, der hører til en del, personen ikke har fået
   var GENVEJ = { madplan: ['vdag', 'pengeTilMadplan'], indkob: ['opskriftTilIndkob', 'ugeTilIndkob', 'pengeTilIndkob'], opskrifter: ['visHarDialog', 'fraOpskrifter'], budget: ['visPengeDialog'] };
-  var css = typeof FOTO === 'undefined' ? '' : Object.keys(FOTO).filter(function (d) { return !styringMaa(d) }).map(function (d) {
+  var css = typeof FOTO === 'undefined' ? '' : Object.keys(FOTO).concat(EKSTRA_DELE).filter(function (d) { return !styringMaa(d) }).map(function (d) {
     return (GENVEJ[d] || []).map(function (g) { return '[onclick*="' + g + '"]{display:none!important}' }).join('') + '#main .card:has([onclick*="gaaTil(\'' + d + '\')"]),[onclick*="gaaTil(\'' + d + '\')"]{display:none!important}';
   }).join('');
   if (css) css += '@media(min-width:761px){.tiles:has(>.tile:nth-child(4):last-child){grid-template-columns:1fr 1fr}}';
@@ -42,12 +44,14 @@ function proevBar() {
   document.body.style.paddingTop = proevSom ? '56px' : '';
 }
 function styringMaa(del) {
-  if (styringSkjult(del)) return false;
-  if (proevSom && erEjer()) return !proevSom.dele || proevSom.dele.indexOf(del) >= 0 || del === 'forside';
-  if (!styrLoggetInd() || erEjer()) return true;
-  var s = styrStatus();
-  if (!s.dele || !STYR_NAVN[del] || del === 'forside') return true;
-  return s.dele.indexOf(del) >= 0;
+  if (del === 'forside') return true;
+  var ekstra = EKSTRA_DELE.indexOf(del) >= 0, liste;
+  if (proevSom && erEjer()) liste = proevSom.dele;
+  else if (!styrLoggetInd() || erEjer()) return !ekstra; // ejeren og ikke-loggede: kun grunddelene
+  else liste = styrStatus().dele;
+  if (!liste || !liste.length) return !ekstra;          // ingen liste: kun grunddelene
+  if (!ekstra && !STYR_NAVN[del]) return true;          // fx indstillinger – ikke en del, der styres
+  return liste.indexOf(del) >= 0;                       // med liste: kun det, der står på listen
 }
 function styringIkke(del) { toast((STYR_NAVN[del] || 'Den del') + ' er ikke åben for dig endnu.') }
 
@@ -173,18 +177,18 @@ function styringKodeHTML(x) {
   if (x.ejer) return '';
   var h = '', u = styrEjer.brug && styrEjer.brug.koder && styrEjer.brug.koder[x.kode];
   if (u) h += '<div style="font-size:16px;margin-top:4px">📊 Sidste 7 dage: brugt ' + (+u.dage7 || 0) + ' af 7 dage · ' + styrMin(u.min7) + (u.top ? ' · mest ' + esc(STYR_NAVN[u.top] || u.top) : '') + '</div>';
-  if (x.dele && x.dele.length) h += '<div style="font-size:16px;margin-top:4px">🔐 Må kun se: ' + (x.dele.filter(function (d) { return ANDRE_DELE.indexOf(d) >= 0 }).map(function (d) { return esc(STYR_NAVN[d] || d) }).join(', ') || 'ingen af de 4') + (x.dele_til ? ' <span class="muted">(prøvetid til ' + styrDato(x.dele_til) + ', så alt)</span>' : '') + '</div>';
+  if (x.dele && x.dele.length) h += '<div style="font-size:16px;margin-top:4px">🔐 Må se: ' + (x.dele.filter(function (d) { return d !== 'lager' && STYR_NAVN[d] }).map(function (d) { return esc(STYR_NAVN[d] || d) }).join(', ') || 'ingen') + (x.dele_til ? ' <span class="muted">(prøvetid til ' + styrDato(x.dele_til) + ', så alt)</span>' : '') + '</div>';
   if (x.udloeb) h += '<div style="font-size:16px;margin-top:4px">⏳ Slukker selv efter ' + styrDato(x.udloeb) + '</div>';
   return h;
 }
 function styringAdgang(kode) {
   var x = (ejerListe || []).find(function (y) { return y.kode === kode }); if (!x) return;
-  // Den lille app viser kun de 4 dele. Valg for de andre dele (den store app) bliver bevaret.
-  var valgt = x.dele && x.dele.length ? x.dele : STYR_DELE.map(function (d) { return d[0] });
-  var viste = STYR_DELE.filter(function (d) { return ANDRE_DELE.indexOf(d[0]) >= 0 });
+  // v211: Ingen liste = de 4 grunddele. Ekstra dele (Kalender, Motion, Spil) skal sættes til med vilje. Lager findes ikke i Mad 4 og bevares bare.
+  var valgt = x.dele && x.dele.length ? x.dele : ANDRE_DELE.slice();
+  var viste = STYR_DELE.filter(function (d) { return d[0] !== 'lager' });
   dlgin.innerHTML = '<h2>⚙️ Adgang for ' + esc(x.navn || x.kode) + '</h2><p class="muted" style="margin-top:-6px">Kode ' + esc(x.kode) + '</p>' +
     '<p style="margin:10px 0 4px"><b>Hvad må personen se?</b></p><p class="muted" style="font-size:15px;margin:0">Gælder samme kode i begge apps.</p>' + viste.map(function (d) { return '<label style="display:flex;gap:10px;align-items:center;padding:8px 0;font-size:17px"><input type="checkbox" class="styrdel" value="' + d[0] + '" ' + (valgt.indexOf(d[0]) >= 0 ? 'checked' : '') + ' style="width:22px;height:22px">' + d[1] + '</label>' }).join('') +
-    '<p style="margin:12px 0 4px"><b>🎁 Prøvetid</b> <span class="muted" style="font-size:15px">– valget ovenfor gælder til denne dag, derefter får personen alt. Tom = altid.</span></p><input type="date" id="styrtil" value="' + (x.dele_til || '') + '" style="width:100%">' +
+    '<p style="margin:12px 0 4px"><b>🎁 Prøvetid</b> <span class="muted" style="font-size:15px">– valget ovenfor gælder til denne dag, derefter kun de 4 grunddele. Tom = altid.</span></p><input type="date" id="styrtil" value="' + (x.dele_til || '') + '" style="width:100%">' +
     '<p style="margin:12px 0 4px"><b>⏳ Koden slukker selv efter</b> <span class="muted" style="font-size:15px">– tom = aldrig</span></p><input type="date" id="styrudl" value="' + (x.udloeb || '') + '" style="width:100%">' +
     '<div class="row" style="margin-top:14px"><button class="b" style="flex:1" onclick="styringGemAdgang(\'' + esc(x.kode) + '\')">Gem</button><button class="l" onclick="tegnAndreBrugere()">Tilbage</button></div>';
 }
@@ -192,8 +196,8 @@ async function styringGemAdgang(kode) {
   var dele = [].slice.call(document.querySelectorAll('.styrdel')).filter(function (c) { return c.checked }).map(function (c) { return c.value });
   if (!dele.length) { alert('Vælg mindst én del'); return }
   var foer = (ejerListe.find(function (y) { return y.kode === kode }) || {}).dele;
-  STYR_DELE.forEach(function (d) { if (ANDRE_DELE.indexOf(d[0]) < 0 && (!foer || !foer.length || foer.indexOf(d[0]) >= 0)) dele.push(d[0]) });
-  if (dele.length === STYR_DELE.length) dele = [];
+  if (foer && foer.indexOf('lager') >= 0) dele.push('lager'); // bevares kun, hvis den udtrykkeligt stod der i forvejen
+  if (dele.length === ANDRE_DELE.length && ANDRE_DELE.every(function (d) { return dele.indexOf(d) >= 0 })) dele = []; // = standard
   var til = document.getElementById('styrtil').value || null, udl = document.getElementById('styrudl').value || null;
   try {
     await rpc('ejer_ret_adgang', { k: ejerKode(), hvilken: kode, ny_udloeb: udl, nye_dele: dele, ny_dele_til: til });
