@@ -1,8 +1,8 @@
 {
- "version": 221,
- "nyt": "🛡️ Rettelse: Virker din kode ikke, prøver appen ikke igen og igen af sig selv.",
+ "version": 222,
+ "nyt": "🔑 Nemmere start: Trykker du på linket i sms'en fra Søren, åbner appen af sig selv – du skal ikke skrive koden.",
  "tjek": {
-  "index.html": "f1d90cdf9823ef2049917823a2a41084cc68c9b06487b20f68dba80c66130d98",
+  "index.html": "e298e53b43ba1bd3fff6683419d34d9f3b809e6a8c51aa22864384ad0395ab44",
   "opskrifter.js": "0426b123efea11dc6becf522ecbde38bcac0be887580104f78d94339683f16d0",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
