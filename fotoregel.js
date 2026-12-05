@@ -1,4 +1,4 @@
-// Mad 4 · 🖼️ Fotoregel (version 208, 5. dec. 2026) – Sørens regel: »det er bedre med ingen billeder«.
+// Mad 4 · 🖼️ Fotoregel (version 209, 5. dec. 2026) – Sørens regel: »det er bedre med ingen billeder«.
 // En ret må kun vise et foto, hvis billedet er af PRÆCIS den ret. Lånte og delte billeder fjernes:
 //  • billeder, som flere forskellige retter deler (fx risengrod.jpg på 15 retter) – billedet bliver kun på den ret, det viser
 //  • gruppebilleder (fotos/grupper/…) og retter, der er mærket »lignende ret«
@@ -38,19 +38,15 @@
   window.fotoVask = vask;
   // Når appen er startet: ryd også lånte billeder på opskrifter, brugeren har gemt (rettede kopier), og hver gang data hentes ind igen
   document.addEventListener('DOMContentLoaded', () => {
-    // v208 (Søren: »tag de opskrifter fra, der ikke har billede, og læg dem ud senere« – kun Mad 4):
-    // Faste opskrifter UDEN ægte foto tages ud af listerne (søgning, forslag, madplan-valg). De er IKKE slettet – de ligger stadig i opskrifter.js
-    // og kommer selv tilbage, når de får et foto i en senere udgave. Egne, rettede, favoritter og retter i madplanen bliver altid.
-    const beholdes = o => { try {
-      if (!erStd(o.id) || o.rettet || erFil(o.foto)) return true;
-      if (((D.indstil && D.indstil.fav) || []).indexOf(o.id) >= 0) return true;
-      return Object.values(D.madplan || {}).some(v => v && v.opskrift === o.id);
-    } catch (x) { return true } };
-    const rens = () => { try { (D.opskrifter || []).forEach(vask); D.opskrifter = D.opskrifter.filter(beholdes) } catch (x) {} };
+    // v209 (Søren: »bare i en mappe under opskrifter«): faste opskrifter UDEN ægte foto bliver IKKE skjult længere – de ligger i mappen
+    // »📁 Flere opskrifter – billede kommer« under Opskrifter (se opskriftvalg.js). Får en ret et foto i en senere udgave, flytter den selv ud.
+    const rens = () => { try { (D.opskrifter || []).forEach(vask) } catch (x) {} };
     rens();
     if (typeof flet === 'function') { const fletFoer = flet; flet = function () { fletFoer.apply(this, arguments); rens() } }
     if (typeof vis === 'function') try { vis() } catch (x) {}
   });
   window.harEgteFoto = o => !!(o && erFil(o.foto));
+  // I mappen »billede kommer«: faste opskrifter uden ægte foto (egne og rettede opskrifter er aldrig i mappen)
+  window.iBilledMappe = o => { try { return !!o && erStd(o.id) && !o.rettet && !erFil(o.foto) } catch (x) { return false } };
   window.fotoRegelTal = () => ({ medFoto: STD_OPSKRIFTER.filter(o => erFil(o.foto)).length, udenFoto: STD_OPSKRIFTER.filter(o => !o.foto).length });
 })();
