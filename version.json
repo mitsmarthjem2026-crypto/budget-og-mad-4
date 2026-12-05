@@ -1,8 +1,8 @@
 {
- "version": 204,
- "nyt": "💾 Backup under Indstillinger: gem og hent kopi – også på en ny telefon (tjekkes 5 gange), og automatisk backup.",
+ "version": 205,
+ "nyt": "🛡️ Sikkerhedsrettelse: beskeder med flere linjer fra ukendte afsendere bliver nu altid spærret.",
  "tjek": {
-  "index.html": "137e5535323f0a497268905a5d1dfd204bcb4f1f3c63aca266a5e3a70220bf0d",
+  "index.html": "34b4247f524aa501d4ce9aa41edd5ac0f1b401457244c2d26d94a4ed0a85e8cc",
   "opskrifter.js": "0426b123efea11dc6becf522ecbde38bcac0be887580104f78d94339683f16d0",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
@@ -17,7 +17,7 @@
   "kobling.js": "796c2394fb7fe4dbf5be0b320643edf58f8c9ca2253d905ad9fba76320f971ef",
   "budget-ny.js": "2a8bc323cbd62ac5c1f82abad8fbb285cd6d7029b63d89694a48392fe9515378",
   "kodelaas.js": "f586693ec6941088aa7409bc945e857208fa684189cc5d8007fef96806e247b6",
-  "sikkerhed.js": "4319371b462f312bf8ab477072a1c485c13154ee9b058ff9ff02f2686354ff37",
+  "sikkerhed.js": "0c47184f130858dc8abb097e120ec97df7031484a7fd5e905a9bc1e04cc385a3",
   "offline.js": "b0ba1732d47cd577755a76881a82c6a4dc5333a950afd10d6182ac7cac60b002",
   "fejlkoder.js": "6c4c2123efe0c41591cf1c6f1eada1a1862f3c8563ad084f5859ff3961605b9e",
   "backup.js": "10655484292b388345c400b4f4b8375307071e24d5bdf118868abf2e103f0a17",
