@@ -37,9 +37,11 @@
   }
   window.opskriftSynlig = synlig;
   // Tæl (gemmes, så det ikke skal regnes hver gang)
-  const TAL = {alle: STD_OPSKRIFTER.length, kendte: STD_OPSKRIFTER.filter(erKendt).length};
-  GRUPPER.forEach(g => TAL[g[0]] = STD_OPSKRIFTER.filter(g[2]).length);
-  const ca = n => n >= 1000 ? 'ca. ' + (Math.round(n / 1000)).toLocaleString('da-DK') + '.000' : n >= 100 ? 'ca. ' + Math.round(n / 50) * 50 : String(n);
+  // v208: kun retter med ægte foto er med i listerne (resten kommer, når de får et foto) – så tællingen følger det
+  const MED = typeof harEgteFoto === 'function' ? STD_OPSKRIFTER.filter(harEgteFoto) : STD_OPSKRIFTER;
+  const TAL = {alle: MED.length, kendte: MED.filter(erKendt).length};
+  GRUPPER.forEach(g => TAL[g[0]] = MED.filter(g[2]).length);
+  const ca = n => n < 100 ? String(n) : n >= 1000 ? 'ca. ' + (Math.round(n / 1000)).toLocaleString('da-DK') + '.000' : n >= 100 ? 'ca. ' + Math.round(n / 50) * 50 : String(n);
 
   // ---- Listen: skjul det, brugeren ikke har valgt ----
   const olFoer = opListe;

@@ -1,4 +1,4 @@
-// Mad 4 · 🖼️ Fotoregel (version 206, 5. dec. 2026) – Sørens regel: »det er bedre med ingen billeder«.
+// Mad 4 · 🖼️ Fotoregel (version 208, 5. dec. 2026) – Sørens regel: »det er bedre med ingen billeder«.
 // En ret må kun vise et foto, hvis billedet er af PRÆCIS den ret. Lånte og delte billeder fjernes:
 //  • billeder, som flere forskellige retter deler (fx risengrod.jpg på 15 retter) – billedet bliver kun på den ret, det viser
 //  • gruppebilleder (fotos/grupper/…) og retter, der er mærket »lignende ret«
@@ -10,7 +10,7 @@
   const antal = {}; STD_OPSKRIFTER.forEach(o => { if (erFil(o.foto)) antal[o.foto] = (antal[o.foto] || 0) + 1 });
   const LG = typeof FOTO_LIGNENDE === 'object' ? FOTO_LIGNENDE : {};
   // Et delt billede får lov at blive på ÉN ret: den, billedet faktisk er af (filnavnet passer til retten). Alle andre har lånt det.
-  const norm = x => String(x || '').toLowerCase().replace(/æ|ae/g, 'a').replace(/ø|oe/g, 'o').replace(/å|aa/g, 'a').replace(/[^a-z0-9]+/g, ' ').replace(/(i|med|og|en|et|pa|paa|til)/g, ' ').replace(/ /g, '');
+  const norm = x => String(x || '').toLowerCase().replace(/æ|ae/g, 'a').replace(/ø|oe/g, 'o').replace(/å|aa/g, 'a').replace(/[^a-z0-9]+/g, ' ').replace(/\b(i|med|og|en|et|pa|paa|til)\b/g, ' ').replace(/ /g, '');
   const PRE = /^(std|k|b|f|s|w|d|bg|p|so|sm|u|n24|s55)-/;
   const base = f => f.split('/').pop().replace(/\.[a-z]+$/i, '').replace(PRE, '');
   const EJER_AF = {};
@@ -25,8 +25,11 @@
   const laant = o => o && erFil(o.foto) && (/^fotos\/grupper\//.test(o.foto) || /^n24-lv-/.test(o.id) || EJER_AF[o.foto] !== o.id);
   // Søren vælger selv: { "Retnavn": { fil, side, licens, forfatter } } (fra »Opskrift-fotos – vælg selv«)
   const VALGTE = typeof VALGTE_FOTOS === 'object' ? VALGTE_FOTOS : {};
+  // Sørens egne fotos (egne-fotos.js): { "Retnavn": "fotos/egne/….webp" } – de vinder altid
+  const EGNE = typeof EGNE_FOTOS === 'object' ? EGNE_FOTOS : {};
   const vask = o => {
     if (!o) return;
+    if (EGNE[o.navn]) { o.foto = EGNE[o.navn]; delete o.gruppefoto; if (typeof FOTO_KILDE === 'object') FOTO_KILDE[o.foto] = ['Søren', 'eget billede', '']; return }
     const v = VALGTE[o.navn];
     if (v && v.fil) { o.foto = v.fil; delete o.gruppefoto; if (typeof FOTO_KILDE === 'object') FOTO_KILDE[v.fil] = [v.forfatter || 'Wikimedia Commons', v.licens || 'fri licens', v.side || '']; return }
     if (laant(o)) { o.foto = ''; delete o.gruppefoto }
@@ -35,10 +38,19 @@
   window.fotoVask = vask;
   // Når appen er startet: ryd også lånte billeder på opskrifter, brugeren har gemt (rettede kopier), og hver gang data hentes ind igen
   document.addEventListener('DOMContentLoaded', () => {
-    const rens = () => { try { (D.opskrifter || []).forEach(vask) } catch (x) {} };
+    // v208 (Søren: »tag de opskrifter fra, der ikke har billede, og læg dem ud senere« – kun Mad 4):
+    // Faste opskrifter UDEN ægte foto tages ud af listerne (søgning, forslag, madplan-valg). De er IKKE slettet – de ligger stadig i opskrifter.js
+    // og kommer selv tilbage, når de får et foto i en senere udgave. Egne, rettede, favoritter og retter i madplanen bliver altid.
+    const beholdes = o => { try {
+      if (!erStd(o.id) || o.rettet || erFil(o.foto)) return true;
+      if (((D.indstil && D.indstil.fav) || []).indexOf(o.id) >= 0) return true;
+      return Object.values(D.madplan || {}).some(v => v && v.opskrift === o.id);
+    } catch (x) { return true } };
+    const rens = () => { try { (D.opskrifter || []).forEach(vask); D.opskrifter = D.opskrifter.filter(beholdes) } catch (x) {} };
     rens();
     if (typeof flet === 'function') { const fletFoer = flet; flet = function () { fletFoer.apply(this, arguments); rens() } }
     if (typeof vis === 'function') try { vis() } catch (x) {}
   });
+  window.harEgteFoto = o => !!(o && erFil(o.foto));
   window.fotoRegelTal = () => ({ medFoto: STD_OPSKRIFTER.filter(o => erFil(o.foto)).length, udenFoto: STD_OPSKRIFTER.filter(o => !o.foto).length });
 })();

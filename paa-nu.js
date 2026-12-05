@@ -1,6 +1,6 @@
 // Mad 4 · 🟢 »På nu« (version 207, 5. dec. 2026) – så Søren i Kontrolcentret kan se, hvem der bruger appen lige nu (tid i sekunder).
 // Sendes KUN når: appen er synlig, man er logget ind, ikke ejer, online og har sagt ja til brugsstatistik (juraStatistikOK).
-// Der sendes KUN koden og navnet på stedet i appen (fx »opskrifter«) – aldrig indhold, navne eller noget man har skrevet.
+// Der sendes KUN koden, navnet på stedet i appen (fx »opskrifter«) og app-versionen (så Søren kan se, hvem der har en gammel version) – aldrig indhold, navne eller noget man har skrevet.
 // Ingen skærm, ingen lyd, ingen besked – derfor også i orden om natten. Fejl er stille og prøves ikke igen i en løkke.
 (function () {
   if (typeof rpc !== 'function') return;
@@ -17,7 +17,7 @@
   let igang = false, timer = null;
   async function ping() {
     if (igang || !maa()) return; igang = true;
-    try { await rpc('jeg_er_paa', {k: loginGemt().kode, sted: sted()}) } catch (x) {} // stille – næste forsøg er først om 30 sek.
+    try { await rpc('jeg_er_paa', {k: loginGemt().kode, sted: sted(), ver: typeof APP_VERSION === 'number' ? APP_VERSION : null}) } catch (x) {} // stille – næste forsøg er først om 30 sek.
     igang = false;
   }
   function start() { if (timer) return; ping(); timer = setInterval(ping, 30000) }
