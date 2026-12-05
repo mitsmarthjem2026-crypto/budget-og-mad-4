@@ -2372,7 +2372,7 @@ function boefKort() {
   visIndstillinger = function () {
     vi4.apply(this, arguments);
     stedTael('indstillinger');
-    if (!erEjer()) return;
+    return; // ejerens knap »Hvor bruger folk appen?« er fjernet – statistik ligger i Kontrolcentret
     var k = document.createElement('button'); k.className = 'b'; k.style.cssText = 'width:100%;margin:0 0 8px;min-height:56px;font-size:18px'; k.textContent = '📍 Hvor bruger folk appen?'; k.onclick = function () { visSteder() };
     var b = [].slice.call(dlgin.querySelectorAll('button')).find(function (x) { return /Beskeder fra brugerne/.test(x.textContent) });
     if (b) b.after(k); else { var h2 = dlgin.querySelector('h2'); if (h2) h2.after(k) }
@@ -2385,23 +2385,7 @@ function boefKort() {
     return s;
   }
   function e(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
-  window.visSteder = async function () {
-    dlgin.innerHTML = '<h2>📍 Hvor bruger folk appen?</h2><p class="muted" style="margin-top:-4px">Kun du kan se dette. Du ser kun, hvilke steder i appen de åbner – aldrig hvad de skriver, deres tal eller billeder. Kun folk, der har sagt ja til brugsstatistik, er med. Sidste 30 dage.</p><div id="stedliste"><p class="muted">Henter …</p></div><div class="row" style="margin-top:12px"><button class="l" style="flex:1" onclick="visIndstillinger()">‹ Tilbage</button></div>';
-    if (!dlg.open) dlg.showModal();
-    var el = document.getElementById('stedliste'), l;
-    try { l = await rpc('ejer_brug_steder', { k: ejerKode() }) } catch (x) { l = 'fejl' }
-    if (!Array.isArray(l)) { el.innerHTML = '<div style="background:#fff7ed;border-radius:14px;padding:12px"><b>Det er ikke slået til endnu.</b><p>Det skal gøres én gang i Supabase:</p><ol><li>Tryk på knappen herunder – så kopieres opsætningen, og Supabase åbner.</li><li>Sæt ind (hold fingeren → Indsæt) og tryk <b>Run</b>.</li></ol><button class="b" style="width:100%" onclick="kopierStederSql()">📋 Kopiér og åbn Supabase</button></div>'; return }
-    if (!l.length) { el.innerHTML = '<p>Ingen tal endnu. De kommer, når folk bruger appen og har sagt ja til brugsstatistik.</p>'; return }
-    el.innerHTML = l.map(function (p) {
-      var st = Object.keys(p.steder || {}).map(function (k) { return [k, +p.steder[k] || 0] }).sort(function (a, b) { return b[1] - a[1] }), mx = st.length ? Math.max(1, st[0][1]) : 1;
-      return '<details style="background:var(--felt,#f3f4f6);border-radius:14px;padding:10px 12px;margin:8px 0"><summary style="font-weight:800;font-size:17px;cursor:pointer">' + e(p.navn || p.kode) + ' <span class="muted" style="font-weight:400;font-size:15px">· sidst ' + e(new Date(p.sidst).toLocaleDateString('da-DK', { day: 'numeric', month: 'short' })) + ' · ' + (+p.dage || 0) + ' dage</span></summary>' +
-        st.map(function (x) { return '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:16px"><span>' + e(navn(x[0])) + '</span><b>' + x[1] + ' gange</b></div><div style="height:10px;background:#fff;border-radius:5px;overflow:hidden"><div style="height:100%;width:' + Math.max(3, Math.round(x[1] / mx * 100)) + '%;background:var(--acc,#2f7d4f);border-radius:5px"></div></div></div>' }).join('') + '</details>';
-    }).join('');
-  };
-  window.kopierStederSql = async function () {
-    try { var sql = await (await fetch('supabase-brug-steder.sql', { cache: 'no-store' })).text(); await navigator.clipboard.writeText(sql); toast('Opsætningen er kopieret 📋') } catch (x) { alert('Kunne ikke kopiere. Filen hedder supabase-brug-steder.sql på GitHub.') }
-    window.open(LOGIN.url.replace('https://', 'https://supabase.com/dashboard/project/').replace('.supabase.co', '') + '/sql/new', '_blank');
-  };
+
 })();
 
 // ===== Højre-til-venstre, stavekontrol og brugerens egne tekster (ejeren 4.12.2026) =====

@@ -352,7 +352,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=213, EJER='Søren';
+  return e})();const APP_VERSION=214, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -796,7 +796,6 @@ SIDER.forside=function(){
   return `<div class="fhero" style="background-image:url('${valgtFoto()}')"><div><div class="fh1">Budget og Mad</div></div></div>
   ${typeof styringForside==='function'?styringForside():''}
   <div class="tiles">${Object.entries(FOTO).filter(([k])=>KUN_DELE.includes(k)&&(typeof styringMaa!=='function'||styringMaa(k))).concat(Object.entries(EKSTRA_FOTO).filter(([k])=>typeof styringMaa==='function'&&styringMaa(k))).map(([k,f])=>`<button class="tile t-${k}" onclick="gaaTil('${k}')" style="background-image:url(${FOTO[k]?knapFoto(k):f[0]})"><span class="te">${f[1]}</span>${FOTO[k]?`<span class="tskift" role="button" title="Skift billede" onclick="event.stopPropagation();vaelgKnapFoto('${k}')">🖼️</span>`:''}<span class="tn">${f[2]}</span><span class="ti">${esc(info[k]||'')}</span></button>`).join('')}</div>
-  ${erEjer()&&!(typeof proevSom!=='undefined'&&proevSom)?'<button class="b" style="width:100%;font-size:19px;padding:16px;margin:14px 0 4px" onclick="visAndreBrugere()">👥 Til andre app-brugere</button>':''}
 `;
 };
 
@@ -1599,63 +1598,10 @@ if(erEjer()&&side==='forside')vis();
 
 // ---------- Til andre app-brugere (version 45) – kun for ejeren ----------
 const APP_LINK=location.origin+location.pathname.replace(/[^/]*$/,'');
-let ejerListe=[],ejerNy=null;
+let ejerListe=[]; // siden »Til andre app-brugere« er fjernet 5-12-2026 – koder, beskeder og vejledninger laves i 🎛️ Kontrolcentret
 function ejerKode(){const g=loginGemt();return g&&g.kode}
 // Sørens regel (5-12-2026): »Koder skal kun komme fra Kontrolcentret.« Appen kan ikke lave, ændre eller sende koder eller svare som ejer.
 function kunKontrolcenter(){toast('Koder og beskeder laves i 🎛️ Kontrolcentret.')}
-async function visAndreBrugere(){
-  if(!erEjer())return;
-  dlgin.innerHTML=`<h2>👥 Til andre app-brugere</h2><p class="muted" style="margin-top:-6px">Kun du kan se denne side.</p><p class="muted">Henter listen…</p>`;
-  if(!dlg.open)dlg.showModal();
-  try{ejerListe=await rpc('ejer_koder',{k:ejerKode()})||[]}catch(e){ejerListe=null}
-  if(typeof styringHent==='function')await styringHent();
-  tegnAndreBrugere();
-}
-function tegnAndreBrugere(){
-  const dato=t=>t?new Date(t).toLocaleDateString('da-DK',{day:'numeric',month:'short',year:'numeric'}):'';
-  const liste=ejerListe===null?`<p style="color:#c0392b;font-weight:700">Kan ikke hente listen lige nu. Tjek at du har internet, og prøv igen.</p><button class="l" style="width:100%" onclick="visAndreBrugere()">Prøv igen</button>`:
-   ejerListe.map(x=>`<div style="background:var(--felt);border-radius:14px;padding:12px;margin:8px 0;${x.aktiv?'':'opacity:.6'}">
-     <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:17px">${esc(x.navn||'Uden navn')}</b><span style="font-weight:700;color:${x.aktiv?'#1e8e4e':'#c0392b'}">${x.ejer?'Din kode':x.aktiv?'Tændt':'Slukket'}</span></div>
-     <div style="font-size:22px;letter-spacing:3px;font-weight:700;margin:4px 0">${esc(x.kode)}</div>
-     <div class="muted" style="font-size:16px">${x.sidst_brugt?'Sidst brugt '+dato(x.sidst_brugt):'Ikke brugt endnu'}${x.ejer?' · virker overalt':''}</div>
-     ${!x.ejer&&x.hvilke?`<div style="font-size:16px;margin-top:4px">📱 Låst til: ${esc(x.hvilke)} <span class="muted">(${x.enheder} af 2)</span></div>`:''}
-     ${!x.ejer&&x.afvist?`<div style="font-size:16px;margin-top:4px;color:#c0392b;font-weight:700">⚠️ ${x.aktiv?'Prøvet':'Lukket, fordi koden blev prøvet'} på en anden enhed ${x.afvist} ${x.afvist===1?'gang':'gange'}${x.afvist_slags?' ('+esc(x.afvist_slags)+')':''}${x.afvist_sidst?', sidst '+dato(x.afvist_sidst):''}. Måske er koden givet videre.${x.aktiv?'':' Tryk 🔓 Åbn koden igen.'}</div>`:''}
-     ${typeof styringKodeHTML==='function'?styringKodeHTML(x):''}
-     ${!x.ejer&&(!x.aktiv||x.enheder>=2)?``:''}
-     <div class="row" style="margin-top:8px;flex-wrap:wrap">${x.ejer?'':``}${!x.ejer&&typeof styringAdgang==='function'?``:''}${x.ejer?'':`<button class="l" onclick="proevStart('${esc(x.kode)}')">👁️ Prøv som personen</button>`}${!x.ejer&&x.enheder?``:''}${x.ejer?'':``}</div></div>`).join('');
-  dlgin.innerHTML=`<h2>👥 Til andre app-brugere</h2><div style="display:inline-block;background:var(--acc2);border-radius:20px;padding:4px 12px;font-weight:800;margin:-4px 0 8px">Appen er version ${APP_VERSION}</div><p class="muted" style="margin-top:0">Kun du kan se denne side. Her giver du andre en kode til appen. Du kan ikke se deres tal – de bliver på deres egen telefon.</p>
-  <p style="background:var(--acc2);border-radius:14px;padding:12px;margin:10px 0;font-weight:700">Koder og beskeder laves i 🎛️ Kontrolcentret.</p>
-  <details style="background:var(--felt);border-radius:14px;padding:12px;margin:10px 0"><summary style="font-weight:800;font-size:17px;cursor:pointer">📘 Manual til mig</summary>
-   <div style="font-size:15px;line-height:1.45">
-   <p style="margin-top:8px"><b>🗺️ Her bliver appen lavet</b></p>
-   <ul style="margin:0 0 10px;padding-left:20px">
-    <li><b>Mappen på din PC:</b> Skrivebord → <b>Mad-App</b>. Her er selve appen. I <b>backups</b> ligger en kopi af hver version, i <b>billeder</b> ligger billederne, du har fået vist. Slet ikke noget derinde.</li>
-    <li><b>»Budget og Mad« på skrivebordet:</b> åbner appen på din PC.</li>
-    <li><b>»GitHub« på skrivebordet:</b> åbner GitHub, hvor du logger ind.</li>
-    <li><b>GitHub</b> (projektet <b>budget-og-mad</b>): her ligger hjemmesiden på nettet, så andre kan åbne den. Du skal ikke gøre noget der – nye versioner kommer derop, når du har sagt ja.</li>
-    <li><b>Supabase</b> (supabase.com): her ligger koderne til login. Ingen af brugernes tal ligger der.</li>
-    <li><b>Claude</b> (dit projekt »App med bygget og opskrifter…«): her beder du om ændringer. Du får billeder at se, og intet kommer ud, før du skriver <b>ja</b>.</li>
-    <li><b>Linket til appen:</b> det, du sender til folk (se nedenfor).</li>
-   </ul>
-   <p><b>🔗 Appen</b><br>Linket du sender til folk:<br><span style="word-break:break-all">${APP_LINK}</span></p>
-   <p><b>👥 Giv en person adgang</b><br>Koder og beskeder laves i 🎛️ Kontrolcentret.</p>
-   <p><b>🔒 Sikkerhed</b><br>En kode virker kun for én person. Første gang den bruges, bliver den låst til den telefon eller PC. På en iPhone tæller Safari og appen på hjemmeskærmen som to, derfor står der »af 2«. Ved hver kode kan du se, hvad den er låst til, fx »iPhone (app)« eller »Windows-PC (browser)«.<br>Giver nogen koden videre og prøver den på en tredje telefon eller PC, lukker koden helt for alle. Du ser en rød linje ved koden. Vil du åbne den igen: tryk <b>🔓 Åbn koden igen</b>.<br>Får personen ny telefon: tryk <b>🔓 Frigiv</b> ved deres kode.<br>Prøver nogen mange forkerte koder, bliver de stoppet i 15 minutter (eller et døgn).</p>
-   <p><b>🔑 Din egen kode</b><br>Hold den for dig selv. Det er den, der viser denne side.</p>
-   <p><b>🗄️ Supabase – her ligger koderne</b><br>Gå til supabase.com → <b>Sign in</b> → <b>Continue with GitHub</b> → vælg projektet → <b>Table Editor</b> → <b>koder</b>. Der kan du også se alle koder.<br>Det er gratis. Bruges appen ikke i en uge, kan Supabase sætte den på pause. Så log ind og tryk <b>Restore project</b>.<br>Del aldrig <b>secret key</b> eller adgangskoden med nogen.</p>
-   <p><b>🐙 GitHub – her ligger selve appen</b><br>github.com → log ind → <b>budget-og-mad</b>. Du skal ikke gøre noget der. Nye versioner bliver lagt op, når du har sagt ja.</p>
-   <p><b>📲 Læg appen på en iPhone</b><br>Åbn linket i <b>Safari</b> → tryk på <b>Del</b> (firkant med pil op) → <b>Føj til hjemmeskærm</b> → <b>Tilføj</b>.</p>
-   <p style="margin-bottom:0"><b>✨ Ny version</b><br>Appen viser selv <b>Ny opdatering</b> → tryk <b>Opdater nu</b>. Kommer den ikke: luk appen helt og åbn den igen.</p>
-   </div></details>
-  ${typeof styringEjerHTML==='function'?styringEjerHTML():''}
-  <b>Alle koder</b>${liste}
-  <div class="row" style="margin-top:12px"><button class="l" style="flex:1" onclick="ejerNy=null;dlg.close()">Luk</button></div>`;
-}
-function nyKode(){kunKontrolcenter()}
-function sendKode(){kunKontrolcenter()}
-function frigivKode(){kunKontrolcenter()}
-function aabnKodeIgen(){kunKontrolcenter()}
-function navnKode(){kunKontrolcenter()}
-function slaaKode(){kunKontrolcenter()}
 if(erMobil&&!erInstalleret){
   document.getElementById('instknap').style.display='';
   if(!localStorage.getItem(KEY+'-guide'))setTimeout(()=>{if(LAAST)guideEfter=true;else visGuide()},800);
