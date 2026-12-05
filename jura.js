@@ -1,8 +1,8 @@
-// Budget og Mad – regler (vilkår) og privatlivspolitik (version 49)
+// Budget og Mad – regler (vilkår) og privatlivspolitik (version 49 · v212: regler nr. 3 med forbehold for fejl og mangler)
 // Teksten vises én gang ved første start (efter koden) med »Jeg accepterer«,
 // og kan altid læses under ⚙️ Indstillinger. Kilder står i kilder.txt.
 // Ændres reglerne, så sæt JURA_VERSION én op – så bliver alle spurgt igen.
-var JURA_VERSION = 2, JURA_DATO = '4. december 2026';
+var JURA_VERSION = 3, JURA_DATO = '5. december 2026';
 // Ejerens kontakt. Loven kræver navn og kontakt på den dataansvarlige.
 // Udfyld fx 'Søren Jensen, mail: soeren@eksempel.dk'. Tom = kun knappen i appen.
 var JURA_KONTAKT = '';
@@ -17,41 +17,50 @@ function juraVilkaar() {
   return `<h2>📜 Regler for brug</h2>
 <p class="muted" style="font-size:15px">Gælder fra ${JURA_DATO} (regler nr. ${JURA_VERSION})</p>
 <div style="background:#fff1f2;border:2px solid #fda4af;border-radius:14px;padding:10px 12px;margin:8px 0"><b>⚠️ De vigtigste regler</b><ul style="margin:6px 0 0">
+<li>Der tages <b>forbehold for fejl og mangler</b> i appen – fx i opskrifter, mængder, tider, priser, tilbud og tal.</li>
 <li>Appen er <b>kun til dig</b>. Du må ikke give appen, linket eller din kode videre til andre.</li>
 <li>Du må ikke kopiere appen, lave din egen udgave af den eller sælge den.</li>
 <li>Bryder du reglerne, bliver din adgang <b>lukket med det samme</b> – uden varsel.</li>
 <li>Søren kan kræve <b>erstatning og betaling</b> efter ophavsretsloven, og kopiering kan blive <b>meldt til politiet</b>. Det er retten, der kan give bøde.</li></ul></div>
 <h3>1. Hvad er appen?</h3>
 <p>Budget og Mad er en gratis hjælper til budget, opskrifter, madplan og indkøb. Den er lavet af en privatperson, Søren. Der er ingen reklamer, og intet bliver solgt.</p>
-<h3>2. Dine ting er dine</h3>
+<h3>2. Prøveversion</h3>
+<p>Appen er i en prøve- og testperiode. Nogle dele kan mangle, ændre sig eller ikke virke. Din adgang kan stoppe, når prøven slutter.</p>
+<h3>3. Dine ting er dine</h3>
 <p>Alt, hvad du skriver i appen, bliver gemt på din egen telefon eller computer. Søren kan ikke se det. Derfor er det også dig, der passer på det: Brug »Gem kopi« en gang imellem. Sletter du appen, browserens data eller mister telefonen, kan dine ting være væk.</p>
-<h3>3. Gode råd – ikke en garanti</h3>
+<h3>4. Gode råd – ikke en garanti</h3>
 <p>Tal, priser, budget og råd i appen er en hjælp, ikke rådgivning fra en bank, læge eller ekspert. Tal fra fotos af bon kan være forkerte. Tjek altid selv, før du bruger penge eller tager en beslutning.</p>
-<h3>4. Mad og allergi</h3>
+<p>Priser og tilbud kommer fra butikker og andre sider og kan være forkerte eller forældede. Budgettet er et regnestykke – ikke økonomisk rådgivning. Du træffer selv dine beslutninger.</p>
+<h3>5. Mad og allergi</h3>
 <p>Læs selv varedeklarationen, hvis du har allergi. Tjek holdbarhed, og steg kød og kylling godt igennem. Opskrifterne er forslag.</p>
-<h3>5. Andre mennesker i appen</h3>
+<p>Mængder, tider, temperaturer og næringsindhold er vejledende og kan være forkerte – tjek selv, og hold øje med maden, mens den laves. Opskrifterne er ikke kost- eller sundhedsråd. Er du gravid, syg, på diæt eller laver mad til små børn, så følg din læges eller sundhedsplejerskens råd.</p>
+<h3>6. Billeder</h3>
+<p>Billederne er illustrationer. Nogle er lavet med AI. Maden kan se anderledes ud, når du laver den.</p>
+<h3>7. Dine ideer og forslag</h3>
+<p>Ideer, rettelser og forslag, du sender (fx under »✏️ Rettelser eller fejl«), må Søren frit bruge til at gøre appen bedre – uden betaling, og uden at du får rettigheder til appen.</p>
+<h3>8. Andre mennesker i appen</h3>
 <p>Kontakter, fødselsdage og billeder af andre må du gemme til dit eget private brug. Vil du dele billeder eller oplysninger om andre, så spørg dem først. Det er dit ansvar, hvad du deler.</p>
-<h3>6. Din kode</h3>
+<h3>9. Din kode</h3>
 <p>Din kode er personlig. Giv den ikke videre. Søren kan slukke en kode, fx hvis den bliver misbrugt eller delt. En kode kan have en slutdato og kan give adgang til kun nogle dele af appen. Søren kan sende beskeder til alle, der bruger appen. Prøv ikke at bryde ind i appen eller serveren.</p>
-<h3>7. Appen kan ændre sig</h3>
+<h3>10. Appen kan ændre sig</h3>
 <p>Appen er gratis og kommer, som den er. Den kan få fejl, blive ændret eller holde op med at virke. Der er ingen garanti for, at den altid virker.</p>
-<h3>8. Ansvar</h3>
+<h3>11. Ansvar</h3>
 <p>Appen er en hjemmeside, der kører i telefonens browser – også når du har lagt den på hjemmeskærmen. Den kan ikke ændre telefonens system eller dine andre apps.</p>
 <p>Så langt som dansk lov tillader det, er Søren ikke ansvarlig for tab eller skader, der kommer af at bruge appen – fx mistede data, forkerte tal eller priser, penge, beslutninger, skader ved madlavning, problemer med telefon eller computer, eller fejl hos andre tjenester og links.</p>
 <p>Det gælder ikke, hvis Søren har gjort skade med vilje eller har været groft uforsigtig, eller hvor loven siger, at ansvar ikke kan fraskrives (fx ved visse personskader).</p>
-<h3>9. Andre tjenester</h3>
+<h3>12. Andre tjenester</h3>
 <p>Nogle knapper åbner andre sider, fx eTilbudsavis, Google Maps og LMS, eller deler via din telefons SMS, mail osv. Der gælder deres egne regler.</p>
-<h3>10. Nye regler</h3>
+<h3>13. Nye regler</h3>
 <p>Kommer der nye regler, viser appen dem, og du bliver spurgt igen.</p>
 <p>Appen er gratis nu. Kommer den senere til at koste penge, får du besked først, og der kommer nye regler. Du betaler aldrig noget uden selv at have sagt ja til det.</p>
-<h3>11. Alder</h3>
+<h3>14. Alder</h3>
 <p>Er du under 18, så vis gerne reglerne til en forælder.</p>
-<h3>12. Appen tilhører Søren</h3>
-<p>Appen, teksterne, opskrifterne og appens udseende må ikke kopieres, efterlignes, sælges eller lægges ud et andet sted uden Sørens lov. Du må heller ikke tage skærmbilleder, fotos eller film af appen og sende dem til andre. Undtagelser: Du må sende skærmbilleder til Søren, når du skal have hjælp, og du må bruge appens egne »Del«-knapper. Fotos er fra Unsplash og bruges efter deres regler. Dine egne ting i appen er dine.</p>
+<h3>15. Appen tilhører Søren</h3>
+<p>Appen, teksterne, opskrifterne og appens udseende må ikke kopieres, efterlignes, sælges eller lægges ud et andet sted uden Sørens lov. Du må heller ikke tage skærmbilleder, fotos eller film af appen og sende dem til andre. Undtagelser: Du må sende skærmbilleder til Søren, når du skal have hjælp, og du må bruge appens egne »Del«-knapper. Dine egne ting i appen er dine.</p>
 <p><b>Hvis reglerne bliver brudt:</b> Giver du din kode videre, sender billeder af appen til andre, kopierer eller sælger appen eller prøver at bryde ind, kan Søren slukke din kode med det samme og uden varsel. Søren kan også kræve at få dækket et tab, han kan vise, og ved kopiering af appen kræve betaling og erstatning efter ophavsretsloven.</p>
 <p><b>Appen må ikke gives videre:</b> Du må ikke sende linket til appen, din kode eller en kopi af appens filer til andre. Vil en anden have appen, skal de selv spørge Søren og få deres egen kode.</p>
 <p><b>Ulovlig kopiering:</b> Appen er beskyttet af ophavsretsloven. Kopierer eller deler man den uden lov, kan Søren kræve et rimeligt vederlag og erstatning for sit tab (ophavsretslovens § 83), og han kan melde det til politiet. Bøde eller anden straf bliver i så fald afgjort af retten (ophavsretslovens § 76).</p>
-<h3>13. Lov</h3>
+<h3>16. Lov</h3>
 <p>Dansk lov gælder. Har du et problem, så skriv til Søren først – så finder vi som regel en løsning.</p>`;
 }
 
@@ -120,6 +129,10 @@ function juraAccepter() {
   var cb = document.getElementById('jurastat'); if (cb) juraSaetStatistik(cb.checked, true);
   var b = document.getElementById('jurabox'); if (b) b.remove();
   if (typeof toast === 'function') toast('Tak – god fornøjelse 🎉');
+}
+// v212: lille grå linje nederst på Opskrifter og Budget
+function juraForbehold() {
+  return '<p class="muted" style="font-size:13px;text-align:center;margin:18px 0 6px;opacity:.75">Der tages forbehold for fejl og mangler · se <a href="#" style="color:inherit" onclick="event.preventDefault();juraVis(&quot;regler&quot;)">⚙️ Regler for brug</a></p>';
 }
 // Viser hele teksten. hvad = 'regler' | 'privat' | 'alt'
 function juraVis(hvad) {
