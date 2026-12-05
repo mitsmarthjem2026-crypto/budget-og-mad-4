@@ -1,4 +1,28 @@
 {
- "version": 201,
- "nyt": "🛡️ Sikkerhedstjek: beskeder og billeder tjekkes for virus- og svindel-links, skjult kode og ukendte filtyper – både når de sendes og modtages."
+ "version": 202,
+ "nyt": "🛡️ Strengere sikkerhed: beskeder med fejl kan ikke åbnes, opdateringer tjekkes før de installeres, og du kan sende en fejlrapport (🐞) under Indstillinger.",
+ "tjek": {
+  "index.html": "f14b928201138c1143dd5f67f31672c33b1fe8b496901bad264b62b6c71da527",
+  "opskrifter.js": "0426b123efea11dc6becf522ecbde38bcac0be887580104f78d94339683f16d0",
+  "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
+  "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
+  "budget2.js": "4079cd929e7a5a7c8413ea3473f80aedf5ce29508588943fc55bffb4abd76768",
+  "jura.js": "626e235336c01558ae613477650aa4ff28cc49e029540405e36b82945452dcd6",
+  "styring.js": "a175f3e8b87730eedf271fe241f05177e1764d73b34c3a2cc7946a90922c1e33",
+  "manifest.json": "b7ba625011d8ba1ded78aa47fb362d4f51678cd2684dfeb4d81735c5d9328b92",
+  "ikoner/ikon-180.png": "0ad95e376f04f1d4f2dbb2fdea11d58ff86e09c25cb1115e5cdfad999d61a9dd",
+  "ikoner/ikon-192.png": "80c06d5452116dcdff5d8af0e0c19d4389061cdd069c8d015062ff03092bcd69",
+  "ikoner/ikon-512.png": "849d79d8f8719b8f4a341cbe26312a5d050f7c14fb3a4b20b3b3e3e4749db323",
+  "kalender-sjov.js": "e5bf70e77f3487f53269fb5e35bdfb2bbc4703ad4786f3fbc94daa8880e235ac",
+  "kobling.js": "796c2394fb7fe4dbf5be0b320643edf58f8c9ca2253d905ad9fba76320f971ef",
+  "budget-ny.js": "2a8bc323cbd62ac5c1f82abad8fbb285cd6d7029b63d89694a48392fe9515378",
+  "kodelaas.js": "f586693ec6941088aa7409bc945e857208fa684189cc5d8007fef96806e247b6",
+  "sikkerhed.js": "83d4c7fea477f955e520623e4d634aa4bf1b5b73d07f96c951eee79f8e09efc5",
+  "budget.html": "9ffa75e098c9960ccfbed796969c9078565dcff78e27462414c60f598a99a863",
+  "fotos/budget.jpg": "53cbd77fb265c23fa0532bfe74921f098496dc12ac5225c60f09171b6e0fec5f",
+  "fotos/opskrifter.jpg": "eefd0c924219a74546382f63de02238c2a110a7e35f84867568394a0cbe5a83f",
+  "fotos/madplan.jpg": "7fc16ca9a07d1bd3bb143273df7f9c1e4416ed204087da070a9daff9a207f545",
+  "fotos/indkob.jpg": "60520f1c3a1ead91959808d23bab98d0cb4f41e9b802e84c129f96c7bafde440",
+  "fotos/top/lavendel.jpg": "d737e2c206c4d96ebb102472a673f92dfc31ac9e951b66dc5fa18a7849d6cf84"
+ }
 }
