@@ -1,13 +1,14 @@
 {
- "version": 220,
- "nyt": "🌍 Flag i sprogvalget virker nu også på PC. Nye billeder af churros.",
+ "version": 221,
+ "nyt": "🛡️ Rettelse: Virker din kode ikke, prøver appen ikke igen og igen af sig selv.",
  "tjek": {
-  "index.html": "e5f71c6b41b013b1b80a341da9955205282cbc941561b737ae1007502c087ad3",
+  "index.html": "f1d90cdf9823ef2049917823a2a41084cc68c9b06487b20f68dba80c66130d98",
   "opskrifter.js": "0426b123efea11dc6becf522ecbde38bcac0be887580104f78d94339683f16d0",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
   "budget2.js": "4079cd929e7a5a7c8413ea3473f80aedf5ce29508588943fc55bffb4abd76768",
   "jura.js": "3a4c7d3436d249eb5205d1a5b92bf715c29d682fb9fa336eebff33b2eb776bc4",
+  "kode-vagt.js": "c91cd221e90f0a21c777e9be6290abc52eb2f85b42fd3fa0bdb66dc50b520031",
   "styring.js": "c3e8f16f2eed08de62270145934c07275b724fa256829dc9c554ceebe53184ab",
   "manifest.json": "b7ba625011d8ba1ded78aa47fb362d4f51678cd2684dfeb4d81735c5d9328b92",
   "ikoner/ikon-180.png": "0ad95e376f04f1d4f2dbb2fdea11d58ff86e09c25cb1115e5cdfad999d61a9dd",
