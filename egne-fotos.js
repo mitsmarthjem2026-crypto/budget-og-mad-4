@@ -1,5 +1,8 @@
 // Mad 4 · Sørens egne fotos (lavet af Søren med ChatGPT, 5. dec. 2026). Retnavn → billede. Bruges af fotoregel.js.
 var EGNE_FOTOS = {
+"Tzatziki": "fotos/egne/tzatziki.webp",
+"Moussaka": "fotos/egne/moussaka.webp",
+"Græsk moussaka": "fotos/egne/moussaka.webp",
 "Aspargessuppe": "fotos/egne/aspargessuppe.webp",
 "Bagte kartofler med ost og broccoli": "fotos/egne/bagte-kartofler-med-ost-og-broccoli.webp",
 "Banankage af overmodne bananer": "fotos/egne/banankage-af-overmodne-bananer.webp",
