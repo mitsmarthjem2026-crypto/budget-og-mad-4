@@ -1922,7 +1922,7 @@ function billedTilData(f) {
 function beskedHtml(b, mig) {
   var egen = mig ? !b.fra_ejer : b.fra_ejer;
   return '<div class="bsk ' + (egen ? 'egen' : '') + '"><div>' + esc(b.tekst || '').replace(/\n/g, '<br>') + '</div>' +
-    (b.billeder || []).map(function (s) { return /^data:image\/jpeg;base64,/.test(s) ? '<img src="' + s + '" alt="" onclick="window.open(this.src)">' : '' }).join('') +
+    (b.billeder || []).map(function (s) { return /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(s) ? '<img src="' + s + '" alt="" onclick="window.open(this.src)">' : '' }).join('') +
     '<span>' + (b.fra_ejer ? esc(EJER) : (mig ? 'Dig' : esc(b.navn || 'Bruger'))) + ' · ' + new Date(b.dato).toLocaleString('da-DK', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</span></div>';
 }
 (function () {

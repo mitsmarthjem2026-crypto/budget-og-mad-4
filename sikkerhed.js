@@ -56,15 +56,16 @@
   // Tjek at et billede VIRKELIG er et almindeligt foto (filens første bytes, ikke kun navnet)
   function billedFejl(x) {
     x = String(x || '');
+    x = x.replace(/^data:image\/jpg;/i, 'data:image/jpeg;').replace(/^(data:image\/[a-z]+;base64,)([\s\S]*)$/i, (a, h, d) => h.toLowerCase() + d.replace(/\s+/g, '')); // v224: »jpg«, store bogstaver og linjeskift i billeder fra PC er ok
     const m = x.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/);
     if (!m) return 'ukendt eller farlig filtype (kun JPEG, PNG og WEBP er tilladt).';
-    if (m[2].length > 2.8e6) return 'billedet er for stort (over ca. 2 MB).';
+    if (m[2].length > 5.6e6) return 'billedet er for stort (over ca. 4 MB).'; // v224: skærmbilleder fra PC fylder tit over 2 MB
     let b; try { b = atob(m[2].slice(0, 32)) } catch (e) { return 'billedet er ødelagt.' }
     const k = [...b].map(c => c.charCodeAt(0));
     const ok = m[1] === 'jpeg' ? (k[0] === 0xFF && k[1] === 0xD8 && k[2] === 0xFF) : m[1] === 'png' ? (k[0] === 0x89 && k[1] === 0x50 && k[2] === 0x4E && k[3] === 0x47) : (b.slice(0, 4) === 'RIFF' && b.slice(8, 12) === 'WEBP');
     if (!ok) return 'filen lader som om, den er et billede, men er det ikke.';
     let hel; try { hel = atob(m[2]) } catch (e) { return 'billedet er ødelagt.' }
-    if (/<script|<\?php|<html|<svg|javascript:/i.test(hel)) return 'der er skjult kode inde i billedet.';
+    if (/<script[\s>\/]|<\?php\s|<html[\s>]|<svg[\s>]|javascript:\S/i.test(hel)) return 'der er skjult kode inde i billedet.'; // v224: kun rigtig kode – ikke tilfældige bytes i et foto
     return '';
   }
   window.kcBilledFejl = billedFejl;
@@ -122,7 +123,9 @@
   // ---------- Før modtagelse (5 tjek) – karantæne ----------
   window.karantaeneHtml = function (r) {
     if (BRUGER_APP) { const kode = 'S-0' + ((r.foersteTrin.match(/Tjek (\d)/) || [])[1] || '2'); if (typeof fejlLog === 'function') fejlLog(kode, 'En besked kunne ikke åbnes');
-      return `<div class="bsk spaerret" style="background:#fff7ed;border:2px solid #f59e0b;max-width:100%"><div style="font-weight:800">⚠️ Der er noget galt med denne besked (fejlkode ${kode}). Den kan ikke åbnes. Kontakt ${e(EJERNAVN)}.</div><button class="l" style="margin-top:8px" onclick="sendFejlrapport('En besked kunne ikke åbnes', '${e(r.foersteTrin)}', '${kode}')">🐞 Send fejlkoden til ${e(EJERNAVN)}</button></div>` }
+      // v224: årsagen kommer med i fejlrapporten til ejeren (kun hvis selve årsagen er sikker at sende)
+      const aars = ((r.trin.find(x => x.fund.length) || {}).fund || [])[0] || ''; window.kGrund = window.kGrund || []; const gi = window.kGrund.push(aars && !tjekUd(aars, []).fund.length ? aars.slice(0, 200) : '') - 1;
+      return `<div class="bsk spaerret" style="background:#fff7ed;border:2px solid #f59e0b;max-width:100%"><div style="font-weight:800">⚠️ Der er noget galt med denne besked (fejlkode ${kode}). Den kan ikke åbnes. Kontakt ${e(EJERNAVN)}.</div><button class="l" style="margin-top:8px" onclick="sendFejlrapport('En besked kunne ikke åbnes' + (window.kGrund[${gi}] ? ' – ' + window.kGrund[${gi}] : ''), '${e(r.foersteTrin)}', '${kode}')">🐞 Send fejlkoden til ${e(EJERNAVN)}</button></div>` }
     return `<div class="bsk spaerret" style="background:#fef2f2;border:2px solid #dc2626;max-width:100%"><div style="font-weight:800">🔒 Spærret besked</div><div style="font-size:14px;margin-top:4px">${r.trin.filter(x => x.fund.length).map(x => `<b>${e(x.navn)}:</b> ${x.fund.map(e).join(' · ')}`).join('<br>')}</div><div class="muted" style="font-size:12px;margin-top:4px">Beskeden er ikke vist. Tekst, billeder og links er skjult.</div></div>`;
   };
   if (typeof beskedHtml === 'function') {
