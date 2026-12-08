@@ -642,11 +642,12 @@ var OPG_FOTO = {}, OPG_ANTAL = {};
 (function () { var st = document.createElement('style'); st.textContent = '.opglande{grid-column:1/-1;font-weight:800;font-size:18px;margin:10px 2px 0}'; document.head.appendChild(st) })();
 function opgBeregn() {
   // Hurtigere med 20.000 opskrifter: regn kun grupperne ud igen, når opskrifterne ændrer sig
-  var nk = D.opskrifter.length + ':' + (D.opskrifter[D.opskrifter.length - 1] || {}).id; if (opgBeregn._k === nk && opgBeregn._d === D) return; opgBeregn._k = nk; opgBeregn._d = D;
+  var synl = typeof opskriftSynlig === 'function' ? opskriftSynlig : function () { return true }; // v225: tallene følger »Mine opskrifter«
+  var nk = D.opskrifter.length + ':' + (D.opskrifter[D.opskrifter.length - 1] || {}).id + ':' + (function () { try { return localStorage.getItem('madapp-v1-opskrvalg') || '' } catch (x) { return '' } })(); if (opgBeregn._k === nk && opgBeregn._d === D) return; opgBeregn._k = nk; opgBeregn._d = D;
   OPG_FOTO = {}; OPG_ANTAL = {}; var brugt = {};
   var sorteret = D.opskrifter.filter(function (o) { return o.foto }).sort(function (a, b) { return (a.foto in FOTO_RANG ? FOTO_RANG[a.foto] : 999) - (b.foto in FOTO_RANG ? FOTO_RANG[b.foto] : 999) });
   OPGRUPPER.forEach(function (g) {
-    OPG_ANTAL[g[0]] = D.opskrifter.filter(g[3]).length;
+    OPG_ANTAL[g[0]] = D.opskrifter.filter(function (o) { return g[3](o) && synl(o) }).length;
     var pf = OPG_FORETRUK[g[0]], f = null;
     if (pf) f = sorteret.find(function (o) { return pf.test(o.navn) && g[3](o) && !brugt[o.foto] });
     f = f || sorteret.find(function (o) { return g[3](o) && !brugt[o.foto] }) || sorteret.find(g[3]);
@@ -1511,7 +1512,7 @@ function ikSletGemt(gid) {
     };
     g[3].saet = function () { var k = gKey(); if (sk !== k || !s) g[3](D.opskrifter[0] || {}); return s };
   });
-  function fuldKey() { var l = D.opskrifter; return (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '') + ':' + gKey() + ':' + ((l[l.length - 1] || {}).id || '') }
+  function fuldKey() { var l = D.opskrifter, v = ''; try { v = localStorage.getItem('madapp-v1-opskrvalg') || '' } catch (e) {} return (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '') + ':' + gKey() + ':' + ((l[l.length - 1] || {}).id || '') + ':' + v } // v225: + valget i »Mine opskrifter«
   var beregn0 = opgBeregn, klar = '';
   opgBeregn = function () {
     var k = fuldKey(); if (klar === k) return;

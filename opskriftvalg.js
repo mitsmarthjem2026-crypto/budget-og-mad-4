@@ -63,7 +63,9 @@
       // v225: første gang man åbner Opskrifter, vælger man selv, hvor mange opskrifter man vil have
       try { if (localStorage.getItem(VK) === null) setTimeout(() => { if (!dlg.open && localStorage.getItem(VK) === null) visOpskrValgFoerste() }, 400) } catch (x) {}
       // v225: man kan altid få flere – knappen står øverst, når man ikke ser alle
-      if (valg().mode !== 'alle' && opVis.kat !== MAPPE) { h = h.slice(0, i) + `<button class="b" style="width:100%;margin:8px 0 4px;min-height:48px" onclick="opskrFlere()">➕ Få flere opskrifter</button>` + h.slice(i); i = h.indexOf('<div id="opres">') }
+      if (valg().mode !== 'alle' && opVis.kat !== MAPPE) { // lige under søgefeltet, så den er nem at finde
+        const sf = h.indexOf('id="opsoeg"'), sl = sf >= 0 ? h.indexOf('</div>', sf) + 6 : i;
+        h = h.slice(0, sl) + `<button class="b" style="width:100%;margin:8px 0;min-height:48px" onclick="opskrFlere()">➕ Få flere opskrifter</button>` + h.slice(sl); i = h.indexOf('<div id="opres">') }
       const n = D.opskrifter.filter(iMappe).length; if (!n && opVis.kat !== MAPPE) return h;
       const knap = opVis.kat === MAPPE
         ? `<div class="card" style="margin:8px 0 12px;background:var(--felt)"><b style="font-size:18px">📁 Flere opskrifter – billede kommer</b><div class="muted" style="font-size:14px;margin:2px 0 8px">Gode retter, der bare ikke har fået et billede endnu. Du kan bruge dem helt som normalt.</div><button class="b ikmp" style="margin:0" onclick="opMappe(false)">‹ Tilbage til opskrifterne</button></div>`
