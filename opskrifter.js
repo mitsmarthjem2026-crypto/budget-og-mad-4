@@ -4884,6 +4884,11 @@ Object.assign(CA_PRIS,{});
   var SKAB = '';
   function ny(kat, navn, tid, ing, trin, pris, tags) {
     if (navne[navn.toLowerCase()]) return; navne[navn.toLowerCase()] = 1;
+    // v225: del sammensatte linjer (fx »1 kg kartofler, 2 dl mælk og 30 g smør«) op i én vare pr. linje, så indkøbslisten bliver rigtig
+    ing = [].concat.apply([], ing.map(function (x) {
+      var dele = String(x).split(/,\s*/), komma = dele.length > 1;
+      return [].concat.apply([], dele.map(function (d) { return d.split(komma ? /\s+og\s+/ : /\s+og\s+(?=[0-9½¼¾])/) }));
+    })).map(function (x) { return x.trim() }).filter(function (x) { return x && x !== 'og' });
     var t = tags.slice(); if (pris <= 25 && t.indexOf('billig') < 0) t.push('billig'); if (tid <= 25 && t.indexOf('hurtig') < 0) t.push('hurtig');
     // Danske navne (ejeren 4.12.2026: »Skriv på dansk«) – id'et beholdes, så madplaner og favoritter ikke går tabt
     ud.push({ id: 'v-' + slug(navn), kat: kat, navn: navn.replace(/^Bowl med/, 'Skål med').replace(/^Hjertesalatsalat/, 'Hjertesalat'), foto: '', tid: tid, portioner: 4, tags: t, ing: ing, trin: trin, _pris: pris, _t: SKAB });

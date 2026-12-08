@@ -286,6 +286,7 @@ const P={
  loop:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
  shirt:'<path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ tag:'<path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
  dots:'<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>',
  coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/>',
  shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
@@ -1312,7 +1313,7 @@ const QIN=[['Løn','lon','coin',1],['SU','lon','coin',1],['Børnepenge','lon','b
 const QUD=[['Mad','mad','cart'],['Bolig','bolig','home'],['Bil og transport','transport','car'],['Forsikring','fors','shield'],['Sundhed og medicin','sundhed','heart'],['Abonnement','abon','loop'],['Fritid','fritid','star'],['Tøj og sko','toj','shirt'],['Børn','born','kid'],['Kæledyr','dyr','paw'],['Lån','laan','bank'],['Opsparing','opsp','star'],['Fagforening og a-kasse','laan2','user'],['Leje og leasing','leje','car'],['Andet','andet','dots']];
 const QSUB=(()=>{const m={},add=(c,n,f,l)=>{(m[c]=m[c]||[]);if(!m[c].some(x=>x[0]===n))m[c].push([n,f??1,l||null])};
  HOUSE.forEach(g=>g[2].forEach(it=>add(it[2]&&it[2]!=='fors'?it[2]:(it[2]==='fors'?'fors':g[1]),it[0],it[1],it[3])));
- [['mad','Dagligvarer'],['mad','Takeaway'],['mad','Restaurant og café'],['mad','Kantine og frokost'],['mad','Slik, snacks og sodavand'],['mad','Bager']].forEach(x=>add(x[0],x[1],0));
+ [['mad','Dagligvarer'],['mad','Takeaway'],['mad','Restaurant og café'],['mad','Kantine og frokost'],['mad','Slik, snacks og sodavand'],['mad','Bager']].forEach(x=>{add(x[0],x[1],0);const e=m[x[0]].find(y=>y[0]===x[1]);if(e)e[1]=0}); // v225: indkøb af mad er »Kun denne gang« som standard (før blev Dagligvarer gemt som fast udgift hver måned)
  OWN.bil[3].forEach(it=>add(it[2]==='fors'?'fors':'transport',it[0]==='Bilforsikring'?'Bilforsikring':it[0]+(it[0].includes('Bil')||it[0].includes('Opladning')?'':' (bil)'),it[1],it[3]));
  OWN.mc[3].forEach(it=>add(it[2]==='fors'?'fors':'transport',(it[2]==='fors'?'Motorcykel-forsikring':it[0]+' (motorcykel)'),it[1],it[3]));
  [['Bus, tog og metro',0],['Taxa',0],['Benzin',0]].forEach(x=>add('transport',x[0],x[1]));
