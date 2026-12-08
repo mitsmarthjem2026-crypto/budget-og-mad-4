@@ -105,6 +105,16 @@ vinter:'Den klarer sig fint køligt, helt ned til 7–10 grader. Vand mindre.',
 problemer:[['Brune pletter på bladene','For meget sol.'],['Gule blade','For meget vand eller for meget gødning.'],['Brune, tørre spidser','Tør luft. Tør bladene af med en fugtig klud.']],
 tip:'Klip gamle, grimme blade helt nede ved jorden. Der kommer nye op.'},
 
+{id:'voksblomst',navn:'Voksblomst (hoya)',latin:'Hoya carnosa',gruppe:['stue','blomst','let'],svaer:1,lys:'Lyst, gerne lidt morgen- eller aftensol',vand:[10,21],giftig:'Ikke giftig for katte og hunde.',ekstra:['voksblomst-2','voksblomst-3'],
+kort:'En klatre- og hængeplante med tykke, blanke blade og runde klaser af stjerneformede blomster, der ser ud, som om de er lavet af voks. Blomsterne dufter sødt, især om aftenen.',
+placering:'Et lyst sted tæt ved et vindue, gerne mod øst eller vest. Lidt sol er godt og giver flere blomster, men undgå brændende middagssol bag glas om sommeren. Den kan hænge i en ampel eller klatre op ad en bøjle. Når den har knopper, må den ikke flyttes eller drejes – så taber den dem.',
+vanding:'De tykke blade gemmer vand, så den tåler at blive glemt. Lad jorden tørre næsten helt ud, før du vander grundigt igen, og hæld vandet i underskålen ud. Om sommeren ca. hver 10. dag, om vinteren hver 3. uge.',
+jord:'Luftig jord: pottejord blandet med orkidé-bark eller perlite. Den blomstrer bedst, når den står lidt trangt, så skift kun potte hvert 2.–3. år.',
+goedning:'Svag blomstergødning hver 3.–4. uge fra april til august.',
+vinter:'Køligere (12–16 grader) og mindre vand om vinteren giver flere blomster næste sommer.',
+problemer:[['Ingen blomster','For lidt lys, eller for stor potte. Giv den mere lys, og vær tålmodig: unge planter blomstrer først efter et par år.'],['Gule, bløde blade','For meget vand. Lad jorden tørre mere ud.'],['Rynkede blade','Tørstig. Giv den en grundig vanding.'],['Klistrede dråber under blomsterne','Det er nektar fra blomsterne – helt normalt.']],
+tip:'Klip ALDRIG de gamle blomsterstilke af, når blomsterne er visnet. Der kommer nye blomster fra de samme stilke år efter år.'},
+
 {id:'fredslilje',navn:'Fredslilje',latin:'Spathiphyllum',gruppe:['stue','blomst'],svaer:1,lys:'Halvskygge, ikke direkte sol',vand:[4,7],giftig:'Giftig for katte og hunde.',
 kort:'Mørkegrønne blade og hvide blomster. Den viser tydeligt, når den er tørstig – så er den nem at passe.',
 placering:'Et lyst sted uden sol, fx 2 meter fra et vindue. Den tåler skygge, men blomstrer bedre med mere lys.',
@@ -603,6 +613,11 @@ const BL_FOTO_KILDE = {
 ""
 ],
 "aspidistra": [
+"Billede sendt af Søren",
+"",
+""
+],
+"voksblomst": [
 "Billede sendt af Søren",
 "",
 ""

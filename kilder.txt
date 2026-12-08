@@ -756,4 +756,5 @@ paaskelilje: File:Fleur de narcisse jaune (Narcissus pseudonarcissus).jpg – Ja
 tulipan: File:Tulipa suaveolens floriade to Canberra.jpg – John O'Neill – CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Tulipa_suaveolens_floriade_to_Canberra.jpg
 bjergpalme: billede sendt af Søren – Billede sendt af Søren –  – 
 aspidistra: billede sendt af Søren – Billede sendt af Søren –  – 
+voksblomst: billede sendt af Søren – Billede sendt af Søren –  – 
 Forside-knap: samme foto som julestjerne

@@ -48,6 +48,7 @@ function blVis(pid){const p=blPlante(pid);if(!p)return;const har=BL().mine.some(
   const afs=(ik,t,x)=>x?`<div class="blafs"><h3>${ik} ${t}</h3><p>${esc(x)}</p></div>`:'';
   dlgin.innerHTML=`<div class="dfoto blstor${blHel(pid)}" style="background-image:url(${blFoto(pid)})"></div>
   ${kd?`<p class="muted" style="font-size:14px;margin:4px 0 0">Foto: ${kd[2]?`<a href="${esc(kd[2])}" target="_blank" rel="noopener">${esc(kd[0])}</a> · ${esc(kd[1])} (gjort mindre)`:esc(kd[0])}</p>`:''}
+  ${(p.ekstra||[]).length?`<div class="blekstra">${p.ekstra.map(e=>`<div style="background-image:url(${blFoto(e)})" onclick="this.closest('dialog').querySelector('.dfoto').style.backgroundImage='url(${blFoto(e)})'"></div>`).join('')}<div style="background-image:url(${blFoto(pid)})" onclick="this.closest('dialog').querySelector('.dfoto').style.backgroundImage='url(${blFoto(pid)})'"></div></div>`:''}
   <h2 style="margin:10px 0 0">${esc(p.navn)}</h2><p class="muted" style="margin:2px 0 10px;font-style:italic">${esc(p.latin)}</p>
   <div class="blfakta"><span>${blSvaer(p.svaer)}<small>at passe</small></span><span>☀️<small>${esc(p.lys)}</small></span><span>💧<small>${p.vand[1]?`Sommer: hver ${p.vand[0]}. dag<br>Vinter: hver ${p.vand[1]}. dag`:`Sommer: ca. hver ${p.vand[0]}. dag<br>Vinter: hviler`}</small></span></div>
   ${p.giftig?(/^Ikke giftig/.test(p.giftig)?`<div class="blgift ok">🐾 ${esc(p.giftig)}</div>`:`<div class="blgift">⚠️ ${esc(p.giftig)}</div>`):''}
@@ -98,6 +99,7 @@ function blRaadFane(){return `<div class="card blregel"><b>Den vigtigste regel:<
 .blfoto{height:130px;background:linear-gradient(135deg,#bbf7d0,#fbcfe8);background-size:cover;background-position:center}
 .blinfo{padding:10px;display:flex;flex-direction:column;gap:2px}.blinfo b{font-size:16px;line-height:1.2}.blinfo small{font-size:14px;color:var(--muted)}
 .blstor{background-color:#dcfce7}
+.blekstra{display:flex;gap:8px;margin-top:8px}.blekstra div{width:72px;height:72px;border-radius:12px;background:#fff center/cover;cursor:pointer;box-shadow:var(--skygge,0 2px 8px rgba(0,0,0,.08))}
 .blhel{background-color:#fff!important;background-size:contain!important;background-repeat:no-repeat}.dfoto.blhel{height:280px}
 .blfakta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:10px}
 .blfakta span{background:#f0fdf4;border-radius:12px;padding:8px 4px;font-size:18px;display:flex;flex-direction:column;gap:2px}.blfakta small{font-size:14px;color:#374151;line-height:1.25}
