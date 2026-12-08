@@ -2,7 +2,7 @@
 // Hver plante: id, navn, latin, gruppe, svær (1 let – 3 svær), lys, vand [dage mellem vanding sommer, vinter],
 // giftig (for kæledyr/børn), kort, placering, vanding, jord, goedning, vinter, problemer [[tegn, hvad du gør]], tip.
 // Fotos: fotos/blomster/<id>.jpg – kilder i BL_FOTO_KILDE (blomster-fotos.js) og kilder.txt.
-const BL_GRUPPER = [['alle', '🌿 Alle'], ['start', '⭐ Nemme at starte med'], ['ugiftig', '🐾 Ugiftige for kæledyr'], ['stue', '🪴 Stueplanter'], ['blomst', '🌸 Blomstrende'], ['let', '💪 Næsten umulige at slå ihjel'], ['jul', '🎄 Jul og vinter'], ['have', '🌻 Have og altan'], ['krydder', '🌱 Krydderurter']];
+const BL_GRUPPER = [['alle', '🌿 Alle'], ['start', '⭐ Nemme at starte med'], ['ugiftig', '🐾 Ugiftige for kæledyr'], ['stue', '🪴 Stueplanter'], ['blomst', '🌸 Blomstrende'], ['let', '💪 Næsten umulige at slå ihjel'], ['jul', '🎄 Jul og vinter'], ['have', '🌻 Have og altan'], ['krydder', '🌱 Krydderurter'], ['spis', '🍓 Spiselige']];
 
 const BL_PLANTER = [
 {id:'monstera',navn:'Monstera (fingerfilodendron)',latin:'Monstera deliciosa',gruppe:['stue'],svaer:1,lys:'Lyst, men ikke direkte middagssol',vand:[7,14],giftig:'Giftig for katte, hunde og små børn, hvis de tygger på bladene.',
@@ -144,6 +144,146 @@ goedning:'Svag blomstergødning hver 2. uge fra marts til september.',
 vinter:'Vand mindre, og stil den så lyst som muligt. Den kan holde en pause med blomstringen og starter igen i foråret.',
 problemer:[['Slappe blade','Både for lidt og for meget vand kan give slappe blade. Mærk på jorden: er den tør, så vand. Er den våd, så lad den tørre.'],['Brune bladspidser','Tør luft eller gamle blade. Klip de brune spidser af med en saks.'],['Ingen blomster','For lidt lys eller mangel på gødning.'],['Lyse eller brune pletter','Direkte sol eller koldt vand på bladene.']],
 tip:'Klip de afblomstrede stilke helt nede ved bladet. Så bruger planten kræfterne på nye blomster. Et blad, skåret i stykker og stukket i jord, kan blive til mange nye planter.'},
+
+{id:'filodendron',navn:'Filodendron (hjertebladet)',latin:'Philodendron hederaceum',gruppe:['stue','let'],svaer:1,lys:'Halvskygge til lyst, ingen stærk sol',vand:[7,14],giftig:'Giftig for katte, hunde og små børn, hvis de tygger på bladene.',
+kort:'En nem hængeplante med blanke, hjerteformede blade. Den vokser hurtigt og klarer sig også et stykke fra vinduet.',
+placering:'På en hylde eller i en ampel, så rankerne kan hænge ned. Lyst, men ikke i direkte sol, der giver blege, brændte blade. Den kan også klatre op ad en mospind.',
+vanding:'Vand, når de øverste 2–3 cm jord er tørre. Hæld vandet i underskålen ud. Bladene hænger lidt, når den er tørstig, og retter sig efter en vanding.',
+jord:'Almindelig pottejord med lidt perlite.',
+goedning:'Hver 2. uge fra april til september.',
+vinter:'Vand mindre. Over 15 grader og væk fra kolde ruder.',
+problemer:[['Gule blade','For meget vand.'],['Små blade og lange, bare ranker','For lidt lys. Klip rankerne, så den bliver tættere.'],['Brune bladkanter','Tør luft eller for lidt vand.']],
+tip:'Klip et stykke ranke med 2–3 blade og stil det i et glas vand. Det slår rod på et par uger.'},
+
+{id:'peperomia',navn:'Peperomia (dværgpeber)',latin:'Peperomia obtusifolia',gruppe:['stue','let','start'],svaer:1,lys:'Lyst til halvskygge, ingen stærk sol',vand:[10,21],giftig:'Ikke giftig for katte og hunde.',
+kort:'En lille, kompakt plante med tykke, blanke blade, der gemmer vand. God til vindueskarmen og skrivebordet.',
+placering:'Et lyst sted uden direkte middagssol, fx et vindue mod øst eller nord. Den klarer også lidt mindre lys.',
+vanding:'Lad jorden tørre næsten helt ud, før du vander igen. De tykke blade gemmer vand, så den tåler bedre at blive glemt end at stå vådt.',
+jord:'Luftig jord: pottejord blandet med perlite. En lille potte.',
+goedning:'1 gang om måneden fra april til september.',
+vinter:'Meget lidt vand.',
+problemer:[['Bløde, sorte stængler nederst','Rod-råd fra for meget vand.'],['Rynkede blade','Tørstig.'],['Bladene falder af','Kulde eller for meget vand.']],
+tip:'Et blad med stilk, stukket i fugtig jord, bliver til en ny plante.'},
+
+{id:'strelitzia',navn:'Paradisfugl (strelitzia)',latin:'Strelitzia reginae',gruppe:['stue','blomst'],svaer:2,lys:'Meget lyst, gerne sol',vand:[7,14],giftig:'Let giftig for katte og hunde.',
+kort:'Store, kraftige blade og orange-blå blomster, der ligner hovedet på en fugl. En flot, stor stueplante.',
+placering:'Det lyseste sted i huset, gerne tæt ved et vindue mod syd eller vest. Om sommeren kan den stå ude i læ. Den skal have plads.',
+vanding:'Vand grundigt, når de øverste 3–5 cm jord er tørre. Ingen vand i underskålen.',
+jord:'Næringsrig pottejord. Den blomstrer bedst i en potte, der er lidt for lille.',
+goedning:'Hver 2. uge fra april til september.',
+vinter:'Køligere (12–15 grader) og lidt tørrere om vinteren giver flere blomster.',
+problemer:[['Ingen blomster','For lidt lys eller for ung plante – den blomstrer først efter 3–5 år.'],['Flækkede blade','Det er normalt – bladene flækker i vinden i naturen.'],['Brune kanter','Tør luft eller for lidt vand.']],
+tip:'Vær tålmodig: en paradisfugl blomstrer først, når den er gammel nok, men så kommer der blomster hvert år.'},
+
+{id:'alocasia',navn:'Alocasia (elefantøre)',latin:'Alocasia amazonica',gruppe:['stue'],svaer:3,lys:'Lyst, ingen direkte sol',vand:[5,10],giftig:'Giftig for mennesker, katte og hunde.',
+kort:'Store, pilformede blade med lyse nerver. Meget flot, men kræsen med vand, lys og varme.',
+placering:'Et lyst og varmt sted (18–25 grader) uden direkte sol. Fugtig luft, fx et lyst badeværelse. Aldrig træk.',
+vanding:'Hold jorden let fugtig om sommeren, men aldrig våd. Lad de øverste 2–3 cm tørre før næste vanding. Brug lunkent vand.',
+jord:'Meget luftig jord: pottejord med orkidé-bark og perlite.',
+goedning:'Svag gødning hver 2. uge om sommeren.',
+vinter:'Den kan smide blade og gå i hvile om vinteren. Vand meget lidt, og smid den ikke ud – den kommer igen om foråret fra knolden.',
+problemer:[['Gule blade','For meget vand eller for koldt.'],['Bladene hænger','Kulde, træk eller for lidt vand.'],['Fine spind under bladene','Spindemider. Brus den af, og hold luften fugtig.']],
+tip:'Det er normalt, at et gammelt blad visner, når et nyt kommer frem.'},
+
+{id:'alpeviol',navn:'Alpeviol (cyclamen)',latin:'Cyclamen persicum',gruppe:['jul','blomst'],svaer:2,lys:'Lyst og køligt',vand:[3,5],giftig:'Knolden er giftig for katte og hunde.',
+kort:'En vinterblomst med sommerfugle-agtige blomster i rød, lyserød eller hvid. Den elsker kulde.',
+placering:'Et lyst og KØLIGT sted (10–15 grader), fx et køligt soveværelse, en gang eller en kold vindueskarm. I en varm stue visner den hurtigt. Om efteråret kan den stå ude i læ, indtil det fryser.',
+vanding:'Vand nedefra: hæld vand i underskålen, og hæld resten ud efter 20 minutter. Hæld aldrig vand ned midt på knolden – så rådner den.',
+jord:'Den jord, den kommer i. Knolden skal stikke halvt op over jorden.',
+goedning:'Svag blomstergødning hver 2. uge, mens den blomstrer.',
+vinter:'Det er dens sæson. Pil visne blomster og blade af ved at dreje dem helt af nede ved knolden.',
+problemer:[['Gule blade og slappe stilke','For varmt eller for meget vand.'],['Den visner om foråret','Det er normalt – den går i sommerhvile.']],
+tip:'Stil den køligt om natten, fx i et køligt rum, så holder blomsterne meget længere.'},
+
+{id:'stueazalea',navn:'Stueazalea',latin:'Rhododendron simsii',gruppe:['jul','blomst'],svaer:2,lys:'Lyst, ingen stærk sol',vand:[2,3],giftig:'Giftig for mennesker, katte og hunde.',
+kort:'En lille busk dækket af blomster i pink, rød eller hvid. Populær til jul. Den må ALDRIG tørre ud.',
+placering:'Et lyst og køligt sted (12–16 grader). Varme forkorter blomstringen.',
+vanding:'Jorden skal hele tiden være fugtig. Det nemmeste er at sætte potten i en spand vand i 10 minutter 1–2 gange om ugen og lade den dryppe af. Brug regnvand eller kalkfrit vand.',
+jord:'Sur jord, fx rhododendronjord.',
+goedning:'Rhododendrongødning efter blomstringen og om sommeren.',
+vinter:'Det er dens sæson. Hold den kølig og fugtig.',
+problemer:[['Blade og blomster falder af','Den har tørret ud, eller den står for varmt.'],['Gule blade','Kalk i vandet.']],
+tip:'Efter blomstringen kan den stå ude i skygge om sommeren og blomstre igen næste vinter.'},
+
+{id:'petunia',navn:'Petunia',latin:'Petunia',gruppe:['have','blomst'],svaer:1,lys:'Fuld sol',vand:[1,0],giftig:'Ikke giftig for katte og hunde.',
+kort:'Altankassens farverige sommerblomst, der blomstrer fra maj til frost.',
+placering:'Den solrigste plads på altanen eller i haven, gerne i læ for vind og regn.',
+vanding:'I krukker og altankasser: hver dag i varmt vejr, gerne morgen eller aften. Jorden må ikke tørre ud, men skal kunne komme af med vandet.',
+jord:'Næringsrig altankasse-jord.',
+goedning:'Flydende blomstergødning hver uge fra juni til august.',
+vinter:'Den er en sommerblomst og dør ved frost. Køb nye næste forår.',
+problemer:[['Gule blade','Mangel på jern eller næring – giv gødning.'],['Klistrede blomster efter regn','Normalt. Pil de ødelagte blomster af.'],['Lange, bare skud','Klip dem ned til det halve i juli, så bliver den tæt igen.']],
+tip:'Pil visne blomster af med frøkapslen. Så blomstrer den meget mere.'},
+
+{id:'fuchsia',navn:'Fuchsia',latin:'Fuchsia',gruppe:['have','blomst'],svaer:2,lys:'Halvskygge',vand:[1,14],giftig:'Ikke giftig for katte og hunde.',
+kort:'Hængende blomster som små balletdansere i rød, lilla og hvid. Perfekt til en skyggefuld altan.',
+placering:'Halvskygge – morgensol og skygge resten af dagen. Den tåler ikke brændende middagssol eller blæst.',
+vanding:'Hold jorden jævnt fugtig hele sommeren. I krukker ofte hver dag i varmt vejr.',
+jord:'Næringsrig pottejord.',
+goedning:'Blomstergødning hver uge fra maj til august.',
+vinter:'Tag den ind før frost. Klip den ned til det halve, og stil den køligt (5–10 grader) og lyst med meget lidt vand. Om foråret skyder den igen.',
+problemer:[['Knopperne falder af','For varmt, for tørt eller flyttet.'],['Hvide fluer under bladene','Mellus. Brug gule limplader og sæbevand.']],
+tip:'Knib toppen af de unge skud om foråret, så bliver den busket med mange blomster.'},
+
+{id:'tomat',navn:'Tomat',latin:'Solanum lycopersicum',gruppe:['have','spis'],svaer:2,lys:'Fuld sol og varme',vand:[1,0],giftig:'Bladene og stænglerne er giftige for katte og hunde – frugterne er fine.',
+kort:'Hjemmedyrkede tomater smager bedre end købte. De kan dyrkes i krukker på en solrig altan.',
+placering:'Den varmeste og mest solrige plads, i læ for vind og regn – fx op ad en sydvendt mur eller i et drivhus. Plant ud midt i maj, når der ikke er frost.',
+vanding:'Jævnt og meget: i store krukker hver dag, når det er varmt. Ujævn vanding giver flækkede tomater og sorte pletter i bunden. Vand ved jorden, ikke på bladene.',
+jord:'Næringsrig jord i en krukke på mindst 10–15 liter.',
+goedning:'Tomatgødning 1–2 gange om ugen, når de første tomater er sat.',
+vinter:'Den er etårig og dør ved frost.',
+problemer:[['Sort plet i bunden af tomaten','Ujævn vanding. Vand fast hver dag.'],['Brune pletter på bladene','Kartoffelskimmel – fjern bladene, og hold bladene tørre.'],['Ingen tomater','For koldt eller for lidt sol.']],
+tip:'Knib sideskuddene af mellem blad og stængel (gælder høje sorter). Så går kræfterne til tomaterne.'},
+
+{id:'jordbaer',navn:'Jordbær',latin:'Fragaria × ananassa',gruppe:['have','spis'],svaer:1,lys:'Fuld sol',vand:[2,0],giftig:'Ikke giftig for katte og hunde.',
+kort:'Søde bær fra egen have eller altankasse. Planterne giver bær i 3–4 år.',
+placering:'Et solrigt sted i bed, krukke eller altankasse.',
+vanding:'Hold jorden jævnt fugtig, især når bærrene vokser. Vand ved jorden om morgenen.',
+jord:'Næringsrig, muldrig jord.',
+goedning:'Bærgødning om foråret og efter høst.',
+vinter:'Ude hele året. Krukker sættes i læ.',
+problemer:[['Grå, mugne bær','Gråskimmel. Læg halm under bærrene, og pluk dårlige bær væk.'],['Bærrene forsvinder','Fugle eller snegle – brug net.']],
+tip:'Klip udløberne af, hvis du vil have store bær. Vil du have flere planter, så lad dem slå rod.'},
+
+{id:'mynte',navn:'Mynte',latin:'Mentha',gruppe:['have','krydder','spis','let'],svaer:1,lys:'Sol til halvskygge',vand:[2,7],giftig:'Kan give mavepine hos katte og hunde i store mængder.',
+kort:'Frisk krydderurt til te, drinks, salater og desserter. Meget nem – nogle gange for nem, fordi den breder sig.',
+placering:'Sol eller halvskygge. Plant den i en krukke – i et bed spreder den sig over det hele.',
+vanding:'Hold jorden fugtig. Den tåler ikke at tørre ud.',
+jord:'Almindelig pottejord.',
+goedning:'Lidt gødning om foråret.',
+vinter:'Visner ned om vinteren ude og kommer igen om foråret.',
+problemer:[['Rust (orange pletter)','Svamp. Klip den helt ned, så kommer der nye skud.'],['Den bliver træet','Del den om foråret, og plant den i ny jord.']],
+tip:'Klip toppene ofte, så bliver den tæt og frisk. Blomsterne kan spises.'},
+
+{id:'persille',navn:'Persille',latin:'Petroselinum crispum',gruppe:['have','krydder','spis'],svaer:1,lys:'Sol til halvskygge',vand:[2,7],giftig:'Ikke farlig i små mængder.',
+kort:'Danmarks mest brugte krydderurt. Kan dyrkes i vindueskarmen, i altankassen eller i haven.',
+placering:'Lyst. I vindueskarmen et lyst vindue. Ude sol eller halvskygge.',
+vanding:'Hold jorden jævnt fugtig. Den tåler ikke at tørre ud.',
+jord:'Næringsrig jord. Supermarked-potter skal deles i 3–4 dele og plantes om, ligesom basilikum.',
+goedning:'Svag gødning hver 2. uge.',
+vinter:'Den er toårig. Ude kan den overleve en mild vinter og sætte blomster året efter.',
+problemer:[['Gule blade','For meget vand eller for lidt næring.']],
+tip:'Klip de yderste stilke først, nede ved jorden. Så kommer der nye fra midten.'},
+
+{id:'ranunkel',navn:'Ranunkel',latin:'Ranunculus asiaticus',gruppe:['have','blomst'],svaer:2,lys:'Fuld sol, køligt',vand:[3,0],giftig:'Giftig for katte og hunde.',
+kort:'Rosenlignende forårsblomster med mange tynde kronblade i stærke farver. Fås i potte om foråret.',
+placering:'Lyst og køligt. Inde holder den længst i et køligt rum. Ude på en solrig altan fra april.',
+vanding:'Hold jorden let fugtig, men aldrig våd – knoldene rådner let.',
+jord:'Godt drænet jord.',
+goedning:'Lidt blomstergødning, mens den blomstrer.',
+vinter:'Knoldene tåler ikke frost. Grav dem op om efteråret, og opbevar dem tørt.',
+problemer:[['Hængende blomster','For varmt eller for tørt.'],['Rådne stængler','For meget vand.']],
+tip:'Klip blomster til vasen, når knoppen lige er farvet. Så holder de over en uge.'},
+
+{id:'klokkeblomst',navn:'Klokkeblomst (campanula)',latin:'Campanula isophylla',gruppe:['stue','have','blomst'],svaer:1,lys:'Lyst, ingen stærk middagssol',vand:[3,10],giftig:'Ikke giftig for katte og hunde.',
+kort:'En hængende plante dækket af små blå eller hvide stjerneblomster hele sommeren. Fin i ampel eller altankasse.',
+placering:'Lyst, men ikke brændende middagssol. Køligt giver længere blomstring.',
+vanding:'Hold jorden jævnt fugtig, mens den blomstrer. Mindre om vinteren.',
+jord:'Almindelig pottejord.',
+goedning:'Blomstergødning hver 2. uge om sommeren.',
+vinter:'Klip den ned om efteråret, og stil den køligt og lyst med lidt vand. Så blomstrer den igen næste sommer.',
+problemer:[['Gule blade','For meget vand.'],['Få blomster','For varmt eller for lidt lys.']],
+tip:'Pil visne blomster af, så kommer der nye hele sommeren.'},
 
 {id:'fredslilje',navn:'Fredslilje',latin:'Spathiphyllum',gruppe:['stue','blomst'],svaer:1,lys:'Halvskygge, ikke direkte sol',vand:[4,7],giftig:'Giftig for katte og hunde.',
 kort:'Mørkegrønne blade og hvide blomster. Den viser tydeligt, når den er tørstig – så er den nem at passe.',
@@ -345,7 +485,7 @@ vinter:'Den blomstrer, når dagene er korte. Giv den 14 timers mørke om natten 
 problemer:[['Bløde stængler','For meget vand.'],['Lang og tynd','For lidt lys.']],
 tip:'Klip visne blomster af, så holder den sig pæn.'},
 
-{id:'basilikum',navn:'Basilikum',latin:'Ocimum basilicum',gruppe:['krydder'],svaer:2,lys:'Fuld sol og varme',vand:[2,3],giftig:'',
+{id:'basilikum',navn:'Basilikum',latin:'Ocimum basilicum',gruppe:['spis','krydder'],svaer:2,lys:'Fuld sol og varme',vand:[2,3],giftig:'',
 kort:'Duftende krydderurt til pasta, pizza og salat. Supermarkedets potter dør ofte – sådan holder du den i live.',
 placering:'Det mest solrige vindue i køkkenet. Den vil have varme – ingen træk og ingen kulde.',
 vanding:'Hold jorden fugtig. Vand om morgenen ved jorden, ikke på bladene. Hæld vandet i underskålen ud.',
@@ -355,7 +495,7 @@ vinter:'Svær om vinteren pga. mørke. Køb gerne en ny potte, eller brug en pla
 problemer:[['Planten hænger','Tørstig, eller for koldt.'],['Sorte blade','Kulde eller for meget vand.'],['Den går i blomst','Klip blomsterne af, ellers bliver bladene bitre.']],
 tip:'Høst altid toppen lige over et par blade – aldrig de store blade nederst. Så bliver den buskét.'},
 
-{id:'citrontrae',navn:'Citrontræ',latin:'Citrus limon',gruppe:['stue','have'],svaer:3,lys:'Fuld sol',vand:[4,10],giftig:'Let giftig for katte og hunde.',
+{id:'citrontrae',navn:'Citrontræ',latin:'Citrus limon',gruppe:['spis','stue','have'],svaer:3,lys:'Fuld sol',vand:[4,10],giftig:'Let giftig for katte og hunde.',
 kort:'Et lille træ med duftende blomster og rigtige citroner. Kræver lys og den rette vinterplads.',
 placering:'Om sommeren: ude på en solrig og lun altan eller terrasse. Om vinteren: inde et lyst og køligt sted (8–12 grader), fx en kold udestue.',
 vanding:'Vand grundigt, når de øverste 2–3 cm jord er tørre. Aldrig stående vand.',
@@ -696,5 +836,75 @@ const BL_FOTO_KILDE = {
 "Billede sendt af Søren",
 "",
 ""
+],
+"filodendron": [
+"Moheen Reeyad",
+"CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:Philodendron_hederaceum,_Singapore_Botanic_Gardens_(141542).jpg"
+],
+"peperomia": [
+"Diego Delso",
+"CC BY-SA 3.0",
+"https://commons.wikimedia.org/wiki/File:Peperomia_obtusifolia,_Conservatorio_bot%C3%A1nico,_Fort_Wayne,_Indiana,_Estados_Unidos,_2012-11-12,_DD_01.jpg"
+],
+"strelitzia": [
+"This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+"CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:Bird_Of_Paradise_Flower_Backlit_Ooty_Oct22_A7C_04689.jpg"
+],
+"alocasia": [
+"Wiki Farazi",
+"CC0",
+"https://commons.wikimedia.org/wiki/File:Alocasia_mortfontanensis_at_Taman_Rekreasi_Taman_Sutera,_Kajang_20230708_170622.jpg"
+],
+"alpeviol": [
+"Mrmatiko",
+"CC BY-SA 3.0",
+"https://commons.wikimedia.org/wiki/File:Assorted_Cyclamen_in_pot.JPG"
+],
+"stueazalea": [
+"YvoBentele",
+"CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:2018-04-29_Bl%C3%BCte_einer_Gartenazalee_(Rhododendron_simsii).jpg"
+],
+"petunia": [
+"Anik Sarker",
+"CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:Petunia_flowers_in_BD.jpg"
+],
+"fuchsia": [
+"Dominicus Johannes Bergsma",
+"CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:Fuchsia_%27Twinny%27._Bloeiwijze_01.jpg"
+],
+"tomat": [
+"Wilfredo Rodríguez (Wilfredor)",
+"CC0",
+"https://commons.wikimedia.org/wiki/File:Cherry_tomatoes_ripening_on_the_vine_on_the_%C3%8Ele_d%27Orl%C3%A9ans.jpg"
+],
+"jordbaer": [
+"Ivar Leidus",
+"CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg"
+],
+"mynte": [
+"W. Bulach",
+"CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:00_1984_Gr%C3%BCne_Minze_(Mentha_Spicata)_-_Schmetterling_(Weissling).jpg"
+],
+"persille": [
+"H. Zell",
+"CC BY-SA 3.0",
+"https://commons.wikimedia.org/wiki/File:Petroselinum_crispum_003.JPG"
+],
+"ranunkel": [
+"T.sujatha",
+"CC BY-SA 3.0",
+"https://commons.wikimedia.org/wiki/File:Flower_feld_11.jpg"
+],
+"klokkeblomst": [
+"Commander-pirx",
+"CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:2013-07_Verezzi_Campanula-isophylla_004.jpg"
 ]
 };
