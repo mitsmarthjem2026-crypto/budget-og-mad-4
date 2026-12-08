@@ -99,7 +99,7 @@ function blRaadFane(){return `<div class="card blregel"><b>Den vigtigste regel:<
 .blfoto{height:130px;background:linear-gradient(135deg,#bbf7d0,#fbcfe8);background-size:cover;background-position:center}
 .blinfo{padding:10px;display:flex;flex-direction:column;gap:2px}.blinfo b{font-size:16px;line-height:1.2}.blinfo small{font-size:14px;color:var(--muted)}
 .blstor{background-color:#dcfce7}
-.blekstra{display:flex;gap:8px;margin-top:8px}.blekstra div{width:72px;height:72px;border-radius:12px;background:#fff center/cover;cursor:pointer;box-shadow:var(--skygge,0 2px 8px rgba(0,0,0,.08))}
+.blekstra{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.blekstra div{width:72px;height:72px;border-radius:12px;background:#fff center/cover;cursor:pointer;box-shadow:var(--skygge,0 2px 8px rgba(0,0,0,.08))}
 .blhel{background-color:#fff!important;background-size:contain!important;background-repeat:no-repeat}.dfoto.blhel{height:280px}
 .blfakta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:10px}
 .blfakta span{background:#f0fdf4;border-radius:12px;padding:8px 4px;font-size:18px;display:flex;flex-direction:column;gap:2px}.blfakta small{font-size:14px;color:#374151;line-height:1.25}

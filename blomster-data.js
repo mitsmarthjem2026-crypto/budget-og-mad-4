@@ -125,7 +125,7 @@ vinter:'En kølig periode (ca. 15 grader) i et par måneder om vinteren, med min
 problemer:[['Bladene falder af','Kulde, træk eller for meget vand.'],['Ingen blomster','For lidt lys, eller den har ikke haft en kølig hvileperiode om vinteren.'],['Lange, bare ranker','Klip rankerne ned med en tredjedel efter blomstringen, så bliver den tæt igen.']],
 tip:'Stiklinger af rankerne (10 cm) slår nemt rod i et glas vand. Sæt flere i samme potte, så bliver den hurtigt fyldig.'},
 
-{id:'gloxinia',navn:'Gloxinia',latin:'Sinningia speciosa',gruppe:['stue','blomst'],svaer:2,lys:'Lyst, ingen direkte sol',vand:[3,0],giftig:'Ikke giftig for katte og hunde.',
+{id:'gloxinia',navn:'Gloxinia',latin:'Sinningia speciosa',gruppe:['stue','blomst'],svaer:2,lys:'Lyst, ingen direkte sol',vand:[3,0],giftig:'Ikke giftig for katte og hunde.',ekstra:['gloxinia-2','gloxinia-3','gloxinia-4','gloxinia-5','gloxinia-6','gloxinia-7'],
 kort:'Store, fløjlsbløde klokkeblomster i lilla, rosa, rød eller hvid over bløde, lodne blade. Meget flot, men den kræver lidt mere opmærksomhed med vandingen.',
 placering:'Et lyst sted uden direkte sol, fx i et vindue mod øst eller nord. Varmt (18–24 grader) og uden træk. Sol giver brune pletter på bladene.',
 vanding:'Hold jorden jævnt fugtig, mens den vokser og blomstrer – den må hverken tørre ud eller stå i vand. Vand ved jorden eller nedefra i underskålen, og hæld resten ud efter 20 minutter. Vand på bladene og blomsterne giver pletter og råd. Brug lunkent vand.',
@@ -648,8 +648,8 @@ const BL_FOTO_KILDE = {
 ""
 ],
 "gloxinia": [
-"Mister rf",
-"CC BY-SA 4.0",
-"https://commons.wikimedia.org/wiki/File:Gloxinia_-_(Sinningia_speciosa).jpg"
+"Billede sendt af Søren",
+"",
+""
 ]
 };
