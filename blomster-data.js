@@ -275,6 +275,16 @@ vinter:'Det vigtigste for at få blomster: fra november til februar skal den st�
 problemer:[['Knopperne falder af','Den er blevet flyttet eller drejet, har stået i træk, eller jorden har været for tør eller våd.'],['Ingen blomster','Den har ikke haft sin kølige vinterpause.'],['Slappe, rynkede led','For meget vand (rådne rødder) eller for lidt vand. Mærk på jorden.'],['Rødlige led','For meget sol.']],
 tip:'Knæk et stykke på 2–3 led af efter blomstringen, lad det tørre en dag, og stik det i jord. Så får du en ny plante.'},
 
+{id:'bromelie',navn:'Bromelie (vriesea)',latin:'Vriesea (fx »Candy Corn«), i familie med guzmania',gruppe:['stue','blomst','let'],svaer:1,lys:'Lyst, ingen stærk middagssol',vand:[7,10],giftig:'Ikke giftig for katte og hunde.',ekstra:['bromelie-2'],
+kort:'En tropisk plante med en roset af stribede blade og en flot, farvet blomsterstand, der kan holde i flere måneder. Den drikker mest gennem »koppen« midt i bladrosetten – ikke gennem rødderne.',
+placering:'Et lyst sted uden stærk middagssol, fx et vindue mod øst eller vest. Varmt (18–25 grader) og uden træk. Den trives godt i et lyst badeværelse eller køkken, hvor luften er fugtig.',
+vanding:'Hæld lidt vand i koppen midt i bladrosetten, så den er cirka halvt fuld, og skift vandet hver 1.–2. uge, så det ikke bliver gammelt. Jorden skal kun være let fugtig – vand den lidt, når den er tør. Brug regnvand eller vand, der har stået en nat. Om vinteren: tøm koppen, hvis det er koldt i rummet.',
+jord:'Meget luftig jord, fx orkidé-bark blandet med lidt pottejord, i en lille potte. Rødderne er mest til at holde planten fast.',
+goedning:'Meget svag gødning (en fjerdedel af det normale) i koppens vand 1 gang om måneden om sommeren.',
+vinter:'Mindre vand, og ikke vand i koppen, hvis rummet er under 18 grader. Hold den lyst og væk fra kolde vinduer.',
+problemer:[['Den gamle plante visner efter blomstringen','Det er helt normalt – hver roset blomstrer kun én gang. Den laver små »unger« ved foden, som bliver til nye planter.'],['Brun, blød midte','Råd fra gammelt vand i koppen eller for våd jord. Skift vandet oftere.'],['Brune bladspidser','Tør luft eller kalk i vandet.']],
+tip:'Når ungerne ved foden er en tredjedel så store som moderplanten, kan du skære dem fri med lidt rod og plante dem i hver sin potte. Så blomstrer de selv om 2–3 år.'},
+
 {id:'amaryllis',navn:'Amaryllis',latin:'Hippeastrum',gruppe:['jul','blomst'],svaer:1,lys:'Meget lyst',vand:[5,7],giftig:'Løget er giftigt for mennesker og dyr.',
 kort:'Et stort løg, der giver kæmpe trompetblomster til jul. Nem og meget hurtig.',
 placering:'Et lyst og varmt sted. Drej potten hver dag, ellers vokser stænglen skævt mod lyset.',
@@ -678,6 +688,11 @@ const BL_FOTO_KILDE = {
 ""
 ],
 "paaskekaktus": [
+"Billede sendt af Søren",
+"",
+""
+],
+"bromelie": [
 "Billede sendt af Søren",
 "",
 ""
