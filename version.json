@@ -1,8 +1,8 @@
 {
- "version": 224,
- "nyt": "🛡️ Beskeder med billeder fra en PC bliver ikke længere stoppet ved en fejl (fejlkode S-04).",
+ "version": 225,
+ "nyt": "🌸 Ny knap: Blomster – sådan passer du 36 slags planter, så de ikke dør. Med fotos, vanding, lys, hvor de skal stå, hvad der er galt, og »Mine planter«, der husker, hvornår de skal have vand.",
  "tjek": {
-  "index.html": "4fef467f40e243ad37a01c1e40671c8ab9c4b8ac8485881c9c3b23dc7166fb61",
+  "index.html": "9c1d4e4abf63530bd455a9811620cf2124bdb074df79437f062ffa98a447474d",
   "opskrifter.js": "0426b123efea11dc6becf522ecbde38bcac0be887580104f78d94339683f16d0",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
@@ -37,6 +37,8 @@
   "fotos/opskrifter.jpg": "eefd0c924219a74546382f63de02238c2a110a7e35f84867568394a0cbe5a83f",
   "fotos/madplan.jpg": "7fc16ca9a07d1bd3bb143273df7f9c1e4416ed204087da070a9daff9a207f545",
   "fotos/indkob.jpg": "60520f1c3a1ead91959808d23bab98d0cb4f41e9b802e84c129f96c7bafde440",
-  "fotos/top/lavendel.jpg": "d737e2c206c4d96ebb102472a673f92dfc31ac9e951b66dc5fa18a7849d6cf84"
+  "fotos/top/lavendel.jpg": "d737e2c206c4d96ebb102472a673f92dfc31ac9e951b66dc5fa18a7849d6cf84",
+  "blomster.js": "17bc401b709bac59fe992c1cc974c7aaa4d204336a1ff5f5210cbb8557edb8ea",
+  "blomster-data.js": "914b70a06bc09bb4d37e1d8031d5e1d0bcfcd73c8510b62c2d7cf2d47981f87a"
  }
 }

@@ -33,6 +33,8 @@
 <script src="fotoregel.js"></script>
 <script src="motion.js"></script>
 <script src="spil.js"></script>
+<script src="blomster-data.js"></script>
+<script src="blomster.js"></script>
 <script src="budget2.js"></script>
 <script src="jura.js"></script>
 <script>
@@ -352,7 +354,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=224, EJER='Søren';
+  return e})();const APP_VERSION=225, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -782,7 +784,7 @@ function importer(inp){const f=inp.files[0];if(!f)return;f.text().then(tx=>{let 
 // Forside med fotoknapper (version 8)
 const KUN_DELE=['budget','opskrifter','madplan','indkob'];
 // v211: ekstra dele vises KUN for brugere, hvis dele-liste udtrykkeligt nævner dem (styres fra Kontrolcentret). Standard: kun de 4.
-const EKSTRA_FOTO={kalender:['fotos/kalender.jpg','🗓️','Kalender'],motion:['fotos/motion.jpg','🏃','Motion'],spil:['fotos/spil.jpg','🎮','Spil']};
+const EKSTRA_FOTO={kalender:['fotos/kalender.jpg','🗓️','Kalender'],motion:['fotos/motion.jpg','🏃','Motion'],spil:['fotos/spil.jpg','🎮','Spil'],blomster:['fotos/blomster/forside.jpg','🌸','Blomster']};
 const FOTO={budget:['fotos/budget.jpg','💰','Budget'],opskrifter:['fotos/opskrifter.jpg','📖','Opskrifter'],madplan:['fotos/madplan.jpg','📅','Madplan'],indkob:['fotos/indkob.jpg','🛒','Indkøb']};
 function gaaTil(p){if(typeof styringMaa==='function'&&!styringMaa(p)){styringIkke(p);return}side=p;localStorage.setItem(KEY+'-side',p);vis();scrollTo(0,0)}
 function banner(p){const f=FOTO[p];return f?`<div class="banner" style="background-image:url(${knapFoto(p)})"><span>${f[1]} ${f[2]}</span><button class="tskift bskift" title="Skift billede" onclick="vaelgKnapFoto('${p}')">🖼️ Skift</button></div>`:''}
@@ -792,7 +794,7 @@ SIDER.forside=function(){
   const paaListe=D.indkob.filter(x=>!x.kobt).length;
   const b=budgetTal(md);
   const info={budget:(typeof raKnapTekst==='function'&&raKnapTekst())||(b.ind?'Tilbage: '+kr(b.tilbage):'Skriv din løn ind'),opskrifter:D.opskrifter.length?D.opskrifter.length+' opskrifter':'Gem din første ret',madplan:ret?'I dag: '+ret:'Hvad skal du spise i dag?',indkob:paaListe?paaListe+' ting på listen':'Listen er tom'};
-  info.kalender=kalInfo();if(typeof motionInfo==='function')info.motion=motionInfo();if(typeof spilInfo==='function')info.spil=spilInfo();const h=nu.getHours(),hilsen=h<10?'Godmorgen':h<17?'Hej':'Godaften';
+  info.kalender=kalInfo();if(typeof motionInfo==='function')info.motion=motionInfo();if(typeof spilInfo==='function')info.spil=spilInfo();if(typeof blomsterInfo==='function')info.blomster=blomsterInfo();const h=nu.getHours(),hilsen=h<10?'Godmorgen':h<17?'Hej':'Godaften';
   return `<div class="fhero" style="background-image:url('${valgtFoto()}')"><div><div class="fh1">Budget og Mad</div></div></div>
   ${typeof styringForside==='function'?styringForside():''}
   <div class="tiles">${Object.entries(FOTO).filter(([k])=>KUN_DELE.includes(k)&&(typeof styringMaa!=='function'||styringMaa(k))).concat(Object.entries(EKSTRA_FOTO).filter(([k])=>typeof styringMaa==='function'&&styringMaa(k))).map(([k,f])=>`<button class="tile t-${k}" onclick="gaaTil('${k}')" style="background-image:url(${FOTO[k]?knapFoto(k):f[0]})"><span class="te">${f[1]}</span>${FOTO[k]?`<span class="tskift" role="button" title="Skift billede" onclick="event.stopPropagation();vaelgKnapFoto('${k}')">🖼️</span>`:''}<span class="tn">${f[2]}</span><span class="ti">${esc(info[k]||'')}</span></button>`).join('')}</div>
@@ -803,6 +805,8 @@ SIDER.forside=function(){
 SIDER.motion=()=>typeof motionSide==='function'?motionSide():'';
 // Spillet Kurv-Kaos (version 53) – selve koden ligger i spil.js
 SIDER.spil=()=>typeof spilSide==='function'?spilSide():'';
+// Blomster – plejeguide til planter (version 225) – selve koden ligger i blomster.js og blomster-data.js
+SIDER.blomster=()=>typeof blomsterSide==='function'?blomsterSide():'';
 // ---------- Pris ud fra egne priser (version 10) ----------
 function prisOverslag(ing,p){let sum=0,n=0;ing.forEach(i=>{const pr=D.priser[norm(i.navn)];if(pr){sum+=pr;n++}});return{sum:Math.round(sum),n,af:ing.length}}
 // ---------- Gem sikkert på mobilen (version 11) ----------
