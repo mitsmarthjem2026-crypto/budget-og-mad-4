@@ -760,4 +760,5 @@ voksblomst: billede sendt af Søren – Billede sendt af Søren –  –
 laebestift: billede sendt af Søren – Billede sendt af Søren –  – 
 gloxinia: billede sendt af Søren – Billede sendt af Søren –  – 
 streptocarpus: billede sendt af Søren – Billede sendt af Søren –  – 
+paaskekaktus: billede sendt af Søren – Billede sendt af Søren –  – 
 Forside-knap: samme foto som julestjerne

@@ -265,6 +265,16 @@ vinter:'Efter blomstringen: hvil den i 6 uger med lidt vand. Om efteråret giver
 problemer:[['Knopperne falder af','Den er blevet flyttet eller drejet, eller har stået i træk.'],['Slappe, røde led','For meget sol eller for lidt vand.']],
 tip:'Den kan leve i 50 år. Mange har en julekaktus, der er gået i arv.'},
 
+{id:'paaskekaktus',navn:'Påskekaktus',latin:'Hatiora gaertneri (Schlumbergera gaertneri)',gruppe:['stue','blomst','let'],svaer:1,lys:'Lyst, ingen stærk middagssol',vand:[7,14],giftig:'Ikke giftig for katte og hunde.',ekstra:['paaskekaktus-2','paaskekaktus-3'],
+kort:'En kaktus fra regnskoven – ligesom julekaktussen – med flade, runde led og stjerneformede blomster i rød, lyserød eller hvid. Den blomstrer i marts–maj, omkring påske. Kendes fra julekaktus på de åbne, stjerneformede blomster og de runde led uden takker.',
+placering:'Et lyst sted uden stærk middagssol, fx et vindue mod øst eller vest. Når den har knopper, må den IKKE flyttes eller drejes – så taber den dem. Om sommeren kan den stå ude i skygge.',
+vanding:'Hold jorden let fugtig, mens den vokser og blomstrer, og vand, når overfladen er tør. Den skal have mere vand end en ørkenkaktus, men aldrig stå i vand. Hæld vandet i underskålen ud.',
+jord:'Luftig, let sur jord, fx pottejord blandet med orkidé-bark eller perlite. Ompot efter blomstringen hvert 2.–3. år.',
+goedning:'Svag blomstergødning hver 2. uge fra efter blomstringen til august.',
+vinter:'Det vigtigste for at få blomster: fra november til februar skal den stå køligt (8–12 grader) og lyst, med meget lidt vand. Når der kommer små knopper i februar, flyttes den varmere, og du vander lidt mere.',
+problemer:[['Knopperne falder af','Den er blevet flyttet eller drejet, har stået i træk, eller jorden har været for tør eller våd.'],['Ingen blomster','Den har ikke haft sin kølige vinterpause.'],['Slappe, rynkede led','For meget vand (rådne rødder) eller for lidt vand. Mærk på jorden.'],['Rødlige led','For meget sol.']],
+tip:'Knæk et stykke på 2–3 led af efter blomstringen, lad det tørre en dag, og stik det i jord. Så får du en ny plante.'},
+
 {id:'amaryllis',navn:'Amaryllis',latin:'Hippeastrum',gruppe:['jul','blomst'],svaer:1,lys:'Meget lyst',vand:[5,7],giftig:'Løget er giftigt for mennesker og dyr.',
 kort:'Et stort løg, der giver kæmpe trompetblomster til jul. Nem og meget hurtig.',
 placering:'Et lyst og varmt sted. Drej potten hver dag, ellers vokser stænglen skævt mod lyset.',
@@ -663,6 +673,11 @@ const BL_FOTO_KILDE = {
 ""
 ],
 "streptocarpus": [
+"Billede sendt af Søren",
+"",
+""
+],
+"paaskekaktus": [
 "Billede sendt af Søren",
 "",
 ""
