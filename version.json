@@ -1,9 +1,9 @@
 {
- "version": 226,
- "nyt": "🌸 Ny knap: Blomster – sådan passer du 44 slags planter, så de ikke dør. Med fotos, vanding, lys, hvor de skal stå, hvad der er galt, »Nemme at starte med« og »Mine planter«, der husker, hvornår de skal have vand.",
+ "version": 228,
+ "nyt": "🌸 Blomster: 14 nye planter – bl.a. paradisfugl, alpeviol, stueazalea, petunia, fuchsia, tomat, jordbær, mynte og persille – og et nyt filter »🍓 Spiselige«. Nu 58 slags planter.",
  "tjek": {
-  "index.html": "97abb2772c6f5447e1362fe8cb8c0848b04df88683065203187f4d859cad3b5b",
-  "opskrifter.js": "fabc260d6faec08037ef090fb6f6985471e24d8db62e89ec01453b748255ed28",
+  "index.html": "f6a622b5a9f900cea672d169b654dde40d5c0c8430e817ff3ac6a1ed383fdd16",
+  "opskrifter.js": "16addc346bb1e6cba8bf69a40f120295ba1a711f2a743eac56d14bb72ce9adae",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
   "budget2.js": "4079cd929e7a5a7c8413ea3473f80aedf5ce29508588943fc55bffb4abd76768",
@@ -39,6 +39,6 @@
   "fotos/indkob.jpg": "60520f1c3a1ead91959808d23bab98d0cb4f41e9b802e84c129f96c7bafde440",
   "fotos/top/lavendel.jpg": "d737e2c206c4d96ebb102472a673f92dfc31ac9e951b66dc5fa18a7849d6cf84",
   "blomster.js": "669d271d1e188e46c25722cac7cd4cf2500c357454917e6603f586ea5c72bc77",
-  "blomster-data.js": "500985b05f32a234adfc476a690a40f872326d7476d78641e4acf4db4d40f525"
+  "blomster-data.js": "051e758426febc8523a866a122fe58790405eda0b147eddf2ef5dc61ad8363af"
  }
 }
