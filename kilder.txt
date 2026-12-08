@@ -716,7 +716,7 @@ fotos/top/himmel.jpg (Aftenhimmel): peterducai/free_art, CC0 (offentligt domæne
 fotos/top/strand-solnedgang.jpg (Bjerg og strand i solnedgang, Rio de Janeiro): Donatas Dabravolskas, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Sweet_Bread_Mountain.jpg
 
 
-Blomster-fotos (version 225, Wikimedia Commons, hentet 8-12-2026, gjort mindre):
+Blomster-fotos (version 226, Wikimedia Commons, hentet 8-12-2026, gjort mindre):
 monstera: File:Monstera deliciosa DSC02605.jpg – Smatu – CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Monstera_deliciosa_DSC02605.jpg
 gummifigen: File:Gummibaum (Ficus elastica Robusta).jpg – Maja Dumat – CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Gummibaum_(Ficus_elastica_Robusta).jpg
 birkefigen: File:BBG - Ficus benjamina - Forrest.jpg – PierreSelim – CC BY 3.0 – https://commons.wikimedia.org/wiki/File:BBG_-_Ficus_benjamina_-_Forrest.jpg

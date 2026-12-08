@@ -275,8 +275,10 @@ function enkelMadplan() {
   ${valgt ? '<button class="l ikmp" onclick="mpSletUge()">🗑️ Slet hele ugen</button>' : ''}${koblingKort(koblingTilbage())}</div>`;
 }
 foreslaaUge = function () {
-  var s = snap(), n = 0, nej = /smoothie|bagning|kage|sovs|dessert/i, dage = ikDage(ugeStart), brugt = dage.map(function (k) { return (D.madplan[k] || {}).opskrift });
-  var l = D.opskrifter.filter(function (o) { return !nej.test(o.kat || '') && !/smoothie|grød|øllebrød|overnight|hummus|salat/i.test(o.navn) && brugt.indexOf(o.id) < 0 }).map(function (o) { return [((o.tags || []).indexOf('dansk') >= 0 || o.kat === 'Wok' ? .35 : 0) + Math.random(), o] }).sort(function (a, b) { return b[0] - a[0] });
+  var s = snap(), n = 0, nej = /smoothie|bag|kage|sovs|dessert/i, dage = ikDage(ugeStart), brugt = dage.map(function (k) { return (D.madplan[k] || {}).opskrift });
+  // v225: kun de opskrifter, brugeren har valgt at have (Mine opskrifter), og retter med billede først
+  var synl = typeof opskriftSynlig === 'function' ? opskriftSynlig : function () { return true };
+  var l = D.opskrifter.filter(function (o) { return !nej.test(o.kat || '') && !/smoothie|grød|øllebrød|overnight|hummus|salat/i.test(o.navn) && !/^(brunede|kogte|hasselbagte) kartofler$|^kartoffelmos$|^(hjemmelavet )?rødkål$|^risalamande|^snobrød/i.test(o.navn) && brugt.indexOf(o.id) < 0 && synl(o) }).map(function (o) { return [((o.tags || []).indexOf('dansk') >= 0 || o.kat === 'Wok' ? .35 : 0) + (o.foto ? .6 : 0) + Math.random(), o] }).sort(function (a, b) { return b[0] - a[0] });
   dage.forEach(function (k) { if (D.madplan[k] || !l[n]) return; D.madplan[k] = { opskrift: l[n][1].id }; n++ });
   save(); vis(); toast(n ? '✨ ' + n + (n === 1 ? ' dag' : ' dage') + ' er fyldt med mad' : 'Ugen er allerede fyldt', n ? fortrydTil(s) : null);
 };
@@ -296,6 +298,7 @@ function mpTegn() {
   var q = document.getElementById('mpsoeg').value.trim().toLowerCase();
   var l = D.opskrifter.filter(function (o) { return !q || (o.navn + ' ' + (o.kat || '') + ' ' + o.ing.map(function (i) { return i.navn }).join(' ')).toLowerCase().indexOf(q) >= 0 });
   if (!q) l = l.filter(function (o) { return o.fav }).concat(l.filter(function (o) { return !o.fav }));
+  if (!q && typeof opskriftSynlig === 'function') l = l.filter(opskriftSynlig); // v225: uden søgning kun de valgte opskrifter – søgning finder alt
   document.getElementById('mpres').innerHTML = l.length ? '<ul class="ikl">' + l.slice(0, 25).map(function (o) { return `<li class="ikr"><button class="ikt" onclick="mpGem('${o.id}')"><span class="mpm" style="background-image:url('${esc(o.foto || '')}')"></span><span class="ikn">${esc(o.navn)}</span><span class="ikm">${o.tid ? o.tid + ' min' : ''}</span></button></li>` }).join('') + '</ul>' + (l.length > 25 ? '<p class="muted">Skriv i søg for at finde flere.</p>' : '') : '<p class="muted">Ingen retter passer.</p>';
 }
 function mpGem(oid) { var s = snap(); D.madplan[mpNu] = { opskrift: oid }; save(); dlg.close(); vis(); toast('Gemt på madplanen 📅', fortrydTil(s)) }
@@ -639,11 +642,12 @@ var OPG_FOTO = {}, OPG_ANTAL = {};
 (function () { var st = document.createElement('style'); st.textContent = '.opglande{grid-column:1/-1;font-weight:800;font-size:18px;margin:10px 2px 0}'; document.head.appendChild(st) })();
 function opgBeregn() {
   // Hurtigere med 20.000 opskrifter: regn kun grupperne ud igen, når opskrifterne ændrer sig
-  var nk = D.opskrifter.length + ':' + (D.opskrifter[D.opskrifter.length - 1] || {}).id; if (opgBeregn._k === nk && opgBeregn._d === D) return; opgBeregn._k = nk; opgBeregn._d = D;
+  var synl = typeof opskriftSynlig === 'function' ? opskriftSynlig : function () { return true }; // v225: tallene følger »Mine opskrifter«
+  var nk = D.opskrifter.length + ':' + (D.opskrifter[D.opskrifter.length - 1] || {}).id + ':' + (function () { try { return localStorage.getItem('madapp-v1-opskrvalg') || '' } catch (x) { return '' } })(); if (opgBeregn._k === nk && opgBeregn._d === D) return; opgBeregn._k = nk; opgBeregn._d = D;
   OPG_FOTO = {}; OPG_ANTAL = {}; var brugt = {};
   var sorteret = D.opskrifter.filter(function (o) { return o.foto }).sort(function (a, b) { return (a.foto in FOTO_RANG ? FOTO_RANG[a.foto] : 999) - (b.foto in FOTO_RANG ? FOTO_RANG[b.foto] : 999) });
   OPGRUPPER.forEach(function (g) {
-    OPG_ANTAL[g[0]] = D.opskrifter.filter(g[3]).length;
+    OPG_ANTAL[g[0]] = D.opskrifter.filter(function (o) { return g[3](o) && synl(o) }).length;
     var pf = OPG_FORETRUK[g[0]], f = null;
     if (pf) f = sorteret.find(function (o) { return pf.test(o.navn) && g[3](o) && !brugt[o.foto] });
     f = f || sorteret.find(function (o) { return g[3](o) && !brugt[o.foto] }) || sorteret.find(g[3]);
@@ -1200,7 +1204,8 @@ function visKoekkenskole() {
 var IDAG = { maade: 'alle', nr: 0 };
 function idagForslag() {
   var LG = typeof FOTO_LIGNENDE === 'object' ? FOTO_LIGNENDE : {};
-  var l = D.opskrifter.filter(function (o) { return o.foto && !LG[o.id] && !/^v-/.test(o.id) && (o.tid || 30) <= (IDAG.maade === 'hurtig' ? 25 : 50) && !/Kage & dessert|Bagning|Julebag|Smoothies|Syltning|Sovser/.test(o.kat || '') });
+  var synl = typeof opskriftSynlig === 'function' ? opskriftSynlig : function () { return true }; // v225: kun valgte opskrifter
+  var l = D.opskrifter.filter(function (o) { return o.foto && !LG[o.id] && !/^v-/.test(o.id) && synl(o) && (o.tid || 30) <= (IDAG.maade === 'hurtig' ? 25 : 50) && !/Kage & dessert|Bagning|Julebag|Smoothies|Syltning|Sovser/.test(o.kat || '') });
   if (IDAG.maade === 'billig') l = l.filter(function (o) { var p = caPris(o, 2); return p > 0 && p <= 35 });
   if (IDAG.maade === 'let') l = l.filter(function (o) { return (o.tags || []).indexOf('let') >= 0 || o.kat === 'Slankemad' || /salat|suppe|fisk|laks|torsk/i.test(o.navn) });
   var dag = new Date(); var froe = dag.getFullYear() * 400 + dag.getMonth() * 32 + dag.getDate() + IDAG.nr * 7919;
@@ -1507,7 +1512,7 @@ function ikSletGemt(gid) {
     };
     g[3].saet = function () { var k = gKey(); if (sk !== k || !s) g[3](D.opskrifter[0] || {}); return s };
   });
-  function fuldKey() { var l = D.opskrifter; return (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '') + ':' + gKey() + ':' + ((l[l.length - 1] || {}).id || '') }
+  function fuldKey() { var l = D.opskrifter, v = ''; try { v = localStorage.getItem('madapp-v1-opskrvalg') || '' } catch (e) {} return (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '') + ':' + gKey() + ':' + ((l[l.length - 1] || {}).id || '') + ':' + v } // v225: + valget i »Mine opskrifter«
   var beregn0 = opgBeregn, klar = '';
   opgBeregn = function () {
     var k = fuldKey(); if (klar === k) return;

@@ -1,4 +1,4 @@
-// Budget og Mad – Blomster (version 225): plejeguide til mange slags planter + »Mine planter« med vandings-påmindelse.
+// Budget og Mad – Blomster (version 226): plejeguide til mange slags planter + »Mine planter« med vandings-påmindelse.
 // Data (planter, råd, fejlfinding) ligger i blomster-data.js. Alt gemmes kun på telefonen (D.blomster).
 
 function BL(){if(!D.blomster||typeof D.blomster!=='object'||Array.isArray(D.blomster))D.blomster={};const b=D.blomster;

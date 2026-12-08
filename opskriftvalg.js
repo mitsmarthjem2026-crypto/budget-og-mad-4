@@ -59,7 +59,13 @@
   if (typeof SIDER === 'object' && typeof SIDER.opskrifter === 'function') {
     const soFoer = SIDER.opskrifter;
     SIDER.opskrifter = function () {
-      const h = soFoer.apply(this, arguments), i = typeof h === 'string' ? h.indexOf('<div id="opres">') : -1; if (i < 0) return h;
+      let h = soFoer.apply(this, arguments), i = typeof h === 'string' ? h.indexOf('<div id="opres">') : -1; if (i < 0) return h;
+      // v225: første gang man åbner Opskrifter, vælger man selv, hvor mange opskrifter man vil have
+      try { if (localStorage.getItem(VK) === null) setTimeout(() => { if (!dlg.open && localStorage.getItem(VK) === null) visOpskrValgFoerste() }, 400) } catch (x) {}
+      // v225: man kan altid få flere – knappen står øverst, når man ikke ser alle
+      if (valg().mode !== 'alle' && opVis.kat !== MAPPE) { // lige under søgefeltet, så den er nem at finde
+        const sf = h.indexOf('id="opsoeg"'), sl = sf >= 0 ? h.indexOf('</div>', sf) + 6 : i;
+        h = h.slice(0, sl) + `<button class="b" style="width:100%;margin:8px 0;min-height:48px" onclick="opskrFlere()">➕ Få flere opskrifter</button>` + h.slice(sl); i = h.indexOf('<div id="opres">') }
       const n = D.opskrifter.filter(iMappe).length; if (!n && opVis.kat !== MAPPE) return h;
       const knap = opVis.kat === MAPPE
         ? `<div class="card" style="margin:8px 0 12px;background:var(--felt)"><b style="font-size:18px">📁 Flere opskrifter – billede kommer</b><div class="muted" style="font-size:14px;margin:2px 0 8px">Gode retter, der bare ikke har fået et billede endnu. Du kan bruge dem helt som normalt.</div><button class="b ikmp" style="margin:0" onclick="opMappe(false)">‹ Tilbage til opskrifterne</button></div>`
@@ -105,6 +111,22 @@
       ${v.ekstra.length ? `<p class="muted" style="font-size:13px">Du har selv tilføjet ${v.ekstra.length} ${v.ekstra.length === 1 ? 'ret' : 'retter'}.</p>` : ''}
       <div class="row" style="margin-top:12px"><button class="b" style="flex:1" onclick="dlg.close();if(typeof vis==='function')vis()">Færdig</button></div>`;
     if (!dlg.open) dlg.showModal();
+  };
+  // v225: valget første gang (Sørens ønske 8.12.2026: »mulighed for at vælge hvor mange opskrifter man vil have, og altid kunne få flere«)
+  window.visOpskrValgFoerste = function () {
+    const k = (m, ikon, t, u, anb) => `<button class="${anb ? 'b' : 'l'}" style="width:100%;text-align:left;margin:6px 0;min-height:64px;font-size:18px" onclick="opskrFoerste('${m}')">${ikon} <b>${t}</b>${anb ? ' <span style="font-size:13px;background:rgba(255,255,255,.25);border-radius:8px;padding:2px 6px">Anbefalet</span>' : ''}<br><span style="font-size:14px;opacity:.85">${u}</span></button>`;
+    dlgin.innerHTML = `<h2>📖 Hvor mange opskrifter vil du have?</h2><p class="muted" style="margin-top:-6px">Du kan altid få flere senere.</p>
+      ${k('kendte', '⭐', 'De mest kendte (' + ca(TAL.kendte) + ')', 'Klassikerne med billeder – nemt at finde rundt i', true)}
+      ${k('valgte', '🎯', 'Vælg selv', 'Fx danske, hurtige, billige, jul eller kager')}
+      ${k('alle', '📚', 'Alle (' + ca(TAL.alle) + ')', 'Alt, hvad appen har')}
+      <p class="muted" style="font-size:14px;margin:10px 0 0">Du kan altid ændre det under ⚙️ Indstillinger → Mine opskrifter, eller trykke »➕ Få flere opskrifter« øverst i Opskrifter.</p>`;
+    if (!dlg.open) dlg.showModal();
+  };
+  window.opskrFoerste = function (m) {
+    const v = valg(); v.mode = m; if (m !== 'valgte') v.kendteMed = false; gem(v);
+    if (m === 'valgte') { visMineOpskrifter(); return }
+    dlg.close(); if (typeof vis === 'function') vis();
+    (typeof toast === 'function' ? toast : alert)(m === 'alle' ? 'Du ser nu alle opskrifter ✔' : 'Du ser nu de mest kendte opskrifter ✔ Tryk »➕ Få flere opskrifter« for at få flere.');
   };
   window.opskrMode = m => { const v = valg(); v.mode = m; if (m !== 'valgte') v.kendteMed = false; gem(v); visMineOpskrifter() };
   window.opskrGruppe = g => { const v = valg(); const i = v.grupper.indexOf(g); if (i >= 0) v.grupper.splice(i, 1); else v.grupper.push(g); gem(v); visMineOpskrifter() };

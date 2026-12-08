@@ -1,4 +1,4 @@
-// Budget og Mad – Blomster: plejeguide til planter (version 225).
+// Budget og Mad – Blomster: plejeguide til planter (version 226).
 // Hver plante: id, navn, latin, gruppe, svær (1 let – 3 svær), lys, vand [dage mellem vanding sommer, vinter],
 // giftig (for kæledyr/børn), kort, placering, vanding, jord, goedning, vinter, problemer [[tegn, hvad du gør]], tip.
 // Fotos: fotos/blomster/<id>.jpg – kilder i BL_FOTO_KILDE (blomster-fotos.js) og kilder.txt.

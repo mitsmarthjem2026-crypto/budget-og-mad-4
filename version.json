@@ -1,9 +1,9 @@
 {
- "version": 225,
+ "version": 226,
  "nyt": "🌸 Ny knap: Blomster – sådan passer du 44 slags planter, så de ikke dør. Med fotos, vanding, lys, hvor de skal stå, hvad der er galt, »Nemme at starte med« og »Mine planter«, der husker, hvornår de skal have vand.",
  "tjek": {
-  "index.html": "9c1d4e4abf63530bd455a9811620cf2124bdb074df79437f062ffa98a447474d",
-  "opskrifter.js": "0426b123efea11dc6becf522ecbde38bcac0be887580104f78d94339683f16d0",
+  "index.html": "97abb2772c6f5447e1362fe8cb8c0848b04df88683065203187f4d859cad3b5b",
+  "opskrifter.js": "fabc260d6faec08037ef090fb6f6985471e24d8db62e89ec01453b748255ed28",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
   "budget2.js": "4079cd929e7a5a7c8413ea3473f80aedf5ce29508588943fc55bffb4abd76768",
@@ -15,8 +15,8 @@
   "ikoner/ikon-192.png": "80c06d5452116dcdff5d8af0e0c19d4389061cdd069c8d015062ff03092bcd69",
   "ikoner/ikon-512.png": "849d79d8f8719b8f4a341cbe26312a5d050f7c14fb3a4b20b3b3e3e4749db323",
   "kalender-sjov.js": "e5bf70e77f3487f53269fb5e35bdfb2bbc4703ad4786f3fbc94daa8880e235ac",
-  "kobling.js": "043cfb403d85374c73e70a03bcf7e02b38eeae2d38fab35327448a7294c6fa2f",
-  "budget-ny.js": "2a8bc323cbd62ac5c1f82abad8fbb285cd6d7029b63d89694a48392fe9515378",
+  "kobling.js": "6695779f5c41d6edcccf2a881ad00f0b55976edea9d14e021f348741921407e1",
+  "budget-ny.js": "77982545e88da1881d2b42bb04ff2246dccb4713bcb517c09073d5ab2882faeb",
   "kodelaas.js": "0f710fc59368b373c3fd79fd70e739fb6f230399cc3e88e2387c524254b5510e",
   "sikkerhed.js": "d4db47ad797ee17b26bac89f20497636293cd1b9d04fb0a9fefd1ce8d5e93118",
   "offline.js": "b0ba1732d47cd577755a76881a82c6a4dc5333a950afd10d6182ac7cac60b002",
@@ -29,16 +29,16 @@
   "tilbage-bund.js": "c2847864ec4bb9cff8bc24390fc279e88646e1da4fe102b7ef91830ebe21a363",
   "pc-forside.js": "16cf7d31e11ffdc98c60fc37224d7ac29e15880180cf0a8fa97339d9b0f9ac5c",
   "flag.js": "870661c28de359075de4854e87c6259f1228aefcc75a1b7d4c704c98aea81fe8",
-  "opskriftvalg.js": "c1842e1be18f901e23aa530e5c88c991efd32e965cff745b77844ea49576fb04",
+  "opskriftvalg.js": "669450d2ece68dffd32f36bb3167e9a814bcc7934f2d231dca0160b23c941e25",
   "paa-nu.js": "af1c65ba8e1f850b610a085e82eacba8e3626d475cd8190ab3974e52a8d656c0",
   "rettelser.js": "831993f18773874be858a70aef44d7e7ba1bceb5bd072f3eb7fcb574633122fd",
-  "budget.html": "c6b3fc1f6d71bd96b00a3afc9b4d2f2b27805e62a3731dd588a38eeac1e50e79",
+  "budget.html": "dc20e616048bef8635af8fb83f1938d84f18e8a82e6b1a3748895333b5c63824",
   "fotos/budget.jpg": "53cbd77fb265c23fa0532bfe74921f098496dc12ac5225c60f09171b6e0fec5f",
   "fotos/opskrifter.jpg": "eefd0c924219a74546382f63de02238c2a110a7e35f84867568394a0cbe5a83f",
   "fotos/madplan.jpg": "7fc16ca9a07d1bd3bb143273df7f9c1e4416ed204087da070a9daff9a207f545",
   "fotos/indkob.jpg": "60520f1c3a1ead91959808d23bab98d0cb4f41e9b802e84c129f96c7bafde440",
   "fotos/top/lavendel.jpg": "d737e2c206c4d96ebb102472a673f92dfc31ac9e951b66dc5fa18a7849d6cf84",
-  "blomster.js": "c9dc2378524d1c086b19f8fe3b489fe15841a24615f1db18ead1a74fcd5f9e30",
-  "blomster-data.js": "bc2e307a58a0a46ac721843af86a900ee4d2b30c3f4ac1beb0362e73b2b97d85"
+  "blomster.js": "669d271d1e188e46c25722cac7cd4cf2500c357454917e6603f586ea5c72bc77",
+  "blomster-data.js": "500985b05f32a234adfc476a690a40f872326d7476d78641e4acf4db4d40f525"
  }
 }

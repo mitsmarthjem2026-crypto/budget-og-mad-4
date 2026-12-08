@@ -52,12 +52,12 @@
   // Teksten på Budget-knappen på forsiden
   window.raKnapTekst = function () {
     var s = ra(); if (!s) return null;
-    var B = 0; for (var k in (s.bud || {})) B += +s.bud[k] || 0;
-    if (!(B > 0)) return 'Sæt dit budget';
-    var md = iso(new Date()).slice(0, 7), brugt = 0;
-    s.tx.forEach(function (t) { if (t.amt < 0 && String(t.date).slice(0, 7) === md) brugt -= t.amt });
+    // v225: samme tal som »Til overs« i Budget (indtægter minus brugt i måneden) – før viste forsiden budget minus brugt, som kunne give 0 kr
+    var md = iso(new Date()).slice(0, 7), brugt = 0, ind = 0;
+    s.tx.forEach(function (t) { if (String(t.date).slice(0, 7) !== md) return; if (t.amt < 0) brugt -= t.amt; else ind += +t.amt || 0 });
     madBrugt(md).forEach(function (u) { if (!u.id) return; brugt += +u.belob || 0 }); // kun køb fra Indkøb, der ikke er hentet endnu
-    return 'Tilbage: ' + kr(B - brugt);
+    if (!ind && !brugt) return 'Skriv din løn ind';
+    return 'Til overs: ' + kr(ind - brugt);
   };
   // Selve siden: det nye Budget i en ramme under fanerne
   function hoejde() {
