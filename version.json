@@ -1,6 +1,6 @@
 {
  "version": 225,
- "nyt": "🛠️ Rettelser: Dagligvarer bliver ikke længere gemt som fast udgift hver måned, forsiden viser det samme »Til overs« som Budget, og indkøbslisten har nu én vare pr. linje.",
+ "nyt": "📖 Nyt: Vælg selv, hvor mange opskrifter du vil have – og tryk »➕ Få flere opskrifter« når du vil have flere. Plus rettelser i Budget og Indkøb.",
  "tjek": {
   "index.html": "b02b0b526b43af8cb89e70c5934fd9b324d316522303e8517c96c42fc3f2de76",
   "opskrifter.js": "fabc260d6faec08037ef090fb6f6985471e24d8db62e89ec01453b748255ed28",
@@ -15,7 +15,7 @@
   "ikoner/ikon-192.png": "80c06d5452116dcdff5d8af0e0c19d4389061cdd069c8d015062ff03092bcd69",
   "ikoner/ikon-512.png": "849d79d8f8719b8f4a341cbe26312a5d050f7c14fb3a4b20b3b3e3e4749db323",
   "kalender-sjov.js": "e5bf70e77f3487f53269fb5e35bdfb2bbc4703ad4786f3fbc94daa8880e235ac",
-  "kobling.js": "043cfb403d85374c73e70a03bcf7e02b38eeae2d38fab35327448a7294c6fa2f",
+  "kobling.js": "d8e1cb2d7ac9730df2b104238d60207baffcee3f072d248a1f2b54f25e23d88c",
   "budget-ny.js": "77982545e88da1881d2b42bb04ff2246dccb4713bcb517c09073d5ab2882faeb",
   "kodelaas.js": "0f710fc59368b373c3fd79fd70e739fb6f230399cc3e88e2387c524254b5510e",
   "sikkerhed.js": "d4db47ad797ee17b26bac89f20497636293cd1b9d04fb0a9fefd1ce8d5e93118",
@@ -29,7 +29,7 @@
   "tilbage-bund.js": "c2847864ec4bb9cff8bc24390fc279e88646e1da4fe102b7ef91830ebe21a363",
   "pc-forside.js": "16cf7d31e11ffdc98c60fc37224d7ac29e15880180cf0a8fa97339d9b0f9ac5c",
   "flag.js": "870661c28de359075de4854e87c6259f1228aefcc75a1b7d4c704c98aea81fe8",
-  "opskriftvalg.js": "c1842e1be18f901e23aa530e5c88c991efd32e965cff745b77844ea49576fb04",
+  "opskriftvalg.js": "6ee196d8b47f2849033640616c7281245c112c428d56d73e700b4d3a55243dba",
   "paa-nu.js": "af1c65ba8e1f850b610a085e82eacba8e3626d475cd8190ab3974e52a8d656c0",
   "rettelser.js": "831993f18773874be858a70aef44d7e7ba1bceb5bd072f3eb7fcb574633122fd",
   "budget.html": "dc20e616048bef8635af8fb83f1938d84f18e8a82e6b1a3748895333b5c63824",

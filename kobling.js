@@ -275,8 +275,10 @@ function enkelMadplan() {
   ${valgt ? '<button class="l ikmp" onclick="mpSletUge()">🗑️ Slet hele ugen</button>' : ''}${koblingKort(koblingTilbage())}</div>`;
 }
 foreslaaUge = function () {
-  var s = snap(), n = 0, nej = /smoothie|bagning|kage|sovs|dessert/i, dage = ikDage(ugeStart), brugt = dage.map(function (k) { return (D.madplan[k] || {}).opskrift });
-  var l = D.opskrifter.filter(function (o) { return !nej.test(o.kat || '') && !/smoothie|grød|øllebrød|overnight|hummus|salat/i.test(o.navn) && brugt.indexOf(o.id) < 0 }).map(function (o) { return [((o.tags || []).indexOf('dansk') >= 0 || o.kat === 'Wok' ? .35 : 0) + Math.random(), o] }).sort(function (a, b) { return b[0] - a[0] });
+  var s = snap(), n = 0, nej = /smoothie|bag|kage|sovs|dessert/i, dage = ikDage(ugeStart), brugt = dage.map(function (k) { return (D.madplan[k] || {}).opskrift });
+  // v225: kun de opskrifter, brugeren har valgt at have (Mine opskrifter), og retter med billede først
+  var synl = typeof opskriftSynlig === 'function' ? opskriftSynlig : function () { return true };
+  var l = D.opskrifter.filter(function (o) { return !nej.test(o.kat || '') && !/smoothie|grød|øllebrød|overnight|hummus|salat/i.test(o.navn) && !/^(brunede|kogte|hasselbagte) kartofler$|^kartoffelmos$|^(hjemmelavet )?rødkål$|^risalamande|^snobrød/i.test(o.navn) && brugt.indexOf(o.id) < 0 && synl(o) }).map(function (o) { return [((o.tags || []).indexOf('dansk') >= 0 || o.kat === 'Wok' ? .35 : 0) + (o.foto ? .6 : 0) + Math.random(), o] }).sort(function (a, b) { return b[0] - a[0] });
   dage.forEach(function (k) { if (D.madplan[k] || !l[n]) return; D.madplan[k] = { opskrift: l[n][1].id }; n++ });
   save(); vis(); toast(n ? '✨ ' + n + (n === 1 ? ' dag' : ' dage') + ' er fyldt med mad' : 'Ugen er allerede fyldt', n ? fortrydTil(s) : null);
 };
@@ -296,6 +298,7 @@ function mpTegn() {
   var q = document.getElementById('mpsoeg').value.trim().toLowerCase();
   var l = D.opskrifter.filter(function (o) { return !q || (o.navn + ' ' + (o.kat || '') + ' ' + o.ing.map(function (i) { return i.navn }).join(' ')).toLowerCase().indexOf(q) >= 0 });
   if (!q) l = l.filter(function (o) { return o.fav }).concat(l.filter(function (o) { return !o.fav }));
+  if (!q && typeof opskriftSynlig === 'function') l = l.filter(opskriftSynlig); // v225: uden søgning kun de valgte opskrifter – søgning finder alt
   document.getElementById('mpres').innerHTML = l.length ? '<ul class="ikl">' + l.slice(0, 25).map(function (o) { return `<li class="ikr"><button class="ikt" onclick="mpGem('${o.id}')"><span class="mpm" style="background-image:url('${esc(o.foto || '')}')"></span><span class="ikn">${esc(o.navn)}</span><span class="ikm">${o.tid ? o.tid + ' min' : ''}</span></button></li>` }).join('') + '</ul>' + (l.length > 25 ? '<p class="muted">Skriv i søg for at finde flere.</p>' : '') : '<p class="muted">Ingen retter passer.</p>';
 }
 function mpGem(oid) { var s = snap(); D.madplan[mpNu] = { opskrift: oid }; save(); dlg.close(); vis(); toast('Gemt på madplanen 📅', fortrydTil(s)) }
@@ -1200,7 +1203,8 @@ function visKoekkenskole() {
 var IDAG = { maade: 'alle', nr: 0 };
 function idagForslag() {
   var LG = typeof FOTO_LIGNENDE === 'object' ? FOTO_LIGNENDE : {};
-  var l = D.opskrifter.filter(function (o) { return o.foto && !LG[o.id] && !/^v-/.test(o.id) && (o.tid || 30) <= (IDAG.maade === 'hurtig' ? 25 : 50) && !/Kage & dessert|Bagning|Julebag|Smoothies|Syltning|Sovser/.test(o.kat || '') });
+  var synl = typeof opskriftSynlig === 'function' ? opskriftSynlig : function () { return true }; // v225: kun valgte opskrifter
+  var l = D.opskrifter.filter(function (o) { return o.foto && !LG[o.id] && !/^v-/.test(o.id) && synl(o) && (o.tid || 30) <= (IDAG.maade === 'hurtig' ? 25 : 50) && !/Kage & dessert|Bagning|Julebag|Smoothies|Syltning|Sovser/.test(o.kat || '') });
   if (IDAG.maade === 'billig') l = l.filter(function (o) { var p = caPris(o, 2); return p > 0 && p <= 35 });
   if (IDAG.maade === 'let') l = l.filter(function (o) { return (o.tags || []).indexOf('let') >= 0 || o.kat === 'Slankemad' || /salat|suppe|fisk|laks|torsk/i.test(o.navn) });
   var dag = new Date(); var froe = dag.getFullYear() * 400 + dag.getMonth() * 32 + dag.getDate() + IDAG.nr * 7919;
