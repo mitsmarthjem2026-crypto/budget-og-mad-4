@@ -2,7 +2,7 @@
 // Hver plante: id, navn, latin, gruppe, svær (1 let – 3 svær), lys, vand [dage mellem vanding sommer, vinter],
 // giftig (for kæledyr/børn), kort, placering, vanding, jord, goedning, vinter, problemer [[tegn, hvad du gør]], tip.
 // Fotos: fotos/blomster/<id>.jpg – kilder i BL_FOTO_KILDE (blomster-fotos.js) og kilder.txt.
-const BL_GRUPPER = [['alle', '🌿 Alle'], ['stue', '🪴 Stueplanter'], ['blomst', '🌸 Blomstrende'], ['let', '💪 Næsten umulige at slå ihjel'], ['jul', '🎄 Jul og vinter'], ['have', '🌻 Have og altan'], ['krydder', '🌱 Krydderurter']];
+const BL_GRUPPER = [['alle', '🌿 Alle'], ['start', '⭐ Nemme at starte med'], ['ugiftig', '🐾 Ugiftige for kæledyr'], ['stue', '🪴 Stueplanter'], ['blomst', '🌸 Blomstrende'], ['let', '💪 Næsten umulige at slå ihjel'], ['jul', '🎄 Jul og vinter'], ['have', '🌻 Have og altan'], ['krydder', '🌱 Krydderurter']];
 
 const BL_PLANTER = [
 {id:'monstera',navn:'Monstera (fingerfilodendron)',latin:'Monstera deliciosa',gruppe:['stue'],svaer:1,lys:'Lyst, men ikke direkte middagssol',vand:[7,14],giftig:'Giftig for katte, hunde og små børn, hvis de tygger på bladene.',
@@ -85,6 +85,26 @@ vinter:'Vand mindre. Den kan tåle ned til 15 grader.',
 problemer:[['Gule blade','For meget vand.'],['Lange ranker med få blade','For lidt lys. Klip rankerne, så den bliver tættere.']],
 tip:'Klip et stykke ranke med 2–3 blade og stil det i et glas vand. Efter et par uger har det rødder.'},
 
+{id:'bjergpalme',navn:'Bjergpalme (stuepalme)',latin:'Chamaedorea elegans',gruppe:['stue','let','start'],svaer:1,lys:'Indirekte lys, tåler lidt mørke',vand:[7,14],giftig:'Ikke giftig for katte og hunde.',
+kort:'En lille, nem palme med bløde, lysegrønne palmeblade. Den vokser langsomt og klarer sig fint i en almindelig stue.',
+placering:'Et lyst sted uden direkte sol, fx 1–3 meter fra et vindue. Den klarer også et sted med mindre lys. Direkte sol giver gule, brændte blade. Hold den væk fra radiatoren.',
+vanding:'Vand, når det øverste lag jord (2–3 cm) begynder at tørre. Hæld altid overskydende vand ud af skjulepotten efter 15 minutter. Om vinteren skal den have mindre vand.',
+jord:'Almindelig pottejord eller palmejord. Den kan godt lide at stå lidt trangt, så skift kun potte hvert 2.–3. år.',
+goedning:'Svag gødning 1 gang om måneden fra april til september.',
+vinter:'Vand sjældnere og stil den lyst. Tør luft fra radiatorer giver brune spidser, så spray gerne bladene en gang imellem.',
+problemer:[['Brune bladspidser','Tør luft eller for lidt vand.'],['Gule blade','For meget sol eller for meget vand.'],['Fine spind under bladene','Spindemider. Brus planten af i badet.']],
+tip:'I potten sidder der tit mange små planter sammen. Det er derfor, den ser så tæt og frodig ud – del den ikke.'},
+
+{id:'aspidistra',navn:'Aspidistra (støbejernsplante)',latin:'Aspidistra elatior',gruppe:['stue','let','start'],svaer:1,lys:'Skygge til halvskygge – også mørke hjørner',vand:[7,14],giftig:'Ikke giftig for katte og hunde.',
+kort:'Store, mørkegrønne blade. Den kaldes støbejernsplanten, fordi den tåler næsten alt: mørke, kulde og at blive glemt.',
+placering:'Godt i et hjørne med lidt dagslys, i en gang eller i et køligt rum. Aldrig i direkte sol – så får bladene brune pletter.',
+vanding:'Hold jorden let fugtig om sommeren. Om vinteren skal den tørre lidt mere ud mellem vandingerne. Den tåler bedre at blive glemt end at stå i vand.',
+jord:'Almindelig pottejord. Den vokser langsomt og skal kun have ny potte hvert 3.–4. år.',
+goedning:'Svag gødning 1 gang om måneden fra april til september.',
+vinter:'Den klarer sig fint køligt, helt ned til 7–10 grader. Vand mindre.',
+problemer:[['Brune pletter på bladene','For meget sol.'],['Gule blade','For meget vand eller for meget gødning.'],['Brune, tørre spidser','Tør luft. Tør bladene af med en fugtig klud.']],
+tip:'Klip gamle, grimme blade helt nede ved jorden. Der kommer nye op.'},
+
 {id:'fredslilje',navn:'Fredslilje',latin:'Spathiphyllum',gruppe:['stue','blomst'],svaer:1,lys:'Halvskygge, ikke direkte sol',vand:[4,7],giftig:'Giftig for katte og hunde.',
 kort:'Mørkegrønne blade og hvide blomster. Den viser tydeligt, når den er tørstig – så er den nem at passe.',
 placering:'Et lyst sted uden sol, fx 2 meter fra et vindue. Den tåler skygge, men blomstrer bedre med mere lys.',
@@ -95,7 +115,7 @@ vinter:'Vand lidt mindre, men lad den ikke tørre helt ud. Over 16 grader.',
 problemer:[['Hængende blade','Tørstig. Vand den grundigt.'],['Brune bladspidser','Tør luft eller kalk i vandet. Brug regnvand eller vand, der har stået en nat.'],['Ingen blomster','For lidt lys. Flyt den lidt tættere på vinduet.']],
 tip:'Klip afblomstrede blomster af nede ved bunden. Så kommer der nye.'},
 
-{id:'orkide',navn:'Orkidé (sommerfugleorkidé)',latin:'Phalaenopsis',gruppe:['stue','blomst'],svaer:2,lys:'Lyst, men ingen direkte sol',vand:[7,12],giftig:'',
+{id:'orkide',navn:'Orkidé (sommerfugleorkidé)',latin:'Phalaenopsis',gruppe:['stue','blomst','start'],svaer:2,lys:'Lyst, men ingen direkte sol',vand:[7,12],giftig:'Ikke giftig for katte og hunde.',
 kort:'Den mest solgte orkidé. Den kan blomstre i 2–3 måneder og blomstre igen år efter år, hvis den bliver passet rigtigt.',
 placering:'I et vindue mod øst eller nord, eller et stykke fra et syd-vindue. Brændende sol giver gule pletter på bladene.',
 vanding:'Den vigtigste regel: aldrig stående vand! Sæt potten i en skål med lunkent vand i 10 minutter en gang om ugen, og lad den dryppe godt af. Når rødderne er sølvgrå, er den tør. Når de er grønne, har den vand nok.',
@@ -145,7 +165,7 @@ vinter:'Vand mindre. Over 15 grader.',
 problemer:[['Brune bladspidser','Tør luft eller kalk i vandet.'],['Nederste blade bliver gule og falder af','Det er normalt, at de gamle blade falder af en gang imellem.']],
 tip:'Bliver den for høj, så sav stammen over. Der kommer nye skud fra stumpen.'},
 
-{id:'groenlilje',navn:'Grønlilje',latin:'Chlorophytum comosum',gruppe:['stue','let'],svaer:1,lys:'Lyst til halvskygge',vand:[5,10],giftig:'Ikke giftig – sikker for katte og hunde.',
+{id:'groenlilje',navn:'Grønlilje (grøn luftrenser, væddeløber)',latin:'Chlorophytum comosum',gruppe:['stue','let','start'],svaer:1,lys:'Lyst til halvskygge',vand:[5,10],giftig:'Ikke giftig – sikker for katte og hunde.',
 kort:'Lange, stribede blade og små "babyer" på lange stilke. Den gamle klassiker i mormors vindueskarm.',
 placering:'Godt i en ampel eller på en høj hylde. Lyst, men ingen stærk middagssol.',
 vanding:'Hold jorden let fugtig om sommeren. Den kan klare at blive glemt, for den gemmer vand i sine tykke rødder.',
@@ -195,7 +215,7 @@ vinter:'VIGTIGT: Pak den ind, når du bærer den hjem fra butikken. Bare 2 minut
 problemer:[['Bladene falder af','Kulde eller træk (fx på vejen hjem), eller for meget vand.'],['Den hænger','Tørstig, eller den har fået kulde.']],
 tip:'Køb en julestjerne, der står indendørs i butikken – ikke en, der står ude ved døren.'},
 
-{id:'julekaktus',navn:'Julekaktus',latin:'Schlumbergera',gruppe:['jul','blomst','let'],svaer:1,lys:'Lyst, ikke stærk sol',vand:[7,10],giftig:'Ikke giftig for katte og hunde.',
+{id:'julekaktus',navn:'Julekaktus',latin:'Schlumbergera',gruppe:['jul','blomst','let','start'],svaer:1,lys:'Lyst, ikke stærk sol',vand:[7,10],giftig:'Ikke giftig for katte og hunde.',
 kort:'En kaktus fra regnskoven, ikke ørkenen. Den blomstrer i december med røde, lyserøde eller hvide blomster.',
 placering:'Et lyst sted uden stærk sol. Når den har knopper, må den IKKE flyttes eller drejes – så taber den dem.',
 vanding:'Mere vand end almindelige kaktusser. Vand, når den øverste del af jorden er tør. Mens den blomstrer, skal jorden være let fugtig.',
@@ -245,7 +265,7 @@ vinter:'Tag den ind før frost. Klip den ned til en tredjedel, og stil den køli
 problemer:[['Gule blade nederst','For meget vand eller for lidt næring.'],['Ingen blomster','For lidt sol eller for meget gødning.']],
 tip:'Klip et skud på 10 cm af i august, og sæt det i jord. Så har du nye planter til næste år.'},
 
-{id:'usambaraviol',navn:'Usambaraviol',latin:'Saintpaulia',gruppe:['stue','blomst'],svaer:2,lys:'Lyst, ingen sol',vand:[4,7],giftig:'Ikke giftig for katte og hunde.',
+{id:'usambaraviol',navn:'Usambaraviol (afrikansk viol)',latin:'Saintpaulia',gruppe:['stue','blomst','start'],svaer:2,lys:'Lyst, ingen sol',vand:[4,7],giftig:'Ikke giftig for katte og hunde.',
 kort:'Små lilla, blå, lyserøde eller hvide blomster over bløde, lodne blade. Kan blomstre næsten hele året.',
 placering:'Et vindue mod nord eller øst. Varmt (18–24 grader).',
 vanding:'Vand nedefra: hæld vand i underskålen, og hæld resten ud efter 20 minutter. Vand på bladene giver grimme pletter. Brug lunkent vand.',
@@ -443,9 +463,9 @@ const BL_FOTO_KILDE = {
 "https://commons.wikimedia.org/wiki/File:Spathiphyllum_cochlearispathum_RTBG.jpg"
 ],
 "orkide": [
-"Uoaei1",
-"CC BY-SA 4.0",
-"https://commons.wikimedia.org/wiki/File:Phalaenopsis_Cultivar_White_01.jpg"
+"Billede sendt af Søren",
+"",
+""
 ],
 "aloe": [
 "Mokkie",
@@ -468,9 +488,9 @@ const BL_FOTO_KILDE = {
 "https://commons.wikimedia.org/wiki/File:Dracaena_reflexa_var._angustifolia_-_Jard%C3%ADn_Bot%C3%A1nico_Canario_Viera_y_Clavijo_-_Gran_Canaria.jpg"
 ],
 "groenlilje": [
-"Photo by David J. Stang",
-"CC BY-SA 4.0",
-"https://commons.wikimedia.org/wiki/File:Chlorophytum_comosum_variegatum_var._variegatum_1zz.jpg"
+"Billede sendt af Søren",
+"",
+""
 ],
 "bregne": [
 "Nathaly 1106",
@@ -493,9 +513,9 @@ const BL_FOTO_KILDE = {
 "https://commons.wikimedia.org/wiki/File:Euphorbia_pulcherrima_Yellow_and_red_Mexico2019.jpg"
 ],
 "julekaktus": [
-"Agnes Monkelbaan",
-"CC BY-SA 4.0",
-"https://commons.wikimedia.org/wiki/File:Lidcactus,_Schlumbergera_%C3%97buckleyi._14-12-2025._(actm.)_02.jpg"
+"Billede sendt af Søren",
+"",
+""
 ],
 "amaryllis": [
 "Agnes Monkelbaan",
@@ -518,9 +538,9 @@ const BL_FOTO_KILDE = {
 "https://commons.wikimedia.org/wiki/File:Staande_geranium_Pelargonium_zonale_wit._20-06-2025._(actm.)_02.jpg"
 ],
 "usambaraviol": [
-"Kor!An (Корзун Андрей)",
-"CC BY-SA 3.0",
-"https://commons.wikimedia.org/wiki/File:Saintpaulia_%27Pink_Amiss%27_02.jpg"
+"Billede sendt af Søren",
+"",
+""
 ],
 "kalanchoe": [
 "Sabalo22",
@@ -576,5 +596,15 @@ const BL_FOTO_KILDE = {
 "John O'Neill",
 "CC BY-SA 3.0",
 "https://commons.wikimedia.org/wiki/File:Tulipa_suaveolens_floriade_to_Canberra.jpg"
+],
+"bjergpalme": [
+"Bachelot Pierre J-P",
+"CC BY-SA 3.0",
+"https://commons.wikimedia.org/wiki/File:Chamaedorea_elegans_Mart.JPG"
+],
+"aspidistra": [
+"小石川人晃",
+"CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:Aspidistra_elatior_Blume_cv.jpg"
 ]
 };

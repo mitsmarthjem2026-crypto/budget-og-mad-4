@@ -34,7 +34,7 @@ function blAlleFane(){
   <div id="blliste">${blListe()}</div>`}
 function blNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 function blListe(){const q=blNorm(blQ.trim());
-  const l=BL_PLANTER.filter(p=>(blGruppe==='alle'||p.gruppe.includes(blGruppe))&&(!q||blNorm(p.navn+' '+p.latin+' '+p.kort).includes(q)));
+  const l=BL_PLANTER.filter(p=>(blGruppe==='alle'||(blGruppe==='ugiftig'?/^Ikke giftig/.test(p.giftig):p.gruppe.includes(blGruppe)))&&(!q||blNorm(p.navn+' '+p.latin+' '+p.kort).includes(q)));
   if(!l.length)return '<p class="muted" style="text-align:center;padding:20px">Ingen planter passer. Prøv et andet ord.</p>';
   return `<div class="blgrid">${l.map(p=>`<button class="blkort" onclick="blVis('${p.id}')"><div class="blfoto" style="background-image:url(${blFoto(p.id)})"></div>
     <div class="blinfo"><b>${esc(p.navn)}</b><small>${blSvaer(p.svaer)}</small><small>☀️ ${esc(p.lys)}</small></div></button>`).join('')}</div>`}
@@ -45,10 +45,10 @@ function blKobl(){const s=document.getElementById('blsoeg');if(!s)return;s.oninp
 function blVis(pid){const p=blPlante(pid);if(!p)return;const har=BL().mine.some(m=>m.pid===pid),kd=typeof BL_FOTO_KILDE==='object'&&BL_FOTO_KILDE[pid];
   const afs=(ik,t,x)=>x?`<div class="blafs"><h3>${ik} ${t}</h3><p>${esc(x)}</p></div>`:'';
   dlgin.innerHTML=`<div class="dfoto blstor" style="background-image:url(${blFoto(pid)})"></div>
-  ${kd?`<p class="muted" style="font-size:14px;margin:4px 0 0">Foto: <a href="${esc(kd[2])}" target="_blank" rel="noopener">${esc(kd[0])}</a> · ${esc(kd[1])} (gjort mindre)</p>`:''}
+  ${kd?`<p class="muted" style="font-size:14px;margin:4px 0 0">Foto: ${kd[2]?`<a href="${esc(kd[2])}" target="_blank" rel="noopener">${esc(kd[0])}</a> · ${esc(kd[1])} (gjort mindre)`:esc(kd[0])}</p>`:''}
   <h2 style="margin:10px 0 0">${esc(p.navn)}</h2><p class="muted" style="margin:2px 0 10px;font-style:italic">${esc(p.latin)}</p>
   <div class="blfakta"><span>${blSvaer(p.svaer)}<small>at passe</small></span><span>☀️<small>${esc(p.lys)}</small></span><span>💧<small>${p.vand[1]?`Sommer: hver ${p.vand[0]}. dag<br>Vinter: hver ${p.vand[1]}. dag`:`Sommer: ca. hver ${p.vand[0]}. dag<br>Vinter: hviler`}</small></span></div>
-  ${p.giftig?`<div class="blgift">⚠️ ${esc(p.giftig)}</div>`:''}
+  ${p.giftig?(/^Ikke giftig/.test(p.giftig)?`<div class="blgift ok">🐾 ${esc(p.giftig)}</div>`:`<div class="blgift">⚠️ ${esc(p.giftig)}</div>`):''}
   <p style="font-size:18px">${esc(p.kort)}</p>
   ${afs('📍','Hvor skal den stå?',p.placering)}${afs('💧','Sådan vander du',p.vanding)}${afs('🪴','Jord og potte',p.jord)}${afs('🧪','Gødning',p.goedning)}${afs('❄️','Om vinteren',p.vinter)}
   ${p.problemer&&p.problemer.length?`<div class="blafs"><h3>🩺 Hvis den ser syg ud</h3>${p.problemer.map(([t,r])=>`<div class="blprob"><b>${esc(t)}</b><span>${esc(r)}</span></div>`).join('')}</div>`:''}
@@ -98,7 +98,7 @@ function blRaadFane(){return `<div class="card blregel"><b>Den vigtigste regel:<
 .blstor{background-color:#dcfce7}
 .blfakta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:10px}
 .blfakta span{background:#f0fdf4;border-radius:12px;padding:8px 4px;font-size:18px;display:flex;flex-direction:column;gap:2px}.blfakta small{font-size:14px;color:#374151;line-height:1.25}
-.blgift{background:#fef3c7;color:#78350f;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16px}
+.blgift{background:#fef3c7;color:#78350f;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16px}.blgift.ok{background:#dcfce7;color:#14532d}
 .blafs h3{margin:14px 0 4px;font-size:19px}.blafs p{margin:0;line-height:1.5}
 .blprob{display:flex;flex-direction:column;background:#fff7ed;border-radius:12px;padding:8px 12px;margin-top:6px}.blprob span{line-height:1.45}
 .bltip{background:#ecfdf5;border-left:4px solid #16a34a;border-radius:10px;padding:10px 12px;margin-top:14px;line-height:1.45}
@@ -116,5 +116,5 @@ function blRaadFane(){return `<div class="card blregel"><b>Den vigtigste regel:<
 .blraad span{font-size:28px;display:block}.blraad b{font-size:17px}.blraad p{margin:4px 0 0;line-height:1.45}
 .t-blomster{background-position:center 40%}
 @media (max-width:760px){.t-blomster{grid-column:1/-1}}
-@media (prefers-color-scheme:dark){.blfakta span{background:#14321f}.blfakta small{color:#d1d5db}.blgift{background:#3b2f0b;color:#fde68a}.blprob{background:#3a2411}.bltip{background:#0f2a1d}.blmin.nu{background:#0c2533}.blregel{background:#3b2f0b!important;color:#fde68a}}
+@media (prefers-color-scheme:dark){.blfakta span{background:#14321f}.blfakta small{color:#d1d5db}.blgift{background:#3b2f0b;color:#fde68a}.blgift.ok{background:#14321f;color:#bbf7d0}.blprob{background:#3a2411}.bltip{background:#0f2a1d}.blmin.nu{background:#0c2533}.blregel{background:#3b2f0b!important;color:#fde68a}}
 `;document.head.appendChild(s)})();
