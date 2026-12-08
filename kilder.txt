@@ -763,3 +763,6 @@ streptocarpus: billede sendt af Søren – Billede sendt af Søren –  –
 paaskekaktus: billede sendt af Søren – Billede sendt af Søren –  – 
 bromelie: billede sendt af Søren – Billede sendt af Søren –  – 
 Forside-knap: samme foto som julestjerne
+
+Version 227 – nye og bedre billeder af retter (frie licenser, hentet 02-12-2026, gjort mindre):
+fotos/retter/ny2/frikadeller.jpg: »Frikadeller med kartofler, brun sovs og salat (8927180853).jpg« af cyclonebill from Copenhagen, Denmark, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Frikadeller_med_kartofler,_brun_sovs_og_salat_(8927180853).jpg

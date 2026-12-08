@@ -1,9 +1,9 @@
 {
- "version": 226,
- "nyt": "🌸 Ny knap: Blomster – sådan passer du 44 slags planter, så de ikke dør. Med fotos, vanding, lys, hvor de skal stå, hvad der er galt, »Nemme at starte med« og »Mine planter«, der husker, hvornår de skal have vand.",
+ "version": 227,
+ "nyt": "📖 15 nye retter: pølseret med spaghetti, pølsestroganoff, pølsegryde, fiskepinde med kartoffelmos, fransk hotdog, rösti med spejlæg, brunsviger og flere. Frikadellerne har fået et nyt billede, der viser hele retten med kartofler og sovs.",
  "tjek": {
-  "index.html": "97abb2772c6f5447e1362fe8cb8c0848b04df88683065203187f4d859cad3b5b",
-  "opskrifter.js": "fabc260d6faec08037ef090fb6f6985471e24d8db62e89ec01453b748255ed28",
+  "index.html": "6ba426300d1322df315b9c5b2e417bfec49e12b5dffc4a97e4d97d7760d56cb8",
+  "opskrifter.js": "16addc346bb1e6cba8bf69a40f120295ba1a711f2a743eac56d14bb72ce9adae",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
   "budget2.js": "4079cd929e7a5a7c8413ea3473f80aedf5ce29508588943fc55bffb4abd76768",
