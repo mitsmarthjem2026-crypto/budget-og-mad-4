@@ -135,6 +135,16 @@ vinter:'Efter blomstringen visner bladene, og planten går i hvile. Stop langsom
 problemer:[['Blomsterne og knopperne rådner','Vand på blomsterne eller for våd jord.'],['Lyse eller brune pletter på bladene','Koldt vand på bladene eller direkte sol.'],['Den visner efter blomstringen','Det er normalt – den skal hvile. Smid den ikke ud!'],['Lange stilke og få blomster','For lidt lys.']],
 tip:'Pil visne blomster af nede ved stilken. Så kommer der nye knopper i flere måneder.'},
 
+{id:'streptocarpus',navn:'Streptocarpus (kapviol)',latin:'Streptocarpus',gruppe:['stue','blomst'],svaer:2,lys:'Lyst, ingen direkte sol',vand:[5,8],giftig:'Ikke giftig for katte og hunde.',ekstra:['streptocarpus-2','streptocarpus-3','streptocarpus-4','streptocarpus-5','streptocarpus-6'],
+kort:'En slægtning til usambaraviolen med lange, rynkede blade og mange tragtformede blomster på tynde stilke – ofte lilla, blå, hvide eller vinrøde. Den kan blomstre fra forår til langt ud på efteråret.',
+placering:'I et lyst vindue mod øst eller nord, eller et stykke fra et syd-vindue. Den vil have meget lys for at blomstre, men stærk sol giver brune pletter på bladene. Den trives ved almindelig stuetemperatur (16–22 grader) og kan ikke lide træk.',
+vanding:'Lad de øverste 2 cm jord tørre, før du vander igen. Den tåler bedre at blive lidt tør end at stå vådt – for meget vand får rødderne til at rådne. Vand ved jorden eller nedefra i underskålen, og hæld resten ud efter 20 minutter. Brug lunkent vand.',
+jord:'Let og luftig jord, fx violjord eller pottejord med perlite. Den vil have en lav, bred potte, for rødderne går ikke dybt.',
+goedning:'Svag blomstergødning hver 2. uge fra marts til september.',
+vinter:'Vand mindre, og stil den så lyst som muligt. Den kan holde en pause med blomstringen og starter igen i foråret.',
+problemer:[['Slappe blade','Både for lidt og for meget vand kan give slappe blade. Mærk på jorden: er den tør, så vand. Er den våd, så lad den tørre.'],['Brune bladspidser','Tør luft eller gamle blade. Klip de brune spidser af med en saks.'],['Ingen blomster','For lidt lys eller mangel på gødning.'],['Lyse eller brune pletter','Direkte sol eller koldt vand på bladene.']],
+tip:'Klip de afblomstrede stilke helt nede ved bladet. Så bruger planten kræfterne på nye blomster. Et blad, skåret i stykker og stukket i jord, kan blive til mange nye planter.'},
+
 {id:'fredslilje',navn:'Fredslilje',latin:'Spathiphyllum',gruppe:['stue','blomst'],svaer:1,lys:'Halvskygge, ikke direkte sol',vand:[4,7],giftig:'Giftig for katte og hunde.',
 kort:'Mørkegrønne blade og hvide blomster. Den viser tydeligt, når den er tørstig – så er den nem at passe.',
 placering:'Et lyst sted uden sol, fx 2 meter fra et vindue. Den tåler skygge, men blomstrer bedre med mere lys.',
@@ -648,6 +658,11 @@ const BL_FOTO_KILDE = {
 ""
 ],
 "gloxinia": [
+"Billede sendt af Søren",
+"",
+""
+],
+"streptocarpus": [
 "Billede sendt af Søren",
 "",
 ""
