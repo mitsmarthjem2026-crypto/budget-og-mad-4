@@ -48,7 +48,7 @@ function blVis(pid){const p=blPlante(pid);if(!p)return;const har=BL().mine.some(
   const afs=(ik,t,x)=>x?`<div class="blafs"><h3>${ik} ${t}</h3><p>${esc(x)}</p></div>`:'';
   dlgin.innerHTML=`<div class="dfoto blstor${blHel(pid)}" style="background-image:url(${blFoto(pid)})"></div>
   ${kd?`<p class="muted" style="font-size:14px;margin:4px 0 0">Foto: ${kd[2]?`<a href="${esc(kd[2])}" target="_blank" rel="noopener">${esc(kd[0])}</a> · ${esc(kd[1])} (gjort mindre)`:esc(kd[0])}</p>`:''}
-  ${(p.ekstra||[]).length?`<div class="blekstra">${p.ekstra.map(e=>`<div style="background-image:url(${blFoto(e)})" onclick="this.closest('dialog').querySelector('.dfoto').style.backgroundImage='url(${blFoto(e)})'"></div>`).join('')}<div style="background-image:url(${blFoto(pid)})" onclick="this.closest('dialog').querySelector('.dfoto').style.backgroundImage='url(${blFoto(pid)})'"></div></div>`:''}
+  ${(p.ekstra||[]).length?`<div class="blekstra">${[pid].concat(p.ekstra).map(e=>`<div style="background-image:url(${blFoto(e)})" onclick="this.closest('dialog').querySelector('.dfoto').style.backgroundImage='url(${blFoto(e)})'"></div>`).join('')}</div>`:''}
   <h2 style="margin:10px 0 0">${esc(p.navn)}</h2><p class="muted" style="margin:2px 0 10px;font-style:italic">${esc(p.latin)}</p>
   <div class="blfakta"><span>${blSvaer(p.svaer)}<small>at passe</small></span><span>☀️<small>${esc(p.lys)}</small></span><span>💧<small>${p.vand[1]?`Sommer: hver ${p.vand[0]}. dag<br>Vinter: hver ${p.vand[1]}. dag`:`Sommer: ca. hver ${p.vand[0]}. dag<br>Vinter: hviler`}</small></span></div>
   ${p.giftig?(/^Ikke giftig/.test(p.giftig)?`<div class="blgift ok">🐾 ${esc(p.giftig)}</div>`:`<div class="blgift">⚠️ ${esc(p.giftig)}</div>`):''}
