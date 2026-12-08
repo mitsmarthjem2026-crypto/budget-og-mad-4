@@ -598,13 +598,13 @@ const BL_FOTO_KILDE = {
 "https://commons.wikimedia.org/wiki/File:Tulipa_suaveolens_floriade_to_Canberra.jpg"
 ],
 "bjergpalme": [
-"Bachelot Pierre J-P",
-"CC BY-SA 3.0",
-"https://commons.wikimedia.org/wiki/File:Chamaedorea_elegans_Mart.JPG"
+"Billede sendt af Søren",
+"",
+""
 ],
 "aspidistra": [
-"小石川人晃",
-"CC BY-SA 4.0",
-"https://commons.wikimedia.org/wiki/File:Aspidistra_elatior_Blume_cv.jpg"
+"Billede sendt af Søren",
+"",
+""
 ]
 };

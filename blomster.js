@@ -6,6 +6,8 @@ function BL(){if(!D.blomster||typeof D.blomster!=='object'||Array.isArray(D.blom
 let blFane='alle',blGruppe='alle',blQ='';
 function blPlante(pid){return BL_PLANTER.find(p=>p.id===pid)}
 function blFoto(pid){return 'fotos/blomster/'+pid+'.jpg'}
+// Billeder Søren selv har sendt (hel plante på lys baggrund) vises hele, ikke beskåret
+function blHel(pid){const k=typeof BL_FOTO_KILDE==='object'&&BL_FOTO_KILDE[pid];return k&&!k[2]?' blhel':''}
 function blSommer(){const m=new Date().getMonth();return m>=3&&m<=8}
 // Antal dage mellem vanding lige nu (0 = hviler, vandes ikke om vinteren)
 function blInterval(p){return blSommer()?p.vand[0]:p.vand[1]}
@@ -36,7 +38,7 @@ function blNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/
 function blListe(){const q=blNorm(blQ.trim());
   const l=BL_PLANTER.filter(p=>(blGruppe==='alle'||(blGruppe==='ugiftig'?/^Ikke giftig/.test(p.giftig):p.gruppe.includes(blGruppe)))&&(!q||blNorm(p.navn+' '+p.latin+' '+p.kort).includes(q)));
   if(!l.length)return '<p class="muted" style="text-align:center;padding:20px">Ingen planter passer. Prøv et andet ord.</p>';
-  return `<div class="blgrid">${l.map(p=>`<button class="blkort" onclick="blVis('${p.id}')"><div class="blfoto" style="background-image:url(${blFoto(p.id)})"></div>
+  return `<div class="blgrid">${l.map(p=>`<button class="blkort" onclick="blVis('${p.id}')"><div class="blfoto${blHel(p.id)}" style="background-image:url(${blFoto(p.id)})"></div>
     <div class="blinfo"><b>${esc(p.navn)}</b><small>${blSvaer(p.svaer)}</small><small>☀️ ${esc(p.lys)}</small></div></button>`).join('')}</div>`}
 function blSvaer(n){return ['','🟢 Let','🟡 Middel','🔴 Svær'][n]||''}
 function blKobl(){const s=document.getElementById('blsoeg');if(!s)return;s.oninput=()=>{blQ=s.value;const l=document.getElementById('blliste');if(l)l.innerHTML=blListe()}}
@@ -44,7 +46,7 @@ function blKobl(){const s=document.getElementById('blsoeg');if(!s)return;s.oninp
 // ---------- En plante ----------
 function blVis(pid){const p=blPlante(pid);if(!p)return;const har=BL().mine.some(m=>m.pid===pid),kd=typeof BL_FOTO_KILDE==='object'&&BL_FOTO_KILDE[pid];
   const afs=(ik,t,x)=>x?`<div class="blafs"><h3>${ik} ${t}</h3><p>${esc(x)}</p></div>`:'';
-  dlgin.innerHTML=`<div class="dfoto blstor" style="background-image:url(${blFoto(pid)})"></div>
+  dlgin.innerHTML=`<div class="dfoto blstor${blHel(pid)}" style="background-image:url(${blFoto(pid)})"></div>
   ${kd?`<p class="muted" style="font-size:14px;margin:4px 0 0">Foto: ${kd[2]?`<a href="${esc(kd[2])}" target="_blank" rel="noopener">${esc(kd[0])}</a> · ${esc(kd[1])} (gjort mindre)`:esc(kd[0])}</p>`:''}
   <h2 style="margin:10px 0 0">${esc(p.navn)}</h2><p class="muted" style="margin:2px 0 10px;font-style:italic">${esc(p.latin)}</p>
   <div class="blfakta"><span>${blSvaer(p.svaer)}<small>at passe</small></span><span>☀️<small>${esc(p.lys)}</small></span><span>💧<small>${p.vand[1]?`Sommer: hver ${p.vand[0]}. dag<br>Vinter: hver ${p.vand[1]}. dag`:`Sommer: ca. hver ${p.vand[0]}. dag<br>Vinter: hviler`}</small></span></div>
@@ -71,7 +73,7 @@ function blMineFane(){const b=BL();
   const l=b.mine.map(m=>({m,p:blPlante(m.pid),s:blStatus(m)})).sort((a,c)=>a.s.n-c.s.n),nu=l.filter(x=>x.s.kl==='nu').length;
   return `${nu>1?`<button class="b" style="width:100%;margin-bottom:12px;min-height:48px" onclick="blVandAlle()">💧 Jeg har vandet alle ${nu}, der trængte</button>`:''}
   <p class="muted" style="margin:0 0 10px;font-size:15px">${blSommer()?'☀️ Det er sommer-halvåret: planterne vokser og drikker mere.':'❄️ Det er vinter-halvåret: planterne hviler og skal have mindre vand. Mærk altid på jorden først.'}</p>
-  ${l.map(({m,p,s})=>`<div class="blmin ${s.kl}"><div class="blmfoto" style="background-image:url(${blFoto(p.id)})" onclick="blVis('${p.id}')"></div>
+  ${l.map(({m,p,s})=>`<div class="blmin ${s.kl}"><div class="blmfoto${blHel(p.id)}" style="background-image:url(${blFoto(p.id)})" onclick="blVis('${p.id}')"></div>
     <div class="blmtxt"><b>${esc(p.navn)}</b><span class="blst">${s.tekst}</span>
     <small>Sidst vandet: <input type="date" value="${esc(m.vandet||'')}" max="${iso(new Date())}" onchange="blVandetDag('${m.id}',this.value)"></small>
     <div class="row" style="gap:6px;margin-top:6px"><button class="b" onclick="blVandet('${m.id}')">💧 Vandet i dag</button><button class="l" onclick="blVis('${p.id}')">📖 Guide</button><button class="l" onclick="blFjern('${m.id}')" title="Fjern">🗑️</button></div></div></div>`).join('')}`}
@@ -96,6 +98,7 @@ function blRaadFane(){return `<div class="card blregel"><b>Den vigtigste regel:<
 .blfoto{height:130px;background:linear-gradient(135deg,#bbf7d0,#fbcfe8);background-size:cover;background-position:center}
 .blinfo{padding:10px;display:flex;flex-direction:column;gap:2px}.blinfo b{font-size:16px;line-height:1.2}.blinfo small{font-size:14px;color:var(--muted)}
 .blstor{background-color:#dcfce7}
+.blhel{background-color:#fff!important;background-size:contain!important;background-repeat:no-repeat}.dfoto.blhel{height:280px}
 .blfakta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:10px}
 .blfakta span{background:#f0fdf4;border-radius:12px;padding:8px 4px;font-size:18px;display:flex;flex-direction:column;gap:2px}.blfakta small{font-size:14px;color:#374151;line-height:1.25}
 .blgift{background:#fef3c7;color:#78350f;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:16px}.blgift.ok{background:#dcfce7;color:#14532d}
