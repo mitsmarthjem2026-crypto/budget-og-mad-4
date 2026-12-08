@@ -1,6 +1,6 @@
 {
  "version": 225,
- "nyt": "🌸 Ny knap: Blomster – sådan passer du 40 slags planter, så de ikke dør. Med fotos, vanding, lys, hvor de skal stå, hvad der er galt, »Nemme at starte med« og »Mine planter«, der husker, hvornår de skal have vand.",
+ "nyt": "🌸 Ny knap: Blomster – sådan passer du 41 slags planter, så de ikke dør. Med fotos, vanding, lys, hvor de skal stå, hvad der er galt, »Nemme at starte med« og »Mine planter«, der husker, hvornår de skal have vand.",
  "tjek": {
   "index.html": "9c1d4e4abf63530bd455a9811620cf2124bdb074df79437f062ffa98a447474d",
   "opskrifter.js": "0426b123efea11dc6becf522ecbde38bcac0be887580104f78d94339683f16d0",
@@ -39,6 +39,6 @@
   "fotos/indkob.jpg": "60520f1c3a1ead91959808d23bab98d0cb4f41e9b802e84c129f96c7bafde440",
   "fotos/top/lavendel.jpg": "d737e2c206c4d96ebb102472a673f92dfc31ac9e951b66dc5fa18a7849d6cf84",
   "blomster.js": "3185a05bb82f094f1c08f53c4510ab585589e22520f6588e0651b1616ddff9b2",
-  "blomster-data.js": "26da693954ec8f96752c43982c4ded4729ace6f102ae80a8b09461d9255e03da"
+  "blomster-data.js": "404c4eb2b8b716ac1cc1e1b9ee1368b20cfb8c5682b9b5e270fe21ff7bf99461"
  }
 }

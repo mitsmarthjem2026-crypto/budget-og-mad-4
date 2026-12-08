@@ -105,7 +105,7 @@ vinter:'Den klarer sig fint køligt, helt ned til 7–10 grader. Vand mindre.',
 problemer:[['Brune pletter på bladene','For meget sol.'],['Gule blade','For meget vand eller for meget gødning.'],['Brune, tørre spidser','Tør luft. Tør bladene af med en fugtig klud.']],
 tip:'Klip gamle, grimme blade helt nede ved jorden. Der kommer nye op.'},
 
-{id:'voksblomst',navn:'Voksblomst (hoya)',latin:'Hoya carnosa',gruppe:['stue','blomst','let'],svaer:1,lys:'Lyst, gerne lidt morgen- eller aftensol',vand:[10,21],giftig:'Ikke giftig for katte og hunde.',ekstra:['voksblomst-2','voksblomst-3','voksblomst-4'],
+{id:'voksblomst',navn:'Porcelænsblomst (voksblomst, hoya)',latin:'Hoya carnosa',gruppe:['stue','blomst','let','start'],svaer:1,lys:'Lyst, gerne lidt morgen- eller aftensol',vand:[10,21],giftig:'Ikke giftig for katte og hunde.',ekstra:['voksblomst-2','voksblomst-3','voksblomst-4'],
 kort:'En klatre- og hængeplante med tykke, blanke blade og runde klaser af stjerneformede blomster, der ser ud, som om de er lavet af voks. Blomsterne dufter sødt, især om aftenen.',
 placering:'Et lyst sted tæt ved et vindue, gerne mod øst eller vest. Lidt sol er godt og giver flere blomster, men undgå brændende middagssol bag glas om sommeren. Den kan hænge i en ampel eller klatre op ad en bøjle. Når den har knopper, må den ikke flyttes eller drejes – så taber den dem.',
 vanding:'De tykke blade gemmer vand, så den tåler at blive glemt. Lad jorden tørre næsten helt ud, før du vander grundigt igen, og hæld vandet i underskålen ud. Om sommeren ca. hver 10. dag, om vinteren hver 3. uge.',
@@ -115,7 +115,7 @@ vinter:'Køligere (12–16 grader) og mindre vand om vinteren giver flere blomst
 problemer:[['Ingen blomster','For lidt lys, eller for stor potte. Giv den mere lys, og vær tålmodig: unge planter blomstrer først efter et par år.'],['Gule, bløde blade','For meget vand. Lad jorden tørre mere ud.'],['Rynkede blade','Tørstig. Giv den en grundig vanding.'],['Klistrede dråber under blomsterne','Det er nektar fra blomsterne – helt normalt.']],
 tip:'Klip ALDRIG de gamle blomsterstilke af, når blomsterne er visnet. Der kommer nye blomster fra de samme stilke år efter år.'},
 
-{id:'laebestift',navn:'Læbestiftplante',latin:'Aeschynanthus radicans',gruppe:['stue','blomst'],svaer:2,lys:'Lyst, men ingen stærk middagssol',vand:[5,10],giftig:'Ikke giftig for katte og hunde.',ekstra:['laebestift-2','laebestift-3'],
+{id:'laebestift',navn:'Læbestiftplante',latin:'Aeschynanthus (fx A. humilis og A. radicans)',gruppe:['stue','blomst'],svaer:2,lys:'Lyst, men ingen stærk middagssol',vand:[5,10],giftig:'Ikke giftig for katte og hunde.',ekstra:['laebestift-2','laebestift-3'],
 kort:'En hængeplante med lange ranker, blanke blade og røde blomster, der kommer ud af en mørk "hylster" – som en læbestift, der skrues op. Den er perfekt i en hængekurv.',
 placering:'I en ampel eller på en høj hylde tæt ved et vindue, gerne mod øst eller vest. Den vil have meget lys for at blomstre, men stærk middagssol svider bladene. Den kan godt lide varme (18–25 grader) og fugtig luft, så den trives fint i et lyst køkken eller badeværelse. Undgå træk og kolde vinduer om vinteren.',
 vanding:'Vand, når de øverste 2–3 cm jord er tørre. Hold jorden let fugtig, mens den blomstrer, men lad den aldrig stå i vand. Brug lunkent vand, gerne regnvand. Om vinteren skal den have mindre vand.',
@@ -124,6 +124,16 @@ goedning:'Blomstergødning hver 2. uge fra april til september.',
 vinter:'En kølig periode (ca. 15 grader) i et par måneder om vinteren, med mindre vand, får den til at sætte mange blomster om foråret.',
 problemer:[['Bladene falder af','Kulde, træk eller for meget vand.'],['Ingen blomster','For lidt lys, eller den har ikke haft en kølig hvileperiode om vinteren.'],['Lange, bare ranker','Klip rankerne ned med en tredjedel efter blomstringen, så bliver den tæt igen.']],
 tip:'Stiklinger af rankerne (10 cm) slår nemt rod i et glas vand. Sæt flere i samme potte, så bliver den hurtigt fyldig.'},
+
+{id:'gloxinia',navn:'Gloxinia',latin:'Sinningia speciosa',gruppe:['stue','blomst'],svaer:2,lys:'Lyst, ingen direkte sol',vand:[3,0],giftig:'Ikke giftig for katte og hunde.',
+kort:'Store, fløjlsbløde klokkeblomster i lilla, rosa, rød eller hvid over bløde, lodne blade. Meget flot, men den kræver lidt mere opmærksomhed med vandingen.',
+placering:'Et lyst sted uden direkte sol, fx i et vindue mod øst eller nord. Varmt (18–24 grader) og uden træk. Sol giver brune pletter på bladene.',
+vanding:'Hold jorden jævnt fugtig, mens den vokser og blomstrer – den må hverken tørre ud eller stå i vand. Vand ved jorden eller nedefra i underskålen, og hæld resten ud efter 20 minutter. Vand på bladene og blomsterne giver pletter og råd. Brug lunkent vand.',
+jord:'Luftig, let jord, fx violjord. Potten skal have hul i bunden.',
+goedning:'Svag blomstergødning hver 2. uge, mens den vokser og blomstrer.',
+vinter:'Efter blomstringen visner bladene, og planten går i hvile. Stop langsomt med at vande, og lad knolden hvile tørt og køligt (ca. 12–15 grader) i 2–3 måneder. Om foråret: ny jord, lidt vand, og den skyder igen.',
+problemer:[['Blomsterne og knopperne rådner','Vand på blomsterne eller for våd jord.'],['Lyse eller brune pletter på bladene','Koldt vand på bladene eller direkte sol.'],['Den visner efter blomstringen','Det er normalt – den skal hvile. Smid den ikke ud!'],['Lange stilke og få blomster','For lidt lys.']],
+tip:'Pil visne blomster af nede ved stilken. Så kommer der nye knopper i flere måneder.'},
 
 {id:'fredslilje',navn:'Fredslilje',latin:'Spathiphyllum',gruppe:['stue','blomst'],svaer:1,lys:'Halvskygge, ikke direkte sol',vand:[4,7],giftig:'Giftig for katte og hunde.',
 kort:'Mørkegrønne blade og hvide blomster. Den viser tydeligt, når den er tørstig – så er den nem at passe.',
@@ -636,5 +646,10 @@ const BL_FOTO_KILDE = {
 "Billede sendt af Søren",
 "",
 ""
+],
+"gloxinia": [
+"Mister rf",
+"CC BY-SA 4.0",
+"https://commons.wikimedia.org/wiki/File:Gloxinia_-_(Sinningia_speciosa).jpg"
 ]
 };
