@@ -354,7 +354,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=229, EJER='Søren';
+  return e})();const APP_VERSION=230, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -795,7 +795,7 @@ SIDER.forside=function(){
   const b=budgetTal(md);
   const info={budget:(typeof raKnapTekst==='function'&&raKnapTekst())||(b.ind?'Tilbage: '+kr(b.tilbage):'Skriv din løn ind'),opskrifter:D.opskrifter.length?D.opskrifter.length+' opskrifter':'Gem din første ret',madplan:ret?'I dag: '+ret:'Hvad skal du spise i dag?',indkob:paaListe?paaListe+' ting på listen':'Listen er tom'};
   info.kalender=kalInfo();if(typeof motionInfo==='function')info.motion=motionInfo();if(typeof spilInfo==='function')info.spil=spilInfo();if(typeof blomsterInfo==='function')info.blomster=blomsterInfo();const h=nu.getHours(),hilsen=h<10?'Godmorgen':h<17?'Hej':'Godaften';
-  return `<div class="fhero" style="background-image:url('${valgtFoto()}')"><div><div class="fh1">Budget og Mad</div></div></div>
+  return `<div class="fhero" style="background-image:url('${valgtFoto()}')"><div><div class="fh1">Mad 4</div></div></div>
   ${typeof styringForside==='function'?styringForside():''}
   <div class="tiles">${Object.entries(FOTO).filter(([k])=>KUN_DELE.includes(k)&&(typeof styringMaa!=='function'||styringMaa(k))).concat(Object.entries(EKSTRA_FOTO).filter(([k])=>typeof styringMaa==='function'&&styringMaa(k))).map(([k,f])=>`<button class="tile t-${k}" onclick="gaaTil('${k}')" style="background-image:url(${FOTO[k]?knapFoto(k):f[0]})"><span class="te">${f[1]}</span>${FOTO[k]?`<span class="tskift" role="button" title="Skift billede" onclick="event.stopPropagation();vaelgKnapFoto('${k}')">🖼️</span>`:''}<span class="tn">${f[2]}</span><span class="ti">${esc(info[k]||'')}</span></button>`).join('')}</div>
 `;
@@ -1561,7 +1561,7 @@ function visLogin(besked){
   if(!d){d=document.createElement('dialog');d.id='logind';d.addEventListener('cancel',e=>e.preventDefault());document.body.appendChild(d)}
   d.innerHTML=`<div class="in" style="text-align:center">
    <img src="ikoner/ikon-192.png" alt="" style="width:84px;height:84px;border-radius:22px;margin-top:6px">
-   <h2 style="margin:10px 0 4px">Budget og Mad</h2>
+   <h2 style="margin:10px 0 4px">Mad 4</h2>
    <p class="muted" style="margin:0 0 14px">Skriv din kode for at åbne appen.</p>
    <input id="logkode" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="30" placeholder="Din kode" style="font-size:24px;text-align:center;letter-spacing:3px;text-transform:uppercase;width:100%">
    <button class="b" id="logknap" style="width:100%;font-size:19px;padding:14px;margin-top:12px">Åbn appen</button>
