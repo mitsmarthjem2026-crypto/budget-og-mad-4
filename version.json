@@ -1,8 +1,8 @@
 {
- "version": 228,
- "nyt": "🔗 Når du får et link med en ny kode, åbner appen af sig selv med den nye kode – du skal ikke skrive noget.",
+ "version": 229,
+ "nyt": "🏷️ Overskriften hedder nu »Mad 4«. Et link med en ny kode åbner appen af sig selv.",
  "tjek": {
-  "index.html": "2fac04a277f256dfd97780026bce4837d6741f167b28d9a03597f0aed2328bd4",
+  "index.html": "1d4bea42961356ae96d9bfb57f9b9b7e43431937e3a864567300df2f3907c026",
   "opskrifter.js": "16addc346bb1e6cba8bf69a40f120295ba1a711f2a743eac56d14bb72ce9adae",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
