@@ -1,8 +1,8 @@
 {
- "version": 233,
- "nyt": "📍 Rejse App: Tilføj stop undervejs, og vælg hvor I overnatter.",
+ "version": 234,
+ "nyt": "🛠️ Små rettelser.",
  "tjek": {
-  "index.html": "72a274b530a51c27abbe39b9182737655ddf29e7925b7954292ca10cc6358195",
+  "index.html": "e9079439e11a02e1a754a92c5a806470f3235f1cc3314dacc91c67abab84e3f4",
   "opskrifter.js": "16addc346bb1e6cba8bf69a40f120295ba1a711f2a743eac56d14bb72ce9adae",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
@@ -40,7 +40,7 @@
   "fotos/top/lavendel.jpg": "d737e2c206c4d96ebb102472a673f92dfc31ac9e951b66dc5fa18a7849d6cf84",
   "blomster.js": "669d271d1e188e46c25722cac7cd4cf2500c357454917e6603f586ea5c72bc77",
   "blomster-data.js": "500985b05f32a234adfc476a690a40f872326d7476d78641e4acf4db4d40f525",
-  "rejse-app.html": "7ab0334413c59075c6286ce92eb542263c9b73c7ffc5efaa281ec297c651f4fd",
+  "rejse-app.html": "cfd83a535c6455e09928cbeb619cfdba19d14713185090459dccc3944deed11e",
   "qr-kode.js": "85cb4fb60ad49d03ce6090eb39497582441c903c003c66c01aad1eb849000be4",
   "fotos/rejse-app.webp": "76a43ffceb89ddc8d3d2ff08f689f14d8a925b22191fc2632791bed827d28426"
  }
