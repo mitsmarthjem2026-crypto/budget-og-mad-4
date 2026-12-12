@@ -1,8 +1,8 @@
 {
- "version": 229,
- "nyt": "🏷️ Overskriften hedder nu »Mad 4«. Et link med en ny kode åbner appen af sig selv.",
+ "version": 230,
+ "nyt": "🌸 Blomster: 14 nye planter – bl.a. paradisfugl, alpeviol, stueazalea, petunia, fuchsia, tomat, jordbær, mynte og persille – og et nyt filter »🍓 Spiselige«. Nu 58 slags planter.",
  "tjek": {
-  "index.html": "1d4bea42961356ae96d9bfb57f9b9b7e43431937e3a864567300df2f3907c026",
+  "index.html": "9557b9950ab0933db22a68a7227814a366ba2bba0b747e6de063c6c2429bb1ef",
   "opskrifter.js": "16addc346bb1e6cba8bf69a40f120295ba1a711f2a743eac56d14bb72ce9adae",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
@@ -39,6 +39,6 @@
   "fotos/indkob.jpg": "60520f1c3a1ead91959808d23bab98d0cb4f41e9b802e84c129f96c7bafde440",
   "fotos/top/lavendel.jpg": "d737e2c206c4d96ebb102472a673f92dfc31ac9e951b66dc5fa18a7849d6cf84",
   "blomster.js": "669d271d1e188e46c25722cac7cd4cf2500c357454917e6603f586ea5c72bc77",
-  "blomster-data.js": "500985b05f32a234adfc476a690a40f872326d7476d78641e4acf4db4d40f525"
+  "blomster-data.js": "051e758426febc8523a866a122fe58790405eda0b147eddf2ef5dc61ad8363af"
  }
 }
