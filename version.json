@@ -1,8 +1,8 @@
 {
- "version": 229,
- "nyt": "🏷️ Overskriften hedder nu »Mad 4«. Et link med en ny kode åbner appen af sig selv.",
+ "version": 230,
+ "nyt": "📲 Vejledningen til at lægge appen på iPhone siger nu, hvor Del-knappen sidder.",
  "tjek": {
-  "index.html": "1d4bea42961356ae96d9bfb57f9b9b7e43431937e3a864567300df2f3907c026",
+  "index.html": "5601e0c7c1218b2cded16123d0f79d28a1cf84d0d0bed8a937dd4bd605d7c8cd",
   "opskrifter.js": "16addc346bb1e6cba8bf69a40f120295ba1a711f2a743eac56d14bb72ce9adae",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
