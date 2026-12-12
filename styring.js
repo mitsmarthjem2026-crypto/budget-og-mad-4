@@ -1,7 +1,7 @@
 // Budget og Mad – ejerens styring + brugstal (version 51 · v211: ekstra dele kun for udvalgte brugere)
 // Brugstal sendes KUN, hvis brugeren selv har sagt ja (juraStatistikOK). Kun antal minutter og dele – aldrig brugerens egne tal.
 var STYR_KEY = 'madapp4-v1-styring', BRUG_KEY = 'madapp4-v1-brug';
-var STYR_DELE = [['opskrifter', '📖 Opskrifter'], ['madplan', '📅 Madplan'], ['indkob', '🛒 Indkøb'], ['lager', '🥫 Lager'], ['budget', '💰 Budget'], ['kalender', '🗓️ Kalender'], ['motion', '🏃 Motion'], ['spil', '🎮 Spil']];
+var STYR_DELE = [['opskrifter', '📖 Opskrifter'], ['madplan', '📅 Madplan'], ['indkob', '🛒 Indkøb'], ['lager', '🥫 Lager'], ['budget', '💰 Budget'], ['kalender', '🗓️ Kalender'], ['motion', '🏃 Motion'], ['spil', '🎮 Spil'], ['rejse', '✈️ Rejser']];
 var STYR_NAVN = { forside: '🏠 Forsiden' }; STYR_DELE.forEach(function (d) { STYR_NAVN[d[0]] = d[1] });
 
 function styrLoggetInd() { try { return LOGIN_TIL && loginGemt() && loginGemt().kode } catch (e) { return false } }
@@ -13,7 +13,7 @@ var ANDRE_DELE = ['budget', 'opskrifter', 'madplan', 'indkob'];
 // v211: Ekstra dele vises KUN, hvis kodens dele-liste UDTRYKKELIGT nævner dem (Søren vælger i Kontrolcentret).
 // Ingen liste (null/tom) = kun de 4 grunddele – ingen får noget nyt af sig selv. Kontakter følger med Kalender (fanen).
 // Lager findes ikke i Mad 4 – navnet står her, så en liste med »lager« ikke giver fejl.
-var EKSTRA_DELE = ['kalender', 'motion', 'lager', 'spil'];
+var EKSTRA_DELE = ['kalender', 'motion', 'lager', 'spil', 'rejse'];
 function styringSkjult(del) { return !styringMaa(del) }
 // Genveje (fx på forsiden) til skjulte dele skjules også
 function styringGenveje() {

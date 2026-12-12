@@ -1,15 +1,15 @@
 {
- "version": 231,
- "nyt": "📲 Vejledningen til at lægge appen på iPhone er blevet tydeligere: luk boksen, og tryk så på Del-knappen øverst til venstre.",
+ "version": 232,
+ "nyt": "✈️ Nyt: Rejse App kan nu åbnes i appen, hvis du har fået den.",
  "tjek": {
-  "index.html": "5b1bdf4bbcdb8c39938128e3eaa831f7276a75bef6b99951ef9df02b855bc5d9",
+  "index.html": "72a274b530a51c27abbe39b9182737655ddf29e7925b7954292ca10cc6358195",
   "opskrifter.js": "16addc346bb1e6cba8bf69a40f120295ba1a711f2a743eac56d14bb72ce9adae",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
   "budget2.js": "4079cd929e7a5a7c8413ea3473f80aedf5ce29508588943fc55bffb4abd76768",
   "jura.js": "3a4c7d3436d249eb5205d1a5b92bf715c29d682fb9fa336eebff33b2eb776bc4",
   "kode-vagt.js": "c91cd221e90f0a21c777e9be6290abc52eb2f85b42fd3fa0bdb66dc50b520031",
-  "styring.js": "c3e8f16f2eed08de62270145934c07275b724fa256829dc9c554ceebe53184ab",
+  "styring.js": "5cc3033da6a0aad713480062113365d464e683ec23cdf7196594b9c59aee5da5",
   "manifest.json": "b7ba625011d8ba1ded78aa47fb362d4f51678cd2684dfeb4d81735c5d9328b92",
   "ikoner/ikon-180.png": "0ad95e376f04f1d4f2dbb2fdea11d58ff86e09c25cb1115e5cdfad999d61a9dd",
   "ikoner/ikon-192.png": "80c06d5452116dcdff5d8af0e0c19d4389061cdd069c8d015062ff03092bcd69",
@@ -21,7 +21,7 @@
   "sikkerhed.js": "d4db47ad797ee17b26bac89f20497636293cd1b9d04fb0a9fefd1ce8d5e93118",
   "offline.js": "b0ba1732d47cd577755a76881a82c6a4dc5333a950afd10d6182ac7cac60b002",
   "fejlkoder.js": "6c4c2123efe0c41591cf1c6f1eada1a1862f3c8563ad084f5859ff3961605b9e",
-  "backup.js": "10655484292b388345c400b4f4b8375307071e24d5bdf118868abf2e103f0a17",
+  "backup.js": "c5113f092ae56216eae14c6e8242831841e5dfa561ed04bbb5bb37ba54b38776",
   "stille.js": "95b5156781a03f083f20051fbf3d32994e9554a896425c964a6ef9e9c3984a6f",
   "skema.js": "5e95b76977272801b7e3ad328f7c331c1c3d656400a0b7af8b126588a2ef66d3",
   "egne-fotos.js": "9305ef0c81a4bb26d52068528d9bae641c9a72a3ea133f9aa9b3234aabe9357d",
@@ -39,6 +39,9 @@
   "fotos/indkob.jpg": "60520f1c3a1ead91959808d23bab98d0cb4f41e9b802e84c129f96c7bafde440",
   "fotos/top/lavendel.jpg": "d737e2c206c4d96ebb102472a673f92dfc31ac9e951b66dc5fa18a7849d6cf84",
   "blomster.js": "669d271d1e188e46c25722cac7cd4cf2500c357454917e6603f586ea5c72bc77",
-  "blomster-data.js": "500985b05f32a234adfc476a690a40f872326d7476d78641e4acf4db4d40f525"
+  "blomster-data.js": "500985b05f32a234adfc476a690a40f872326d7476d78641e4acf4db4d40f525",
+  "rejse-app.html": "cfd83a535c6455e09928cbeb619cfdba19d14713185090459dccc3944deed11e",
+  "qr-kode.js": "85cb4fb60ad49d03ce6090eb39497582441c903c003c66c01aad1eb849000be4",
+  "fotos/rejse-app.webp": "76a43ffceb89ddc8d3d2ff08f689f14d8a925b22191fc2632791bed827d28426"
  }
 }
