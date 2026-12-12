@@ -354,7 +354,7 @@ body{padding-top:env(safe-area-inset-top)}
 const KEY='madapp4-v1';const ENHED=(()=>{const C='madapp4enhed',K='madapp4-v1-enhed';let e=null;try{e=localStorage.getItem(K)}catch(x){}
   if(!e){const c=(document.cookie.match(new RegExp('(?:^|; )'+C+'=([A-Za-z0-9-]{8,60})'))||[])[1];e=c||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));try{localStorage.setItem(K,e)}catch(x){}}
   try{document.cookie=C+'='+e+'; max-age=31536000; path='+location.pathname.replace(/[^/]*$/,'')+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(x){}
-  return e})();const APP_VERSION=230, EJER='Søren';
+  return e})();const APP_VERSION=231, EJER='Søren';
 let D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null;try{localStorage.setItem(KEY+'-skadet-'+Date.now(),localStorage.getItem(KEY))}catch(x){}}
 if(!D||typeof D!=='object')D={};
 ['opskrifter','indkob','stdSlettet','gemteLister'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
@@ -1518,13 +1518,14 @@ function visGuide(){
   const chrome=/CriOS/.test(navigator.userAgent);
   let trin;
   if(erIOS)trin=[
-    ['⬆️',chrome?'Tryk på <b>Del</b> ⬆ oppe i adresselinjen.':'Tryk på <b>Del</b> ⬆ (en firkant med en pil op). Den sidder ved adresselinjen – øverst eller nederst. Kan du ikke se den, så tryk først på <b>•••</b>.'],
-    ['➕','Rul lidt ned og tryk på <b>Føj til hjemmeskærm</b>.'],
-    ['✅','Tryk på <b>Tilføj</b> øverst til højre. Færdig!']];
+    ['1','Tryk på <b>OK</b> herunder, så denne boks lukker.'],
+    ['2','Tryk på <b>Del-knappen</b> i Safari – en firkant med en pil op. Den sidder ved adressen, <b>øverst til venstre</b> (eller nederst på skærmen). Ser du den ikke, så tryk først på <b>•••</b>.'],
+    ['3','Rul lidt ned og tryk på <b>Føj til hjemmeskærm</b>.'],
+    ['4','Tryk på <b>Tilføj</b> øverst til højre. Færdig!']];
   else trin=[['⋮','Tryk på menuen <b>⋮</b> øverst til højre.'],['➕','Tryk på <b>Installér app</b> eller <b>Føj til startskærm</b>.'],['✅','Tryk på <b>Installér</b>. Færdig!']];
   dlgin.innerHTML=`<h2>📲 Læg appen på din telefon</h2><p class="muted" style="margin-top:-6px">Det tager under et minut. Så ligger den som en app med sit eget ikon, og den virker også uden internet.</p>
   ${!erIOS&&androidPrompt?`<button class="b" style="width:100%;font-size:19px;padding:14px" onclick="androidPrompt.prompt();androidPrompt.userChoice.then(()=>dlg.close())">Installér nu</button><p class="muted" style="text-align:center">eller gør sådan her:</p>`:''}
-  ${trin.map((t,i)=>`<div style="display:flex;gap:12px;align-items:center;background:var(--acc2);border-radius:12px;padding:12px;margin:8px 0"><div style="font-size:28px;width:40px;text-align:center">${t[0]}</div><div><b>${i+1}.</b> ${t[1]}</div></div>`).join('')}
+  ${trin.map((t,i)=>`<div style="display:flex;gap:12px;align-items:center;background:var(--acc2);border-radius:12px;padding:12px;margin:8px 0"><div style="font-size:26px;font-weight:800;width:40px;text-align:center;opacity:.6">${erIOS?t[0]:i+1}</div><div>${t[1]}</div></div>`).join('')}
   <p class="muted">Dine tal bliver gemt på din egen telefon.</p>
   <div class="row"><button class="b" style="flex:1" onclick="localStorage.setItem(KEY+'-guide','set');dlg.close()">OK</button><button class="l" onclick="localStorage.setItem(KEY+'-guide','senere');dlg.close()">Senere</button></div>`;
   if(!dlg.open)dlg.showModal();
