@@ -1,8 +1,8 @@
 {
- "version": 227,
- "nyt": "📖 15 nye retter: pølseret med spaghetti, pølsestroganoff, pølsegryde, fiskepinde med kartoffelmos, fransk hotdog, rösti med spejlæg, brunsviger og flere. Frikadellerne har fået et nyt billede, der viser hele retten med kartofler og sovs.",
+ "version": 228,
+ "nyt": "🔗 Når du får et link med en ny kode, åbner appen af sig selv med den nye kode – du skal ikke skrive noget.",
  "tjek": {
-  "index.html": "6ba426300d1322df315b9c5b2e417bfec49e12b5dffc4a97e4d97d7760d56cb8",
+  "index.html": "2fac04a277f256dfd97780026bce4837d6741f167b28d9a03597f0aed2328bd4",
   "opskrifter.js": "16addc346bb1e6cba8bf69a40f120295ba1a711f2a743eac56d14bb72ce9adae",
   "motion.js": "5882040d54b5913980cbcae97bd4d20ff17f8985ec7ae5c734d3b505bfd0885c",
   "spil.js": "7d4e871b08284cfe06bf7e943ee70ce87490d5fd2eead623049ce987a86164ae",
